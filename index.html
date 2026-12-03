@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Belajar KKA Kelas 6 – Semester 1</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" style="font-size: 22px; color: #fff;">🤖 KKA Kelas 6 · Semester 1</div>
+    <nav style="display: flex; gap: 14px; font-size: 14px;">
+      <a href="pendukung.html#glosarium">Glosarium</a>
+      <a href="pendukung.html#aturan">Aturan Pakai</a>
+      <a href="cetak/index.html">Unduhan Jalur B</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card" style="margin-bottom: 20px; background: linear-gradient(135deg, #1e3a5f, #0f766e); color: #fff;">
+      <h1 style="color: #fff; margin-bottom: 6px;">Selamat Datang di Portal KKA Kelas 6</h1>
+      <p style="margin: 0;">Belajar berpikir komputasional, merancang program, membuat karya digital, dan mengenal kecerdasan artifisial dengan gembira.</p>
+    </div>
+
+    <!-- Tiga Pintu Masuk -->
+    <section class="grid-3">
+      <!-- 1. Jalur Murid -->
+      <div class="card card-murid">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="margin:0;">1. Masuk Murid</h2>
+          <span id="status-sesi-badge" class="badge badge-tutup">Mengecek sesi...</span>
+        </div>
+        <p style="font-size: 14px; color: var(--muted);">Dipakai saat pelajaran di kelas menggunakan Chromebook kelompok. Tanpa kata sandi dan tanpa nama lengkap.</p>
+
+        <div id="form-masuk-murid" style="display:none;">
+          <div class="form-group">
+            <label for="pilih-kelas">Pilih Kelas</label>
+            <select id="pilih-kelas"></select>
+          </div>
+          <div class="form-group">
+            <label for="pilih-kelompok">Pilih Kelompok / Panggilan</label>
+            <select id="pilih-kelompok"></select>
+          </div>
+          <button id="btn-mulai-belajar" class="btn btn-teal" style="width:100%;">Mulai Belajar</button>
+        </div>
+
+        <div id="pesan-sesi-tutup" class="alert alert-warn" style="font-size:14px; display:none;">
+          Sesi kelas belum dibuka guru. Gunakan jalur <strong>Belajar Bebas</strong> jika ingin membaca materi atau bermain game.
+        </div>
+      </div>
+
+      <!-- 2. Jalur Belajar Bebas -->
+      <div class="card card-bebas">
+        <h2>2. Belajar Bebas</h2>
+        <p style="font-size: 14px; color: var(--muted);">Buka materi bacaan, latihan mandiri, dan Pojok Game kapan saja dari rumah tanpa perlu masuk.</p>
+        <div style="margin-top: 24px;">
+          <a href="#daftar-bab" onclick="masukBebas()" class="btn btn-outline" style="width:100%;">Buka Materi & Pojok Game</a>
+        </div>
+      </div>
+
+      <!-- 3. Jalur Guru -->
+      <div class="card card-guru">
+        <h2>3. Ruang Guru</h2>
+        <p style="font-size: 14px; color: var(--muted);">Buka sesi kelas, tampilkan Mode PID, nilai antrean LKPD, input skor UH/STS/SAS, dan lihat rekap KKTP.</p>
+        <div style="margin-top: 24px;">
+          <a href="guru/index.html" class="btn btn-navy" style="width:100%;">Masuk dengan Akun Google</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar 6 Bab Semester 1 -->
+    <section id="daftar-bab" style="margin-top: 28px;">
+      <h2>Daftar Bab Semester 1</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Bab 1 · Logika & Algoritma</h3>
+          <p style="font-size:14px;">Empat pilar berpikir komputasional, dekomposisi, pola, abstraksi, dan melatih Bota.</p>
+          <a href="bab/bab1/index.html" class="btn btn-teal">Buka Bab 1</a>
+        </div>
+        <div class="card">
+          <h3>Bab 2 · Percabangan & Perulangan</h3>
+          <p style="font-size:14px;">Aturan JIKA–MAKA, pengulangan perintah, dan menguji Robot Penyiram.</p>
+          <a href="bab/bab2/index.html" class="btn btn-teal">Buka Bab 2</a>
+        </div>
+        <div class="card">
+          <h3>Bab 3 · Produk Digital</h3>
+          <p style="font-size:14px;">Merancang dan membuat poster serta komik yang aman dan bermanfaat.</p>
+          <a href="bab/bab3/index.html" class="btn btn-teal">Buka Bab 3</a>
+        </div>
+        <div class="card">
+          <h3>Bab 4 · Keamanan Informasi</h3>
+          <p style="font-size:14px;">Tiga zona data pribadi, jejak digital, kata sandi kuat, dan langkah AMAN.</p>
+          <a href="bab/bab4/index.html" class="btn btn-teal">Buka Bab 4</a>
+        </div>
+        <div class="card">
+          <h3>Bab 5 · AI vs Non-AI & Pola</h3>
+          <p style="font-size:14px;">Membedakan mesin cerdas, alur masukan–proses–luaran, piksel, dan etika KA.</p>
+          <a href="bab/bab5/index.html" class="btn btn-teal">Buka Bab 5</a>
+        </div>
+        <div class="card">
+          <h3>Bab 6 · Proyek Akhir Semester</h3>
+          <p style="font-size:14px;">Merancang, menguji, dan mempresentasikan proyek Robot Pemilah Sampah.</p>
+          <a href="bab/bab6/index.html" class="btn btn-orange">Buka Bab 6</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/session.js"></script>
+  <script>
+    let dataSesiAktif = [];
+
+    async function muatStatusSesi() {
+      const badge = document.getElementById('status-sesi-badge');
+      const formMurid = document.getElementById('form-masuk-murid');
+      const pesanTutup = document.getElementById('pesan-sesi-tutup');
+
+      try {
+        const res = await KKA_API.post('murid.daftar', {});
+        if (res.sesi_aktif && res.kelas_aktif.length > 0) {
+          badge.textContent = 'Sesi Terbuka';
+          badge.className = 'badge badge-aktif';
+          dataSesiAktif = res.daftar_sesi || [];
+
+          const selKelas = document.getElementById('pilih-kelas');
+          selKelas.innerHTML = res.kelas_aktif
+            .map((k) => `<option value="${k}">Kelas ${k}</option>`)
+            .join('');
+
+          formMurid.style.display = 'block';
+          await muatDaftarKelompok(res.kelas_aktif[0]);
+        } else {
+          badge.textContent = 'Sesi Ditutup';
+          badge.className = 'badge badge-tutup';
+          pesanTutup.style.display = 'block';
+        }
+      } catch (err) {
+        badge.textContent = 'Mode Offline';
+        pesanTutup.textContent = 'Tidak dapat terhubung ke server sesi. Gunakan Belajar Bebas.';
+        pesanTutup.style.display = 'block';
+      }
+    }
+
+    async function muatDaftarKelompok(kelas) {
+      const selKelompok = document.getElementById('pilih-kelompok');
+      selKelompok.innerHTML = '<option>Memuat daftar...</option>';
+      const detail = await KKA_API.post('murid.daftar', { kelas: kelas });
+
+      let opsiHTML = '';
+      if (detail.kelompok && detail.kelompok.length > 0) {
+        opsiHTML += '<optgroup label="Kelompok">';
+        detail.kelompok.forEach((g) => {
+          opsiHTML += `<option value="KEL:${g.kelompok}">${g.kelompok} (${g.anggota.join(', ')})</option>`;
+        });
+        opsiHTML += '</optgroup>';
+      }
+      if (detail.panggilan && detail.panggilan.length > 0) {
+        opsiHTML += '<optgroup label="Individu (Panggilan)">';
+        detail.panggilan.forEach((p) => {
+          opsiHTML += `<option value="IND:${p}">${p}</option>`;
+        });
+        opsiHTML += '</optgroup>';
+      }
+      selKelompok.innerHTML = opsiHTML || '<option value="">Belum ada daftar murid</option>';
+    }
+
+    document.getElementById('pilih-kelas').addEventListener('change', (e) => {
+      muatDaftarKelompok(e.target.value);
+    });
+
+    document.getElementById('btn-mulai-belajar').addEventListener('click', () => {
+      const kelas = document.getElementById('pilih-kelas').value;
+      const pil = document.getElementById('pilih-kelompok').value;
+      if (!kelas || !pil) return;
+
+      const isKel = pil.startsWith('KEL:');
+      const nama = pil.replace(/^(KEL:|IND:)/, '');
+
+      KKA_SESSION.simpan({
+        peran: 'murid',
+        kelas: kelas,
+        kelompok: isKel ? nama : '',
+        panggilan: isKel ? '' : nama
+      });
+
+      const sesiKelas = dataSesiAktif.find((s) => s.kelas === kelas);
+      if (sesiKelas && sesiKelas.bab) {
+        window.location.href = `bab/bab${sesiKelas.bab}/index.html`;
+      } else {
+        document.getElementById('daftar-bab').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    function masukBebas() {
+      KKA_SESSION.simpan({ peran: 'bebas', kelas: '', kelompok: '', panggilan: 'Pengunjung' });
+    }
+
+    muatStatusSesi();
+  </script>
+</body>
+</html>
