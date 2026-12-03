@@ -1,0 +1,123 @@
+/* style.css - Tema Navy, Teal, Cyan, dan Oranye ramah anak */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap');
+
+:root {
+  --navy: #1e3a5f;
+  --teal: #0f766e;
+  --cyan: #0891b2;
+  --orange: #ea580c;
+  --bg: #f0f7ff;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .brand {
+  font-family: 'Baloo 2', cursive;
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.topbar a { color: #fff; text-decoration: none; font-weight: 700; }
+
+.container {
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(30, 58, 95, 0.06);
+}
+
+.card-murid { border-color: var(--teal); }
+.card-guru { border-color: var(--navy); }
+.card-bebas { border-color: var(--cyan); }
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-orange { background: var(--orange); color: #fff; }
+.btn-outline { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.badge-aktif { background: #dcfce7; color: #166534; }
+.badge-tutup { background: #fee2e2; color: #991b1b; }
+
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-weight: 700; margin-bottom: 6px; }
+.form-group select, .form-group input, .form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.alert-info { background: #e0f2fe; color: #075985; }
+.alert-warn { background: #ffedd5; color: #9a3412; }
+
+/* Mode PID (Layar Proyektor Guru: huruf besar & tanpa kolom input murid) */
+body.pid-mode { font-size: 21px; }
+body.pid-mode h1 { font-size: 36px; }
+body.pid-mode h2 { font-size: 30px; }
+body.pid-mode .murid-only { display: none !important; }
