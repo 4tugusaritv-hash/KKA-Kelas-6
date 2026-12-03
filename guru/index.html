@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ruang Guru – KKA Kelas 6 Semester 1</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     .tabs-guru { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -229,32 +229,55 @@
     </section>
   </main>
 
-  <script src="../assets/js/config.js"></script>
-  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/config.js?v=3"></script>
+  <script src="../assets/js/api.js?v=3"></script>
   <script>
-    // Inisialisasi Tombol Login Google
-    window.onload = function () {
-      if (window.google && APP_CONFIG.GOOGLE_CLIENT_ID && !APP_CONFIG.GOOGLE_CLIENT_ID.startsWith('ISI_CLIENT_ID')) {
-        google.accounts.id.initialize({
-          client_id: APP_CONFIG.GOOGLE_CLIENT_ID,
-          callback: handleCredentialResponse
-        });
-        google.accounts.id.renderButton(
-          document.getElementById('tombol-google-signin'),
-          { theme: 'outline', size: 'large', text: 'signin_with' }
-        );
-      } else {
-        document.getElementById('pesan-login-error').textContent =
-          'Client ID Google belum diisi di assets/js/config.js.';
-        document.getElementById('pesan-login-error').style.display = 'block';
+    function inisialisasiTombolGoogle(percobaan = 0) {
+      const errBox = document.getElementById('pesan-login-error');
+
+      if (typeof APP_CONFIG === 'undefined') {
+        errBox.textContent = 'File ../assets/js/config.js tidak terbaca. Pastikan folder assets berada sejajar dengan folder guru.';
+        errBox.style.display = 'block';
+        return;
       }
 
-      // Cek apakah token sebelumnya masih tersimpan
-      const savedToken = localStorage.getItem(APP_CONFIG.STORAGE_KEYS.GURU_TOKEN);
-      if (savedToken) {
-        verifikasiSesiGuru(savedToken);
+      if (!APP_CONFIG.GOOGLE_CLIENT_ID || APP_CONFIG.GOOGLE_CLIENT_ID.startsWith('ISI_CLIENT_ID')) {
+        errBox.textContent = 'Client ID Google belum diisi di assets/js/config.js.';
+        errBox.style.display = 'block';
+        return;
       }
-    };
+
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        if (percobaan < 20) {
+          setTimeout(() => inisialisasiTombolGoogle(percobaan + 1), 500);
+        } else {
+          errBox.textContent = 'Gagal memuat layanan Google Sign-In. Periksa koneksi internet Anda.';
+          errBox.style.display = 'block';
+        }
+        return;
+      }
+
+      errBox.style.display = 'none';
+      google.accounts.id.initialize({
+        client_id: APP_CONFIG.GOOGLE_CLIENT_ID,
+        callback: handleCredentialResponse
+      });
+      google.accounts.id.renderButton(
+        document.getElementById('tombol-google-signin'),
+        { theme: 'outline', size: 'large', text: 'signin_with' }
+      );
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      inisialisasiTombolGoogle();
+
+      if (typeof APP_CONFIG !== 'undefined') {
+        const savedToken = localStorage.getItem(APP_CONFIG.STORAGE_KEYS.GURU_TOKEN);
+        if (savedToken) {
+          verifikasiSesiGuru(savedToken);
+        }
+      }
+    });
 
     async function handleCredentialResponse(response) {
       localStorage.setItem(APP_CONFIG.STORAGE_KEYS.GURU_TOKEN, response.credential);
