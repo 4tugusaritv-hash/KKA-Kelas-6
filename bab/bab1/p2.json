@@ -1,0 +1,74 @@
+{
+  "bab": 1,
+  "pertemuan": 2,
+  "judul": "Abstraksi & Menyusun Algoritma",
+  "tujuan": "Murid mampu menyaring informasi penting (abstraksi) dan menulis urutan langkah kerja yang jelas (algoritma).",
+  "pemanasan": {
+    "cerita": "Teman barumu bertanya: 'Bagaimana cara menuju perpustakaan sekolah dari gerbang depan?' Kamu bisa saja menceritakan warna cat tembok, jumlah pot bunga, dan nama penjaga sekolah, tetapi itu justru membuat temanmu bingung.",
+    "pertanyaan": "Petunjuk singkat dan penting apa saja yang benar-benar dibutuhkan temanmu agar sampai di perpustakaan?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Abstraksi",
+      "penjelasan": "Fokus hanya pada informasi yang penting untuk menyelesaikan masalah, dan mengabaikan detail yang tidak perlu.",
+      "contoh": "Peta denah sekolah hanya menggambar letak ruang kelas dan jalan, tidak menggambar daun pohon."
+    },
+    {
+      "judul": "2. Algoritma",
+      "penjelasan": "Urutan langkah-langkah yang logis, jelas, dan berurutan dari awal hingga selesai untuk mencapai tujuan.",
+      "contoh": "Langkah mencuci tangan: basahi tangan → tuang sabun → gosok 20 detik → bilas air → keringkan."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Pilih jawaban yang menunjukkan penerapan Abstraksi dan Algoritma yang tepat:",
+    "items": [
+      {
+        "tanya": "Saat membuat resep teh manis, informasi manakah yang TIDAK penting (harus diabstraksikan)?",
+        "opsi": [
+          "Takaran gula pasir dan air panas",
+          "Merek sepatu yang dipakai pembuat teh",
+          "Lama mencelupkan kantong teh"
+        ],
+        "benar": 1,
+        "penjelasan": "Merek sepatu tidak memengaruhi rasa teh sehingga diabaikan dalam abstraksi."
+      },
+      {
+        "tanya": "Mengapa urutan langkah dalam algoritma tidak boleh terbalik?",
+        "opsi": [
+          "Karena komputer dan robot menjalankan perintah persis sesuai urutan dari atas ke bawah",
+          "Agar tulisannya terlihat panjang",
+          "Karena warna hurufnya berbeda"
+        ],
+        "benar": 0,
+        "penjelasan": "Urutan yang terbalik (misal memakai sepatu sebelum kaus kaki) membuat hasil akhir gagal."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_1_2",
+    "judul": "LKPD 1.2 – Algoritma Anti-Bingung",
+    "petunjuk": "Susunlah petunjuk yang ringkas (abstraksi) dan berurutan (algoritma) untuk tugas berikut.",
+    "soal": [
+      {
+        "id": "info_penting",
+        "pertanyaan": "1. Sebutkan 3 alat/bahan penting saja (Abstraksi) untuk membuat segelas susu cokelat hangat:",
+        "baris": 2,
+        "placeholder": "Contoh: Gelas, bubuk susu cokelat, air hangat..."
+      },
+      {
+        "id": "info_diabaikan",
+        "pertanyaan": "2. Sebutkan 2 hal di dapur yang tidak perlu dimasukkan ke dalam petunjuk (detail tidak penting):",
+        "baris": 2,
+        "placeholder": "Contoh: Warna taplak meja..."
+      },
+      {
+        "id": "langkah_algoritma",
+        "pertanyaan": "3. Tuliskan algoritma membuat susu cokelat hangat secara urut dari langkah 1 sampai selesai:",
+        "baris": 5,
+        "placeholder": "Langkah 1: ...\nLangkah 2: ...\nLangkah 3: ...\nLangkah 4: ..."
+      }
+    ]
+  },
+  "kartu_keluar": "Mengapa algoritma harus ditulis dengan urutan yang jelas dan tidak melompat-lompat?"
+}
