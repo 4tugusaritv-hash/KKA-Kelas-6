@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertemuan Belajar – KKA Kelas 6</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <style>
+    .step-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .step-pill { background: #e2e8f0; color: var(--navy); border: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 14px; }
+    .step-pill.active { background: var(--teal); color: #fff; }
+    .step-section { display: none; }
+    .step-section.active { display: block; }
+    .konsep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+    .konsep-box { background: #f8fafc; border-left: 5px solid var(--cyan); padding: 14px; border-radius: 10px; }
+    .simulasi-box { background: #ecfeff; border: 2px dashed var(--cyan); padding: 16px; border-radius: 12px; margin: 14px 0; }
+    .perasaan-group { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+    .perasaan-btn { padding: 10px 16px; border: 2px solid var(--border); border-radius: 10px; background: #fff; cursor: pointer; font-weight: 700; font-family: inherit; }
+    .perasaan-btn.selected { border-color: var(--teal); background: #ccfbf1; color: #115e59; }
+    .status-bar { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 10px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" style="font-size: 20px; color: #fff;">🤖 KKA Kelas 6 · Ruang Belajar</div>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <button id="btn-toggle-pid" class="btn btn-outline" style="padding:6px 12px; font-size:13px;" onclick="toggleModePID()">🖥️ Mode PID (Proyektor)</button>
+      <a id="link-kembali-bab" href="index.html">Daftar Pertemuan</a>
+      <a href="index.html">Beranda</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Bilah Identitas Sesi & Status Antrean -->
+    <div class="status-bar">
+      <div id="info-identitas-murid" style="font-size:14px;">Memuat identitas...</div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span id="info-antrean-lokal" class="badge badge-aktif" style="display:none;"></span>
+        <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="KKA_QUEUE.unduhCadangan()">Unduh Cadangan</button>
+      </div>
+    </div>
+
+    <!-- Header Pertemuan -->
+    <div class="card" style="margin-bottom: 18px; border-color: var(--navy);">
+      <div id="label-bab-pertemuan" class="badge badge-aktif" style="margin-bottom: 6px;">Bab 1 · Pertemuan 1</div>
+      <h1 id="judul-pertemuan" style="margin-bottom: 6px;">Memuat materi pertemuan...</h1>
+      <p id="tujuan-pertemuan" style="margin: 0; color: var(--muted);"></p>
+    </div>
+
+    <!-- Navigasi 5 Langkah Belajar -->
+    <div class="step-nav">
+      <button class="step-pill active" onclick="pindahLangkah(1, this)">1. Pemanasan</button>
+      <button class="step-pill" onclick="pindahLangkah(2, this)">2. Konsep Inti</button>
+      <button class="step-pill" onclick="pindahLangkah(3, this)">3. Latihan & Simulasi</button>
+      <button class="step-pill" onclick="pindahLangkah(4, this)">4. Lembar Kerja (LKPD)</button>
+      <button class="step-pill" onclick="pindahLangkah(5, this)">5. Kartu Keluar & Selesai</button>
+    </div>
+
+    <!-- LANGKAH 1: PEMANASAN -->
+    <section id="langkah-1" class="step-section active card">
+      <h2>1. Pemanasan & Pemantik</h2>
+      <div id="isi-pemanasan" style="font-size: 16px;"></div>
+      <div style="margin-top: 18px; text-align: right;">
+        <button class="btn btn-teal" onclick="klikLangkah(2)">Lanjut ke Konsep Inti →</button>
+      </div>
+    </section>
+
+    <!-- LANGKAH 2: KONSEP INTI -->
+    <section id="langkah-2" class="step-section card">
+      <h2>2. Konsep Inti</h2>
+      <div id="isi-konsep" class="konsep-grid"></div>
+      <div style="margin-top: 18px; display:flex; justify-content:space-between;">
+        <button class="btn btn-outline" onclick="klikLangkah(1)">← Sebelumnya</button>
+        <button class="btn btn-teal" onclick="klikLangkah(3)">Lanjut ke Latihan →</button>
+      </div>
+    </section>
+
+    <!-- LANGKAH 3: LATIHAN & SIMULASI -->
+    <section id="langkah-3" class="step-section card">
+      <h2>3. Eksplorasi & Simulasi Mandiri</h2>
+      <p id="deskripsi-simulasi"></p>
+      <div id="wadah-simulasi" class="simulasi-box"></div>
+      <div style="margin-top: 18px; display:flex; justify-content:space-between;">
+        <button class="btn btn-outline" onclick="klikLangkah(2)">← Sebelumnya</button>
+        <button class="btn btn-teal" onclick="klikLangkah(4)">Lanjut ke LKPD →</button>
+      </div>
+    </section>
+
+    <!-- LANGKAH 4: LKPD INTERAKTIF -->
+    <section id="langkah-4" class="step-section card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0;" id="judul-lkpd">4. Lembar Kerja Kelompok / Mandiri</h2>
+        <span id="status-autosave" style="font-size:13px; color:var(--teal); font-weight:700;">Draf tersimpan otomatis</span>
+      </div>
+      <p id="petunjuk-lkpd" style="color: var(--muted);"></p>
+
+      <!-- Form isian untuk Murid (tersembunyi otomatis saat Mode PID proyektor) -->
+      <div id="wadah-form-lkpd" class="murid-only"></div>
+
+      <!-- Pratinjau soal untuk Mode PID -->
+      <div id="wadah-pid-lkpd" style="display:none;"></div>
+
+      <div class="murid-only" style="margin-top: 16px;">
+        <button id="btn-kirim-lkpd" class="btn btn-teal" onclick="kirimJawabanLKPD()">Kirim Jawaban LKPD ke Guru</button>
+        <div id="feedback-kirim-lkpd" class="alert alert-info" style="margin-top:12px; display:none;"></div>
+      </div>
+
+      <div style="margin-top: 18px; display:flex; justify-content:space-between;">
+        <button class="btn btn-outline" onclick="klikLangkah(3)">← Sebelumnya</button>
+        <button class="btn btn-teal" onclick="klikLangkah(5)">Lanjut ke Kartu Keluar →</button>
+      </div>
+    </section>
+
+    <!-- LANGKAH 5: KARTU KELUAR & SELESAI -->
+    <section id="langkah-5" class="step-section card">
+      <h2>5. Kartu Keluar & Penutup Sesi</h2>
+      <p id="pertanyaan-kartu-keluar" style="font-weight: 700;"></p>
+
+      <div class="murid-only">
+        <div class="form-group">
+          <label for="isian-kartu-keluar">Tuliskan jawaban singkatmu hari ini:</label>
+          <textarea id="isian-kartu-keluar" rows="3" placeholder="Ketik pemahamanmu di sini..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Bagaimana perasaanmu setelah belajar materi ini?</label>
+          <div class="perasaan-group">
+            <button type="button" class="perasaan-btn" onclick="pilihPerasaan('Paham', this)">😄 Paham & Siap</button>
+            <button type="button" class="perasaan-btn" onclick="pilihPerasaan('Ragu', this)">🤔 Masih Agak Ragu</button>
+            <button type="button" class="perasaan-btn" onclick="pilihPerasaan('Belum', this)">😅 Butuh Penjelasan Lagi</button>
+          </div>
+        </div>
+
+        <button id="btn-kirim-kartu" class="btn btn-navy" onclick="kirimKartuKeluar()">Kirim Kartu Keluar</button>
+        <div id="feedback-kartu" class="alert alert-info" style="margin-top:12px; display:none;"></div>
+
+        <hr style="margin: 24px 0; border: 1px solid var(--border);">
+        <div class="alert alert-warn">
+          <strong>Perhatian Pengguna Chromebook Sekolah:</strong> Setelah selesai mengirim LKPD dan Kartu Keluar, klik tombol di bawah ini untuk menghapus identitas kelompok dari perangkat sebelum berganti kelas.
+          <div style="margin-top: 10px;">
+            <button class="btn btn-orange" onclick="selesaiBelajarChromebook()">Selesai & Bersihkan Perangkat</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/config.js?v=3"></script>
+  <script src="assets/js/api.js?v=3"></script>
+  <script src="assets/js/queue.js?v=3"></script>
+  <script src="assets/js/session.js?v=3"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const bab = params.get('bab') || '1';
+    const pertemuan = params.get('p') || '1';
+    let dataPertemuan = null;
+    let perasaanTerpilih = 'Paham';
+
+    function perbaruiInfoIdentitas() {
+      const sesi = KKA_SESSION.ambil();
+      const box = document.getElementById('info-identitas-murid');
+      if (sesi && sesi.peran === 'murid') {
+        const nama = sesi.kelompok || sesi.panggilan;
+        box.innerHTML = `<strong>Kelas ${sesi.kelas}</strong> · ${nama}`;
+      } else {
+        box.innerHTML = `<strong>Mode Belajar Bebas</strong> (Jawaban hanya tersimpan di perangkat ini)`;
+      }
+
+      const antrean = KKA_QUEUE.ambilSemua();
+      const badgeAntrean = document.getElementById('info-antrean-lokal');
+      if (antrean.length > 0) {
+        badgeAntrean.style.display = 'inline-block';
+        badgeAntrean.textContent = `${antrean.length} antrean menunggu internet`;
+      } else {
+        badgeAntrean.style.display = 'none';
+      }
+    }
+
+    function toggleModePID() {
+      const aktif = document.body.classList.toggle('pid-mode');
+      document.getElementById('btn-toggle-pid').textContent = aktif ? '💻 Kembali ke Mode Normal' : '🖥️ Mode PID (Proyektor)';
+      document.getElementById('wadah-pid-lkpd').style.display = aktif ? 'block' : 'none';
+    }
+
+    function pindahLangkah(nomor, btn) {
+      document.querySelectorAll('.step-section').forEach((s) => s.classList.remove('active'));
+      document.querySelectorAll('.step-pill').forEach((p) => p.classList.remove('active'));
+      document.getElementById(`langkah-${nomor}`).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function klikLangkah(nomor) {
+      const pills = document.querySelectorAll('.step-pill');
+      if (pills[nomor - 1]) pindahLangkah(nomor, pills[nomor - 1]);
+    }
+
+    function pilihPerasaan(val, btn) {
+      perasaanTerpilih = val;
+      document.querySelectorAll('.perasaan-btn').forEach((b) => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    async function muatMateriPertemuan() {
+      document.getElementById('link-kembali-bab').href = `bab/bab${bab}/index.html`;
+      try {
+        const res = await fetch(`bab/bab${bab}/p${pertemuan}.json?v=3`);
+        if (!res.ok) throw new Error('File materi pertemuan belum tersedia.');
+        dataPertemuan = await res.json();
+        renderHalaman(dataPertemuan);
+      } catch (err) {
+        document.getElementById('judul-pertemuan').textContent = 'Materi Belum Tersedia';
+        document.getElementById('tujuan-pertemuan').textContent = err.message;
+      }
+    }
+
+    function renderHalaman(d) {
+      document.title = `${d.judul} – KKA Kelas 6`;
+      document.getElementById('label-bab-pertemuan').textContent = `Bab ${d.bab} · Pertemuan ${d.pertemuan}`;
+      document.getElementById('judul-pertemuan').textContent = d.judul;
+      document.getElementById('tujuan-pertemuan').textContent = `Tujuan Belajar: ${d.tujuan}`;
+
+      // Langkah 1: Pemanasan
+      document.getElementById('isi-pemanasan').innerHTML = `
+        <p>${d.pemanasan.cerita}</p>
+        <div class="alert alert-info"><strong>Pertanyaan Diskusi:</strong> ${d.pemanasan.pertanyaan}</div>
+      `;
+
+      // Langkah 2: Konsep Inti
+      document.getElementById('isi-konsep').innerHTML = d.konsep.map((k) => `
+        <div class="konsep-box">
+          <h3 style="margin-bottom:6px;">${k.judul}</h3>
+          <p style="margin:0 0 8px 0; font-size:15px;">${k.penjelasan}</p>
+          <div style="font-size:13px; color:var(--teal); font-weight:700;">Contoh: ${k.contoh}</div>
+        </div>
+      `).join('');
+
+      // Langkah 3: Simulasi Interaktif
+      document.getElementById('deskripsi-simulasi').textContent = d.simulasi.instruksi;
+      renderSimulasi(d.simulasi);
+
+      // Langkah 4: LKPD
+      document.getElementById('judul-lkpd').textContent = `4. ${d.lkpd.judul}`;
+      document.getElementById('petunjuk-lkpd').textContent = d.lkpd.petunjuk;
+
+      const draftKey = `${APP_CONFIG.STORAGE_KEYS.DRAFT_PREFIX}b${bab}_p${pertemuan}`;
+      const savedDraft = JSON.parse(localStorage.getItem(draftKey) || '{}');
+
+      document.getElementById('wadah-form-lkpd').innerHTML = d.lkpd.soal.map((s) => `
+        <div class="form-group">
+          <label for="lkpd-${s.id}">${s.pertanyaan}</label>
+          <textarea id="lkpd-${s.id}" rows="${s.baris || 3}" placeholder="${s.placeholder || ''}" oninput="simpanDrafLokal()">${savedDraft[s.id] || ''}</textarea>
+        </div>
+      `).join('');
+
+      document.getElementById('wadah-pid-lkpd').innerHTML = d.lkpd.soal.map((s, idx) => `
+        <div class="konsep-box" style="margin-bottom:10px;">
+          <strong>Tugas ${idx + 1}:</strong> ${s.pertanyaan}
+        </div>
+      `).join('');
+
+      // Langkah 5: Kartu Keluar
+      document.getElementById('pertanyaan-kartu-keluar').textContent = d.kartu_keluar;
+    }
+
+    function renderSimulasi(sim) {
+      const wadah = document.getElementById('wadah-simulasi');
+      if (sim.tipe === 'kuis_cepat') {
+        wadah.innerHTML = sim.items.map((item, idx) => `
+          <div style="margin-bottom:14px;">
+            <div style="font-weight:700; margin-bottom:6px;">${idx + 1}. ${item.tanya}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${item.opsi.map((op, iOp) => `
+                <button class="btn btn-outline" style="font-size:13px; padding:6px 12px;"
+                  onclick="cekSimulasi(${idx}, ${iOp}, ${item.benar}, '${item.penjelasan.replace(/'/g, "\\'")}')">${op}</button>
+              `).join('')}
+            </div>
+            <div id="hasil-sim-${idx}" style="font-size:14px; margin-top:6px; font-weight:700;"></div>
+          </div>
+        `).join('');
+      } else {
+        wadah.innerHTML = `<p>${sim.konten_teks || ''}</p>`;
+      }
+    }
+
+    function cekSimulasi(idx, pilih, benar, penjelasan) {
+      const el = document.getElementById(`hasil-sim-${idx}`);
+      if (pilih === benar) {
+        el.style.color = '#166534';
+        el.textContent = `✅ Tepat! ${penjelasan}`;
+      } else {
+        el.style.color = '#9a3412';
+        el.textContent = `💡 Belum tepat. ${penjelasan}`;
+      }
+    }
+
+    function simpanDrafLokal() {
+      if (!dataPertemuan) return;
+      const draftKey = `${APP_CONFIG.STORAGE_KEYS.DRAFT_PREFIX}b${bab}_p${pertemuan}`;
+      const data = {};
+      dataPertemuan.lkpd.soal.forEach((s) => {
+        const el = document.getElementById(`lkpd-${s.id}`);
+        if (el) data[s.id] = el.value;
+      });
+      localStorage.setItem(draftKey, JSON.stringify(data));
+      document.getElementById('status-autosave').textContent = `Draf tersimpan (${new Date().toLocaleTimeString('id-ID')})`;
+    }
+
+    async function kirimJawabanLKPD() {
+      const sesi = KKA_SESSION.ambil();
+      const fb = document.getElementById('feedback-kirim-lkpd');
+      const jawabanObj = {};
+      let adaIsi = false;
+
+      dataPertemuan.lkpd.soal.forEach((s) => {
+        const val = document.getElementById(`lkpd-${s.id}`).value.trim();
+        jawabanObj[s.id] = val;
+        if (val) adaIsi = true;
+      });
+
+      if (!adaIsi) return alert('Isi lembar kerja terlebih dahulu sebelum mengirim.');
+
+      if (!sesi || sesi.peran !== 'murid') {
+        fb.style.display = 'block';
+        fb.textContent = 'Jawaban tersimpan di perangkat ini (Mode Belajar Bebas tidak mengirim ke rekap nilai guru).';
+        return;
+      }
+
+      const btn = document.getElementById('btn-kirim-lkpd');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+
+      const res = await KKA_QUEUE.kirimAtauAntre({
+        bab: String(bab),
+        pertemuan: String(pertemuan),
+        kegiatan: dataPertemuan.lkpd.kode_kegiatan || `LKPD P${pertemuan}`,
+        kelas: sesi.kelas,
+        kelompok: sesi.kelompok || '',
+        panggilan: sesi.panggilan || sesi.kelompok,
+        jawaban: jawabanObj
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Kirim Jawaban LKPD ke Guru';
+      fb.style.display = 'block';
+
+      if (res.terkirim) {
+        fb.className = 'alert alert-info';
+        fb.textContent = '✅ Jawaban LKPD berhasil diterima di meja guru!';
+      } else {
+        fb.className = 'alert alert-warn';
+        fb.textContent = '⚠️ Koneksi terputus. Jawaban aman tersimpan di antrean perangkat dan akan terkirim otomatis saat internet kembali.';
+      }
+      perbaruiInfoIdentitas();
+    }
+
+    async function kirimKartuKeluar() {
+      const sesi = KKA_SESSION.ambil();
+      const isian = document.getElementById('isian-kartu-keluar').value.trim();
+      const fb = document.getElementById('feedback-kartu');
+      if (!isian) return alert('Tuliskan jawaban singkat Kartu Keluar terlebih dahulu.');
+
+      if (!sesi || sesi.peran !== 'murid') {
+        fb.style.display = 'block';
+        fb.textContent = 'Terima kasih! Refleksimu tersimpan di perangkat ini.';
+        return;
+      }
+
+      const btn = document.getElementById('btn-kirim-kartu');
+      btn.disabled = true;
+
+      const res = await KKA_QUEUE.kirimAtauAntre({
+        bab: String(bab),
+        pertemuan: String(pertemuan),
+        kegiatan: 'KARTU_KELUAR',
+        kelas: sesi.kelas,
+        kelompok: sesi.kelompok || '',
+        panggilan: sesi.panggilan || sesi.kelompok,
+        jawaban: { refleksi: isian },
+        perasaan_murid: perasaanTerpilih
+      });
+
+      btn.disabled = false;
+      fb.style.display = 'block';
+      fb.textContent = res.terkirim
+        ? '✅ Kartu Keluar terkirim ke guru!'
+        : '⚠️ Kartu Keluar masuk antrean perangkat (otomatis terkirim saat online).';
+      perbaruiInfoIdentitas();
+    }
+
+    function selesaiBelajarChromebook() {
+      if (confirm('Yakin sudah selesai mengirim semua tugas? Identitas kelompok dan draf di perangkat ini akan dibersihkan.')) {
+        KKA_SESSION.selesaiDanBersihkan();
+        window.location.href = 'index.html';
+      }
+    }
+
+    perbaruiInfoIdentitas();
+    muatMateriPertemuan();
+    KKA_QUEUE.prosesAntreanTertahan().then(perbaruiInfoIdentitas);
+  </script>
+</body>
+</html>
