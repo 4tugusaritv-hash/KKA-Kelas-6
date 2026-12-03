@@ -1,0 +1,68 @@
+{
+  "bab": 1,
+  "pertemuan": 3,
+  "judul": "Melatih Bota: Menguji & Memperbaiki Algoritma",
+  "tujuan": "Murid mampu menyusun kode perintah gerak untuk robot Bota melewati rintangan serta memperbaiki kesalahan urutan (debugging).",
+  "pemanasan": {
+    "cerita": "Bota adalah robot pengantar buku di perpustakaan. Bota hanya mengerti 4 perintah dasar: MAJU 1 KOTAK, BELOK KANAN, BELOK KIRI, dan AMBIL BUKU. Jika salah satu urutan perintah terlewat, Bota akan menabrak rak buku!",
+    "pertanyaan": "Apa yang harus kita lakukan jika Bota menabrak rak buku pada langkah ke-4?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Program & Perintah Dasar",
+      "penjelasan": "Kumpulan algoritma yang diterjemahkan ke dalam kode perintah yang dipahami oleh mesin atau robot.",
+      "contoh": "MAJU → MAJU → BELOK KANAN → MAJU."
+    },
+    {
+      "judul": "2. Debugging (Perbaikan Kesalahan)",
+      "penjelasan": "Mencari letak langkah yang keliru pada urutan perintah dan memperbaikinya sampai robot berhasil mencapai tujuan.",
+      "contoh": "Mengubah perintah BELOK KIRI menjadi BELOK KANAN karena robot berbelok ke arah tembok."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Bota menghadap ke UTARA (atas). Di depannya ada rintangan batu, sedangkan buku ada di sebelah kanan batu.",
+    "items": [
+      {
+        "tanya": "Urutan perintah pertama agar Bota menghindari batu di depannya adalah...",
+        "opsi": [
+          "MAJU 1 KOTAK langsung",
+          "BELOK KANAN → MAJU 1 KOTAK → BELOK KIRI",
+          "AMBIL BUKU"
+        ],
+        "benar": 1,
+        "penjelasan": "Karena ada batu tepat di depan, Bota harus bergeser ke kanan terlebih dahulu."
+      },
+      {
+        "tanya": "Kegiatan memeriksa kembali urutan kode Bota yang salah arah disebut...",
+        "opsi": [
+          "Dekomposisi",
+          "Debugging",
+          "Abstraksi"
+        ],
+        "benar": 1,
+        "penjelasan": "Debugging adalah proses menemukan dan memperbaiki bug (kesalahan) dalam program."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_1_3",
+    "judul": "LKPD 1.3 – Kode Jalur Bota Melewati 2 Rintangan",
+    "petunjuk": "Bota berada di kotak (A1) menghadap ke kanan. Bota harus mengambil bintang di (C2) lalu menuju kotak tujuan di (D3), sementara kotak (B1) dan (C3) berisi rintangan.",
+    "soal": [
+      {
+        "id": "kode_bota",
+        "pertanyaan": "1. Tuliskan urutan perintah Bota (MAJU, BELOK KANAN, BELOK KIRI, AMBIL) dari A1 sampai mencapai tujuan D3:",
+        "baris": 5,
+        "placeholder": "1. MAJU...\n2. ..."
+      },
+      {
+        "id": "hasil_uji",
+        "pertanyaan": "2. Jika pada langkah ke-3 Bota salah belok ke arah rintangan, perbaikan (debugging) apa yang kelompokmu lakukan?",
+        "baris": 3,
+        "placeholder": "Jelaskan perintah mana yang diubah..."
+      }
+    ]
+  },
+  "kartu_keluar": "Bagaimana cara kelompokmu menemukan letak kesalahan (bug) saat menguji urutan perintah Bota?"
+}
