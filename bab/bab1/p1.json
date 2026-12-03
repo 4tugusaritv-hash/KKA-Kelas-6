@@ -1,0 +1,74 @@
+{
+  "bab": 1,
+  "pertemuan": 1,
+  "judul": "Memecah Masalah & Menemukan Pola",
+  "tujuan": "Murid mampu memecah masalah besar menjadi bagian-bagian kecil (dekomposisi) dan mengenali pola yang berulang.",
+  "pemanasan": {
+    "cerita": "Bayangkan kelas 6 akan mengadakan Lomba Kebersihan Kelas besok pagi. Jika semua murid langsung bergerak tanpa pembagian tugas, pasti terjadi tabrakan: ada yang mengepel lantai sebelum disapu, dan papan tulis masih penuh coretan.",
+    "pertanyaan": "Jika kamu menjadi ketua panitia, bagian pekerjaan kecil apa saja yang harus dibagi agar kelas bersih dalam 15 menit?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Dekomposisi",
+      "penjelasan": "Memecah masalah yang besar dan rumit menjadi bagian-bagian kecil yang lebih mudah dikerjakan satu per satu.",
+      "contoh": "Membuat nasi goreng dipecah menjadi: menyiapkan bahan, memanaskan wajan, menumis bumbu, dan menggoreng nasi."
+    },
+    {
+      "judul": "2. Pengenalan Pola",
+      "penjelasan": "Mencari kemiripan atau bagian yang berulang agar kita tidak perlu berpikir dari nol setiap kali mengerjakan hal serupa.",
+      "contoh": "Pola jadwal piket Senin sampai Jumat selalu sama: sapu lantai → hapus papan → rapikan meja."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Uji pemahamanmu dengan memilih jawaban paling tepat di bawah ini:",
+    "items": [
+      {
+        "tanya": "Manakah yang termasuk contoh Dekomposisi saat merapikan tas sekolah?",
+        "opsi": [
+          "Memasukkan semua buku dan alat tulis sekaligus tanpa dipilih",
+          "Memisahkan buku pelajaran sesuai jadwal, lalu merapikan kotak pensil, lalu mengisi botol minum",
+          "Membeli tas sekolah yang baru"
+        ],
+        "benar": 1,
+        "penjelasan": "Memisahkan kegiatan besar menjadi beberapa tugas kecil yang teratur disebut dekomposisi."
+      },
+      {
+        "tanya": "Perhatikan pola lampu hias: Merah - Kuning - Hijau - Merah - Kuning - ... Warna berikutnya adalah?",
+        "opsi": [
+          "Merah",
+          "Biru",
+          "Hijau"
+        ],
+        "benar": 2,
+        "penjelasan": "Pola berulangnya adalah kelompok 3 warna: Merah, Kuning, Hijau."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_1_1",
+    "judul": "LKPD 1.1 – Rencana Piket & Pola Tugas",
+    "petunjuk": "Diskusikan bersama kelompokmu lalu tuliskan hasil pemecahan masalah di bawah ini.",
+    "soal": [
+      {
+        "id": "tugas_besar",
+        "pertanyaan": "1. Tuliskan 1 kegiatan besar di sekolah atau di rumah (contoh: Menyiapkan acara ulang tahun atau berkemah):",
+        "baris": 2,
+        "placeholder": "Tulis nama kegiatan besar..."
+      },
+      {
+        "id": "hasil_dekomposisi",
+        "pertanyaan": "2. Pecah kegiatan tersebut menjadi minimal 4 tugas kecil (Dekomposisi):",
+        "baris": 4,
+        "placeholder": "1) ...\n2) ...\n3) ...\n4) ..."
+      },
+      {
+        "id": "pola_berulang",
+        "pertanyaan": "3. Bagian mana dari tugas tersebut yang memiliki pola berulang dan bisa dikerjakan bersama?",
+        "baris": 3,
+        "placeholder": "Jelaskan pola yang kalian temukan..."
+      }
+    ]
+  },
+  "kartu_keluar": "Apa perbedaan utama antara Dekomposisi dan Pengenalan Pola menurut bahasamu sendiri?"
+}
