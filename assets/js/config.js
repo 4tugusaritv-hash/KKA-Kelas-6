@@ -7,8 +7,8 @@ const APP_CONFIG = {
   // URL Web App Google Apps Script Anda
   API_URL: 'https://script.google.com/macros/s/AKfycbw7bGtSt47dKLZ08mdD4SzsSu7QMMSe9VTpJL9krBV2aveJ5-G75_YSg-cRqetNx0Q/exec',
 
-  // Isi dengan OAuth Client ID dari Google Cloud Console untuk Login Guru
-  GOOGLE_CLIENT_ID: 'ISI_CLIENT_ID_GOOGLE_ANDA.apps.googleusercontent.com',
+  // OAuth Client ID dari Google Cloud Console
+  GOOGLE_CLIENT_ID: '171771260653-mifi3dfh669e6e0hp059opmn90vvi66f.apps.googleusercontent.com',
 
   // Kunci penyimpanan lokal (localStorage) di browser perangkat
   STORAGE_KEYS: {
@@ -18,4 +18,4 @@ const APP_CONFIG = {
     STARS: 'kka6_bintang_sesi',
     GURU_TOKEN: 'kka6_guru_token'
   }
-};js/config.js
+};
