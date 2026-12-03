@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Guru – KKA Kelas 6 Semester 1</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    .tabs-guru { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn { background: #e2e8f0; color: var(--navy); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    .panel-guru { display: none; }
+    .panel-guru.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: var(--navy); color: #fff; }
+    .kktp-0 { background: #ffd8b1; color: #7c2d12; font-weight: 700; }
+    .kktp-1 { background: #fef08a; color: #713f12; font-weight: 700; }
+    .kktp-2 { background: #bbf7d0; color: #14532d; font-weight: 700; }
+    .kktp-3 { background: #86efac; color: #052e16; font-weight: 700; }
+    pre.json-box { background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid var(--border); white-space: pre-wrap; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" style="font-size: 20px; color: #fff;">🎓 Ruang Guru · KKA Kelas 6</div>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <span id="info-akun-guru" style="font-size:13px;">Belum masuk</span>
+      <a href="../index.html">Beranda</a>
+      <button id="btn-logout-guru" class="btn btn-orange" style="padding:6px 12px; font-size:13px; display:none;" onclick="logoutGuru()">Keluar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Layar Login Google -->
+    <section id="layar-login" class="card" style="max-width: 480px; margin: 40px auto; text-align: center;">
+      <h2>Masuk ke Ruang Guru</h2>
+      <p style="font-size: 14px; color: var(--muted);">Gunakan akun Google pemilik web untuk membuka sesi kelas, menilai LKPD, dan melihat rekap nilai.</p>
+      <div id="tombol-google-signin" style="display:flex; justify-content:center; margin: 20px 0;"></div>
+      <div id="pesan-login-error" class="alert alert-warn" style="display:none; font-size:14px;"></div>
+    </section>
+
+    <!-- Dashboard Utama Guru -->
+    <section id="dashboard-guru" style="display:none;">
+      <div class="tabs-guru">
+        <button class="tab-btn active" onclick="bukaTab('sesi', this)">1. Kontrol Sesi Kelas</button>
+        <button class="tab-btn" onclick="bukaTab('antrean', this)">2. Antrean LKPD & Kartu</button>
+        <button class="tab-btn" onclick="bukaTab('ujian', this)">3. Input UH / STS / SAS</button>
+        <button class="tab-btn" onclick="bukaTab('rekap', this)">4. Rekap & Bobot Rapor</button>
+      </div>
+
+      <!-- TAB 1: KONTROL SESI -->
+      <div id="panel-sesi" class="panel-guru active">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Buka Sesi Pelajaran</h3>
+            <p style="font-size:13px; color:var(--muted);">Daftar panggilan murid hanya aktif selama sesi kelas dibuka.</p>
+            <div class="form-group">
+              <label>Kelas</label>
+              <input type="text" id="sesi-kelas" placeholder="Contoh: 6A" value="6A">
+            </div>
+            <div class="form-group">
+              <label>Bab</label>
+              <select id="sesi-bab">
+                <option value="1">Bab 1 – Logika & Algoritma</option>
+                <option value="2">Bab 2 – Percabangan & Perulangan</option>
+                <option value="3">Bab 3 – Produk Digital</option>
+                <option value="4">Bab 4 – Keamanan Informasi</option>
+                <option value="5">Bab 5 – AI vs Non-AI & Pola</option>
+                <option value="6">Bab 6 – Proyek Akhir Semester</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Pertemuan ke-</label>
+              <input type="number" id="sesi-pertemuan" min="1" max="16" value="1">
+            </div>
+            <button class="btn btn-teal" style="width:100%;" onclick="bukaSesiBaru()">Buka Sesi Sekarang</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0;">Riwayat & Status Sesi</h3>
+              <button class="btn btn-outline" style="padding:6px 12px; font-size:13px;" onclick="muatDaftarSesi()">Segarkan</button>
+            </div>
+            <div id="wadah-daftar-sesi" style="margin-top:12px;">Memuat data sesi...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ANTREAN LKPD & KARTU KELUAR -->
+      <div id="panel-antrean" class="panel-guru">
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:end;">
+            <div class="form-group" style="margin:0; min-width:140px;">
+              <label>Filter Kelas</label>
+              <input type="text" id="filter-antrean-kelas" placeholder="Semua / 6A">
+            </div>
+            <div class="form-group" style="margin:0; min-width:140px;">
+              <label>Filter Bab</label>
+              <select id="filter-antrean-bab">
+                <option value="">Semua Bab</option>
+                <option value="1">Bab 1</option>
+                <option value="2">Bab 2</option>
+                <option value="3">Bab 3</option>
+                <option value="4">Bab 4</option>
+                <option value="5">Bab 5</option>
+                <option value="6">Bab 6</option>
+              </select>
+            </div>
+            <button class="btn btn-navy" onclick="muatAntrean()">Muat Antrean</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Antrean LKPD & Praktik</h3>
+            <div id="wadah-antrean-lkpd">Klik "Muat Antrean" untuk menampilkan kiriman murid.</div>
+          </div>
+          <div class="card">
+            <h3>Kartu Keluar Belum Dipilah</h3>
+            <div id="wadah-kartu-keluar">Klik "Muat Antrean" untuk memilah kartu keluar.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: INPUT SKOR UJIAN (UH / STS / SAS) -->
+      <div id="panel-ujian" class="panel-guru">
+        <div class="grid-2">
+          <!-- Form Ulangan Harian Cetak -->
+          <div class="card">
+            <h3>Input Skor Ulangan Harian (Cetak)</h3>
+            <p style="font-size:13px; color:var(--muted);">Pilih huruf jawaban PG murid (otomatis dicocokkan dengan tab Kunci) dan ketik skor isian/kinerja.</p>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Bab</label>
+                <select id="uh-bab">
+                  <option value="1">Bab 1</option>
+                  <option value="2">Bab 2</option>
+                  <option value="3">Bab 3</option>
+                  <option value="4">Bab 4</option>
+                  <option value="5">Bab 5</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Kelas</label>
+                <input type="text" id="uh-kelas" value="6A">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Nama Panggilan Murid</label>
+              <input type="text" id="uh-panggilan" placeholder="Harus sama dengan Daftar_Murid">
+            </div>
+
+            <div class="grid-5" style="margin-bottom:12px;">
+              <div class="form-group"><label>PG 1</label><select id="pg-1"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+              <div class="form-group"><label>PG 2</label><select id="pg-2"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+              <div class="form-group"><label>PG 3</label><select id="pg-3"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+              <div class="form-group"><label>PG 4</label><select id="pg-4"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+              <div class="form-group"><label>PG 5</label><select id="pg-5"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+              <div class="form-group"><label>PG 6</label><select id="pg-6"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group"><label>Isian 7 (maks 10)</label><input type="number" id="isian-7" min="0" max="10" value="0"></div>
+              <div class="form-group"><label>Isian 8 (maks 10)</label><input type="number" id="isian-8" min="0" max="10" value="0"></div>
+              <div class="form-group"><label>Isian 9 (maks 10)</label><input type="number" id="isian-9" min="0" max="10" value="0"></div>
+              <div class="form-group"><label>Kinerja 10 (maks 40)</label><input type="number" id="kinerja-10" min="0" max="40" value="0"></div>
+            </div>
+
+            <button class="btn btn-teal" style="width:100%;" onclick="kirimSkorUH()">Simpan Skor UH</button>
+          </div>
+
+          <!-- Form Input Manual STS / SAS dari Web Sekolah -->
+          <div class="card">
+            <h3>Input Nilai STS / SAS (Web Ujian Sekolah)</h3>
+            <p style="font-size:13px; color:var(--muted);">Masukkan nilai hasil ujian tengah semester atau akhir semester dari portal ujian sekolah.</p>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Jenis Ujian</label>
+                <select id="sumatif-jenis">
+                  <option value="STS">Sumatif Tengah Semester (STS)</option>
+                  <option value="SAS">Sumatif Akhir Semester (SAS)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Kelas</label>
+                <input type="text" id="sumatif-kelas" value="6A">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Daftar Nilai (Format: <code>Panggilan, Nilai</code> per baris)</label>
+              <textarea id="sumatif-batch" rows="8" placeholder="Contoh:&#10;Andi, 85&#10;Budi, 78&#10;Rina A., 92"></textarea>
+            </div>
+            <button class="btn btn-navy" style="width:100%;" onclick="kirimSkorSumatifBatch()">Simpan Nilai STS / SAS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: REKAP & PENGATURAN BOBOT -->
+      <div id="panel-rekap" class="panel-guru">
+        <div class="card" style="margin-bottom:18px;">
+          <h3>Pengaturan Bobot Nilai Rapor (Total Harus 100%)</h3>
+          <div class="grid-5">
+            <div class="form-group"><label>Proses (%)</label><input type="number" id="cfg-proses" min="0" max="100"></div>
+            <div class="form-group"><label>UH (%)</label><input type="number" id="cfg-uh" min="0" max="100"></div>
+            <div class="form-group"><label>Proyek Bab 6 (%)</label><input type="number" id="cfg-proyek" min="0" max="100"></div>
+            <div class="form-group"><label>STS (%)</label><input type="number" id="cfg-sts" min="0" max="100"></div>
+            <div class="form-group"><label>SAS (%)</label><input type="number" id="cfg-sas" min="0" max="100"></div>
+          </div>
+          <button class="btn btn-outline" onclick="simpanBobot()">Simpan Perubahan Bobot</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 style="margin:0;">Rekap Nilai & KKTP Semester 1</h3>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="rekap-kelas" placeholder="Kelas (mis. 6A)" value="6A" style="padding:8px; border-radius:8px; border:2px solid var(--border); width:130px;">
+              <button class="btn btn-teal" onclick="muatRekapKelas()">Hitung & Sinkronkan ke Sheet</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;" id="wadah-tabel-rekap">
+            <p style="color:var(--muted); font-size:14px;">Pilih kelas lalu klik tombol di atas untuk menghitung rekap terbaru dan menyimpannya ke tab <code>Rekap_Semester</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script>
+    // Inisialisasi Tombol Login Google
+    window.onload = function () {
+      if (window.google && APP_CONFIG.GOOGLE_CLIENT_ID && !APP_CONFIG.GOOGLE_CLIENT_ID.startsWith('ISI_CLIENT_ID')) {
+        google.accounts.id.initialize({
+          client_id: APP_CONFIG.GOOGLE_CLIENT_ID,
+          callback: handleCredentialResponse
+        });
+        google.accounts.id.renderButton(
+          document.getElementById('tombol-google-signin'),
+          { theme: 'outline', size: 'large', text: 'signin_with' }
+        );
+      } else {
+        document.getElementById('pesan-login-error').textContent =
+          'Client ID Google belum diisi di assets/js/config.js.';
+        document.getElementById('pesan-login-error').style.display = 'block';
+      }
+
+      // Cek apakah token sebelumnya masih tersimpan
+      const savedToken = localStorage.getItem(APP_CONFIG.STORAGE_KEYS.GURU_TOKEN);
+      if (savedToken) {
+        verifikasiSesiGuru(savedToken);
+      }
+    };
+
+    async function handleCredentialResponse(response) {
+      localStorage.setItem(APP_CONFIG.STORAGE_KEYS.GURU_TOKEN, response.credential);
+      await verifikasiSesiGuru(response.credential);
+    }
+
+    async function verifikasiSesiGuru(token) {
+      const errBox = document.getElementById('pesan-login-error');
+      errBox.style.display = 'none';
+      try {
+        const res = await KKA_API.post('guru.cek', {}, token);
+        document.getElementById('info-akun-guru').textContent = `${res.guru.nama} (${res.guru.email})`;
+        document.getElementById('btn-logout-guru').style.display = 'inline-block';
+        document.getElementById('layar-login').style.display = 'none';
+        document.getElementById('dashboard-guru').style.display = 'block';
+        muatDaftarSesi();
+        muatPengaturanBobot();
+      } catch (err) {
+        localStorage.removeItem(APP_CONFIG.STORAGE_KEYS.GURU_TOKEN);
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      }
+    }
+
+    function logoutGuru() {
+      localStorage.removeItem(APP_CONFIG.STORAGE_KEYS.GURU_TOKEN);
+      location.reload();
+    }
+
+    function bukaTab(nama, btn) {
+      document.querySelectorAll('.panel-guru').forEach((p) => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.getElementById(`panel-${nama}`).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // --- 1. SESI KELAS ---
+    async function bukaSesiBaru() {
+      const kelas = document.getElementById('sesi-kelas').value.trim();
+      const bab = document.getElementById('sesi-bab').value;
+      const pertemuan = document.getElementById('sesi-pertemuan').value;
+      if (!kelas) return alert('Isi nama kelas terlebih dahulu.');
+      try {
+        await KKA_API.post('sesi.buka', { kelas, bab, pertemuan });
+        alert(`Sesi kelas ${kelas} (Bab ${bab} P${pertemuan}) berhasil dibuka.`);
+        muatDaftarSesi();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function tutupSesi(idSesi) {
+      try {
+        await KKA_API.post('sesi.tutup', { id_sesi: idSesi });
+        muatDaftarSesi();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function muatDaftarSesi() {
+      const wadah = document.getElementById('wadah-daftar-sesi');
+      try {
+        const list = await KKA_API.post('sesi.daftar', {});
+        if (!list.length) {
+          wadah.innerHTML = '<p style="font-size:14px; color:var(--muted);">Belum ada riwayat sesi.</p>';
+          return;
+        }
+        wadah.innerHTML = `<table>
+          <tr><th>Kelas</th><th>Bab/P</th><th>Status</th><th>Aksi</th></tr>
+          ${list.map((s) => `
+            <tr>
+              <td><strong>${s.kelas}</strong></td>
+              <td>Bab ${s.bab} (P${s.pertemuan})</td>
+              <td><span class="badge ${s.status === 'BUKA' ? 'badge-aktif' : 'badge-tutup'}">${s.status}</span></td>
+              <td>${s.status === 'BUKA' ? `<button class="btn btn-orange" style="padding:4px 10px; font-size:12px;" onclick="tutupSesi('${s.id_sesi}')">Tutup</button>` : '-'}</td>
+            </tr>`).join('')}
+        </table>`;
+      } catch (e) { wadah.textContent = e.message; }
+    }
+
+    // --- 2. ANTREAN LKPD & KARTU KELUAR ---
+    async function muatAntrean() {
+      const kelas = document.getElementById('filter-antrean-kelas').value.trim();
+      const bab = document.getElementById('filter-antrean-bab').value;
+      const wLKPD = document.getElementById('wadah-antrean-lkpd');
+      const wKartu = document.getElementById('wadah-kartu-keluar');
+      wLKPD.textContent = 'Memuat...';
+      wKartu.textContent = 'Memuat...';
+
+      try {
+        const data = await KKA_API.post('antrean.ambil', { kelas, bab });
+
+        if (!data.antrean_lkpd.length) {
+          wLKPD.innerHTML = '<p style="font-size:14px; color:var(--muted);">Tidak ada antrean LKPD yang menunggu penilaian.</p>';
+        } else {
+          wLKPD.innerHTML = data.antrean_lkpd.map((item) => `
+            <div class="card" style="margin-bottom:12px; padding:14px;">
+              <div><strong>${item.kelas} · ${item.panggilan}</strong> — Bab ${item.bab} (${item.kegiatan})</div>
+              <pre class="json-box">${item.payload_json}</pre>
+              <div class="grid-5">
+                <div><label style="font-size:12px;">K1 (1-4)</label><input type="number" id="k1-${item.id_respons}" min="1" max="4" value="3"></div>
+                <div><label style="font-size:12px;">K2 (1-4)</label><input type="number" id="k2-${item.id_respons}" min="1" max="4" value="3"></div>
+                <div><label style="font-size:12px;">K3 (1-4)</label><input type="number" id="k3-${item.id_respons}" min="1" max="4" value="3"></div>
+                <div><label style="font-size:12px;">K4 (1-4)</label><input type="number" id="k4-${item.id_respons}" min="1" max="4" value="3"></div>
+              </div>
+              <input type="text" id="cat-${item.id_respons}" placeholder="Catatan pribadi / bahan komentar lisan..." style="width:100%; margin:8px 0; padding:8px; border-radius:6px; border:1px solid var(--border);">
+              <button class="btn btn-teal" style="padding:6px 14px; font-size:13px;" onclick='simpanNilaiItem(${JSON.stringify(item)})'>Simpan Nilai</button>
+            </div>`).join('');
+        }
+
+        if (!data.kartu_keluar.length) {
+          wKartu.innerHTML = '<p style="font-size:14px; color:var(--muted);">Semua kartu keluar sudah dipilah.</p>';
+        } else {
+          wKartu.innerHTML = data.kartu_keluar.map((k) => `
+            <div class="card" style="margin-bottom:10px; padding:12px;">
+              <div><strong>${k.kelas} · ${k.panggilan}</strong> (Bab ${k.bab} P${k.pertemuan})</div>
+              <p style="font-size:14px; margin:6px 0;">${k.isian}</p>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-teal" style="padding:5px 10px; font-size:12px;" onclick="pilahKartu('${k.id_respons}', 'Paham')">Paham</button>
+                <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="pilahKartu('${k.id_respons}', 'Ragu')">Ragu</button>
+                <button class="btn btn-orange" style="padding:5px 10px; font-size:12px;" onclick="pilahKartu('${k.id_respons}', 'Belum')">Belum</button>
+              </div>
+            </div>`).join('');
+        }
+      } catch (e) {
+        wLKPD.textContent = e.message;
+        wKartu.textContent = '';
+      }
+    }
+
+    async function simpanNilaiItem(item) {
+      const id = item.id_respons;
+      try {
+        const res = await KKA_API.post('nilai.simpan', {
+          id_respons: id,
+          bab: item.bab,
+          pertemuan: item.pertemuan,
+          kegiatan: item.kegiatan,
+          kelas: item.kelas,
+          kelompok: item.kelompok,
+          panggilan: item.panggilan,
+          k1: document.getElementById(`k1-${id}`).value,
+          k2: document.getElementById(`k2-${id}`).value,
+          k3: document.getElementById(`k3-${id}`).value,
+          k4: document.getElementById(`k4-${id}`).value,
+          catatan_guru: document.getElementById(`cat-${id}`).value
+        });
+        alert(`Nilai tersimpan: ${res.nilai} (${res.level})`);
+        muatAntrean();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function pilahKartu(idRespons, tumpukan) {
+      try {
+        await KKA_API.post('kartu.pilah', {
+          id_respons: idRespons,
+          tumpukan_guru: tumpukan,
+          perlu_didengar: tumpukan !== 'Paham'
+        });
+        muatAntrean();
+      } catch (e) { alert(e.message); }
+    }
+
+    // --- 3. INPUT SKOR UH & SUMATIF (STS / SAS) ---
+    async function kirimSkorUH() {
+      const bab = document.getElementById('uh-bab').value;
+      const kelas = document.getElementById('uh-kelas').value.trim();
+      const panggilan = document.getElementById('uh-panggilan').value.trim();
+      if (!kelas || !panggilan) return alert('Isi kelas dan nama panggilan murid.');
+
+      const daftar = [];
+      for (let i = 1; i <= 6; i++) {
+        daftar.push({ no_soal: i, tipe_soal: 'PG', jawaban: document.getElementById(`pg-${i}`).value });
+      }
+      daftar.push({ no_soal: 7, tipe_soal: 'ISIAN', skor: document.getElementById('isian-7').value });
+      daftar.push({ no_soal: 8, tipe_soal: 'ISIAN', skor: document.getElementById('isian-8').value });
+      daftar.push({ no_soal: 9, tipe_soal: 'ISIAN', skor: document.getElementById('isian-9').value });
+      daftar.push({ no_soal: 10, tipe_soal: 'KINERJA', skor: document.getElementById('kinerja-10').value });
+
+      try {
+        const res = await KKA_API.post('ulangan.input', { bab, kelas, panggilan, daftar_jawaban: daftar });
+        alert(`Skor UH Bab ${bab} untuk ${panggilan}: ${res.total_skor} (${res.level})`);
+        document.getElementById('uh-panggilan').value = '';
+      } catch (e) { alert(e.message); }
+    }
+
+    async function kirimSkorSumatifBatch() {
+      const jenis = document.getElementById('sumatif-jenis').value;
+      const kelas = document.getElementById('sumatif-kelas').value.trim();
+      const mentah = document.getElementById('sumatif-batch').value.trim();
+      if (!kelas || !mentah) return alert('Isi kelas dan daftar nilai.');
+
+      const daftarNilai = mentah.split('\n').map((baris) => {
+        const bagian = baris.split(/[,;\t]/);
+        return {
+          panggilan: (bagian[0] || '').trim(),
+          nilai: Number((bagian[1] || '').trim()),
+          catatan: 'Input manual web ujian sekolah'
+        };
+      }).filter((x) => x.panggilan && !isNaN(x.nilai));
+
+      if (!daftarNilai.length) return alert('Format daftar nilai belum sesuai. Gunakan: Nama Panggilan, Nilai');
+
+      try {
+        const res = await KKA_API.post('sumatif.input', { jenis, kelas, daftar_nilai: daftarNilai });
+        alert(`Berhasil menyimpan ${res.jumlah_murid} nilai ${jenis} untuk kelas ${kelas}.`);
+        document.getElementById('sumatif-batch').value = '';
+      } catch (e) { alert(e.message); }
+    }
+
+    // --- 4. REKAP & PENGATURAN BOBOT ---
+    async function muatPengaturanBobot() {
+      try {
+        const cfg = await KKA_API.post('config.ambil', {});
+        document.getElementById('cfg-proses').value = cfg.bobot_proses;
+        document.getElementById('cfg-uh').value = cfg.bobot_uh;
+        document.getElementById('cfg-proyek').value = cfg.bobot_proyek;
+        document.getElementById('cfg-sts').value = cfg.bobot_sts;
+        document.getElementById('cfg-sas').value = cfg.bobot_sas;
+      } catch (e) { console.error(e); }
+    }
+
+    async function simpanBobot() {
+      try {
+        await KKA_API.post('config.simpan', {
+          bobot_proses: document.getElementById('cfg-proses').value,
+          bobot_uh: document.getElementById('cfg-uh').value,
+          bobot_proyek: document.getElementById('cfg-proyek').value,
+          bobot_sts: document.getElementById('cfg-sts').value,
+          bobot_sas: document.getElementById('cfg-sas').value
+        });
+        alert('Pengaturan bobot nilai rapor berhasil diperbarui di Google Sheet.');
+      } catch (e) { alert(e.message); }
+    }
+
+    function kelasWarnaKKTP(level) {
+      if (level === 'Perlu bimbingan') return 'kktp-0';
+      if (level === 'Hampir tercapai') return 'kktp-1';
+      if (level === 'Tercapai') return 'kktp-2';
+      return 'kktp-3';
+    }
+
+    async function muatRekapKelas() {
+      const kelas = document.getElementById('rekap-kelas').value.trim();
+      const wadah = document.getElementById('wadah-tabel-rekap');
+      wadah.innerHTML = '<p>Menghitung rekap dan menyinkronkan ke Google Sheet...</p>';
+      try {
+        const rows = await KKA_API.post('rekap.ambil', { kelas });
+        if (!rows.length) {
+          wadah.innerHTML = '<p>Tidak ada data murid aktif pada kelas tersebut.</p>';
+          return;
+        }
+        wadah.innerHTML = `<table>
+          <tr>
+            <th>Panggilan</th><th>Bab 1</th><th>Bab 2</th><th>Bab 3</th><th>Bab 4</th><th>Bab 5</th>
+            <th>Proyek 6</th><th>Proses</th><th>UH</th><th>STS</th><th>SAS</th><th>Akhir</th><th>Level KKTP</th>
+          </tr>
+          ${rows.map((r) => `
+            <tr>
+              <td><strong>${r.panggilan}</strong></td>
+              <td>${r.bab1 ?? '-'}</td><td>${r.bab2 ?? '-'}</td><td>${r.bab3 ?? '-'}</td><td>${r.bab4 ?? '-'}</td><td>${r.bab5 ?? '-'}</td>
+              <td>${r.proyek_bab6}</td><td>${r.rerata_proses}</td><td>${r.rerata_uh}</td>
+              <td>${r.nilai_sts}</td><td>${r.nilai_sas}</td>
+              <td><strong>${r.nilai_akhir}</strong></td>
+              <td class="${kelasWarnaKKTP(r.level)}">${r.level}</td>
+            </tr>`).join('')}
+        </table>`;
+      } catch (e) { wadah.textContent = e.message; }
+    }
+  </script>
+</body>
+</html>
