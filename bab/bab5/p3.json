@@ -1,0 +1,68 @@
+{
+  "bab": 5,
+  "pertemuan": 3,
+  "judul": "Batasan AI, Bias Data & Bersikap Kritis",
+  "tujuan": "Murid mampu mengenali penyebab kesalahan AI (bias data) dan menerapkan etika penggunaan AI secara jujur dalam belajar.",
+  "pemanasan": {
+    "cerita": "Sebuah aplikasi AI dilatih hanya menggunakan foto burung yang sedang terbang di langit. Saat ditunjukkan foto burung penguin yang berjalan di atas salju, AI menebak penguin itu bukan burung! Selain itu, terkadang AI pembuat teks juga bisa mengarang jawaban yang terdengar meyakinkan padahal salah.",
+    "pertanyaan": "Mengapa AI bisa salah menebak penguin, dan mengapa kita tidak boleh langsung menyalin jawaban AI tanpa mengeceknya?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Bias Data & Kesalahan AI",
+      "penjelasan": "Jika data latih yang diberikan tidak seimbang atau kurang beragam, AI akan menghasilkan tebakan yang keliru atau tidak adil.",
+      "contoh": "AI pengenal buah gagal mengenali mangga hijau karena hanya dilatih dengan foto mangga kuning."
+    },
+    {
+      "judul": "2. Menggunakan AI Secara Jujur & Kritis",
+      "penjelasan": "AI adalah alat bantu mencari ide, bukan pengganti otak kita. Selalu periksa kebenaran informasi ke buku pelajaran atau guru, dan jangan mengaku hasil AI sebagai karya sendiri.",
+      "contoh": "Memakai AI untuk mencari ide topik diskusi, lalu menulis kalimat sendiri dengan pemahaman kelompok."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Pilih sikap paling bijak saat berhadapan dengan teknologi AI:",
+    "items": [
+      {
+        "tanya": "Sebuah AI tanya-jawab memberikan informasi sejarah yang berbeda dengan buku paket pelajaran. Langkah terbaikmu adalah...",
+        "opsi": [
+          "Langsung percaya 100% pada AI karena komputer tidak pernah salah",
+          "Memeriksa kembali kebenarannya di buku pelajaran dan bertanya kepada guru",
+          "Menyalinnya tanpa dibaca"
+        ],
+        "benar": 1,
+        "penjelasan": "AI bisa menghasilkan informasi keliru (halusinasi), sehingga wajib diverifikasi dengan sumber tepercaya."
+      },
+      {
+        "tanya": "Manakah penggunaan AI yang JUJUR dalam mengerjakan tugas sekolah?",
+        "opsi": [
+          "Meminta AI mengerjakan seluruh tugas mengarang lalu dikumpulkan sebagai tulisan sendiri",
+          "Meminta AI menjelaskan langkah-langkah cara kerja suatu konsep agar kita lebih paham, lalu mengerjakan latihan sendiri",
+          "Memakai AI untuk mengejek teman"
+        ],
+        "benar": 1,
+        "penjelasan": "AI bermanfaat sebagai teman belajar untuk memahami konsep, bukan untuk menyontek."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_5_3",
+    "judul": "LKPD 5.3 – Detektif Bias & Aturan Bijak AI",
+    "petunjuk": "Analisis masalah pada sistem AI berikut dan rumuskan pedoman kelas bersama kelompokmu.",
+    "soal": [
+      {
+        "id": "perbaiki_bias",
+        "pertanyaan": "1. Sebuah AI hanya dilatih memakai foto kucing berbulu putih, sehingga ia gagal mengenali kucing hitam dan belang. Bagaimana cara memperbaiki data latihnya?",
+        "baris": 3,
+        "placeholder": "Cara perbaikannya adalah..."
+      },
+      {
+        "id": "janji_bijak_ai",
+        "pertanyaan": "2. Tuliskan 3 aturan 'Bijak Memakai AI' bagi murid kelas 6 agar tetap jujur, aman, dan mandiri belajar:",
+        "baris": 4,
+        "placeholder": "1. ...\n2. ...\n3. ..."
+      }
+    ]
+  },
+  "kartu_keluar": "Apa pesan terpenting yang kamu pelajari tentang batasan kecerdasan artifisial (AI) hari ini?"
+}
