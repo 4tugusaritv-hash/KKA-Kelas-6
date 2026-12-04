@@ -1,0 +1,68 @@
+{
+  "bab": 4,
+  "pertemuan": 3,
+  "judul": "Waspada Tautan Jebakan (Phishing) & Hoaks",
+  "tujuan": "Murid mampu mengenali tanda-tanda pesan jebakan daring dan menerapkan langkah Saring Sebelum Sharing.",
+  "pemanasan": {
+    "cerita": "Tiba-tiba muncul pesan berantai: 'SELAMAT! Kamu memenangkan hadiah 10.000 diamond gratis! Klik tautan ini sekarang dan masukkan kata sandi akunmu sebelum hangus dalam 5 menit!' Pesan seperti ini sengaja dibuat panik agar korban tidak sempat berpikir jernih.",
+    "pertanyaan": "Tanda mencurigakan apa saja yang langsung terlihat dari pesan hadiah tersebut?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Phishing (Pancingan Jebakan)",
+      "penjelasan": "Upaya penipuan dengan menyamar sebagai pihak resmi atau menawarkan hadiah menggiurkan untuk mencuri kata sandi dan data pribadi korban.",
+      "contoh": "Tautan palsu yang meminta login ulang akun gim atau meminta kode rahasia."
+    },
+    {
+      "judul": "2. Saring Sebelum Sharing",
+      "penjelasan": "Kebiasaan memeriksa sumber berita, tanggal terbit, dan kebenaran isi sebelum meneruskan pesan ke orang lain agar tidak ikut menyebarkan hoaks.",
+      "contoh": "Bertanya kepada guru atau orang tua saat menerima kabar mengejutkan tentang jadwal libur sekolah."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Pilih langkah paling cerdas menghadapi pesan dan berita di ruang digital:",
+    "items": [
+      {
+        "tanya": "Ada pesan masuk bertuliskan: 'Besok sekolah libur mendadak, sebarkan ke semua grup!' Tanpa ada surat resmi sekolah. Tindakanmu adalah...",
+        "opsi": [
+          "Langsung meneruskan ke semua teman agar dianggap paling cepat tahu",
+          "Menahan diri tidak menyebarkan, lalu memastikan kebenarannya kepada guru atau pengumuman resmi sekolah",
+          "Mengubah isi pesannya menjadi lebih panjang"
+        ],
+        "benar": 1,
+        "penjelasan": "Selalu periksa sumber resmi sebelum meneruskan informasi."
+      },
+      {
+        "tanya": "Ciri utama pesan jebakan phishing adalah...",
+        "opsi": [
+          "Menawarkan hadiah tidak masuk akal dan mendesak korban segera mengklik tautan",
+          "Berasal dari situs belajar resmi sekolah",
+          "Tidak pernah meminta kata sandi"
+        ],
+        "benar": 0,
+        "penjelasan": "Rasa panik dan iming-iming hadiah gratis adalah umpan utama pelaku phishing."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_4_3",
+    "judul": "LKPD 4.3 – Detektif Keamanan Digital",
+    "petunjuk": "Analisis kasus berikut bersama kelompokmu dan tentukan langkah penanganannya.",
+    "soal": [
+      {
+        "id": "analisis_kasus",
+        "pertanyaan": "1. Kasus: Tautan 'hadiah-kuota-gratis.xyz' meminta nama akun dan kata sandi. Sebutkan 2 bukti bahwa tautan itu berbahaya:",
+        "baris": 3,
+        "placeholder": "Bukti 1: ...\nBukti 2: ..."
+      },
+      {
+        "id": "langkah_saring",
+        "pertanyaan": "2. Tuliskan 3 langkah 'Saring Sebelum Sharing' saat menerima berita heboh di grup keluarga atau teman:",
+        "baris": 3,
+        "placeholder": "1. ...\n2. ...\n3. ..."
+      }
+    ]
+  },
+  "kartu_keluar": "Apa yang harus kamu lakukan jika tidak sengaja mengklik tautan mencurigakan di internet?"
+}
