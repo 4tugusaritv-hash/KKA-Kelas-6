@@ -1,0 +1,74 @@
+{
+  "bab": 3,
+  "pertemuan": 2,
+  "judul": "Keterbacaan Desain & Etika Hak Cipta",
+  "tujuan": "Murid mampu menerapkan prinsip kontras warna, hierarki huruf, serta menghargai karya orang lain dengan mencantumkan sumber.",
+  "pemanasan": {
+    "cerita": "Bayangkan ada poster bertuliskan huruf kuning muda di atas latar belakang putih dengan 15 kalimat panjang yang berdempetan. Selain sulit dibaca dari jarak 2 meter, pembuatnya juga mengambil foto dari internet tanpa izin atau tanpa menyebut sumbernya.",
+    "pertanyaan": "Apa dua kesalahan terbesar pada poster tersebut?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Kontras & Hierarki Huruf",
+      "penjelasan": "Teks gelap di atas latar terang (atau sebaliknya) membuat tulisan mudah terbaca. Judul dibuat paling besar, subjudul sedang, dan isi ringkas.",
+      "contoh": "Judul ukuran 36 pt tebal, isi poin maksimal 5–7 kata per baris dengan ruang kosong yang lega."
+    },
+    {
+      "judul": "2. Etika & Hak Cipta Digital",
+      "penjelasan": "Setiap gambar, lagu, atau tulisan di internet memiliki pencipta. Gunakan aset bebas pakai (seperti ikon bawaan aplikasi) atau cantumkan nama pembuat/sumbernya.",
+      "contoh": "Menulis keterangan kecil di pojok bawah: 'Ilustrasi: Pustaka Ikon Aplikasi / Karya Kelompok 2'."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Uji kepekaan desain dan etika digitalmu:",
+    "items": [
+      {
+        "tanya": "Kombinasi warna manakah yang paling nyaman dibaca pada poster informasi sekolah?",
+        "opsi": [
+          "Teks hijau stabilo di atas latar kuning cerah",
+          "Teks biru tua gelap di atas latar putih bersih",
+          "Teks merah menyala di atas latar oranye terang"
+        ],
+        "benar": 1,
+        "penjelasan": "Kontras tinggi antara warna gelap dan terang membuat mata cepat menangkap tulisan."
+      },
+      {
+        "tanya": "Sikap yang jujur saat menggunakan gambar dari internet untuk tugas presentasi adalah...",
+        "opsi": [
+          "Mengaku bahwa gambar itu digambar sendiri",
+          "Menghapus tanda air (watermark) pemilik asli",
+          "Memilih gambar berlisensi bebas pakai dan mencantumkan sumbernya"
+        ],
+        "benar": 2,
+        "penjelasan": "Mencantumkan sumber adalah bentuk penghargaan terhadap hak cipta pencipta karya."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_3_2",
+    "judul": "LKPD 3.2 – Audit Desain & Daftar Aset",
+    "petunjuk": "Periksa rencana desain kelompokmu agar memenuhi aturan keterbacaan dan etika karya digital.",
+    "soal": [
+      {
+        "id": "pilihan_warna",
+        "pertanyaan": "1. Tentukan 3 warna utama karya kelompokmu (warna latar, warna teks utama, warna aksen tombol/sorotan):",
+        "baris": 3,
+        "placeholder": "Latar: ...\nTeks: ...\nAksen: ..."
+      },
+      {
+        "id": "daftar_aset",
+        "pertanyaan": "2. Tuliskan rencana gambar/ikon yang akan dipakai beserta sumber asalnya (buatan sendiri / ikon aplikasi / sumber web):",
+        "baris": 3,
+        "placeholder": "1) Ikon ... (Sumber: ...)\n2) Gambar ... (Sumber: ...)"
+      },
+      {
+        "id": "perbaikan_teks",
+        "pertanyaan": "3. Ringkas kalimat panjang ini menjadi slogan poster maksimal 6 kata: 'Mari kita semua bersama-sama menjaga kebersihan lingkungan kelas agar belajar menjadi nyaman setiap hari.'",
+        "baris": 2,
+        "placeholder": "Tulis slogan singkat..."
+      }
+    ]
+  },
+  "kartu_keluar": "Sebutkan dua aturan penting agar produk digital mudah dibaca dan menghargai hak cipta!"
+}
