@@ -1,0 +1,74 @@
+{
+  "bab": 4,
+  "pertemuan": 1,
+  "judul": "Melindungi Data Pribadi di Ruang Digital",
+  "tujuan": "Murid mampu membedakan data pribadi yang harus dirahasiakan dengan informasi umum (publik) yang aman dibagikan.",
+  "pemanasan": {
+    "cerita": "Saat bermain gim daring atau mengisi formulir di internet, muncul jendela yang meminta nama lengkap, alamat rumah, nomor telepon orang tua, dan nama sekolah. Di kelas kita sendiri, kalian hanya memakai nama panggilan tanpa akun pribadi demi menjaga privasi.",
+    "pertanyaan": "Mengapa tidak semua informasi tentang diri kita boleh ditulis sembarangan di internet?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Data Pribadi (Rahasia)",
+      "penjelasan": "Informasi khusus yang dapat mengidentifikasi dirimu secara langsung dan berisiko disalahgunakan jika jatuh ke tangan orang asing.",
+      "contoh": "Nama lengkap beserta NIK/NISN, alamat rumah, nomor telepon, kata sandi, kode OTP, dan foto kartu pelajar."
+    },
+    {
+      "judul": "2. Informasi Umum / Publik",
+      "penjelasan": "Informasi umum yang tidak membahayakan keselamatan diri apabila diketahui orang lain.",
+      "contoh": "Hobi membaca buku, warna kesukaan, nama panggilan saat belajar di kelas, atau pendapat tentang film kartun."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Tentukan manakah tindakan menjaga data pribadi yang paling aman:",
+    "items": [
+      {
+        "tanya": "Sebuah situs kuis tebak-tebakan meminta nomor WhatsApp orang tua dan alamat rumah sebelum menampilkan hasil. Sikapmu adalah...",
+        "opsi": [
+          "Langsung mengisinya agar cepat tahu hasilnya",
+          "Menutup halaman tersebut dan tidak membagikan data pribadi",
+          "Mengisi dengan nomor telepon teman"
+        ],
+        "benar": 1,
+        "penjelasan": "Situs kuis hiburan tidak membutuhkan alamat rumah maupun nomor telepon pribadi."
+      },
+      {
+        "tanya": "Manakah di bawah ini yang termasuk contoh informasi publik yang aman dibagikan saat diskusi kelas?",
+        "opsi": [
+          "Kode OTP yang masuk ke SMS ponsel orang tua",
+          "Kata sandi akun belajar",
+          "Hewan peliharaan favorit dan hobi olahraga"
+        ],
+        "benar": 2,
+        "penjelasan": "Hobi dan hewan favorit bersifat umum dan tidak membahayakan privasi."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_4_1",
+    "judul": "LKPD 4.1 – Penyortir Data Pribadi & Publik",
+    "petunjuk": "Kelompokkan informasi di bawah ini dan jelaskan alasan keamanannya bersama kelompokmu.",
+    "soal": [
+      {
+        "id": "kelompok_pribadi",
+        "pertanyaan": "1. Pilih mana saja yang termasuk DATA PRIBADI (RAHASIA) dari daftar berikut: [Hobi menggambar, Alamat lengkap rumah, Kode OTP, Warna favorit, Nomor telepon orang tua, Nama panggilan]:",
+        "baris": 3,
+        "placeholder": "Tuliskan yang termasuk Data Pribadi..."
+      },
+      {
+        "id": "risiko_sebar",
+        "pertanyaan": "2. Apa bahayanya jika foto kartu identitas atau alamat rumah diunggah secara terbuka di media sosial?",
+        "baris": 3,
+        "placeholder": "Jelaskan risiko yang dapat terjadi..."
+      },
+      {
+        "id": "aturan_kelompok",
+        "pertanyaan": "3. Buat 2 aturan keselamatan yang disepakati kelompokmu saat menggunakan Chromebook di sekolah:",
+        "baris": 3,
+        "placeholder": "Aturan 1: ...\nAturan 2: ..."
+      }
+    ]
+  },
+  "kartu_keluar": "Sebutkan 3 contoh data pribadi yang tidak boleh dibagikan kepada orang asing di internet!"
+}
