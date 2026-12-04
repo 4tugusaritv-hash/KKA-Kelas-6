@@ -1,0 +1,74 @@
+{
+  "bab": 5,
+  "pertemuan": 2,
+  "judul": "Bagaimana AI Belajar dari Data & Pola?",
+  "tujuan": "Murid mampu menjelaskan peran data latih (training data) dan label dalam melatih komputer mengenali pola.",
+  "pemanasan": {
+    "cerita": "Bagaimana seorang anak kecil belajar membedakan kucing dan ayam? Orang dewasa menunjuk gambar berkali-kali sambil berkata: 'Ini kucing (berkumis, berkaki empat), ini ayam (berparuh, berkaki dua).' Komputer AI belajar dengan cara serupa menggunakan ribuan contoh berlabel!",
+    "pertanyaan": "Apa yang terjadi jika kita hanya memberi 2 foto kucing saat melatih komputer, lalu komputer diminta menebak kucing yang sedang tidur melingkar?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Data Latih (Training Data)",
+      "penjelasan": "Kumpulan ratusan hingga ribuan contoh gambar, suara, atau teks yang diberikan kepada komputer sebagai bahan belajar.",
+      "contoh": "500 foto sampah plastik dan 500 foto sampah daun untuk melatih mesin pemilah sampah."
+    },
+    {
+      "judul": "2. Label & Pengenalan Pola",
+      "penjelasan": "Nama kelompok pada setiap data latih agar AI tahu ciri-ciri khusus masing-masing kelas sebelum diuji dengan data baru.",
+      "contoh": "AI mengenali pola warna oranye bulat berpori sebagai label 'Jeruk', dan merah bertangkai sebagai 'Apel'."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Uji pemahamanmu tentang proses melatih AI:",
+    "items": [
+      {
+        "tanya": "Jika kita ingin melatih AI mengenali berbagai bentuk angka tulisan tangan murid kelas 6, data latih terbaik adalah...",
+        "opsi": [
+          "1 foto angka 5 yang diketik rapi dari komputer",
+          "Ratusan contoh tulisan tangan angka 0–9 dari banyak murid yang berbeda-beda",
+          "Foto pemandangan gunung dan pantai"
+        ],
+        "benar": 1,
+        "penjelasan": "Semakin beragam contoh tulisan tangan yang diberikan, semakin akurat AI mengenali tulisan baru."
+      },
+      {
+        "tanya": "Urutan proses kerja AI pengenal gambar yang benar adalah...",
+        "opsi": [
+          "Menebak hasil → Menghapus data → Memberi label",
+          "Mengumpulkan data berlabel → Melatih pola → Menguji dengan gambar baru",
+          "Mematikan komputer → Mencetak kertas"
+        ],
+        "benar": 1,
+        "penjelasan": "AI harus dilatih dengan data berlabel terlebih dahulu sebelum mampu memprediksi data baru."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_5_2",
+    "judul": "LKPD 5.2 – Merancang Data Latih Mesin Pemilah",
+    "petunjuk": "Bayangkan kelompokmu sedang merancang mesin AI pemilah buah atau sampah di kantin sekolah.",
+    "soal": [
+      {
+        "id": "nama_proyek_ai",
+        "pertanyaan": "1. Tentukan nama mesin AI buatan kelompokmu dan 2 label benda yang harus dibedakannya:",
+        "baris": 2,
+        "placeholder": "Nama mesin: ...\nLabel A: ... | Label B: ..."
+      },
+      {
+        "id": "ciri_pola",
+        "pertanyaan": "2. Ciri-ciri pola apa saja (bentuk, warna, tekstur, atau suara) yang membedakan Label A dan Label B?",
+        "baris": 3,
+        "placeholder": "Ciri Label A: ...\nCiri Label B: ..."
+      },
+      {
+        "id": "variasi_data",
+        "pertanyaan": "3. Mengapa foto data latih harus diambil dari berbagai sudut dan cahaya yang berbeda?",
+        "baris": 2,
+        "placeholder": "Jelaskan alasan kelompokmu..."
+      }
+    ]
+  },
+  "kartu_keluar": "Mengapa jumlah dan keberagaman data latih sangat memengaruhi kepintaran AI?"
+}
