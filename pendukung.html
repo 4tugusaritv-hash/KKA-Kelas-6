@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan & Glosarium – KKA Kelas 6</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <style>
+    .aturan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
+    .aturan-item { background: #f8fafc; border-left: 5px solid var(--teal); padding: 14px; border-radius: 10px; }
+    .aturan-item h3 { margin: 0 0 6px 0; font-size: 16px; color: var(--navy); }
+    .aturan-item p { margin: 0; font-size: 14px; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+    .glosarium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .istilah-card { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 14px; }
+    .istilah-card h4 { margin: 6px 0; font-size: 17px; color: var(--navy); }
+    .istilah-card p { margin: 0; font-size: 14px; color: #334155; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" style="font-size: 20px; color: #fff;">📘 Panduan & Glosarium · KKA Kelas 6</div>
+    <a href="index.html">← Kembali ke Beranda</a>
+  </header>
+
+  <main class="container">
+    <!-- BAGIAN 1: ATURAN PAKAI CHROMEBOOK BERSAMA -->
+    <section class="card" style="margin-bottom: 22px;">
+      <h2>1. Aturan Pakai Chromebook & Privasi Kelas</h2>
+      <p style="color: var(--muted); margin-bottom: 10px;">Perangkat Chromebook digunakan bergantian antar kelompok dan antar kelas. Patuhi 4 aturan berikut setiap pelajaran:</p>
+
+      <div class="aturan-grid">
+        <div class="aturan-item">
+          <h3>1. Masuk Cukup dengan Nama Panggilan</h3>
+          <p>Gunakan nama panggilan atau nama kelompok yang sudah terdaftar. Jangan menuliskan nama lengkap, alamat rumah, atau nomor telepon pribadi.</p>
+        </div>
+        <div class="aturan-item">
+          <h3>2. Bergantian Peran di Kelompok</h3>
+          <p>Setiap anggota mendapat giliran mengetik dan berdiskusi. Buat rencana di kertas terlebih dahulu agar waktu memakai Chromebook lebih efektif.</p>
+        </div>
+        <div class="aturan-item">
+          <h3>3. Tetap Tenang Saat Internet Lambat</h3>
+          <p>Jika koneksi terputus, tetap klik tombol <strong>Kirim</strong>. Jawaban otomatis masuk ke antrean perangkat dan terkirim saat internet tersambung kembali.</p>
+        </div>
+        <div class="aturan-item">
+          <h3>4. Wajib Klik "Selesai" Sebelum Pindah</h3>
+          <p>Di akhir pelajaran, tekan tombol <strong>Selesai &amp; Bersihkan Perangkat</strong> di Langkah 5 agar identitas kelompokmu tidak tertinggal untuk kelas berikutnya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: GLOSARIUM INTERAKTIF BAB 1–6 -->
+    <section class="card">
+      <h2>2. Kamus Mini (Glosarium) KKA Kelas 6</h2>
+      <p style="color: var(--muted); margin-bottom: 8px;">Ketik kata kunci atau pilih bab untuk menemukan arti istilah penting dengan cepat.</p>
+
+      <div class="filter-bar">
+        <input type="text" id="cari-istilah" placeholder="Cari istilah (mis. algoritma, phishing, bias)..." style="flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--border); font-family: inherit;" oninput="renderGlosarium()">
+        <select id="filter-bab-glosarium" style="padding: 10px 14px; border-radius: 10px; border: 2px solid var(--border); font-family: inherit;" onchange="renderGlosarium()">
+          <option value="semua">Semua Bab (Bab 1–6)</option>
+          <option value="1">Bab 1 – Logika &amp; Algoritma</option>
+          <option value="2">Bab 2 – Percabangan &amp; Perulangan</option>
+          <option value="3">Bab 3 – Produk Digital</option>
+          <option value="4">Bab 4 – Keamanan Informasi</option>
+          <option value="5">Bab 5 – AI vs Non-AI &amp; Pola</option>
+          <option value="6">Bab 6 – Proyek Akhir</option>
+        </select>
+      </div>
+
+      <div id="wadah-glosarium" class="glosarium-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const DAFTAR_GLOSARIUM = [
+      { bab: '1', istilah: 'Dekomposisi', arti: 'Memecah masalah yang besar dan rumit menjadi beberapa tugas kecil yang lebih mudah dikerjakan.' },
+      { bab: '1', istilah: 'Pengenalan Pola', arti: 'Menemukan bagian atau urutan yang berulang agar pekerjaan serupa bisa diselesaikan lebih cepat.' },
+      { bab: '1', istilah: 'Abstraksi', arti: 'Menyaring informasi yang benar-benar penting untuk menyelesaikan masalah dan mengabaikan detail yang tidak perlu.' },
+      { bab: '1', istilah: 'Algoritma', arti: 'Urutan langkah-langkah kerja yang jelas, logis, dan berurutan dari awal hingga mencapai tujuan.' },
+      { bab: '1', istilah: 'Debugging', arti: 'Kegiatan memeriksa ulang urutan perintah untuk menemukan kesalahan (bug) dan memperbaikinya.' },
+      { bab: '2', istilah: 'Percabangan (JIKA–MAKA)', arti: 'Aturan pengambilan keputusan di mana komputer memilih tindakan berbeda berdasarkan syarat yang terpenuhi.' },
+      { bab: '2', istilah: 'Perulangan (Loop)', arti: 'Blok perintah yang menjalankan langkah yang sama berkali-kali secara ringkas tanpa menulis ulang baris kode.' },
+      { bab: '2', istilah: 'Kondisi / Syarat', arti: 'Pernyataan yang diperiksa komputer (bernilai BENAR atau SALAH) sebelum menjalankan perintah percabangan.' },
+      { bab: '3', istilah: 'Produk Digital', arti: 'Karya berbasis komputer atau gawai (seperti poster digital, salindia, atau infografis) untuk menyampaikan pesan.' },
+      { bab: '3', istilah: 'Wireframe (Sketsa Tata Letak)', arti: 'Rancangan kasar posisi judul, gambar, dan tulisan sebelum mulai mendesain di komputer.' },
+      { bab: '3', istilah: 'Kontras Warna', arti: 'Perbedaan tingkat terang dan gelap antara warna tulisan dan latar belakang agar teks mudah dibaca.' },
+      { bab: '3', istilah: 'Hak Cipta', arti: 'Hak kepemilikan pencipta atas gambar, lagu, atau tulisan sehingga pengguna lain wajib mencantumkan sumber.' },
+      { bab: '4', istilah: 'Data Pribadi', arti: 'Informasi rahasia identitas diri (seperti alamat rumah, nomor telepon, kata sandi, dan kode OTP) yang wajib dilindungi.' },
+      { bab: '4', istilah: 'Jejak Digital', arti: 'Catatan seluruh aktivitas kita di internet (komentar, foto, riwayat) yang tersimpan dalam jangka panjang.' },
+      { bab: '4', istilah: 'Phishing', arti: 'Tindakan penipuan daring memakai tautan atau hadiah palsu untuk mencuri kata sandi dan data pribadi.' },
+      { bab: '4', istilah: 'Hoaks', arti: 'Berita bohong atau informasi yang tidak benar yang sengaja disebarkan untuk menyesatkan pembaca.' },
+      { bab: '5', istilah: 'Kecerdasan Artifisial (AI)', arti: 'Sistem komputer yang dilatih dengan banyak contoh data sehingga mampu mengenali pola suara, gambar, atau teks.' },
+      { bab: '5', istilah: 'Program Non-AI', arti: 'Perangkat lunak yang bekerja hanya mengikuti rumus atau aturan tetap dari pembuatnya tanpa belajar dari data.' },
+      { bab: '5', istilah: 'Data Latih (Training Data)', arti: 'Kumpulan ratusan hingga ribuan contoh berlabel yang dipakai untuk melatih komputer mengenali pola.' },
+      { bab: '5', istilah: 'Bias Data', arti: 'Kesalahan tebakan AI yang terjadi karena contoh data latih yang diberikan kurang lengkap atau tidak seimbang.' },
+      { bab: '6', istilah: 'Uji Pakai (Uji 5 Detik)', arti: 'Menguji kejelasan karya kepada pembaca lain selama 5 detik untuk memastikan pesan utama langsung dipahami.' },
+      { bab: '6', istilah: 'Audit Keamanan Karya', arti: 'Pemeriksaan akhir untuk memastikan karya digital bebas dari data pribadi dan sudah mencantumkan sumber aset.' }
+    ];
+
+    function renderGlosarium() {
+      const kata = document.getElementById('cari-istilah').value.toLowerCase().trim();
+      const bab = document.getElementById('filter-bab-glosarium').value;
+      const wadah = document.getElementById('wadah-glosarium');
+
+      const hasil = DAFTAR_GLOSARIUM.filter((item) => {
+        const cocokBab = bab === 'semua' || item.bab === bab;
+        const cocokKata = !kata || item.istilah.toLowerCase().includes(kata) || item.arti.toLowerCase().includes(kata);
+        return cocokBab && cocokKata;
+      });
+
+      if (!hasil.length) {
+        wadah.innerHTML = '<p style="color: var(--muted);">Tidak ada istilah yang cocok dengan pencarianmu.</p>';
+        return;
+      }
+
+      wadah.innerHTML = hasil.map((item) => `
+        <div class="istilah-card">
+          <span class="badge badge-aktif">Bab ${item.bab}</span>
+          <h4>${item.istilah}</h4>
+          <p>${item.arti}</p>
+        </div>
+      `).join('');
+    }
+
+    renderGlosarium();
+  </script>
+</body>
+</html>
