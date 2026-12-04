@@ -1,0 +1,74 @@
+{
+  "bab": 3,
+  "pertemuan": 1,
+  "judul": "Mengenal & Merancang Produk Digital",
+  "tujuan": "Murid mampu mengidentifikasi tujuan berbagai produk digital dan membuat sketsa tata letak (wireframe) sebelum mulai mendesain.",
+  "pemanasan": {
+    "cerita": "Saat masuk ke klinik atau perpustakaan, kamu sering melihat layar atau poster digital berisi jadwal buka, tata tertib, dan ajakan menjaga kebersihan. Jika poster itu penuh tulisan kecil tanpa gambar, orang yang lewat pasti malas membacanya.",
+    "pertanyaan": "Produk digital apa yang paling sering kamu lihat di sekolah atau rumah, dan apa manfaat utamanya?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Produk Digital Informasi",
+      "penjelasan": "Karya berbasis komputer/gawai (seperti poster digital, salindia presentasi, infografis, atau video pendek) yang dibuat untuk menyampaikan pesan secara cepat dan jelas.",
+      "contoh": "Poster digital ajakan membuang sampah pada tempatnya dan jadwal piket kelas."
+    },
+    {
+      "judul": "2. Sketsa Kasar (Wireframe)",
+      "penjelasan": "Rancangan letak judul, gambar utama, dan poin teks di atas kertas sebelum membuka aplikasi desain agar hasil rapi dan tidak membuang waktu.",
+      "contoh": "Menggambar kotak judul di atas, kotak ilustrasi di tengah, dan 3 poin ajakan di bawah."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Pilih langkah perancangan produk digital yang paling tepat:",
+    "items": [
+      {
+        "tanya": "Apa hal pertama yang harus ditentukan sebelum membuat poster digital kebersihan kelas?",
+        "opsi": [
+          "Langsung menempelkan 20 stiker warna-warni",
+          "Menentukan tujuan pesan dan siapa pembacanya (sasaran)",
+          "Memilih jenis huruf yang paling rumit dibaca"
+        ],
+        "benar": 1,
+        "penjelasan": "Tujuan dan sasaran pembaca menentukan bahasa dan gambar yang paling cocok dipakai."
+      },
+      {
+        "tanya": "Mengapa membuat sketsa tata letak (wireframe) sebelum bekerja di Chromebook sangat membantu?",
+        "opsi": [
+          "Agar posisi judul, gambar, dan teks terencana rapi sebelum membuka aplikasi",
+          "Supaya baterai Chromebook cepat habis",
+          "Agar tidak perlu menulis judul"
+        ],
+        "benar": 0,
+        "penjelasan": "Sketsa mencegah tampilan berantakan dan menghemat waktu kerja kelompok."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_3_1",
+    "judul": "LKPD 3.1 – Perencanaan Produk Digital Sekolah",
+    "petunjuk": "Tentukan satu topik informasi sekolah bersama kelompokmu, lalu susun rancangan isinya.",
+    "soal": [
+      {
+        "id": "topik_produk",
+        "pertanyaan": "1. Pilih bentuk produk digital (Poster Digital / Salindia 3 Halaman / Infografis) dan tuliskan judul utamanya:",
+        "baris": 2,
+        "placeholder": "Bentuk: ...\nJudul utama: ..."
+      },
+      {
+        "id": "sasaran_pesan",
+        "pertanyaan": "2. Siapa sasaran pembacanya, dan 3 pesan singkat apa yang ingin disampaikan?",
+        "baris": 4,
+        "placeholder": "Sasaran: ...\nPesan 1: ...\nPesan 2: ...\nPesan 3: ..."
+      },
+      {
+        "id": "susunan_letak",
+        "pertanyaan": "3. Jelaskan susunan tata letaknya (bagian atas berisi apa, tengah berisi apa, bawah berisi apa):",
+        "baris": 3,
+        "placeholder": "Atas: ...\nTengah: ...\nBawah: ..."
+      }
+    ]
+  },
+  "kartu_keluar": "Mengapa kita perlu merancang susunan isi terlebih dahulu sebelum membuka aplikasi pembuat poster atau presentasi?"
+}
