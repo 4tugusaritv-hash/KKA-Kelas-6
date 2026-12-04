@@ -1,0 +1,68 @@
+{
+  "bab": 2,
+  "pertemuan": 3,
+  "judul": "Proyek Mini: Menguji Robot Penyiram Tanaman",
+  "tujuan": "Murid mampu menggabungkan perulangan dan percabangan untuk memprogram Robot Penyiram Tanaman agar hemat air.",
+  "pemanasan": {
+    "cerita": "Di kebun sekolah ada 5 pot tanaman berjejer lurus. Sebagian pot tanahnya masih basah karena terkena embun, sedangkan sebagian lagi sudah kering. Robot Penyiram tidak boleh menyiram pot yang masih basah agar akar tanaman tidak busuk.",
+    "pertanyaan": "Perintah gabungan apa yang dibutuhkan robot agar ia memeriksa setiap pot dan hanya menyiram pot yang tanahnya kering?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Percabangan di Dalam Perulangan",
+      "penjelasan": "Robot mengulang gerakan berpindah dari satu pot ke pot berikutnya, dan di setiap pot robot mengecek syarat JIKA–MAKA.",
+      "contoh": "ULANGI 5 KALI [ MAJU 1 POT → JIKA tanah kering MAKA siram air ]."
+    },
+    {
+      "judul": "2. Pengujian Kondisi (Edge Case)",
+      "penjelasan": "Menguji program pada berbagai situasi: semua pot kering, semua pot basah, atau selang-seling.",
+      "contoh": "Memastikan tangki air tidak berkurang saat melewati pot yang tanahnya basah."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Uji logika Robot Penyiram pada kebun berjumlah 4 pot:",
+    "items": [
+      {
+        "tanya": "Program robot: ULANGI 4 KALI [ MAJU 1 POT → JIKA tanah kering MAKA SIRAM ]. Jika urutan kondisi pot adalah: Basah, Kering, Basah, Kering, berapa kali robot menyiram?",
+        "opsi": [
+          "4 kali",
+          "2 kali",
+          "0 kali"
+        ],
+        "benar": 1,
+        "penjelasan": "Robot hanya menyiram pada pot ke-2 dan pot ke-4 yang tanahnya kering."
+      },
+      {
+        "tanya": "Apa yang terjadi jika perintah SIRAM diletakkan DI LUAR blok JIKA tanah kering?",
+        "opsi": [
+          "Robot akan menyiram semua pot termasuk pot yang sudah basah",
+          "Robot tidak akan menyiram sama sekali",
+          "Robot berhenti di pot pertama"
+        ],
+        "benar": 0,
+        "penjelasan": "Jika berada di luar syarat JIKA, perintah SIRAM dijalankan tanpa memeriksa kondisi tanah."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_2_3",
+    "judul": "LKPD 2.3 – Kode Robot Penyiram 6 Pot",
+    "petunjuk": "Kebun sekolah memiliki 6 pot berjejer. Beberapa pot berisi kaktus (tidak boleh disiram) dan lainnya bunga melati (disiram jika tanah kering).",
+    "soal": [
+      {
+        "id": "kode_penyiram",
+        "pertanyaan": "1. Susunlah kode lengkap Robot Penyiram untuk memeriksa ke-6 pot tersebut menggunakan ULANGI dan JIKA–MAKA:",
+        "baris": 5,
+        "placeholder": "ULANGI 6 KALI [\n  MAJU 1 POT\n  JIKA ...\n]"
+      },
+      {
+        "id": "uji_kasus",
+        "pertanyaan": "2. Jelaskan hasil pengujian kelompokmu jika pot 1 & 4 adalah kaktus, pot 2 & 5 melati kering, dan pot 3 & 6 melati basah:",
+        "baris": 3,
+        "placeholder": "Pot mana saja yang disiram dan mengapa?"
+      }
+    ]
+  },
+  "kartu_keluar": "Ceritakan satu contoh alat nyata di sekitar kita yang menggabungkan perulangan dan aturan JIKA–MAKA!"
+}
