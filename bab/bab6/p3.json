@@ -1,0 +1,74 @@
+{
+  "bab": 6,
+  "pertemuan": 3,
+  "judul": "Pameran Karya & Refleksi Belajar Semester 1",
+  "tujuan": "Murid mampu mempresentasikan hasil proyek akhir dengan jelas, memberikan umpan balik santun kepada kelompok lain, dan merefleksikan capaian Semester 1.",
+  "pemanasan": {
+    "cerita": "Hari ini adalah puncak perjalanan belajar KKA Semester 1! Setiap kelompok akan menampilkan karyanya di layar atau meja pameran kelas, menjelaskan masalah yang dipecahkan, serta saling memberikan apresiasi yang membangun.",
+    "pertanyaan": "Bagaimana cara memberikan tanggapan atau saran kepada karya teman agar mereka tetap semangat dan terbantu?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Presentasi 3 Menit (Masalah – Solusi – Manfaat)",
+      "penjelasan": "Menyampaikan isi karya secara runtut: (1) Masalah apa yang dipilih, (2) Bagaimana cara kerja solusi/logikanya, dan (3) Apa manfaatnya bagi warga sekolah.",
+      "contoh": "Setiap anggota kelompok mendapat bagian berbicara secara bergantian dengan suara jelas."
+    },
+    {
+      "judul": "2. Apresiasi & Umpan Balik Santun (2 Bintang 1 Harapan)",
+      "penjelasan": "Menyebutkan 2 hal yang sudah bagus dari karya teman (2 Bintang) dan 1 saran perbaikan yang membangun (1 Harapan).",
+      "contoh": "'Desainnya rapi dan alur JIKA–MAKA-nya jelas; harapannya ukuran huruf di kotak bawah diperbesar sedikit.'"
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Pilih sikap presentasi dan apresiasi terbaik pada pameran karya kelas:",
+    "items": [
+      {
+        "tanya": "Manakah contoh komentar '2 Bintang 1 Harapan' yang paling santun untuk karya kelompok lain?",
+        "opsi": [
+          "Posternya jelek dan warnanya membingungkan.",
+          "Judulnya sangat jelas dan aturannya mudah dipahami; akan lebih bagus lagi jika gambarnya diperbesar sedikit.",
+          "Kelompok kami jauh lebih hebat daripada kelompok kalian."
+        ],
+        "benar": 1,
+        "penjelasan": "Komentar tersebut menyebutkan kelebihan karya terlebih dahulu sebelum memberi saran yang membangun."
+      },
+      {
+        "tanya": "Setelah pameran karya dan seluruh kegiatan Chromebook Semester 1 selesai, langkah terakhir di perangkat adalah...",
+        "opsi": [
+          "Membiarkan akun dan draf terbuka untuk kelas berikutnya",
+          "Mengirim LKPD & Kartu Keluar lalu menekan tombol 'Selesai & Bersihkan Perangkat'",
+          "Menghapus file milik teman"
+        ],
+        "benar": 1,
+        "penjelasan": "Membersihkan sesi menjaga privasi kelompok dan menyiapkan Chromebook untuk murid berikutnya."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_6_3",
+    "judul": "LKPD 6.3 – Catatan Pameran & Refleksi Akhir Semester",
+    "petunjuk": "Isi catatan pameran karya dan refleksi akhir semester setelah seluruh kelompok tampil.",
+    "soal": [
+      {
+        "id": "ringkasan_presentasi",
+        "pertanyaan": "1. Tuliskan nama file akhir proyek kelompokmu dan manfaat utama karya kalian bagi sekolah:",
+        "baris": 3,
+        "placeholder": "Nama file: ...\nManfaat karya: ..."
+      },
+      {
+        "id": "apresiasi_teman",
+        "pertanyaan": "2. Tuliskan '2 Bintang 1 Harapan' untuk karya salah satu kelompok lain yang kalian amati hari ini:",
+        "baris": 3,
+        "placeholder": "Nama kelompok teman: ...\n2 Bintang: ...\n1 Harapan: ..."
+      },
+      {
+        "id": "refleksi_semester",
+        "pertanyaan": "3. Dari Bab 1 sampai Bab 6, materi atau keterampilan apa yang paling bermanfaat bagimu dalam kehidupan sehari-hari?",
+        "baris": 3,
+        "placeholder": "Ceritakan pengalaman belajarmu selama Semester 1..."
+      }
+    ]
+  },
+  "kartu_keluar": "Satu kata atau kalimat untuk menggambarkan pengalamanmu belajar Koding & Kecerdasan Artifisial di Semester 1 ini!"
+}
