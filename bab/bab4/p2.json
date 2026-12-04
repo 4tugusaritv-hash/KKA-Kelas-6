@@ -1,0 +1,74 @@
+{
+  "bab": 4,
+  "pertemuan": 2,
+  "judul": "Kata Sandi Kuat & Jejak Digital",
+  "tujuan": "Murid mampu merancang kata sandi yang kuat serta memahami bahwa setiap unggahan meninggalkan jejak digital jangka panjang.",
+  "pemanasan": {
+    "cerita": "Bayangkan kamu mengunci loker dengan gembok yang kodenya '123456' atau tanggal lahirmu sendiri. Orang lain yang mengenalmu bisa membukanya dalam hitungan detik. Begitu pula dengan akun digital dan setiap komentar yang pernah kita tulis di internet.",
+    "pertanyaan": "Mengapa kata sandi seperti '123456' atau 'namasaya123' sangat mudah ditebak?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Ciri Kata Sandi Kuat",
+      "penjelasan": "Minimal 8–12 karakter yang menggabungkan huruf besar, huruf kecil, angka, dan simbol, serta tidak memakai nama atau tanggal lahir.",
+      "contoh": "Mengubah kalimat 'SukaBacaBuku26!' menjadi sandi yang mudah diingat pemilik tetapi sulit ditebak orang lain."
+    },
+    {
+      "judul": "2. Jejak Digital (Digital Footprint)",
+      "penjelasan": "Semua catatan aktivitas kita di internet—seperti foto, komentar, video, dan riwayat pencarian—yang tetap tersimpan bahkan setelah dihapus.",
+      "contoh": "Memberi komentar sopan dan membagikan karya positif menciptakan jejak digital yang baik."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Uji pemahamanmu tentang kekuatan kata sandi dan jejak digital:",
+    "items": [
+      {
+        "tanya": "Manakah contoh kata sandi yang paling kuat di bawah ini?",
+        "opsi": [
+          "andi2014",
+          "12345678",
+          "KucingBiru#6A"
+        ],
+        "benar": 2,
+        "penjelasan": "KucingBiru#6A menggabungkan huruf kapital, huruf kecil, simbol #, angka, dan panjang lebih dari 8 karakter."
+      },
+      {
+        "tanya": "Mengapa kita harus berpikir dua kali sebelum menulis komentar marah atau mengejek di internet?",
+        "opsi": [
+          "Karena jejak digital dapat ditangkap layar (screenshot) dan bertahan lama",
+          "Karena hurufnya otomatis hilang besok pagi",
+          "Karena komputer akan langsung mati"
+        ],
+        "benar": 0,
+        "penjelasan": "Sekali diunggah ke internet, orang lain bisa menyimpan salinannya selamanya."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_4_2",
+    "judul": "LKPD 4.2 – Bengkel Kata Sandi & Jejak Positif",
+    "petunjuk": "Latih kemampuan kelompokmu memperkuat kata sandi contoh (jangan menuliskan kata sandi asli milik pribadi/orang tua!).",
+    "soal": [
+      {
+        "id": "ubah_sandi",
+        "pertanyaan": "1. Ubah kata sandi lemah 'sekolahku' menjadi kata sandi kuat (gabungan huruf besar, kecil, angka, dan simbol):",
+        "baris": 2,
+        "placeholder": "Contoh hasil penguatan: ..."
+      },
+      {
+        "id": "kebiasaan_chromebook",
+        "pertanyaan": "2. Apa yang harus dilakukan jika kamu memakai perangkat bersama (seperti Chromebook sekolah) setelah selesai masuk ke suatu akun?",
+        "baris": 2,
+        "placeholder": "Jelaskan langkah pengamanannya..."
+      },
+      {
+        "id": "jejak_positif",
+        "pertanyaan": "3. Tuliskan 2 contoh kegiatan di internet yang membangun jejak digital positif bagi pelajar kelas 6:",
+        "baris": 3,
+        "placeholder": "1) ...\n2) ..."
+      }
+    ]
+  },
+  "kartu_keluar": "Apa saja 4 unsur yang membuat sebuah kata sandi menjadi kuat?"
+}
