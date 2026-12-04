@@ -1,0 +1,74 @@
+{
+  "bab": 3,
+  "pertemuan": 3,
+  "judul": "Produksi & Uji Pakai Karya Digital",
+  "tujuan": "Murid mampu menyelesaikan karya produk digital kelompok dan melakukan uji keterbacaan bersama kelompok lain.",
+  "pemanasan": {
+    "cerita": "Sebuah karya digital belum benar-benar selesai sebelum diuji oleh pembacanya. Terkadang pembuat merasa tulisannya sudah jelas, tetapi teman yang melihatnya selama 5 detik ternyata belum menangkap pesan utamanya.",
+    "pertanyaan": "Pertanyaan apa yang bisa kamu ajukan kepada teman untuk menguji apakah postermu sudah berhasil?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Uji 5 Detik (Kejelasan Pesan)",
+      "penjelasan": "Perlihatkan karya kepada teman selama 5 detik, lalu tanyakan topik dan ajakan utamanya. Jika teman bingung, judul atau gambar utama perlu diperjelas.",
+      "contoh": "Memperbesar ukuran judul dan mengurangi kalimat yang terlalu panjang setelah mendapat masukan teman."
+    },
+    {
+      "judul": "2. Penyimpanan & Penamaan Berkas Rapi",
+      "penjelasan": "Menyimpan hasil karya dengan format siap pakai (PNG/PDF) dan nama berkas yang jelas memuat kelas, bab, dan nama kelompok.",
+      "contoh": "Nama berkas: 6A_Bab3_Poster_Kelompok2.pdf."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Pilih tindakan perbaikan yang tepat saat menguji karya digital:",
+    "items": [
+      {
+        "tanya": "Saat uji 5 detik, temanmu berkata: 'Gambarnya bagus, tetapi aku tidak tahu poster ini mengajak melakukan apa.' Perbaikan terbaiknya adalah...",
+        "opsi": [
+          "Menambah 3 gambar lagi agar makin ramai",
+          "Memperjelas judul ajakan utama dengan huruf lebih besar dan kontras",
+          "Mengecilkan ukuran huruf judul"
+        ],
+        "benar": 1,
+        "penjelasan": "Judul utama harus langsung menonjol sehingga pembaca langsung paham inti pesannya."
+      },
+      {
+        "tanya": "Manakah penamaan file hasil karya kelompok yang paling tertib?",
+        "opsi": [
+          "tugas_baru_final_banget123.png",
+          "6A_Bab3_Kelompok1_HematListrik.png",
+          "tanpa_judul.png"
+        ],
+        "benar": 1,
+        "penjelasan": "Nama berkas yang memuat kelas, bab, kelompok, dan topik memudahkan guru dan murid menemukannya."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_3_3",
+    "judul": "LKPD 3.3 – Laporan Produksi & Uji Pakai Karya",
+    "petunjuk": "Selesaikan pembuatan produk digital kelompokmu di Chromebook, lakukan uji coba ke kelompok sebelah, lalu catat hasilnya di bawah ini.",
+    "soal": [
+      {
+        "id": "nama_file",
+        "pertanyaan": "1. Tuliskan nama file karya digital kelompokmu dan aplikasi yang digunakan:",
+        "baris": 2,
+        "placeholder": "Nama file: ...\nAplikasi: ..."
+      },
+      {
+        "id": "masukan_teman",
+        "pertanyaan": "2. Tuliskan 1 pujian dan 1 saran perbaikan yang diberikan kelompok lain saat uji 5 detik:",
+        "baris": 3,
+        "placeholder": "Pujian: ...\nSaran perbaikan: ..."
+      },
+      {
+        "id": "revisi_akhir",
+        "pertanyaan": "3. Perbaikan apa yang sudah kalian lakukan pada karya berdasarkan saran tersebut?",
+        "baris": 3,
+        "placeholder": "Jelaskan perubahan yang dilakukan..."
+      }
+    ]
+  },
+  "kartu_keluar": "Apa manfaat meminta pendapat teman saat menguji produk digital sebelum dikumpulkan?"
+}
