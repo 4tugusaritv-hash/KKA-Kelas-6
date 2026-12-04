@@ -1,0 +1,74 @@
+{
+  "bab": 6,
+  "pertemuan": 2,
+  "judul": "Produksi Karya & Pemeriksaan Mutu",
+  "tujuan": "Murid mampu membangun produk digital proyek akhir dan melakukan pemeriksaan mandiri terhadap keterbacaan serta keamanan data.",
+  "pemanasan": {
+    "cerita": "Saat proses pembuatan karya berlangsung, sering kali kelompok terlalu bersemangat menambah hiasan hingga lupa mengecek tiga hal penting: apakah tulisannya terbaca dari jauh, apakah ada data pribadi yang ikut tertulis, dan apakah sumber gambar sudah dicantumkan.",
+    "pertanyaan": "Mengapa pemeriksaan mutu sebelum presentasi sama pentingnya dengan proses membuat karya itu sendiri?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Daftar Periksa Produksi (Quality Check)",
+      "penjelasan": "Memastikan judul besar dan kontras, setiap halaman/bagian memuat satu gagasan utama yang runtut, serta tidak ada salah ketik.",
+      "contoh": "Menggunakan maksimal 3 warna serasi dan ukuran huruf isi minimal 18 pt pada salindia presentasi."
+    },
+    {
+      "judul": "2. Audit Keamanan & Hak Cipta",
+      "penjelasan": "Memeriksa ulang bahwa karya tidak mencantumkan nama lengkap, alamat rumah, atau nomor telepon siapa pun, serta mencantumkan kredit sumber gambar.",
+      "contoh": "Hanya mencantumkan nama kelompok (misal: 'Karya Kelompok 3 – Kelas 6A') di pojok bawah karya."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Bantu kelompok fiktif berikut memeriksa karya proyek mereka sebelum dipresentasikan:",
+    "items": [
+      {
+        "tanya": "Di bagian bawah poster proyek tertulis: 'Dibuat oleh Rina Putri, Jl. Melati No. 14, HP 0812xxxx'. Perbaikan keamanan yang wajib dilakukan adalah...",
+        "opsi": [
+          "Memperbesar ukuran nomor teleponnya",
+          "Menghapus alamat rumah dan nomor HP, lalu menggantinya dengan nama kelompok dan kelas saja",
+          "Menambahkan tanggal lahir anggota kelompok"
+        ],
+        "benar": 1,
+        "penjelasan": "Alamat rumah dan nomor telepon adalah data pribadi rahasia yang tidak boleh dicantumkan pada karya publik."
+      },
+      {
+        "tanya": "Kelompok mengambil 2 ikon tempat sampah dari pustaka aplikasi desain. Tindakan etis yang tepat adalah...",
+        "opsi": [
+          "Mencantumkan keterangan singkat 'Ikon dari pustaka aplikasi' pada bagian sumber",
+          "Mengaku bahwa ikon tersebut digambar manual dari nol",
+          "Menghapus semua gambar"
+        ],
+        "benar": 0,
+        "penjelasan": "Mencantumkan asal aset digital membiasakan sikap jujur dan menghargai karya."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_6_2",
+    "judul": "LKPD 6.2 – Log Kemajuan & Audit Keamanan Proyek",
+    "petunjuk": "Laporkan perkembangan pembuatan karya kelompokmu hari ini beserta hasil pemeriksaan keamanannya.",
+    "soal": [
+      {
+        "id": "status_produksi",
+        "pertanyaan": "1. Bagian apa saja dari proyek yang sudah selesai dibuat hari ini, dan apa yang masih perlu dirapikan?",
+        "baris": 3,
+        "placeholder": "Sudah selesai: ...\nPerlu dirapikan: ..."
+      },
+      {
+        "id": "hasil_audit",
+        "pertanyaan": "2. Tuliskan hasil pemeriksaan keamanan karya kelompokmu (pastikan bebas data pribadi dan sumber aset tercatat):",
+        "baris": 3,
+        "placeholder": "1) Data pribadi: Aman / tidak ada\n2) Sumber aset: ..."
+      },
+      {
+        "id": "kendala_solusi",
+        "pertanyaan": "3. Apa satu kendala teknis atau kerja sama yang kelompokmu temui hari ini, dan bagaimana cara mengatasinya?",
+        "baris": 2,
+        "placeholder": "Kendala: ... | Solusi: ..."
+      }
+    ]
+  },
+  "kartu_keluar": "Bagian mana dari karya proyek kelompokmu yang paling kamu banggakan sejauh ini?"
+}
