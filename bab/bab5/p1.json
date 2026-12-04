@@ -1,0 +1,74 @@
+{
+  "bab": 5,
+  "pertemuan": 1,
+  "judul": "Membedakan Teknologi AI dan Non-AI",
+  "tujuan": "Murid mampu membedakan perangkat lunak beraturan tetap (Non-AI) dengan sistem kecerdasan artifisial (AI) yang belajar dari pola.",
+  "pemanasan": {
+    "cerita": "Di ponsel orang tuamu ada dua aplikasi: pertama, aplikasi Kalkulator yang selalu menjawab 2 + 2 = 4 berdasarkan rumus baku; kedua, aplikasi Kamera yang otomatis mengenali wajah tersenyum dan menyarankan lagu yang sesuai seleramu.",
+    "pertanyaan": "Menurutmu, mana dari kedua aplikasi tersebut yang hanya mengikuti rumus tetap, dan mana yang tampak 'belajar' mengenali kebiasaanmu?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Program Non-AI (Aturan Tetap)",
+      "penjelasan": "Perangkat lunak atau mesin yang bekerja hanya mengikuti perintah dan aturan pasti yang ditulis pemrogram. Ia tidak berubah meski dipakai ribuan kali.",
+      "contoh": "Kalkulator, lampu lalu lintas dengan pengatur waktu tetap, dan tombol kipas angin berkecepatan 1–3."
+    },
+    {
+      "judul": "2. Kecerdasan Artifisial / AI",
+      "penjelasan": "Sistem komputer yang dilatih menggunakan banyak contoh data sehingga mampu mengenali pola wajah, suara, gambar, atau membuat tebakan cerdas.",
+      "contoh": "Asisten suara yang mengerti ucapan manusia, filter wajah di kamera, dan penerjemah bahasa otomatis."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Tentukan apakah contoh teknologi berikut termasuk AI atau Non-AI:",
+    "items": [
+      {
+        "tanya": "Jam weker digital yang berbunyi tepat pukul 05.30 pagi setiap hari sesuai pengaturan tombol termasuk...",
+        "opsi": [
+          "Teknologi AI karena bisa berbunyi sendiri",
+          "Program Non-AI karena hanya menjalankan aturan waktu tetap",
+          "Robot cerdas yang belajar"
+        ],
+        "benar": 1,
+        "penjelasan": "Jam weker hanya mencocokkan waktu dengan angka yang diatur manusia tanpa proses belajar dari data."
+      },
+      {
+        "tanya": "Aplikasi yang bisa menebak judul lagu hanya dengan mendengarkan senandung suaramu selama 5 detik menggunakan...",
+        "opsi": [
+          "Kecerdasan Artifisial (AI) pengenal pola suara",
+          "Kalkulator biasa",
+          "Lampu sensor gerak sederhana"
+        ],
+        "benar": 0,
+        "penjelasan": "Mencocokkan gelombang suara senandung dengan jutaan pola nada lagu membutuhkan AI."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_5_1",
+    "judul": "LKPD 5.1 – Klasifikasi Alat AI vs Non-AI",
+    "petunjuk": "Diskusikan benda dan aplikasi di bawah ini bersama kelompokmu, lalu jelaskan alasannya.",
+    "soal": [
+      {
+        "id": "daftar_non_ai",
+        "pertanyaan": "1. Sebutkan 3 alat atau aplikasi di sekolah/rumah yang termasuk NON-AI dan jelaskan cara kerjanya:",
+        "baris": 3,
+        "placeholder": "1) ...\n2) ...\n3) ..."
+      },
+      {
+        "id": "daftar_ai",
+        "pertanyaan": "2. Sebutkan 3 fitur atau aplikasi yang menggunakan AI dan jelaskan pola apa yang dikenalinya (suara/gambar/teks):",
+        "baris": 3,
+        "placeholder": "1) ...\n2) ...\n3) ..."
+      },
+      {
+        "id": "perbedaan_inti",
+        "pertanyaan": "3. Tuliskan 1 kalimat kesimpulan kelompokmu tentang perbedaan utama antara AI dan Non-AI:",
+        "baris": 2,
+        "placeholder": "Perbedaan utamanya adalah..."
+      }
+    ]
+  },
+  "kartu_keluar": "Bagaimana cara cepat membedakan apakah sebuah aplikasi memakai AI atau hanya program biasa (Non-AI)?"
+}
