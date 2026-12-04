@@ -1,0 +1,74 @@
+{
+  "bab": 6,
+  "pertemuan": 1,
+  "judul": "Merancang Proyek Solusi Digital Sekolah",
+  "tujuan": "Murid mampu merumuskan ide proyek kelompok dengan menerapkan dekomposisi tugas, alur logika, dan sketsa produk digital.",
+  "pemanasan": {
+    "cerita": "Selama lima bab terakhir, kalian sudah belajar memecah masalah, menyusun logika JIKA–MAKA, membuat poster/salindia digital, menjaga data pribadi, dan mengenal cara kerja AI. Kini saatnya menggabungkan semua bekal itu untuk membantu memecahkan satu masalah nyata di sekolah!",
+    "pertanyaan": "Masalah apa di sekolah (misalnya sampah kantin, antrean perpustakaan, hemat listrik kelas, atau keamanan berinternet) yang ingin kelompokmu bantu selesaikan?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Tiga Pilihan Tema Proyek",
+      "penjelasan": "Kelompok dapat memilih satu tema: (A) Kampanye Keamanan Berinternet untuk Adik Kelas, (B) Panduan Hemat Energi & Kebersihan Sekolah Berbasis Aturan JIKA–MAKA, atau (C) Konsep Mesin AI Pemilah Benda di Sekolah.",
+      "contoh": "Membuat salindia interaktif 4 halaman tentang cara mengenali tautan palsu (phishing) bagi kelas 4 dan 5."
+    },
+    {
+      "judul": "2. Pembagian Peran Kelompok (Dekomposisi)",
+      "penjelasan": "Agar selesai tepat waktu di satu Chromebook, bagi tugas menjadi: Penulis Teks & Logika, Perancang Tata Letak & Gambar, serta Pemeriksa Keamanan & Penyaji.",
+      "contoh": "Anggota bergantian mengetik setiap 10 menit sesuai bagian yang sudah dicatat di kertas sketsa."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Pastikan rencana proyek kelompokmu memenuhi kriteria keberhasilan berikut:",
+    "items": [
+      {
+        "tanya": "Agar seluruh anggota kelompok aktif bekerja menggunakan 1 Chromebook secara bergantian, cara terbaik adalah...",
+        "opsi": [
+          "Satu anak mengerjakan semuanya dari awal sampai akhir",
+          "Membuat sketsa di kertas lebih dulu dan membagi giliran mengetik per bagian tugas",
+          "Menunggu menit terakhir baru membuka aplikasi"
+        ],
+        "benar": 1,
+        "penjelasan": "Sketsa kertas membuat kerja di Chromebook jauh lebih cepat dan setiap anggota punya tanggung jawab jelas."
+      },
+      {
+        "tanya": "Unsur apa saja yang wajib ada dalam proyek akhir Semester 1 ini?",
+        "opsi": [
+          "Alur logika yang jelas, tampilan mudah dibaca, serta bebas data pribadi",
+          "Teks sangat kecil tanpa judul",
+          "Menyalin karya teman tanpa menyebut sumber"
+        ],
+        "benar": 0,
+        "penjelasan": "Proyek akhir menilai keterpaduan logika, kualitas produk digital, dan keamanan informasi."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_6_1",
+    "judul": "LKPD 6.1 – Proposal Proyek Akhir Kelompok",
+    "petunjuk": "Susun rancangan proyek akhir kelompokmu secara lengkap sebagai panduan kerja pada pertemuan berikutnya.",
+    "soal": [
+      {
+        "id": "judul_proyek",
+        "pertanyaan": "1. Tuliskan Tema dan Judul Proyek Akhir kelompokmu:",
+        "baris": 2,
+        "placeholder": "Tema: ...\nJudul Proyek: ..."
+      },
+      {
+        "id": "pembagian_tugas",
+        "pertanyaan": "2. Tuliskan nama panggilan anggota kelompok beserta pembagian tugas masing-masing (Dekomposisi):",
+        "baris": 4,
+        "placeholder": "1) ... bertugas ...\n2) ... bertugas ...\n3) ... bertugas ..."
+      },
+      {
+        "id": "alur_solusi",
+        "pertanyaan": "3. Jelaskan alur solusi atau aturan logika (JIKA–MAKA / langkah kerja) yang akan ditampilkan dalam karya:",
+        "baris": 4,
+        "placeholder": "Jelaskan urutan isi karya dari halaman pertama sampai terakhir..."
+      }
+    ]
+  },
+  "kartu_keluar": "Apa langkah pertama yang akan segera kelompokmu kerjakan pada pertemuan berikutnya untuk menyelesaikan proyek ini?"
+}
