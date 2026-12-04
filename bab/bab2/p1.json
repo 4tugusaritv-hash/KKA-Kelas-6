@@ -1,0 +1,74 @@
+{
+  "bab": 2,
+  "pertemuan": 1,
+  "judul": "Logika Percabangan: Aturan JIKA–MAKA",
+  "tujuan": "Murid mampu menyusun aturan pengambilan keputusan bersyarat menggunakan struktur JIKA–MAKA dan JIKA–MAKA–JIKA TIDAK.",
+  "pemanasan": {
+    "cerita": "Saat bel pulang berbunyi, kamu melihat ke luar jendela kelas. Jika langit mendung dan turun hujan, kamu mengeluarkan jas hujan. Jika cuaca cerah, kamu langsung berjalan pulang. Keputusanmu berubah tergantung kondisi cuaca saat itu.",
+    "pertanyaan": "Selain cuaca, keputusan JIKA–MAKA apa lagi yang sering kamu lakukan sebelum berangkat ke sekolah?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Percabangan JIKA–MAKA (If–Then)",
+      "penjelasan": "Perintah yang hanya dijalankan apabila syarat (kondisi) bernilai BENAR. Jika syarat tidak terpenuhi, perintah dilewati.",
+      "contoh": "JIKA baterai kurang dari 20%, MAKA munculkan peringatan hemat daya."
+    },
+    {
+      "judul": "2. Percabangan Dua Arah (If–Else)",
+      "penjelasan": "Menyediakan dua pilihan tindakan: satu tindakan saat syarat BENAR, dan tindakan cadangan saat syarat SALAH.",
+      "contoh": "JIKA jawaban benar, MAKA tambah 10 poin; JIKA TIDAK, MAKA kurangi 1 nyawa."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Baca aturan mesin berikut lalu tentukan tindakan yang tepat:",
+    "items": [
+      {
+        "tanya": "Aturan lampu taman otomatis: 'JIKA hari sudah gelap, MAKA nyalakan lampu; JIKA TIDAK, MAKA matikan lampu.' Pada pukul 12.00 siang yang terik, status lampu adalah...",
+        "opsi": [
+          "Lampu menyala terang",
+          "Lampu mati",
+          "Lampu berkedip-kedip"
+        ],
+        "benar": 1,
+        "penjelasan": "Syarat 'hari sudah gelap' bernilai SALAH pada siang hari, sehingga mesin menjalankan bagian JIKA TIDAK (matikan lampu)."
+      },
+      {
+        "tanya": "Manakah penulisan aturan palang pintu parkir otomatis yang paling logis?",
+        "opsi": [
+          "JIKA tombol tiket ditekan, MAKA buka palang pintu",
+          "MAKA buka palang pintu, JIKA mobil mundur",
+          "JIKA mobil berwarna merah, MAKA tutup pintu selamanya"
+        ],
+        "benar": 0,
+        "penjelasan": "Syarat (kondisi) selalu diletakkan setelah kata JIKA, diikuti tindakan setelah kata MAKA."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_2_1",
+    "judul": "LKPD 2.1 – Merancang Aturan Mesin Cerdas",
+    "petunjuk": "Bekerjasamalah dengan kelompokmu untuk menuliskan aturan JIKA–MAKA pada benda-benda di sekitar sekolah.",
+    "soal": [
+      {
+        "id": "aturan_tempat_sampah",
+        "pertanyaan": "1. Buatlah aturan JIKA–MAKA–JIKA TIDAK untuk tempat sampah pintar yang memisahkan botol plastik dan kertas:",
+        "baris": 3,
+        "placeholder": "JIKA benda adalah botol plastik, MAKA ...\nJIKA TIDAK, MAKA ..."
+      },
+      {
+        "id": "aturan_kipas",
+        "pertanyaan": "2. Buatlah aturan kipas angin otomatis di ruang kelas berdasarkan suhu ruangan:",
+        "baris": 3,
+        "placeholder": "JIKA suhu ruangan ..., MAKA ...\nJIKA TIDAK, MAKA ..."
+      },
+      {
+        "id": "aturan_sendiri",
+        "pertanyaan": "3. Ciptakan 1 aturan JIKA–MAKA buatan kelompokmu sendiri untuk permainan atau alat di rumah:",
+        "baris": 3,
+        "placeholder": "Nama alat/game: ...\nAturan: JIKA ..., MAKA ..."
+      }
+    ]
+  },
+  "kartu_keluar": "Kapan kita membutuhkan tambahan bagian 'JIKA TIDAK' (Else) dalam sebuah aturan program?"
+}
