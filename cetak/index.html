@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cetak LKS Jalur B (Luring) – KKA Kelas 6</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=3">
+  <style>
+    .toolbar-cetak { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .kertas-lks { background: #fff; border: 2px solid #1e293b; border-radius: 12px; padding: 28px; color: #000; }
+    .kop-lks { border-bottom: 3px double #000; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .kop-lks h2 { margin: 0; font-size: 20px; color: #000; }
+    .tabel-identitas { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14px; }
+    .tabel-identitas td { border: 1px solid #475569; padding: 8px 10px; }
+    .blok-tugas { margin-bottom: 18px; }
+    .blok-tugas h4 { margin: 0 0 8px 0; font-size: 15px; color: #000; }
+    .kotak-tulis { border: 1.5px solid #64748b; border-radius: 6px; min-height: 95px; padding: 10px; background: repeating-linear-gradient(to bottom, #fff, #fff 27px, #e2e8f0 28px); }
+    .kotak-refleksi { border: 1.5px dashed #334155; border-radius: 8px; padding: 12px; margin-top: 16px; background: #f8fafc; }
+
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff !important; margin: 0; padding: 0; }
+      .container { max-width: 100%; padding: 0; margin: 0; }
+      .kertas-lks { border: none; padding: 0; border-radius: 0; }
+      .kotak-tulis { background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" style="font-size: 20px; color: #fff;">🖨️ Pusat Cetak LKS Jalur B · KKA Kelas 6</div>
+    <a href="../index.html">← Kembali ke Beranda</a>
+  </header>
+
+  <main class="container">
+    <!-- Kontrol Pemilihan Bab & Tombol Cetak -->
+    <div class="card toolbar-cetak no-print">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <label for="pilih-bab-cetak" style="font-weight:700;">Pilih Lembar Kerja:</label>
+        <select id="pilih-bab-cetak" style="padding:10px 14px; border-radius:10px; border:2px solid var(--border); font-family:inherit;" onchange="muatLembarLKS()">
+          <option value="1">Bab 1 – Logika &amp; Algoritma (Jalur B)</option>
+          <option value="2">Bab 2 – Percabangan &amp; Perulangan (Jalur B)</option>
+          <option value="3">Bab 3 – Perancangan Produk Digital (Jalur B)</option>
+          <option value="4">Bab 4 – Keamanan Informasi &amp; Privasi (Jalur B)</option>
+          <option value="5">Bab 5 – AI vs Non-AI &amp; Data Latih (Jalur B)</option>
+          <option value="6">Bab 6 – Perencanaan Proyek Akhir (Jalur B)</option>
+        </select>
+      </div>
+      <button class="btn btn-teal" onclick="window.print()">🖨️ Cetak / Simpan sebagai PDF</button>
+    </div>
+
+    <!-- Pratinjau Lembar Kerja Siap Cetak -->
+    <article id="wadah-kertas-lks" class="kertas-lks"></article>
+  </main>
+
+  <script>
+    const DATA_LKS_CETAK = {
+      '1': {
+        bab: 'Bab 1 · Logika & Algoritma',
+        judul: 'Lembar Kerja: Dekomposisi, Pola & Algoritma',
+        petunjuk: 'Kerjakan tugas di bawah ini secara berurutan bersama kelompokmu tanpa menggunakan komputer.',
+        tugas: [
+          {
+            tanya: '1. Dekomposisi: Pilih satu kegiatan di sekolah (contoh: Upacara Bendera atau Lomba Kebersihan Kelas), lalu pecah menjadi 4 bagian tugas kecil:',
+            tinggi: 115
+          },
+          {
+            tanya: '2. Algoritma Anti-Bingung: Tuliskan urutan langkah membuat segelas teh hangat dari awal sampai selesai (minimal 4 langkah urut):',
+            tinggi: 115
+          },
+          {
+            tanya: '3. Jalur Bota: Gambarkan kotak 3x3 sederhana dan tuliskan perintah (MAJU, BELOK KANAN, BELOK KIRI) dari pojok kiri bawah menuju pojok kanan atas:',
+            tinggi: 130
+          }
+        ],
+        refleksi: 'Kartu Keluar: Mengapa urutan langkah dalam algoritma tidak boleh terbalik?'
+      },
+      '2': {
+        bab: 'Bab 2 · Percabangan & Perulangan',
+        judul: 'Lembar Kerja: Aturan JIKA–MAKA & Blok ULANGI',
+        petunjuk: 'Susunlah aturan logika bersyarat dan ringkas perintah berulang di bawah ini.',
+        tugas: [
+          {
+            tanya: '1. Percabangan: Tuliskan aturan JIKA–MAKA–JIKA TIDAK untuk lampu kelas otomatis berdasarkan cahaya matahari:',
+            tinggi: 110
+          },
+          {
+            tanya: '2. Perulangan (Loop): Ubahlah perintah panjang ini menjadi blok ringkas: (MAJU 2 LANGKAH, TEPUK TANGAN) diulang sebanyak 5 kali:',
+            tinggi: 100
+          },
+          {
+            tanya: '3. Robot Penyiram: Tuliskan kode gabungan ULANGI 4 KALI dan JIKA tanah kering MAKA siram untuk merawat 4 pot bunga:',
+            tinggi: 130
+          }
+        ],
+        refleksi: 'Kartu Keluar: Apa manfaat menggunakan blok ULANGI dibandingkan menulis perintah berulang kali?'
+      },
+      '3': {
+        bab: 'Bab 3 · Produk Digital',
+        judul: 'Lembar Kerja: Sketsa Poster Digital (Wireframe)',
+        petunjuk: 'Rancanglah sketsa poster informasi sekolah di atas kertas sebelum dikerjakan di Chromebook.',
+        tugas: [
+          {
+            tanya: '1. Tentukan Topik Poster, Judul Utama (maksimal 6 kata), dan Sasaran Pembacanya:',
+            tinggi: 100
+          },
+          {
+            tanya: '2. Sketsa Tata Letak (Wireframe): Gambarkan kotak rancangan postermu di bawah ini (beri label letak Judul, Gambar Utama, dan 3 Poin Pesan):',
+            tinggi: 165
+          },
+          {
+            tanya: '3. Etika Karya: Tuliskan pilihan warna latar/teks agar kontras serta rencana sumber gambar yang digunakan:',
+            tinggi: 95
+          }
+        ],
+        refleksi: 'Kartu Keluar: Mengapa kombinasi warna gelap dan terang penting dalam membuat poster?'
+      },
+      '4': {
+        bab: 'Bab 4 · Keamanan Informasi',
+        judul: 'Lembar Kerja: Perlindungan Data & Kata Sandi',
+        petunjuk: 'Kelompokkan informasi pribadi dan latih pembuatan kata sandi yang kuat bersama kelompokmu.',
+        tugas: [
+          {
+            tanya: '1. Pilah Informasi: Tuliskan 3 contoh Data Pribadi (Rahasia) dan 3 contoh Informasi Umum (Publik) di internet:',
+            tinggi: 110
+          },
+          {
+            tanya: '2. Bengkel Kata Sandi: Ubah kata sandi lemah "kelas6sd" menjadi kata sandi kuat (gabungan huruf besar, kecil, angka, simbol) tanpa memakai nama/tanggal lahir:',
+            tinggi: 100
+          },
+          {
+            tanya: '3. Saring Sebelum Sharing: Jelaskan 3 langkah pemeriksaan saat menerima pesan hadiah gratis atau kabar libur mendadak tanpa surat resmi:',
+            tinggi: 120
+          }
+        ],
+        refleksi: 'Kartu Keluar: Apa tindakan pertama yang harus dilakukan jika menemukan tautan mencurigakan?'
+      },
+      '5': {
+        bab: 'Bab 5 · AI vs Non-AI & Pola',
+        judul: 'Lembar Kerja: Membedakan AI & Merancang Data Latih',
+        petunjuk: 'Bandingkan teknologi aturan tetap dengan sistem yang belajar dari pola data.',
+        tugas: [
+          {
+            tanya: '1. Tuliskan masing-masing 2 contoh alat/aplikasi Non-AI (aturan tetap) dan AI (belajar dari pola) beserta alasannya:',
+            tinggi: 115
+          },
+          {
+            tanya: '2. Rancangan Data Latih: Jika kelompokmu melatih mesin AI pemilah sampah botol plastik dan daun kering, contoh data apa saja yang harus dikumpulkan?',
+            tinggi: 115
+          },
+          {
+            tanya: '3. Sikap Kritis: Mengapa jawaban dari AI tanya-jawab tetap harus dicocokkan dengan buku pelajaran atau guru?',
+            tinggi: 105
+          }
+        ],
+        refleksi: 'Kartu Keluar: Apa perbedaan utama antara kalkulator biasa (Non-AI) dengan asisten suara (AI)?'
+      },
+      '6': {
+        bab: 'Bab 6 · Proyek Akhir Semester',
+        judul: 'Lembar Kerja: Proposal & Audit Proyek Kelompok',
+        petunjuk: 'Gunakan lembar ini untuk merencanakan dan memeriksa kesiapan proyek akhir semester.',
+        tugas: [
+          {
+            tanya: '1. Judul Proyek Akhir dan Masalah Sekolah yang Ingin Dipecahkan:',
+            tinggi: 100
+          },
+          {
+            tanya: '2. Pembagian Tugas Anggota Kelompok (Dekomposisi) dan Alur Logika Isi Karya:',
+            tinggi: 130
+          },
+          {
+            tanya: '3. Audit Keamanan & Umpan Balik Teman (2 Bintang 1 Harapan):',
+            tinggi: 115
+          }
+        ],
+        refleksi: 'Kartu Keluar: Keterampilan apa dari Semester 1 yang paling bermanfaat bagimu?'
+      }
+    };
+
+    function muatLembarLKS() {
+      const bab = document.getElementById('pilih-bab-cetak').value;
+      const d = DATA_LKS_CETAK[bab];
+      const wadah = document.getElementById('wadah-kertas-lks');
+
+      wadah.innerHTML = `
+        <div class="kop-lks">
+          <div>
+            <div style="font-size: 13px; font-weight: 700; text-transform: uppercase;">Mata Pelajaran Koding &amp; Kecerdasan Artifisial (KKA) · Kelas 6</div>
+            <h2>${d.judul}</h2>
+          </div>
+          <div style="border: 2px solid #000; padding: 6px 12px; font-weight: 700; font-size: 14px;">${d.bab}</div>
+        </div>
+
+        <table class="tabel-identitas">
+          <tr>
+            <td style="width: 50%;"><strong>Kelas:</strong> 6 _____</td>
+            <td style="width: 50%;"><strong>Tanggal:</strong> _______________________</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Nama Kelompok / Panggilan Anggota:</strong> _________________________________________________</td>
+          </tr>
+        </table>
+
+        <p style="font-size: 14px; margin-bottom: 16px;"><strong>Petunjuk:</strong> ${d.petunjuk}</p>
+
+        ${d.tugas.map((t) => `
+          <div class="blok-tugas">
+            <h4>${t.tanya}</h4>
+            <div class="kotak-tulis" style="min-height: ${t.tinggi}px;"></div>
+          </div>
+        `).join('')}
+
+        <div class="kotak-refleksi">
+          <strong>${d.refleksi}</strong>
+          <div style="border-bottom: 1px solid #64748b; height: 28px; margin-top: 6px;"></div>
+          <div style="border-bottom: 1px solid #64748b; height: 28px;"></div>
+        </div>
+      `;
+    }
+
+    muatLembarLKS();
+  </script>
+</body>
+</html>
