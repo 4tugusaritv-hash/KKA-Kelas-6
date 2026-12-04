@@ -1,0 +1,74 @@
+{
+  "bab": 2,
+  "pertemuan": 2,
+  "judul": "Efisiensi Perintah dengan Perulangan (Loop)",
+  "tujuan": "Murid mampu mengubah urutan perintah yang berulang menjadi blok perulangan (ULANGI ... KALI) agar program lebih ringkas.",
+  "pemanasan": {
+    "cerita": "Untuk menggambar sebuah persegi, robot pelukis harus menjalankan 8 baris perintah: MAJU, BELOK KANAN 90°, MAJU, BELOK KANAN 90°, MAJU, BELOK KANAN 90°, MAJU, BELOK KANAN 90°. Bagaimana jika robot diminta menggambar segi sepuluh? Tulisannya akan sangat panjang dan rawan salah ketik!",
+    "pertanyaan": "Pola perintah apa yang terus diulang-ulang saat menggambar persegi di atas?"
+  },
+  "konsep": [
+    {
+      "judul": "1. Perulangan Terhitung (Repeat N Times)",
+      "penjelasan": "Menjalankan satu kelompok perintah yang sama sebanyak jumlah hitungan yang sudah ditentukan.",
+      "contoh": "ULANGI 4 KALI [ MAJU 10 LANGKAH, BELOK KANAN 90° ] untuk menggambar persegi."
+    },
+    {
+      "judul": "2. Manfaat Perulangan",
+      "penjelasan": "Membuat kode program jauh lebih pendek, mudah dibaca, dan lebih cepat diperbaiki jika ada kesalahan.",
+      "contoh": "Mengubah 20 baris perintah menanam bibit menjadi 1 blok ULANGI 10 KALI."
+    }
+  ],
+  "simulasi": {
+    "tipe": "kuis_cepat",
+    "instruksi": "Ringkaslah perintah-perintah di bawah ini menggunakan blok perulangan:",
+    "items": [
+      {
+        "tanya": "Perintah asli: LOMPAT, TEPUK TANGAN, LOMPAT, TEPUK TANGAN, LOMPAT, TEPUK TANGAN. Bentuk ringkasnya adalah...",
+        "opsi": [
+          "ULANGI 2 KALI [ LOMPAT, TEPUK TANGAN ]",
+          "ULANGI 3 KALI [ LOMPAT, TEPUK TANGAN ]",
+          "ULANGI 6 KALI [ LOMPAT ]"
+        ],
+        "benar": 1,
+        "penjelasan": "Pasangan perintah [LOMPAT, TEPUK TANGAN] muncul sebanyak 3 kali berturut-turut."
+      },
+      {
+        "tanya": "Jika robot menjalankan: ULANGI 5 KALI [ MAJU 2 KOTAK ], berapa total kotak yang ditempuh robot?",
+        "opsi": [
+          "7 kotak",
+          "10 kotak",
+          "5 kotak"
+        ],
+        "benar": 1,
+        "penjelasan": "5 kali pengulangan dikalikan 2 kotak setiap langkah menghasilkan 10 kotak."
+      }
+    ]
+  },
+  "lkpd": {
+    "kode_kegiatan": "LKPD_2_2",
+    "judul": "LKPD 2.2 – Meringkas Kode Panjang",
+    "petunjuk": "Ubahlah daftar perintah panjang di bawah ini menjadi bentuk perulangan yang ringkas dan tepat.",
+    "soal": [
+      {
+        "id": "ringkas_tangga",
+        "pertanyaan": "1. Ringkas perintah menaiki 6 anak tangga ini: (ANGKAT KAKI, NAIK 1 ANAK TANGGA) ditulis berulang 6 kali:",
+        "baris": 2,
+        "placeholder": "ULANGI ... KALI [ ... ]"
+      },
+      {
+        "id": "ringkas_segitiga",
+        "pertanyaan": "2. Tuliskan blok perulangan untuk menggambar segitiga sama sisi (3 sisi sama panjang, sudut belok 120°):",
+        "baris": 3,
+        "placeholder": "ULANGI ... KALI [ ... ]"
+      },
+      {
+        "id": "pola_sendiri",
+        "pertanyaan": "3. Buat 1 contoh gerakan senam atau tarian pendek yang menggunakan blok ULANGI 4 KALI:",
+        "baris": 3,
+        "placeholder": "ULANGI 4 KALI [ ... ]"
+      }
+    ]
+  },
+  "kartu_keluar": "Apa keuntungan terbesar menggunakan blok ULANGI dibandingkan menulis perintah yang sama berkali-kali?"
+}
