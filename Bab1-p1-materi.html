@@ -72,6 +72,25 @@
     .daftar-langkah li.selesai .no { background: #16a34a; color: #fff; }
     .daftar-langkah.mati { opacity: .45; }
 
+    .susun-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    .v-judul { font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; font-size: .92rem; }
+    .v-redup { color: var(--muted); font-weight: 600; font-size: .8rem; }
+    .bank { display: flex; flex-direction: column; gap: 8px; }
+    .bank button { text-align: left; border: 2px solid var(--border); background: #fff; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+    .bank button:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .bank button:disabled { opacity: .5; cursor: default; }
+    .program { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .program li { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 6px 8px; font-size: .88rem; }
+    .program li .no { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #e2e8f0; color: var(--primary-dark); font-weight: 800; display: grid; place-items: center; font-size: .78rem; }
+    .program li .tx { flex: 1; }
+    .program li.aktif { border-color: var(--primary); background: #eff6ff; }
+    .program li.selesai { border-color: #86efac; background: #f0fdf4; }
+    .program li.salah { border-color: #f87171; background: #fef2f2; }
+    .program li.lebih { border-color: #fbbf24; background: #fffbeb; }
+    .program li button { border: 1px solid var(--border); background: #f8fafc; border-radius: 6px; width: 28px; height: 28px; cursor: pointer; font-size: .85rem; }
+    .program li button:disabled { opacity: .35; cursor: default; }
+    .program-kosong { border: 2px dashed var(--border); border-radius: 10px; padding: 14px; text-align: center; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 700px) { .susun-grid { grid-template-columns: 1fr; } }
     .mv { transition: transform .9s cubic-bezier(.4,.1,.2,1); }
     .glow { opacity: 0; transition: opacity .3s; }
     .glow.on { opacity: 1; }
@@ -243,12 +262,12 @@
         <div class="sim-header">
           <div class="sim-title">🤖 Ayo Bermain: Robot Roti</div>
           <div class="seg" role="group" aria-label="Pilih jenis instruksi">
-            <button type="button" id="mode-kabur" aria-pressed="true">Instruksi kabur</button>
-            <button type="button" id="mode-rinci" aria-pressed="false">Instruksi rinci</button>
+            <button type="button" id="mode-susun" aria-pressed="true">Susun sendiri</button>
+            <button type="button" id="mode-kabur" aria-pressed="false">Lihat contoh kabur</button>
           </div>
         </div>
         <p style="font-size:.9rem; color:var(--muted); margin:0 0 10px;">
-          <strong>Bota</strong> sangat patuh, tetapi tidak bisa menebak. Bota hanya melakukan persis yang tertulis. Beri instruksi agar Bota membuat roti selai, lalu bandingkan hasilnya.
+          <strong>Bota</strong> sangat patuh, tetapi tidak bisa menebak. Bota hanya melakukan persis yang tertulis. <strong>Kamu yang menentukan jalannya:</strong> pilih kartu perintah, susun urutannya sendiri, lalu lihat apakah Bota berhasil membuat roti selai. Kalau gagal, cari bug-nya dan perbaiki. Tidak ada nilai, silakan coba berkali-kali.
         </p>
 
         <div class="sim-canvas">
@@ -281,8 +300,8 @@
               <path d="M342 48 L318 60 L342 66 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
               <rect x="340" y="20" width="290" height="60" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
               <rect x="341.5" y="46" width="3" height="20" fill="#fee2e2"/>
-              <text x="485" y="44" text-anchor="middle" fill="#991b1b" font-size="15" font-weight="800">❓ Bota bingung!</text>
-              <text x="485" y="65" text-anchor="middle" fill="#7f1d1d" font-size="12.5">Selai di mana? Pakai apa? Botolnya tertutup.</text>
+              <text id="balon-1" x="485" y="44" text-anchor="middle" fill="#991b1b" font-size="15" font-weight="800">❓ Bota bingung!</text>
+              <text id="balon-2" x="485" y="65" text-anchor="middle" fill="#7f1d1d" font-size="12.5">Selai di mana? Pakai apa? Botolnya tertutup.</text>
             </g>
 
             <!-- piring -->
@@ -317,20 +336,29 @@
         </div>
 
         <div id="roti-status" class="sim-status" aria-live="polite">Pilih jenis instruksi, lalu tekan tombol di bawah.</div>
-        <div id="roti-chips" class="cek-chips" style="display:none;"><span>✔ Satu tindakan</span><span>✔ Jelas</span><span>✔ Bisa diperiksa</span></div>
-
-        <ol id="roti-langkah" class="daftar-langkah" aria-label="Daftar instruksi">
-          <li data-i="0"><span class="no">1</span><span>AMBIL roti, letakkan di piring.</span></li>
-          <li data-i="1"><span class="no">2</span><span>BUKA tutup botol selai.</span></li>
-          <li data-i="2"><span class="no">3</span><span>AMBIL pisau oles.</span></li>
-          <li data-i="3"><span class="no">4</span><span>CIDUK selai dengan pisau.</span></li>
-          <li data-i="4"><span class="no">5</span><span>OLESKAN selai ke roti.</span></li>
-        </ol>
-
-        <div class="sim-controls" style="margin-top:12px;">
-          <button type="button" class="btn btn-success" id="btn-jalan">▶ Jalankan</button>
-          <button type="button" class="btn btn-outline" id="btn-lanjut" style="display:none;">Langkah berikutnya →</button>
-          <button type="button" class="btn btn-outline" id="btn-ulang">↺ Ulang</button>
+        <div id="susun">
+          <div class="susun-grid">
+            <div>
+              <div class="v-judul">1. Pilih kartu perintah <span class="v-redup">(ketuk untuk menambahkan)</span></div>
+              <div id="bank" class="bank"></div>
+            </div>
+            <div>
+              <div class="v-judul">2. Urutan instruksimu <span id="jml" class="v-redup"></span></div>
+              <ol id="program" class="program" aria-label="Urutan instruksimu"></ol>
+              <div id="program-kosong" class="program-kosong">Belum ada instruksi. Pilih kartu di sebelah.</div>
+            </div>
+          </div>
+          <div class="sim-controls" style="margin-top:12px;">
+            <button type="button" class="btn btn-success" id="btn-jalan">▶ Jalankan instruksiku</button>
+            <button type="button" class="btn btn-outline" id="btn-petunjuk">💡 Minta petunjuk</button>
+            <button type="button" class="btn btn-outline" id="btn-kosong">🗑 Hapus semua</button>
+            <button type="button" class="btn btn-outline" id="btn-ulang">↺ Kembalikan adegan</button>
+          </div>
+          <div id="percobaan" class="v-redup" style="margin-top:8px;font-size:.84rem;"></div>
+        </div>
+        <div id="kabur-ctrl" style="display:none;margin-top:12px;">
+          <button type="button" class="btn btn-warning" id="btn-kabur">▶ Jalankan “Oleskan selai!”</button>
+          <button type="button" class="btn btn-outline" id="btn-ulang2">↺ Ulang</button>
         </div>
       </div>
 
@@ -426,92 +454,168 @@
     };
     tampilKasus();
 
-    /* ===================== 2. SIMULASI ROBOT ROTI ===================== */
-    const POSISI = {
-      bota:   [[20, 38], [140, 38], [400, 38], [470, 38], [400, 38], [420, 38]],
-      roti:   [[60, 176], [322, 178]],
-      pisau:  [[590, 214], [470, 140], [440, 176], [292, 150]]
-    };
-    const LANGKAH = [
-      { teks: 'Langkah 1: AMBIL roti, letakkan di piring.', glow: 'glow-roti' },
-      { teks: 'Langkah 2: BUKA tutup botol selai.', glow: 'glow-botol' },
-      { teks: 'Langkah 3: AMBIL pisau oles.', glow: 'glow-pisau' },
-      { teks: 'Langkah 4: CIDUK selai dengan pisau.', glow: 'glow-pisau' },
-      { teks: 'Langkah 5: OLESKAN selai ke roti.', glow: 'glow-roti' }
+    /* ===================== 2. SIMULASI ROBOT ROTI: murid menyusun sendiri ===================== */
+    const KARTU = [
+      { k: 'oles',  t: 'OLESKAN selai ke roti.' },
+      { k: 'buka',  t: 'BUKA tutup botol selai.' },
+      { k: 'ambigu', t: 'Oleskan selai!' },
+      { k: 'pisau', t: 'AMBIL pisau oles.' },
+      { k: 'roti',  t: 'AMBIL roti, letakkan di piring.' },
+      { k: 'susu',  t: 'TUANGKAN susu ke gelas.' },
+      { k: 'ciduk', t: 'CIDUK selai dengan pisau.' }
     ];
-    let mode = 'kabur', idx = -1, timer = null;
+    const GLOW = { roti: 'glow-roti', buka: 'glow-botol', pisau: 'glow-pisau', ciduk: 'glow-pisau', oles: 'glow-roti' };
+    const BOTA_X = { roti: 140, buka: 400, pisau: 470, ciduk: 400, oles: 420 };
+    const HINTS = [
+      'Baca ulang instruksimu dengan suara pelan. Lalu jalankan seperti robot: persis seperti tertulis, tanpa menebak.',
+      'Ingat tiga ciri langkah yang baik: satu tindakan, jelas, dan bisa diperiksa. Adakah kartu yang tidak memenuhinya?',
+      'Ubah satu hal saja, lalu uji lagi. Pikirkan: apa yang harus sudah ada atau sudah dilakukan sebelum selai bisa diciduk dan dioleskan?'
+    ];
+    const MAX = 10;
+    let mode = 'susun', ket = [], prog = [], jalan = false, timer = null, percobaan = 0, petunjukKe = 0;
     const put = (id, x, y) => { $(id).style.transform = `translate(${x}px, ${y}px)`; };
     const hapusGlow = () => document.querySelectorAll('#robot-roti .glow').forEach((g) => g.classList.remove('on'));
+    const status = (kelas, teks) => { const s = $('roti-status'); s.className = 'sim-status' + (kelas ? ' ' + kelas : ''); s.textContent = teks; };
 
-    function ulang() {
-      clearTimeout(timer); timer = null; idx = -1;
-      put('bota', ...POSISI.bota[0]); put('roti', ...POSISI.roti[0]); put('pisau', ...POSISI.pisau[0]); put('tutup', 0, 0);
+    function adegan() {
+      clearTimeout(timer); timer = null; jalan = false;
+      put('bota', 20, 38); put('roti', 60, 176); put('pisau', 590, 214); put('tutup', 0, 0);
       $('selai-roti').style.opacity = 0; $('selai-pisau').style.opacity = 0;
       $('bota-inner').classList.remove('svg-shake', 'svg-bounce'); $('balon').style.display = 'none'; hapusGlow();
-      document.querySelectorAll('#roti-langkah li').forEach((li) => li.classList.remove('aktif', 'selesai'));
-      $('roti-chips').style.display = 'none';
-      const s = $('roti-status'); s.className = 'sim-status';
-      s.textContent = mode === 'kabur' ? 'Instruksi kabur: “Oleskan selai!” Tekan Jalankan untuk melihat apa yang terjadi.'
-                                       : 'Instruksi rinci: 5 langkah, satu tindakan tiap langkah. Tekan Jalankan atau Langkah berikutnya.';
-      $('btn-jalan').textContent = '▶ Jalankan'; $('btn-jalan').disabled = false;
-      $('btn-lanjut').style.display = mode === 'rinci' ? '' : 'none'; $('btn-lanjut').disabled = false;
-      $('roti-langkah').classList.toggle('mati', mode === 'kabur');
     }
+
+    function gambarProgram() {
+      const ol = $('program'); ol.innerHTML = '';
+      prog.forEach((k, i) => {
+        const li = document.createElement('li'); li.dataset.i = i; if (ket[i]) li.className = ket[i];
+        li.innerHTML = `<span class="no">${i + 1}</span><span class="tx">${KARTU.find((x) => x.k === k).t}</span>
+          <button type="button" data-a="naik" aria-label="Naikkan" ${i === 0 || jalan ? 'disabled' : ''}>↑</button>
+          <button type="button" data-a="turun" aria-label="Turunkan" ${i === prog.length - 1 || jalan ? 'disabled' : ''}>↓</button>
+          <button type="button" data-a="hapus" aria-label="Hapus" ${jalan ? 'disabled' : ''}>✕</button>`;
+        ol.appendChild(li);
+      });
+      $('program-kosong').style.display = prog.length ? 'none' : '';
+      $('jml').textContent = prog.length ? `(${prog.length} langkah)` : '';
+      $('bank').querySelectorAll('button').forEach((b) => { b.disabled = jalan || prog.length >= MAX; });
+      $('btn-jalan').disabled = jalan || !prog.length;
+      $('btn-kosong').disabled = jalan || !prog.length;
+    }
+
+    function gambarBank() {
+      $('bank').innerHTML = KARTU.map((c) => `<button type="button" data-k="${c.k}">${c.t}</button>`).join('');
+    }
+    $('bank').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || jalan || prog.length >= MAX) return;
+      prog.push(b.dataset.k); ket = []; gambarProgram();
+    });
+    $('program').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || jalan) return;
+      const i = +b.closest('li').dataset.i;
+      if (b.dataset.a === 'hapus') prog.splice(i, 1);
+      if (b.dataset.a === 'naik' && i > 0) [prog[i - 1], prog[i]] = [prog[i], prog[i - 1]];
+      if (b.dataset.a === 'turun' && i < prog.length - 1) [prog[i + 1], prog[i]] = [prog[i], prog[i + 1]];
+      ket = []; gambarProgram();
+    });
+    $('btn-kosong').onclick = () => { prog = []; ket = []; adegan(); gambarProgram(); status('', 'Instruksi dikosongkan. Pilih kartu lagi untuk menyusun yang baru.'); };
+    $('btn-ulang').onclick = () => { adegan(); gambarProgram(); status('', 'Adegan dikembalikan. Instruksimu masih ada, silakan ubah lalu jalankan lagi.'); };
+    $('btn-petunjuk').onclick = () => { status('', '💡 Petunjuk ' + (Math.min(petunjukKe, 2) + 1) + ' dari 3: ' + HINTS[Math.min(petunjukKe, 2)]); petunjukKe++; };
+
+    function galat(i, jenis, bantuan, pendek) {
+      jalan = false;
+      ket[i] = 'salah'; document.querySelectorAll('#program li')[i].classList.replace('aktif', 'salah');
+      $('bota-inner').classList.add('svg-shake'); hapusGlow();
+      $('balon-1').textContent = '❓ Bota berhenti: ' + jenis; $('balon-2').textContent = pendek; $('balon').style.display = 'block';
+      status('error', `⚠️ Langkah ${i + 1}: ${bantuan} Jenis bug: ${jenis}. Ubah satu hal saja, lalu coba lagi.`);
+      gambarProgram();
+    }
+
+    function jalankan() {
+      if (jalan || !prog.length) return;
+      adegan(); jalan = true; ket = []; percobaan++; petunjukKe = Math.min(petunjukKe, 2);
+      $('percobaan').textContent = `Percobaan ke-${percobaan}. Catat jumlah percobaanmu dengan jujur.`;
+      document.querySelectorAll('#program li').forEach((l) => l.classList.remove('aktif', 'selesai', 'salah', 'lebih'));
+      gambarProgram();
+      const st = { roti: false, tutup: false, pisau: false, selaiPisau: false, oles: false };
+      let lebih = 0, i = 0;
+      const later = (k) => prog.slice(i + 1).includes(k);
+      const li = () => document.querySelectorAll('#program li')[i];
+      const tutupLangkah = () => { li().classList.remove('aktif'); li().classList.add('selesai'); ket[i] = 'selesai'; };
+      const tandaiLebih = (teks) => { lebih++; li().classList.remove('aktif'); li().classList.add('lebih'); ket[i] = 'lebih'; status('', '🟡 Langkah ' + (i + 1) + ': ' + teks); };
+
+      function langkah() {
+        if (i >= prog.length) return akhir();
+        const k = prog[i];
+        li().classList.add('aktif'); hapusGlow();
+        if (GLOW[k]) $(GLOW[k]).classList.add('on');
+        if (BOTA_X[k]) put('bota', BOTA_X[k], 38);
+        let selesai = true;
+        if (k === 'ambigu') {
+          put('bota', 230, 38);
+          return galat(i, 'langkah ambigu', '“Oleskan selai!” tidak jelas: selai yang mana, pakai apa, dan ke mana? Bota tidak boleh menebak.', 'Selai yang mana? Pakai apa?');
+        }
+        if (k === 'susu') { tandaiLebih('Bota menuang susu ke gelas persis seperti tertulis. Itu tidak membantu membuat roti selai (langkah berlebih).'); }
+        else if (k === 'roti') {
+          if (st.roti) tandaiLebih('Roti sudah ada di piring. Langkah ini berlebih.');
+          else { st.roti = true; put('roti', 322, 178); status('', 'Langkah ' + (i + 1) + ': Bota meletakkan roti di piring.'); }
+        } else if (k === 'buka') {
+          if (st.tutup) tandaiLebih('Tutup botol sudah terbuka. Langkah ini berlebih.');
+          else { st.tutup = true; put('tutup', 38, -34); status('', 'Langkah ' + (i + 1) + ': Bota membuka tutup botol selai.'); }
+        } else if (k === 'pisau') {
+          if (st.pisau) tandaiLebih('Bota sudah memegang pisau. Langkah ini berlebih.');
+          else { st.pisau = true; put('pisau', 470, 140); status('', 'Langkah ' + (i + 1) + ': Bota mengambil pisau oles.'); }
+        } else if (k === 'ciduk') {
+          if (!st.pisau) return galat(i, later('pisau') ? 'urutan salah' : 'langkah hilang', 'Bota belum memegang pisau, jadi tidak bisa mengambil selai.', 'Pisaunya mana?');
+          if (!st.tutup) return galat(i, later('buka') ? 'urutan salah' : 'langkah hilang', 'Botol selai masih tertutup, jadi selai tidak bisa diambil.', 'Botolnya masih tertutup!');
+          if (st.selaiPisau) tandaiLebih('Selai sudah ada di pisau. Langkah ini berlebih.');
+          else { st.selaiPisau = true; put('pisau', 440, 176); $('selai-pisau').style.opacity = 1; status('', 'Langkah ' + (i + 1) + ': Bota mengambil selai dengan pisau.'); }
+        } else if (k === 'oles') {
+          if (!st.roti) return galat(i, later('roti') ? 'urutan salah' : 'langkah hilang', 'Roti belum ada di piring, jadi tidak ada yang bisa diolesi.', 'Rotinya belum di piring!');
+          if (!st.selaiPisau) return galat(i, (later('ciduk') || later('buka') || later('pisau')) ? 'urutan salah' : 'langkah hilang', 'Belum ada selai di pisau, jadi tidak ada yang bisa dioleskan.', 'Selainya belum di pisau!');
+          st.oles = true; put('pisau', 292, 150); $('selai-pisau').style.opacity = 0; $('selai-roti').style.opacity = 1;
+          status('', 'Langkah ' + (i + 1) + ': Bota mengoleskan selai ke roti.');
+        }
+        if (!['susu'].includes(k) && li().classList.contains('aktif')) { /* tetap aktif sampai langkah berikutnya */ }
+        timer = setTimeout(() => { if (li() && li().classList.contains('aktif')) tutupLangkah(); i++; langkah(); }, 1500);
+      }
+
+      function akhir() {
+        jalan = false; hapusGlow(); gambarProgram();
+        if (st.oles) {
+          $('bota-inner').classList.add('svg-bounce');
+          status('success', lebih
+            ? `✅ Berhasil! Roti selai jadi, tetapi ada ${lebih} langkah berlebih (kuning). Coba buat lebih singkat tanpa merusak hasilnya.`
+            : '✅ Berhasil! Roti selai jadi karena setiap langkah jelas dan berurutan. Bota tidak perlu menebak.');
+        } else {
+          status('error', '⚠️ Instruksimu selesai, tetapi roti belum diolesi selai. Jenis bug: langkah hilang. Langkah apa yang belum ada?');
+        }
+      }
+      langkah();
+    }
+    $('btn-jalan').onclick = jalankan;
+
+    /* contoh instruksi kabur */
+    function kabur() {
+      adegan(); put('bota', 230, 38);
+      $('bota-inner').classList.add('svg-shake'); $('balon-1').textContent = '❓ Bota bingung!'; $('balon-2').textContent = 'Selai di mana? Pakai apa? Botolnya tertutup.';
+      $('balon').style.display = 'block';
+      status('error', '⚠️ “Oleskan selai!” terlalu besar dan kabur. Bota tidak tahu harus mulai dari mana: roti belum di piring, botol masih tertutup, pisau belum diambil. Sekarang coba susun sendiri instruksi yang rinci!');
+    }
+    $('btn-kabur').onclick = kabur;
+    $('btn-ulang2').onclick = () => { adegan(); status('', 'Tekan tombol untuk melihat apa yang terjadi pada instruksi kabur.'); };
 
     function atur(m) {
       mode = m;
+      $('mode-susun').setAttribute('aria-pressed', m === 'susun');
       $('mode-kabur').setAttribute('aria-pressed', m === 'kabur');
-      $('mode-rinci').setAttribute('aria-pressed', m === 'rinci');
-      ulang();
+      $('susun').style.display = m === 'susun' ? '' : 'none';
+      $('kabur-ctrl').style.display = m === 'kabur' ? '' : 'none';
+      adegan();
+      status('', m === 'susun' ? 'Pilih kartu perintah dan susun urutannya, lalu tekan Jalankan. Kartu yang tidak perlu boleh kamu tinggalkan.'
+                              : 'Tekan tombol untuk melihat apa yang terjadi pada instruksi kabur.');
     }
-
-    function kabur() {
-      $('btn-jalan').disabled = true;
-      put('bota', 230, 38);
-      $('bota-inner').classList.add('svg-shake'); $('balon').style.display = 'block';
-      const s = $('roti-status'); s.className = 'sim-status error';
-      s.textContent = '⚠️ “Oleskan selai” terlalu besar dan kabur. Bota tidak tahu harus mulai dari mana: roti belum di piring, botol masih tertutup, pisau belum diambil.';
-    }
-
-    function maju() {
-      if (idx >= LANGKAH.length - 1) return;
-      idx++;
-      const li = document.querySelectorAll('#roti-langkah li');
-      li.forEach((x, i) => { x.classList.toggle('aktif', i === idx); x.classList.toggle('selesai', i < idx); });
-      hapusGlow(); $(LANGKAH[idx].glow).classList.add('on');
-      put('bota', ...POSISI.bota[idx + 1]);
-      if (idx === 0) put('roti', ...POSISI.roti[1]);
-      if (idx === 1) put('tutup', 38, -34);
-      if (idx === 2) put('pisau', ...POSISI.pisau[1]);
-      if (idx === 3) { put('pisau', ...POSISI.pisau[2]); $('selai-pisau').style.opacity = 1; }
-      if (idx === 4) { put('pisau', ...POSISI.pisau[3]); $('selai-pisau').style.opacity = 0; $('selai-roti').style.opacity = 1; }
-      const s = $('roti-status'); s.className = 'sim-status'; s.textContent = LANGKAH[idx].teks;
-      $('roti-chips').style.display = '';
-      if (idx === LANGKAH.length - 1) {
-        li[idx].classList.remove('aktif'); li[idx].classList.add('selesai');
-        $('bota-inner').classList.add('svg-bounce');
-        s.className = 'sim-status success';
-        s.textContent = '✅ Berhasil! Roti selai jadi karena setiap langkah rinci dan berurutan. Bota tidak perlu menebak.';
-        $('btn-lanjut').disabled = true; $('btn-jalan').disabled = true; hapusGlow();
-      }
-    }
-
-    function otomatis() {
-      $('btn-jalan').disabled = true; $('btn-lanjut').disabled = true;
-      if (idx >= LANGKAH.length - 1) ulang();
-      const langkahTunggu = () => {
-        maju();
-        if (idx < LANGKAH.length - 1) timer = setTimeout(langkahTunggu, 1800);
-      };
-      langkahTunggu();
-    }
-
+    $('mode-susun').onclick = () => atur('susun');
     $('mode-kabur').onclick = () => atur('kabur');
-    $('mode-rinci').onclick = () => atur('rinci');
-    $('btn-ulang').onclick = ulang;
-    $('btn-jalan').onclick = () => (mode === 'kabur' ? kabur() : otomatis());
-    $('btn-lanjut').onclick = () => { clearTimeout(timer); maju(); };
-    atur('kabur');
+    gambarBank(); gambarProgram(); atur('susun');
   </script>
 </body>
 </html>
