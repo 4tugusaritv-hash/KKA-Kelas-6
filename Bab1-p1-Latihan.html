@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Pertemuan 1: Berpikir Komputasional &amp; Dekomposisi - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LATIHAN PERTEMUAN 1 === */
+    .latihan-hero {
+      background: linear-gradient(135deg, #78350f 0%, #d97706 60%, #f59e0b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.22);
+    }
+
+    .latihan-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .latihan-hero h2 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .latihan-hero p {
+      color: #fef3c7;
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    /* Bar Status Progres Mengerjakan */
+    .progress-strip {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .progress-bar-wrap {
+      flex: 1 1 200px;
+      max-width: 280px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    /* Kartu Soal */
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Kotak Pembahasan per Soal */
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Hasil Akhir */
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LATIHAN PERTEMUAN 1 -->
+    <section class="latihan-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 1 • LANGKAH 3: LATIHAN MANDIRI</span>
+      <h2>Latihan Pertemuan 1: Berpikir Komputasional &amp; Dekomposisi</h2>
+      <p>Pilih satu jawaban yang paling tepat untuk setiap soal (10 soal × 10 poin = 100).</p>
+    </section>
+
+    <!-- STRIP PROGRES -->
+    <div class="progress-strip">
+      <div class="progress-text" id="teks-progres">Terjawab: 0 dari 10 soal</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="bar-progres"></div>
+      </div>
+    </div>
+
+    <!-- DAFTAR 10 SOAL PILIHAN GANDA -->
+    <form id="form-latihan-p1" onchange="updateProgres()">
+      <div id="wadah-soal-p1"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-bab" onclick="periksaLatihanP1()">
+          ✅ Periksa Jawaban &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" onclick="ulangiLatihanP1()">
+          ↺ Ulangi Latihan
+        </button>
+      </div>
+    </form>
+
+    <!-- KOTAK SKOR AKHIR -->
+    <div id="hasil-latihan-p1" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab1-p1-Pojokgame.html" class="btn btn-success" style="text-decoration:none;">
+        Lanjut ke Pojok Game P1 (Langkah 4) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    initHalaman({
+      judul: "Pertemuan 1 • Latihan: Berpikir Komputasional & Dekomposisi",
+      homeBab: "Bab1-p1.html"
+    });
+
+    // === BANK 10 SOAL LATIHAN PERTEMUAN 1 ===
+    const SOAL_P1 = [
+      {
+        nomor: 1,
+        tanya: "Cara menyelesaikan masalah dengan langkah yang teratur dan masuk akal sehingga dapat dikerjakan oleh manusia maupun mesin disebut…",
+        opsi: {
+          A: "Berpikir komputasional",
+          B: "Menghafal langkah",
+          C: "Menebak perintah",
+          D: "Menyalin gambar"
+        },
+        kunci: "A",
+        bahas: "Berpikir komputasional adalah cara berpikir sistematis dan masuk akal untuk memecahkan masalah agar dapat dijalankan manusia maupun mesin."
+      },
+      {
+        nomor: 2,
+        tanya: "Berikut ini yang merupakan empat pilar berpikir komputasional secara lengkap adalah…",
+        opsi: {
+          A: "Mengetik, menyimpan, mencetak, dan menghapus",
+          B: "Dekomposisi, pengenalan pola, abstraksi, dan algoritma",
+          C: "Membaca, menulis, berhitung, dan menggambar",
+          D: "Mengamati, meniru, mengubah, dan mengulang"
+        },
+        kunci: "B",
+        bahas: "Empat pilar berpikir komputasional terdiri atas dekomposisi, pengenalan pola, abstraksi, dan algoritma."
+      },
+      {
+        nomor: 3,
+        tanya: "Saat memasak nasi goreng, ibu membagi pekerjaan menjadi menyiapkan bahan, mengiris bumbu, menumis, dan menyajikan di piring. Kegiatan tersebut menerapkan pilar…",
+        opsi: {
+          A: "Abstraksi",
+          B: "Pengenalan pola",
+          C: "Dekomposisi",
+          D: "Debugging"
+        },
+        kunci: "C",
+        bahas: "Memecah tugas besar (memasak nasi goreng) menjadi bagian-bagian kecil disebut dekomposisi."
+      },
+      {
+        nomor: 4,
+        tanya: "Bayu menyadari bahwa hampir semua masakan tumis selalu diawali dengan memanaskan minyak lalu menumis bawang hingga harum. Kesamaan yang berulang ini termasuk pilar…",
+        opsi: {
+          A: "Pengenalan pola",
+          B: "Dekomposisi",
+          C: "Abstraksi",
+          D: "Algoritma"
+        },
+        kunci: "A",
+        bahas: "Pengenalan pola adalah kemampuan menemukan kesamaan atau keteraturan yang berulang."
+      },
+      {
+        nomor: 5,
+        tanya: "Ketika memasak nasi goreng agar rasanya enak, kita fokus pada takaran nasi dan bumbu serta mengabaikan warna piring atau merek kompor. Hal ini merupakan contoh…",
+        opsi: {
+          A: "Dekomposisi",
+          B: "Algoritma",
+          C: "Pengenalan pola",
+          D: "Abstraksi"
+        },
+        kunci: "D",
+        bahas: "Abstraksi berarti memilih informasi penting sesuai tujuan dan mengabaikan detail yang tidak diperlukan."
+      },
+      {
+        nomor: 6,
+        tanya: "Kapan sebuah langkah hasil dekomposisi dianggap sudah cukup kecil?",
+        opsi: {
+          A: "Ketika langkah tersebut ditulis dengan kalimat yang sangat panjang",
+          B: "Ketika satu orang atau robot dapat langsung mengerjakannya tanpa bertanya atau menebak lagi",
+          C: "Ketika semua pekerjaan digabung menjadi satu kalimat singkat",
+          D: "Ketika langkah tersebut hanya bisa dikerjakan menggunakan komputer"
+        },
+        kunci: "B",
+        bahas: "Patokan langkah dekomposisi yang cukup kecil adalah dapat langsung dijalankan tanpa menimbulkan kebingungan atau pertanyaan lagi."
+      },
+      {
+        nomor: 7,
+        tanya: "Tiga ciri langkah hasil dekomposisi yang baik adalah…",
+        opsi: {
+          A: "Panjang, sulit ditebak, dan bebas urutan",
+          B: "Banyak tindakan sekaligus, singkat, dan rahasia",
+          C: "Berisi satu tindakan, tidak ambigu, dan dapat diperiksa",
+          D: "Menggunakan bahasa asing, rumit, dan berulang"
+        },
+        kunci: "C",
+        bahas: "Langkah dekomposisi yang baik memiliki tiga ciri: berisi satu tindakan, tidak ambigu (jelas), dan dapat diperiksa hasilnya."
+      },
+      {
+        nomor: 8,
+        tanya: "Dalam cerita pagi Sinta dan Bayu, mengapa Sinta sering terlambat dan lupa memasukkan buku pelajaran ke tas?",
+        opsi: {
+          A: "Karena Sinta belum memecah persiapan paginya menjadi urutan langkah yang jelas",
+          B: "Karena Sinta tidak memiliki tas sekolah",
+          C: "Karena jadwal pelajaran di sekolah selalu berubah setiap jam",
+          D: "Karena Bayu menyembunyikan buku pelajaran Sinta"
+        },
+        kunci: "A",
+        bahas: "Sinta terburu-buru karena tidak memiliki urutan langkah persiapan pagi yang terstruktur seperti Bayu."
+      },
+      {
+        nomor: 9,
+        tanya: "Dalam simulasi Permainan Robot Roti, mengapa Robot Bota berhenti bingung saat diberi perintah 'Oleskan selai!'?",
+        opsi: {
+          A: "Karena Robot Bota tidak menyukai rasa selai",
+          B: "Karena roti tawar terlalu besar untuk piring",
+          C: "Karena Robot Bota kehabisan baterai",
+          D: "Karena perintahnya terlalu umum, botol selai masih tertutup, dan pisau belum diambil"
+        },
+        kunci: "D",
+        bahas: "Robot bekerja secara harfiah dan tidak bisa menebak; langkah mengambil roti, membuka tutup botol, dan mengambil pisau harus disebutkan terlebih dahulu."
+      },
+      {
+        nomor: 10,
+        tanya: "Manakah contoh perintah langkah kecil di bawah ini yang TIDAK ambigu (jelas) untuk menyiapkan tas sekolah?",
+        opsi: {
+          A: "Bereskan semua barang di kamar sekarang!",
+          B: "Ambil buku Matematika dari rak dan masukkan ke dalam tas.",
+          C: "Siapkan beberapa barang secukupnya.",
+          D: "Lakukan persiapan sekolah seperti biasa."
+        },
+        kunci: "B",
+        bahas: "Perintah 'Ambil buku Matematika dari rak dan masukkan ke dalam tas' menyebutkan benda dan tindakan yang spesifik sehingga tidak membingungkan."
+      }
+    ];
+
+    function renderSoalP1() {
+      const wadah = document.getElementById("wadah-soal-p1");
+      wadah.innerHTML = SOAL_P1.map((item, idx) => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari ${SOAL_P1.length}</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="q${item.nomor}" value="${huruf}">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updateProgres() {
+      let terjawab = 0;
+      SOAL_P1.forEach(item => {
+        if (document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          terjawab++;
+        }
+      });
+      document.getElementById("teks-progres").textContent = `Terjawab: ${terjawab} dari ${SOAL_P1.length} soal`;
+      document.getElementById("bar-progres").style.width = `${(terjawab / SOAL_P1.length) * 100}%`;
+    }
+
+    function periksaLatihanP1() {
+      const hasilBox = document.getElementById("hasil-latihan-p1");
+
+      // Pastikan semua soal sudah dijawab
+      let belumDijawab = [];
+      SOAL_P1.forEach(item => {
+        if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          belumDijawab.push(item.nomor);
+        }
+      });
+
+      if (belumDijawab.length > 0) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = `⚠️ Masih ada soal yang belum dijawab: <strong>Nomor ${belumDijawab.join(", ")}</strong>. Lengkapi dulu semua jawabanmu ya!`;
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let jumlahBenar = 0;
+
+      SOAL_P1.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        const bahas = document.getElementById(`bahas-q${item.nomor}`);
+        const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
+
+        // Reset gaya label opsi
+        ["A", "B", "C", "D"].forEach(h => {
+          const lbl = document.getElementById(`lbl-q${item.nomor}-${h}`);
+          lbl.classList.remove("kunci-benar", "pilihan-salah");
+        });
+
+        const lblKunci = document.getElementById(`lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.remove("salah");
+          card.classList.add("benar");
+        } else {
+          card.classList.remove("benar");
+          card.classList.add("salah");
+          const lblSalah = document.getElementById(`lbl-q${item.nomor}-${terpilih}`);
+          lblSalah.classList.add("pilihan-salah");
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = Math.round((jumlahBenar / SOAL_P1.length) * 100);
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Selamat! Kamu telah menguasai materi Pertemuan 1.</strong></div>
+          <div class="skor-angka">Skor: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${SOAL_P1.length} soal</strong>. Nilai otomatis dicatat.</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor kamu belum mencapai KKTP (70). Yuk baca pembahasan di atas dan coba lagi!</strong></div>
+          <div class="skor-angka">Skor: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${SOAL_P1.length} soal</strong>.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 1", "Pertemuan 1", "Latihan P1", skorAkhir);
+      }
+    }
+
+    function ulangiLatihanP1() {
+      document.getElementById("form-latihan-p1").reset();
+      updateProgres();
+      SOAL_P1.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        card.classList.remove("benar", "salah");
+        document.getElementById(`bahas-q${item.nomor}`).style.display = "none";
+        ["A", "B", "C", "D"].forEach(h => {
+          document.getElementById(`lbl-q${item.nomor}-${h}`).classList.remove("kunci-benar", "pilihan-salah");
+        });
+      });
+      const hasilBox = document.getElementById("hasil-latihan-p1");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderSoalP1();
+  </script>
+</body>
+</html>
