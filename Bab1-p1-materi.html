@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Pertemuan 1: Berpikir Komputasional &amp; Dekomposisi - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS HALAMAN MATERI PERTEMUAN 1 === */
+    .materi-hero { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 65%, #0284c7 100%); color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 6px 18px rgba(29,78,216,.2); }
+    .materi-hero .pill-top { display: inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; margin-bottom: 8px; }
+    .materi-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .materi-hero p { color: #e0f2fe; font-size: .94rem; margin: 0; }
+
+    .keyword-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; font-size: .85rem; }
+    .kw-chip { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: .8rem; }
+
+    .materi-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+    .materi-box-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 2px solid #f1f5f9; }
+    .materi-box-head h3 { font-size: 1.15rem; color: var(--primary-dark); margin: 0; }
+    .rubrik-tag { font-size: .76rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: #e0e7ff; color: #1e3a8a; }
+    .rubrik-tag.hijau { background: var(--accent-soft); color: #065f46; }
+    .rubrik-tag.kuning { background: var(--warning-soft); color: #92400e; }
+
+    .tokoh-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0 14px; }
+    .tokoh { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .85rem; }
+    .tokoh b { display: block; color: var(--primary-dark); }
+    .cerita-card { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; border-radius: 12px; padding: 16px; margin: 12px 0; font-size: .95rem; line-height: 1.65; }
+    .tanya-pemantik { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 15px; margin-top: 12px; font-size: .9rem; }
+    .kotak-info { border-radius: 10px; padding: 12px 15px; margin: 14px 0; font-size: .9rem; border: 1px solid; }
+    .kotak-info.cek { background: #ecfdf5; border-color: #a7f3d0; }
+    .kotak-info.ingat { background: #fff7ed; border-color: #fed7aa; }
+    .kotak-info strong.lbl { display: block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+
+    .pilar-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 14px 0; }
+    .pilar-card { border-radius: 12px; padding: 16px; border: 1px solid var(--border); }
+    .pilar-card.p1 { background: #fffbeb; border-top: 4px solid #f59e0b; }
+    .pilar-card.p2 { background: #fdf2f8; border-top: 4px solid #ec4899; }
+    .pilar-card.p3 { background: #f5f3ff; border-top: 4px solid #8b5cf6; }
+    .pilar-card.p4 { background: #ecfdf5; border-top: 4px solid #10b981; }
+    .pilar-card h4 { margin: 0 0 6px; font-size: 1rem; }
+    .pilar-card p { margin: 0 0 8px; font-size: .89rem; color: var(--text); }
+    .pilar-contoh { font-size: .85rem; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.85); }
+    .syarat-list { margin: 6px 0 0 18px; padding: 0; font-size: .86rem; }
+
+    .ciri-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 14px 0; }
+    .ciri-item { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 13px; font-size: .88rem; }
+
+    /* ---------- Simulasi bersama ---------- */
+    .sim-stage { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-top: 16px; }
+    .sim-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .sim-title { font-weight: 800; font-size: .98rem; color: var(--primary-dark); }
+    .sim-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sim-controls .btn { min-height: 38px; font-size: .84rem; }
+    .seg { display: inline-flex; border: 2px solid var(--primary); border-radius: 999px; overflow: hidden; }
+    .seg button { border: 0; background: #fff; color: var(--primary-dark); font: inherit; font-weight: 700; font-size: .83rem; padding: 7px 14px; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+    .sim-canvas { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+    .sim-canvas svg { display: block; width: 100%; height: auto; }
+    .sim-status { margin-top: 10px; padding: 11px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: .92rem; font-weight: 600; text-align: center; min-height: 48px; }
+    .sim-status.error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .sim-status.success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .cek-chips { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: .78rem; font-weight: 700; }
+    .cek-chips span { background: #fff; border: 1px solid #a7f3d0; color: #065f46; border-radius: 999px; padding: 2px 9px; }
+
+    .daftar-langkah { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 8px; }
+    .daftar-langkah li { display: flex; gap: 10px; align-items: center; background: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: .88rem; transition: border-color .2s, background .2s; }
+    .daftar-langkah .no { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #e2e8f0; color: var(--primary-dark); font-weight: 800; display: grid; place-items: center; font-size: .82rem; }
+    .daftar-langkah li.aktif { border-color: var(--primary); background: #eff6ff; }
+    .daftar-langkah li.aktif .no { background: var(--primary); color: #fff; }
+    .daftar-langkah li.selesai { border-color: #86efac; background: #f0fdf4; }
+    .daftar-langkah li.selesai .no { background: #16a34a; color: #fff; }
+    .daftar-langkah.mati { opacity: .45; }
+
+    .mv { transition: transform .9s cubic-bezier(.4,.1,.2,1); }
+    .glow { opacity: 0; transition: opacity .3s; }
+    .glow.on { opacity: 1; }
+    @keyframes botBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes botShake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+    .svg-bounce { animation: botBounce 1.2s ease-in-out infinite; }
+    .svg-shake { animation: botShake .45s ease-in-out 4; }
+    #bota-inner { transform-box: fill-box; transform-origin: 50% 100%; }
+    @media (prefers-reduced-motion: reduce) { .mv { transition: none; } .svg-bounce, .svg-shake { animation: none; } }
+
+    /* ---------- Cocokkan pilar ---------- */
+    .kasus-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: .95rem; margin-bottom: 12px; }
+    .pilih-pilar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 8px; }
+    .pilih-pilar button { border: 2px solid var(--border); background: #fff; border-radius: 10px; padding: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+    .pilih-pilar button:hover:not(:disabled) { border-color: var(--primary); }
+    .pilih-pilar button.coba { border-color: #f59e0b; background: #fffbeb; }
+    .pilih-pilar button.benar { border-color: #16a34a; background: #dcfce7; }
+    .pilih-pilar button:disabled { cursor: default; }
+
+    .rangkuman-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid var(--accent); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; font-size: .92rem; }
+    .rangkuman-box h4 { color: #065f46; margin: 0 0 8px; }
+    .rangkuman-box ul { margin: 0; padding-left: 20px; }
+    .rangkuman-box li { margin-bottom: 5px; }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 6px; }
+
+    @media (max-width: 760px) { .pilar-grid, .ciri-grid, .tokoh-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } .materi-box { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 1 • TP 1.1 • LANGKAH 1: MATERI</span>
+      <h2>Berpikir Komputasional dan Dekomposisi</h2>
+      <p>Bagaimana kita memberi tahu “robot” yang sangat patuh, tetapi tidak bisa menebak, agar mengerjakan sesuatu dengan benar?</p>
+    </section>
+
+    <!-- KATA KUNCI -->
+    <div class="keyword-bar">
+      <strong>🔑 Kata Kunci:</strong>
+      <span class="kw-chip">Berpikir Komputasional</span>
+      <span class="kw-chip">Dekomposisi</span>
+      <span class="kw-chip">Pola</span>
+      <span class="kw-chip">Abstraksi</span>
+      <span class="kw-chip">Algoritma</span>
+      <span class="kw-chip">Debugging</span>
+    </div>
+
+    <!-- A. CERITA -->
+    <section class="materi-box">
+      <div class="materi-box-head">
+        <h3>A. Cerita Sinta yang Selalu Terlambat</h3>
+        <span class="rubrik-tag kuning">Ayo Berpikir</span>
+      </div>
+
+      <div class="tokoh-grid">
+        <div class="tokoh"><b>Sinta</b>Anak kelas 6 yang rajin, tetapi sering terburu-buru dan terlambat ke sekolah.</div>
+        <div class="tokoh"><b>Bayu</b>Teman Sinta. Suka bertanya, “Kenapa begitu?”</div>
+        <div class="tokoh"><b>Bota</b>Robot kelas. Sangat patuh, tetapi tidak bisa menebak. Bota hanya melakukan persis yang tertulis.</div>
+      </div>
+
+      <div class="cerita-card">
+        Setiap pagi Sinta dan temannya, Bayu, sering terlambat ke sekolah. Kadang mereka lupa menyiapkan tas. Kadang mereka bingung memilih barang yang harus dibawa. Menurutmu, apa yang bisa membantu mereka?
+      </div>
+      <p>Sinta dan Bayu butuh <strong>urutan persiapan pagi yang jelas</strong>. Cara menyusun urutan seperti itu disebut <strong>berpikir komputasional</strong>.</p>
+
+      <div class="tanya-pemantik">
+        <strong>💭 Ayo Berpikir:</strong>
+        <ol style="margin:6px 0 0 20px;">
+          <li>Apa yang membuat Sinta terlambat? Sebutkan sebanyak mungkin.</li>
+          <li>Jika kamu Sinta, apa yang kamu kerjakan pertama kali setiap pagi?</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- B. BERPIKIR KOMPUTASIONAL -->
+    <section class="materi-box">
+      <div class="materi-box-head">
+        <h3>B. Berpikir Komputasional dan Empat Pilarnya</h3>
+        <span class="rubrik-tag">Materi Inti • TP 1.1</span>
+      </div>
+
+      <p><strong>Berpikir komputasional</strong> adalah cara menyelesaikan masalah dengan langkah yang teratur, sehingga bisa dijalankan oleh manusia maupun mesin. Caranya tidak harus memakai komputer. Kertas dan kartu pun cukup.</p>
+      <p>Ada <strong>empat pilar</strong> yang saling melengkapi. Keempatnya tidak harus dipakai berurutan. Dalam masalah nyata, keempatnya bekerja bergantian. Agar mudah diingat, bayangkan kamu sedang <strong>memasak nasi goreng</strong>.</p>
+
+      <div class="pilar-grid">
+        <div class="pilar-card p1">
+          <h4 style="color:#b45309;">1. Dekomposisi</h4>
+          <p>Memecah masalah besar menjadi bagian-bagian kecil sampai bisa langsung dikerjakan.</p>
+          <div class="pilar-contoh"><strong>Nasi goreng:</strong> dipecah menjadi menyiapkan bahan, mengiris bumbu, menumis dan menggoreng nasi, lalu menyajikan.</div>
+        </div>
+        <div class="pilar-card p2">
+          <h4 style="color:#be185d;">2. Pola</h4>
+          <p>Kesamaan atau keteraturan yang berulang. Ada pada kegiatan harian, kalimat, dan aturan.</p>
+          <div class="pilar-contoh"><strong>Di sekolah:</strong> setiap Senin kita upacara dan setiap Jumat kita senam. Itu pola mingguan.</div>
+        </div>
+        <div class="pilar-card p3">
+          <h4 style="color:#6d28d9;">3. Abstraksi</h4>
+          <p>Memilih informasi yang penting dan mengabaikan yang tidak perlu. Penting atau tidaknya bergantung pada <strong>tujuan</strong>.</p>
+          <div class="pilar-contoh"><strong>Peta jalur bus</strong> membuang gedung, pohon, dan warna, lalu menyisakan rute dan halte.</div>
+        </div>
+        <div class="pilar-card p4">
+          <h4 style="color:#047857;">4. Algoritma</h4>
+          <p>Urutan langkah yang jelas dan berakhir. Algoritma yang baik memenuhi empat syarat:</p>
+          <ul class="syarat-list">
+            <li><strong>Jelas</strong>: tidak membuat orang bertanya, “Maksudnya apa?”</li>
+            <li><strong>Berurutan</strong>: menukar langkah dapat mengubah atau merusak hasil.</li>
+            <li><strong>Berakhir</strong>: ada titik selesai.</li>
+            <li><strong>Benar</strong>: jika dijalankan persis, tujuan tercapai.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="kotak-info ingat">
+        <strong class="lbl" style="color:#9a3412;">Ingat</strong>
+        Abstraksi bukan sekadar membuang informasi. Abstraksi adalah memilih informasi yang tepat untuk tujuan tertentu. Warna tas tidak penting untuk memutuskan buku apa yang dibawa, tetapi penting jika tujuanmu mencari tas yang hilang.
+      </div>
+
+      <!-- COCOKKAN PILAR MINI -->
+      <div class="sim-stage" id="cocok">
+        <div class="sim-header">
+          <div class="sim-title">🧩 Ayo Coba: Cocokkan Pilar</div>
+          <span id="cocok-progres" style="font-size:.85rem;color:var(--muted);font-weight:700;"></span>
+        </div>
+        <div id="cocok-kasus" class="kasus-box"></div>
+        <div id="cocok-pilih" class="pilih-pilar" role="group" aria-label="Pilih pilar"></div>
+        <div id="cocok-umpan" class="sim-status" aria-live="polite">Baca kasusnya, lalu pilih pilar yang paling cocok. Salah itu bahan belajar.</div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="cocok-petunjuk" style="min-height:36px;font-size:.84rem;">💡 Minta petunjuk</button>
+          <button type="button" class="btn btn-bab" id="cocok-lanjut" style="min-height:36px;font-size:.84rem;display:none;"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. DEKOMPOSISI + ROBOT ROTI -->
+    <section class="materi-box">
+      <div class="materi-box-head">
+        <h3>C. Dekomposisi: Memecah Sampai Bisa Langsung Dikerjakan</h3>
+        <span class="rubrik-tag hijau">Materi Inti &amp; Ayo Bermain • TP 1.1</span>
+      </div>
+
+      <p>Masalah besar sering terasa sulit karena kita tidak tahu harus mulai dari mana. <strong>Kapan pemecahan sudah cukup?</strong> Sebuah langkah sudah cukup kecil jika <strong>satu orang bisa langsung mengerjakannya tanpa bertanya lagi</strong>. Langkah yang baik punya tiga ciri:</p>
+
+      <div class="ciri-grid">
+        <div class="ciri-item"><strong style="color:var(--primary-dark);">1. Berisi satu tindakan</strong><p style="margin:5px 0 0;">Tidak menggabungkan beberapa pekerjaan sekaligus.</p></div>
+        <div class="ciri-item"><strong style="color:var(--primary-dark);">2. Tidak ambigu</strong><p style="margin:5px 0 0;">Tidak membingungkan, sehingga tidak perlu menebak.</p></div>
+        <div class="ciri-item"><strong style="color:var(--primary-dark);">3. Dapat diperiksa</strong><p style="margin:5px 0 0;">Kita tahu langkah itu sudah selesai atau belum.</p></div>
+      </div>
+
+      <div class="table-wrap" style="margin:14px 0;">
+        <table>
+          <thead><tr><th>Terlalu besar</th><th>Cukup kecil</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Siapkan tas</strong></td><td>Periksa jadwal pelajaran → ambil buku sesuai jadwal → masukkan buku ke tas → tutup resleting</td></tr>
+            <tr><td><strong>Cuci tangan</strong></td><td>Buka keran → beri sabun → gosok seluruh tangan → bilas → keringkan</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="kotak-info cek">
+        <strong class="lbl" style="color:#065f46;">Cek langkahmu</strong>
+        Setelah menulis sebuah langkah, tanyakan: <strong>Satu tindakan? Jelas? Bisa diperiksa?</strong> Jika ada yang “tidak”, pecah atau perjelas lagi.
+      </div>
+
+      <!-- SIMULASI ROBOT ROTI -->
+      <div class="sim-stage" id="robot-roti">
+        <div class="sim-header">
+          <div class="sim-title">🤖 Ayo Bermain: Robot Roti</div>
+          <div class="seg" role="group" aria-label="Pilih jenis instruksi">
+            <button type="button" id="mode-kabur" aria-pressed="true">Instruksi kabur</button>
+            <button type="button" id="mode-rinci" aria-pressed="false">Instruksi rinci</button>
+          </div>
+        </div>
+        <p style="font-size:.9rem; color:var(--muted); margin:0 0 10px;">
+          <strong>Bota</strong> sangat patuh, tetapi tidak bisa menebak. Bota hanya melakukan persis yang tertulis. Beri instruksi agar Bota membuat roti selai, lalu bandingkan hasilnya.
+        </p>
+
+        <div class="sim-canvas">
+          <svg id="roti-svg" viewBox="0 0 720 300" role="img" aria-label="Meja dengan roti, piring, botol selai bertutup, dan pisau. Robot Bota berdiri di belakang meja.">
+            <!-- latar -->
+            <rect x="0" y="0" width="720" height="300" rx="12" fill="#eaf4ff"/>
+            <rect x="0" y="0" width="720" height="150" fill="#dbeafe" opacity=".55"/>
+            <rect x="0" y="228" width="720" height="72" fill="#c7a77b"/>
+            <rect x="0" y="228" width="720" height="8" fill="#a98757"/>
+            <rect x="0" y="270" width="720" height="30" fill="#b69468" opacity=".6"/>
+
+            <!-- Bota (di belakang benda) -->
+            <g id="bota" class="mv">
+              <g id="bota-inner">
+                <line x1="45" y1="-4" x2="45" y2="14" stroke="#1e3a8a" stroke-width="4"/>
+                <circle cx="45" cy="-6" r="6" fill="#f59e0b"/>
+                <rect x="10" y="14" width="70" height="50" rx="14" fill="#1d4ed8"/>
+                <circle cx="31" cy="38" r="8" fill="#fff"/><circle cx="59" cy="38" r="8" fill="#fff"/>
+                <circle id="mata-l" cx="31" cy="38" r="3.5" fill="#0f172a"/><circle id="mata-r" cx="59" cy="38" r="3.5" fill="#0f172a"/>
+                <rect x="30" y="52" width="30" height="5" rx="2.5" fill="#93c5fd"/>
+                <rect x="16" y="68" width="58" height="62" rx="12" fill="#0284c7"/>
+                <text x="45" y="104" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">BOTA</text>
+                <rect x="-2" y="72" width="14" height="40" rx="7" fill="#1e3a8a"/>
+                <rect x="78" y="72" width="14" height="40" rx="7" fill="#1e3a8a"/>
+              </g>
+            </g>
+
+            <!-- Balon bingung -->
+            <g id="balon" style="display:none;">
+              <path d="M342 48 L318 60 L342 66 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="340" y="20" width="290" height="60" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <rect x="341.5" y="46" width="3" height="20" fill="#fee2e2"/>
+              <text x="485" y="44" text-anchor="middle" fill="#991b1b" font-size="15" font-weight="800">❓ Bota bingung!</text>
+              <text x="485" y="65" text-anchor="middle" fill="#7f1d1d" font-size="12.5">Selai di mana? Pakai apa? Botolnya tertutup.</text>
+            </g>
+
+            <!-- piring -->
+            <ellipse cx="360" cy="236" rx="92" ry="15" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+            <ellipse cx="360" cy="233" rx="70" ry="9" fill="#f1f5f9"/>
+
+            <!-- botol selai -->
+            <g transform="translate(500,168)">
+              <rect x="2" y="26" width="60" height="68" rx="9" fill="#fecaca" stroke="#991b1b" stroke-width="2.5"/>
+              <rect x="8" y="42" width="48" height="34" rx="4" fill="#dc2626"/>
+              <text x="32" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">SELAI</text>
+              <g id="tutup" class="mv"><rect x="-1" y="14" width="66" height="13" rx="4" fill="#475569"/></g>
+              <rect id="glow-botol" class="glow" x="-6" y="8" width="76" height="92" rx="12" fill="none" stroke="#f59e0b" stroke-width="4"/>
+            </g>
+
+            <!-- roti -->
+            <g id="roti" class="mv">
+              <rect x="0" y="12" width="76" height="46" rx="9" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+              <path d="M-3 20 Q38 -8 79 20" fill="#fcd34d" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect id="selai-roti" x="10" y="22" width="56" height="28" rx="7" fill="#dc2626" style="opacity:0;transition:opacity .5s;"/>
+              <rect id="glow-roti" class="glow" x="-8" y="0" width="92" height="66" rx="12" fill="none" stroke="#f59e0b" stroke-width="4"/>
+            </g>
+
+            <!-- pisau -->
+            <g id="pisau" class="mv">
+              <rect x="0" y="0" width="74" height="9" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+              <rect id="selai-pisau" x="6" y="-3" width="40" height="6" rx="3" fill="#dc2626" style="opacity:0;transition:opacity .4s;"/>
+              <rect x="70" y="-3" width="46" height="15" rx="7" fill="#78350f"/>
+              <rect id="glow-pisau" class="glow" x="-6" y="-9" width="128" height="30" rx="10" fill="none" stroke="#f59e0b" stroke-width="4"/>
+            </g>
+          </svg>
+        </div>
+
+        <div id="roti-status" class="sim-status" aria-live="polite">Pilih jenis instruksi, lalu tekan tombol di bawah.</div>
+        <div id="roti-chips" class="cek-chips" style="display:none;"><span>✔ Satu tindakan</span><span>✔ Jelas</span><span>✔ Bisa diperiksa</span></div>
+
+        <ol id="roti-langkah" class="daftar-langkah" aria-label="Daftar instruksi">
+          <li data-i="0"><span class="no">1</span><span>AMBIL roti, letakkan di piring.</span></li>
+          <li data-i="1"><span class="no">2</span><span>BUKA tutup botol selai.</span></li>
+          <li data-i="2"><span class="no">3</span><span>AMBIL pisau oles.</span></li>
+          <li data-i="3"><span class="no">4</span><span>CIDUK selai dengan pisau.</span></li>
+          <li data-i="4"><span class="no">5</span><span>OLESKAN selai ke roti.</span></li>
+        </ol>
+
+        <div class="sim-controls" style="margin-top:12px;">
+          <button type="button" class="btn btn-success" id="btn-jalan">▶ Jalankan</button>
+          <button type="button" class="btn btn-outline" id="btn-lanjut" style="display:none;">Langkah berikutnya →</button>
+          <button type="button" class="btn btn-outline" id="btn-ulang">↺ Ulang</button>
+        </div>
+      </div>
+
+      <div class="tanya-pemantik">
+        <strong>💬 Ayo Diskusikan:</strong>
+        <ol style="margin:6px 0 0 20px;">
+          <li>Jika kamu hanya berkata “oleskan selai”, mengapa robot bingung?</li>
+          <li>Langkah apa saja yang tadi hilang?</li>
+          <li>Tuliskan urutan instruksi yang sudah benar.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RANGKUMAN -->
+    <section class="rangkuman-box">
+      <h4>📌 Rangkuman Pertemuan 1</h4>
+      <ul>
+        <li><strong>Berpikir komputasional</strong> adalah cara menyelesaikan masalah dengan memecah, mencari pola, memilih yang penting, dan menyusun langkah.</li>
+        <li><strong>Dekomposisi</strong> memecah masalah besar menjadi langkah kecil yang bisa langsung dikerjakan: satu tindakan, tidak ambigu, dan dapat diperiksa.</li>
+        <li><strong>Pola</strong> adalah kesamaan yang berulang. <strong>Abstraksi</strong> memilih informasi penting sesuai tujuan.</li>
+        <li><strong>Algoritma</strong> adalah urutan langkah yang jelas, berurutan, berakhir, dan benar. Urutan yang tertukar dapat mengubah hasil.</li>
+      </ul>
+    </section>
+
+    <div class="nav-footer">
+      <a href="Bab1-p1.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Menu Pertemuan 1</a>
+      <a href="Bab1-p1-LKPD.html" class="btn btn-bab" style="text-decoration:none;">Lanjut ke LKPD P1 (Langkah 2) →</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    initHalaman({
+      judul: "Pertemuan 1 • Materi: Berpikir Komputasional & Dekomposisi",
+      homeBab: "Bab1-p1.html"
+    });
+
+    const $ = (id) => document.getElementById(id);
+
+    /* ===================== 1. COCOKKAN PILAR ===================== */
+    const PILAR = ['Dekomposisi', 'Pola', 'Abstraksi', 'Algoritma'];
+    const KASUS = [
+      { t: '“Siapkan tas” dipecah menjadi: periksa jadwal pelajaran → ambil buku sesuai jadwal → masukkan buku ke tas → tutup resleting.', k: 0,
+        e: 'Dekomposisi: masalah besar dipecah menjadi langkah kecil yang bisa langsung dikerjakan.' },
+      { t: 'Setiap Senin kita upacara dan setiap Jumat kita senam.', k: 1,
+        e: 'Pola: ada kegiatan yang berulang secara teratur setiap minggu.' },
+      { t: 'Peta jalur bus tidak menggambar gedung, pohon, dan warna. Peta itu hanya menampilkan rute dan halte.', k: 2,
+        e: 'Abstraksi: memilih informasi yang penting sesuai tujuan, yaitu mengetahui rute.' },
+      { t: 'Cuci tangan: buka keran → beri sabun → gosok seluruh tangan → bilas → keringkan. Setelah itu, selesai.', k: 3,
+        e: 'Algoritma: urutan langkah yang jelas, berurutan, dan berakhir.' }
+    ];
+    const HINT = ['Tanyakan pada kartu ini: “Bagian kecil apa? Apa yang berulang? Informasi apa yang penting? Langkah apa dan urutannya?”',
+                  'Baca lagi pelan-pelan. Kata mana yang paling menunjukkan pilarnya: dipecah, berulang, memilih yang penting, atau urutan?'];
+    let ck = 0, hintPakai = 0, ckSelesai = false;
+
+    function tampilKasus() {
+      const c = KASUS[ck];
+      hintPakai = 0; ckSelesai = false;
+      $('cocok-progres').textContent = `Kasus ${ck + 1} dari ${KASUS.length}`;
+      $('cocok-kasus').textContent = c.t;
+      $('cocok-pilih').innerHTML = PILAR.map((p, i) => `<button type="button" data-i="${i}">${p}</button>`).join('');
+      const u = $('cocok-umpan'); u.className = 'sim-status'; u.textContent = 'Pilih pilar yang paling cocok. Salah itu bahan belajar.';
+      $('cocok-lanjut').style.display = 'none';
+      $('cocok-petunjuk').style.display = '';
+    }
+    $('cocok-pilih').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button'); if (!b || ckSelesai) return;
+      const u = $('cocok-umpan');
+      if (+b.dataset.i === KASUS[ck].k) {
+        ckSelesai = true; b.classList.add('benar');
+        $('cocok-pilih').querySelectorAll('button').forEach((x) => { x.disabled = true; });
+        u.className = 'sim-status success'; u.textContent = '✅ Tepat! ' + KASUS[ck].e;
+        $('cocok-petunjuk').style.display = 'none';
+        const l = $('cocok-lanjut'); l.style.display = ''; l.textContent = ck + 1 < KASUS.length ? 'Kasus berikutnya →' : 'Selesai ✓';
+      } else {
+        b.classList.add('coba'); b.disabled = true;
+        u.className = 'sim-status'; u.textContent = 'Belum tepat. Coba lihat petunjuknya, lalu pilih lagi.';
+      }
+    });
+    $('cocok-petunjuk').onclick = () => {
+      const u = $('cocok-umpan'); u.className = 'sim-status';
+      u.textContent = '💡 ' + HINT[Math.min(hintPakai, HINT.length - 1)]; hintPakai++;
+    };
+    $('cocok-lanjut').onclick = () => {
+      if (ckSelesai && ck + 1 < KASUS.length) { ck++; tampilKasus(); }
+      else if (ckSelesai) {
+        ckSelesai = false; ck = KASUS.length;
+        $('cocok-kasus').textContent = 'Kamu sudah mencoba semua kasus. Hebat! Nanti kita cocokkan kartu A sampai H bersama kelompok.';
+        $('cocok-pilih').innerHTML = ''; $('cocok-progres').textContent = 'Selesai';
+        $('cocok-umpan').className = 'sim-status success'; $('cocok-umpan').textContent = 'Kamu boleh mengulang kapan saja.';
+        $('cocok-lanjut').textContent = 'Main lagi';
+      } else { ck = 0; tampilKasus(); }
+    };
+    tampilKasus();
+
+    /* ===================== 2. SIMULASI ROBOT ROTI ===================== */
+    const POSISI = {
+      bota:   [[20, 38], [140, 38], [400, 38], [470, 38], [400, 38], [420, 38]],
+      roti:   [[60, 176], [322, 178]],
+      pisau:  [[590, 214], [470, 140], [440, 176], [292, 150]]
+    };
+    const LANGKAH = [
+      { teks: 'Langkah 1: AMBIL roti, letakkan di piring.', glow: 'glow-roti' },
+      { teks: 'Langkah 2: BUKA tutup botol selai.', glow: 'glow-botol' },
+      { teks: 'Langkah 3: AMBIL pisau oles.', glow: 'glow-pisau' },
+      { teks: 'Langkah 4: CIDUK selai dengan pisau.', glow: 'glow-pisau' },
+      { teks: 'Langkah 5: OLESKAN selai ke roti.', glow: 'glow-roti' }
+    ];
+    let mode = 'kabur', idx = -1, timer = null;
+    const put = (id, x, y) => { $(id).style.transform = `translate(${x}px, ${y}px)`; };
+    const hapusGlow = () => document.querySelectorAll('#robot-roti .glow').forEach((g) => g.classList.remove('on'));
+
+    function ulang() {
+      clearTimeout(timer); timer = null; idx = -1;
+      put('bota', ...POSISI.bota[0]); put('roti', ...POSISI.roti[0]); put('pisau', ...POSISI.pisau[0]); put('tutup', 0, 0);
+      $('selai-roti').style.opacity = 0; $('selai-pisau').style.opacity = 0;
+      $('bota-inner').classList.remove('svg-shake', 'svg-bounce'); $('balon').style.display = 'none'; hapusGlow();
+      document.querySelectorAll('#roti-langkah li').forEach((li) => li.classList.remove('aktif', 'selesai'));
+      $('roti-chips').style.display = 'none';
+      const s = $('roti-status'); s.className = 'sim-status';
+      s.textContent = mode === 'kabur' ? 'Instruksi kabur: “Oleskan selai!” Tekan Jalankan untuk melihat apa yang terjadi.'
+                                       : 'Instruksi rinci: 5 langkah, satu tindakan tiap langkah. Tekan Jalankan atau Langkah berikutnya.';
+      $('btn-jalan').textContent = '▶ Jalankan'; $('btn-jalan').disabled = false;
+      $('btn-lanjut').style.display = mode === 'rinci' ? '' : 'none'; $('btn-lanjut').disabled = false;
+      $('roti-langkah').classList.toggle('mati', mode === 'kabur');
+    }
+
+    function atur(m) {
+      mode = m;
+      $('mode-kabur').setAttribute('aria-pressed', m === 'kabur');
+      $('mode-rinci').setAttribute('aria-pressed', m === 'rinci');
+      ulang();
+    }
+
+    function kabur() {
+      $('btn-jalan').disabled = true;
+      put('bota', 230, 38);
+      $('bota-inner').classList.add('svg-shake'); $('balon').style.display = 'block';
+      const s = $('roti-status'); s.className = 'sim-status error';
+      s.textContent = '⚠️ “Oleskan selai” terlalu besar dan kabur. Bota tidak tahu harus mulai dari mana: roti belum di piring, botol masih tertutup, pisau belum diambil.';
+    }
+
+    function maju() {
+      if (idx >= LANGKAH.length - 1) return;
+      idx++;
+      const li = document.querySelectorAll('#roti-langkah li');
+      li.forEach((x, i) => { x.classList.toggle('aktif', i === idx); x.classList.toggle('selesai', i < idx); });
+      hapusGlow(); $(LANGKAH[idx].glow).classList.add('on');
+      put('bota', ...POSISI.bota[idx + 1]);
+      if (idx === 0) put('roti', ...POSISI.roti[1]);
+      if (idx === 1) put('tutup', 38, -34);
+      if (idx === 2) put('pisau', ...POSISI.pisau[1]);
+      if (idx === 3) { put('pisau', ...POSISI.pisau[2]); $('selai-pisau').style.opacity = 1; }
+      if (idx === 4) { put('pisau', ...POSISI.pisau[3]); $('selai-pisau').style.opacity = 0; $('selai-roti').style.opacity = 1; }
+      const s = $('roti-status'); s.className = 'sim-status'; s.textContent = LANGKAH[idx].teks;
+      $('roti-chips').style.display = '';
+      if (idx === LANGKAH.length - 1) {
+        li[idx].classList.remove('aktif'); li[idx].classList.add('selesai');
+        $('bota-inner').classList.add('svg-bounce');
+        s.className = 'sim-status success';
+        s.textContent = '✅ Berhasil! Roti selai jadi karena setiap langkah rinci dan berurutan. Bota tidak perlu menebak.';
+        $('btn-lanjut').disabled = true; $('btn-jalan').disabled = true; hapusGlow();
+      }
+    }
+
+    function otomatis() {
+      $('btn-jalan').disabled = true; $('btn-lanjut').disabled = true;
+      if (idx >= LANGKAH.length - 1) ulang();
+      const langkahTunggu = () => {
+        maju();
+        if (idx < LANGKAH.length - 1) timer = setTimeout(langkahTunggu, 1800);
+      };
+      langkahTunggu();
+    }
+
+    $('mode-kabur').onclick = () => atur('kabur');
+    $('mode-rinci').onclick = () => atur('rinci');
+    $('btn-ulang').onclick = ulang;
+    $('btn-jalan').onclick = () => (mode === 'kabur' ? kabur() : otomatis());
+    $('btn-lanjut').onclick = () => { clearTimeout(timer); maju(); };
+    atur('kabur');
+  </script>
+</body>
+</html>
