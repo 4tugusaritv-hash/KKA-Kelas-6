@@ -25,7 +25,7 @@ function toggleModePID() {
   }
 }
 
-// Render Kop Sekolah & Bilah Navigasi Sticky
+// Render Kop Sekolah, Bilah Navigasi Sticky, & Footer Otomatis
 function initHalaman(opsi = {}) {
   const mode = sessionStorage.getItem("kka_mode") || "bebas";
   const nama = sessionStorage.getItem("kka_nama") || "Tamu";
@@ -38,7 +38,7 @@ function initHalaman(opsi = {}) {
         <div class="kop-teks">
           <div class="kop-nama-sd">${CONFIG.NAMA_SEKOLAH}</div>
           <div class="kop-alamat">${CONFIG.KECAMATAN} — ${CONFIG.ALAMAT_SEKOLAH}</div>
-          <div class="kop-instansi" style="color:var(--primary); margin-top:3px;">${CONFIG.NAMA_MAPEL} • ${CONFIG.KELAS}</div>
+          <div class="kop-mapel-pill">${CONFIG.NAMA_MAPEL} • ${CONFIG.KELAS}</div>
         </div>
         <img src="${CONFIG.LOGO_KKA}" alt="Logo KKA" class="logo-img" onerror="this.style.display='none'">
       </div>
@@ -64,6 +64,13 @@ function initHalaman(opsi = {}) {
     </nav>
   `;
   document.body.insertAdjacentHTML("afterbegin", headerHTML);
+
+  const footerHTML = `
+    <footer class="site-footer">
+      ${CONFIG.NAMA_SEKOLAH} • ${CONFIG.NAMA_MAPEL} (${CONFIG.KELAS})
+    </footer>
+  `;
+  document.body.insertAdjacentHTML("beforeend", footerHTML);
 }
 
 // Fungsi Kirim Nilai (LKPD, Latihan PG, Ulangan Harian)
