@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertemuan 1: Berpikir Komputasional &amp; Dekomposisi - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS PAPAN ALUR PERTEMUAN (MASTER TEMPLATE) === */
+    .p-hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 65%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.2);
+    }
+
+    .p-hero .pill-pertemuan {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .p-hero h2 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .p-hero p {
+      color: #e0f2fe;
+      font-size: 0.94rem;
+      margin: 0;
+    }
+
+    /* Kotak Pengingat Peran Kelompok Chromebook */
+    .kelompok-bar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .kelompok-bar strong {
+      color: var(--primary-dark);
+    }
+
+    /* Daftar Alur Langkah 1 - 4 */
+    .alur-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .step-card.step-lkpd { border-left-color: #0284c7; }
+    .step-card.step-latihan { border-left-color: var(--warning); }
+    .step-card.step-game { border-left-color: var(--accent); background: #f0fdf4; }
+
+    .step-info {
+      flex: 1 1 320px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .step-card.step-lkpd .step-badge { background: #e0f2fe; color: #0369a1; }
+    .step-card.step-latihan .step-badge { background: var(--warning-soft); color: #92400e; }
+    .step-card.step-game .step-badge { background: var(--accent-soft); color: #065f46; }
+
+    .step-info h3 {
+      font-size: 1.12rem;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .step-info p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .step-action {
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .step-action, .step-action .btn {
+        width: 100%;
+      }
+    }
+
+    /* Navigasi Bawah */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER PERTEMUAN 1 -->
+    <section class="p-hero">
+      <span class="pill-pertemuan">BAB 1 • PERTEMUAN 1 (2 JP)</span>
+      <h2>Berpikir Komputasional dan Dekomposisi</h2>
+      <p>Tujuan Hari Ini: Mengenal 4 pilar berpikir komputasional dan berlatih memecah masalah besar menjadi langkah-langkah kecil yang jelas.</p>
+    </section>
+
+    <!-- ATURAN KERJA KELOMPOK -->
+    <div class="kelompok-bar">
+      <strong>👥 Aturan Kelompok Chromebook:</strong> Kerjakan <strong>Langkah 1 sampai Langkah 4 secara berurutan</strong>. Bagi tugas secara bergantian (<em>Pemrogram, Robot, Pencatat, Juru Bicara</em>) agar setiap anggota mencoba Chromebook.
+    </div>
+
+    <!-- 4 LANGKAH BELAJAR BERURUTAN -->
+    <section class="alur-list">
+
+      <!-- LANGKAH 1: MATERI -->
+      <article class="step-card">
+        <div class="step-info">
+          <span class="step-badge">LANGKAH 1 • MEMAHAMI KONSEP</span>
+          <h3>📖 Materi &amp; Simulasi "Robot Roti"</h3>
+          <p>Pelajari arti 4 pilar berpikir komputasional dan uji coba mengapa robot membutuhkan instruksi dekomposisi yang rinci.</p>
+        </div>
+        <div class="step-action">
+          <a href="Bab1-p1-materi.html" class="btn btn-bab" style="text-decoration:none;">
+            Buka Materi P1 →
+          </a>
+        </div>
+      </article>
+
+      <!-- LANGKAH 2: LKPD -->
+      <article class="step-card step-lkpd">
+        <div class="step-info">
+          <span class="step-badge">LANGKAH 2 • DISKUSI KELOMPOK</span>
+          <h3>📝 LKPD 1: Algoritma Pagi Sinta (Kegiatan A)</h3>
+          <p>Pecah masalah persiapan berangkat sekolah Sinta menjadi minimal 6 langkah kecil dan tandai urutan yang tidak boleh tertukar.</p>
+        </div>
+        <div class="step-action">
+          <a href="Bab1-p1-LKPD.html" class="btn btn-bab" style="text-decoration:none;">
+            Buka LKPD P1 →
+          </a>
+        </div>
+      </article>
+
+      <!-- LANGKAH 3: LATIHAN -->
+      <article class="step-card step-latihan">
+        <div class="step-info">
+          <span class="step-badge">LANGKAH 3 • UJI PEMAHAMAN</span>
+          <h3>✍️ Latihan Pertemuan 1</h3>
+          <p>Kerjakan soal latihan dekomposisi dan 4 pilar berpikir komputasional secara bergantian untuk mencatat skor kelompok/individu.</p>
+        </div>
+        <div class="step-action">
+          <a href="Bab1-p1-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+            Mulai Latihan P1 →
+          </a>
+        </div>
+      </article>
+
+      <!-- LANGKAH 4: POJOK GAME -->
+      <article class="step-card step-game">
+        <div class="step-info">
+          <span class="step-badge">LANGKAH 4 • TANTANGAN SERU</span>
+          <h3>🎮 Pojok Game: Susun Langkah Dekomposisi</h3>
+          <p>Selesaikan tantangan menyusun urutan langkah yang tepat setelah menyelesaikan Langkah 1 sampai Langkah 3.</p>
+        </div>
+        <div class="step-action">
+          <a href="Bab1-p1-Pojokgame.html" class="btn btn-success" style="text-decoration:none;">
+            Mainkan Pojok Game →
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- TOMBOL KEMBALI KE DASHBOARD BAB 1 -->
+    <div class="bottom-nav">
+      <a href="Bab1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Dashboard Bab 1
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    initHalaman({
+      judul: "Bab 1 • Pertemuan 1: Berpikir Komputasional & Dekomposisi",
+      homeBab: "Bab1.html"
+    });
+  </script>
+</body>
+</html>
