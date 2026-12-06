@@ -1,26 +1,74 @@
-/* Header Resmi Sekolah & Navigasi Terpusat */
-.topbar {
+:root {
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-soft: #eff6ff;
+  --accent: #059669;
+  --accent-soft: #ecfdf5;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --danger: #dc2626;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --container-max: 1140px;
+}
+
+/* Ukuran huruf proporsional untuk HP, Chromebook, & Laptop */
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 1440px) {
+  html {
+    font-size: 17.5px;
+    --container-max: 1320px;
+  }
+}
+
+/* Diperbesar hanya saat tombol Layar PID diaktifkan guru */
+html.mode-pid {
+  font-size: 20px;
+  --container-max: 1440px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === KOP RESMI SEKOLAH === */
+.kop-wrapper {
   background: var(--card);
-  border-bottom: 2px solid var(--primary);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid var(--primary);
+  border-bottom: 1px solid var(--border);
 }
 
 .kop-sekolah {
-  max-width: 980px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
 }
 
 .logo-img {
-  height: 54px;
-  width: auto;
+  height: 58px;
+  width: 58px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -30,32 +78,47 @@
   flex: 1;
 }
 
-.kop-instansi {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-
 .kop-nama-sd {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 800;
   color: var(--primary-dark);
-  letter-spacing: 0.5px;
-  line-height: 1.25;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
 }
 
 .kop-alamat {
-  font-size: 0.75rem;
-  color: var(--text);
-  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 3px;
 }
 
+.kop-mapel-pill {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid #bfdbfe;
+}
+
+/* === BILAH NAVIGASI STICKY === */
 .nav-bar {
-  background: #eff6ff;
-  border-top: 1px solid var(--border);
-  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.nav-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -64,7 +127,7 @@
 }
 
 .halaman-aktif h1 {
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--primary-dark);
 }
@@ -77,9 +140,9 @@
 }
 
 .badge-mode {
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.78rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 600;
   background: #dbeafe;
   color: var(--primary-dark);
@@ -90,9 +153,514 @@
   color: #065f46;
 }
 
+/* === TOMBOL === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 9px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  line-height: 1.2;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-home {
+  background: #e2e8f0;
+  color: var(--text);
+}
+.btn-home:hover {
+  background: #cbd5e1;
+}
+
+.btn-bab {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(29, 78, 216, 0.22);
+}
+.btn-bab:hover {
+  background: var(--primary-dark);
+}
+
+.btn-success {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(5, 150, 105, 0.22);
+}
+.btn-success:hover {
+  background: #047857;
+}
+
+.btn-warning {
+  background: var(--warning);
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(217, 119, 6, 0.22);
+}
+.btn-warning:hover {
+  background: #b45309;
+}
+
+.btn-outline {
+  background: #f8fafc;
+  color: var(--primary-dark);
+  border: 1px solid #cbd5e1;
+}
+.btn-outline:hover {
+  background: #e2e8f0;
+}
+
+.btn-pid {
+  background: #f8fafc;
+  color: var(--muted);
+  border: 1px solid #cbd5e1;
+  font-size: 0.78rem;
+  min-height: 34px;
+  padding: 4px 10px;
+}
+.btn-pid.aktif {
+  background: var(--primary-dark);
+  color: #fff;
+  border-color: var(--primary-dark);
+}
+
+/* === KONTAINER & GRID === */
+.container {
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 24px auto;
+  padding: 0 16px;
+  flex: 1;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
-  .logo-img { height: 40px; }
-  .kop-instansi { font-size: 0.64rem; }
-  .kop-nama-sd { font-size: 0.98rem; }
-  .kop-alamat { font-size: 0.68rem; }
+  .grid-3, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-grid-2 .btn {
+  text-align: center;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+/* === KARTU UMUM === */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card h2, .card h3 {
+  margin-bottom: 6px;
+  color: var(--primary-dark);
+  font-size: 1.12rem;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+/* === BANNER & KARTU 3 ROOM (HALAMAN DEPAN) === */
+.hero-box {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: #fff;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.18);
+}
+
+.hero-box h2 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.hero-box p {
+  font-size: 0.92rem;
+  color: #dbeafe;
+  margin: 0;
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 4px solid var(--primary);
+}
+
+.room-card.bebas {
+  border-top-color: var(--accent);
+}
+
+.room-card.guru {
+  border-top-color: var(--warning);
+}
+
+.room-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.room-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.room-card.bebas .room-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.room-card.guru .room-icon {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.room-features {
+  list-style: none;
+  margin: 10px 0 16px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.room-features li {
+  padding: 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.room-features li::before {
+  content: "✓";
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.status-kelas-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+/* === KARTU BAB === */
+.bab-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bab-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.bab-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.bab-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+
+/* === FORM & INPUT === */
+select, input[type="text"], input[type="number"] {
+  min-height: 42px;
+  font-size: 0.92rem;
+}
+
+/* === TAB SEMESTER & ADMIN === */
+.semester-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  background: #e2e8f0;
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.tab-btn {
+  flex: 1;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 9px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.tab-btn.active {
+  background: #fff;
+  color: var(--primary-dark);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.admin-tab {
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.admin-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* === STATUS KELAS & TABEL GURU === */
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.pill-open {
+  display: inline-block;
+  background: #d1fae5;
+  color: #065f46;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.pill-closed {
+  display: inline-block;
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.filter-row select, .filter-row input {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: #f8fafc;
+  color: var(--primary-dark);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.input-nilai {
+  width: 72px;
+  padding: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* === SOAL LATIHAN & KUIS === */
+.soal-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.opsi-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 12px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.opsi-label input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.opsi-label:hover {
+  background: #f1f5f9;
+}
+
+/* === FOOTER === */
+.site-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: #fff;
+  margin-top: auto;
+}
+
+/* === RESPONSIF HP === */
+@media (max-width: 600px) {
+  .kop-sekolah {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .logo-img {
+    height: 42px;
+    width: 42px;
+  }
+  .kop-nama-sd {
+    font-size: 1rem;
+  }
+  .kop-alamat {
+    font-size: 0.7rem;
+  }
+  .kop-mapel-pill {
+    font-size: 0.7rem;
+    padding: 2px 10px;
+  }
+  .semester-tabs {
+    flex-direction: column;
+  }
+  .filter-row select, .filter-row input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .btn-grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
