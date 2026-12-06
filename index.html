@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Belajar KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- TAMPILAN 1: TIGA KARTU ROOM -->
+    <section id="view-rooms">
+      <div class="grid-3">
+        <!-- Kartu 1: Room Murid -->
+        <div class="card">
+          <h2>1. Room Murid</h2>
+          <p>Khusus jam pelajaran. Dibuka oleh guru dan nilai otomatis masuk ke rekap kelas.</p>
+          <div id="status-kelas-box" style="margin-bottom:12px; font-weight:600; color:#b45309;">
+            Memeriksa status kelas...
+          </div>
+          <div id="form-murid" style="display:none;">
+            <select id="input-nama-murid" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #cbd5e1; border-radius:8px; background:#fff;">
+              <option value="">-- Pilih Nama Panggilanmu --</option>
+            </select>
+            <button class="btn btn-bab" style="width:100%;" onclick="masukMurid()">Masuk Kelas</button>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Room Bebas -->
+        <div class="card">
+          <h2>2. Room Bebas</h2>
+          <p>Belajar mandiri kapan saja di sekolah atau di rumah tanpa menunggu kelas dibuka.</p>
+          <button class="btn btn-success" style="width:100%;" onclick="masukBebas()">Mulai Belajar Bebas</button>
+        </div>
+
+        <!-- Kartu 3: Room Guru -->
+        <div class="card">
+          <h2>3. Room Guru</h2>
+          <p>Login dengan email guru untuk membuka kelas, melihat rekap nilai, dan input raport.</p>
+          <a href="Admin.html" class="btn btn-warning" style="width:100%; text-align:center;">Login Guru</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAMPILAN 2: PILIHAN SEMESTER 1 & 2 (12 BAB) -->
+    <section id="view-materi" style="display:none;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
+        <h2 id="sapaan-belajar">Daftar Materi KKA Kelas 6</h2>
+        <button class="btn btn-home" onclick="kembaliKeRoom()">Ganti Room</button>
+      </div>
+
+      <div class="semester-tabs">
+        <button class="tab-btn active" id="tab-s1" onclick="pilihSemester(1)">Semester 1 (Bab 1 – 6)</button>
+        <button class="tab-btn" id="tab-s2" onclick="pilihSemester(2)">Semester 2 (Bab 7 – 12)</button>
+      </div>
+
+      <div id="daftar-bab" class="grid-3"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    initHalaman({ isIndex: true, judul: "Portal Belajar KKA Kelas 6" });
+
+    const DAFTAR_BAB = [
+      { bab: 1, sem: 1, judul: "Bab 1: Berpikir Komputasional & Algoritma" },
+      { bab: 2, sem: 1, judul: "Bab 2: Produk Digital & Konten Kreatif" },
+      { bab: 3, sem: 1, judul: "Bab 3: Logika Pemrograman Blok" },
+      { bab: 4, sem: 1, judul: "Bab 4: Keamanan Informasi & Jejak Digital" },
+      { bab: 5, sem: 1, judul: "Bab 5: Mengenal AI vs Non-AI" },
+      { bab: 6, sem: 1, judul: "Bab 6: Proyek Akhir Semester 1" },
+      { bab: 7, sem: 2, judul: "Bab 7: Cara Kerja Data & Pola pada AI" },
+      { bab: 8, sem: 2, judul: "Bab 8: Melatih Model AI Sederhana" },
+      { bab: 9, sem: 2, judul: "Bab 9: Etika & Tanggung Jawab Penggunaan AI" },
+      { bab: 10, sem: 2, judul: "Bab 10: Pemecahan Masalah dengan Simulasi" },
+      { bab: 11, sem: 2, judul: "Bab 11: Kolaborasi Proyek Digital" },
+      { bab: 12, sem: 2, judul: "Bab 12: Pameran Karya & Proyek Akhir" }
+    ];
+
+    async function cekStatusKelas() {
+      const box = document.getElementById("status-kelas-box");
+      const form = document.getElementById("form-murid");
+      const selectNama = document.getElementById("input-nama-murid");
+      try {
+        const res = await fetch(`${CONFIG.SCRIPT_URL}?action=status_kelas`);
+        const data = await res.json();
+        if (data.dibuka) {
+          box.textContent = "Status: Kelas Sedang Dibuka";
+          box.style.color = "#059669";
+          if (Array.isArray(data.murid) && data.murid.length > 0) {
+            selectNama.innerHTML = `<option value="">-- Pilih Nama Panggilanmu --</option>` +
+              data.murid.map(nama => `<option value="${nama}">${nama}</option>`).join("");
+          }
+          form.style.display = "block";
+        } else {
+          box.textContent = "Status: Kelas Belum Dibuka Guru";
+          box.style.color = "#dc2626";
+          form.style.display = "none";
+        }
+      } catch (e) {
+        box.textContent = "Status: Gagal memeriksa koneksi database.";
+        box.style.color = "#dc2626";
+      }
+    }
+
+    function masukMurid() {
+      const nama = document.getElementById("input-nama-murid").value;
+      if (!nama) return alert("Silakan pilih nama panggilanmu terlebih dahulu.");
+      sessionStorage.setItem("kka_mode", "murid");
+      sessionStorage.setItem("kka_nama", nama);
+      tampilkanDaftarBab();
+    }
+
+    function masukBebas() {
+      sessionStorage.setItem("kka_mode", "bebas");
+      sessionStorage.removeItem("kka_nama");
+      tampilkanDaftarBab();
+    }
+
+    function kembaliKeRoom() {
+      sessionStorage.removeItem("kka_mode");
+      sessionStorage.removeItem("kka_nama");
+      document.getElementById("view-materi").style.display = "none";
+      document.getElementById("view-rooms").style.display = "block";
+      cekStatusKelas();
+    }
+
+    function tampilkanDaftarBab() {
+      document.getElementById("view-rooms").style.display = "none";
+      document.getElementById("view-materi").style.display = "block";
+      const mode = sessionStorage.getItem("kka_mode");
+      const nama = sessionStorage.getItem("kka_nama");
+      document.getElementById("sapaan-belajar").textContent =
+        mode === "murid" ? `Halo ${nama}, Pilih Bab Pelajaran` : "Mode Belajar Bebas — Pilih Bab";
+      pilihSemester(1);
+    }
+
+    function pilihSemester(sem) {
+      document.getElementById("tab-s1").classList.toggle("active", sem === 1);
+      document.getElementById("tab-s2").classList.toggle("active", sem === 2);
+      const wadah = document.getElementById("daftar-bab");
+      wadah.innerHTML = DAFTAR_BAB.filter(b => b.sem === sem).map(b => `
+        <div class="card">
+          <h3>${b.judul}</h3>
+          <p>3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan Bab</p>
+          <a href="Bab${b.bab}.html" class="btn btn-bab">Buka Bab ${b.bab}</a>
+        </div>
+      `).join("");
+    }
+
+    if (sessionStorage.getItem("kka_mode")) tampilkanDaftarBab();
+    cekStatusKelas();
+  </script>
+</body>
+</html>
