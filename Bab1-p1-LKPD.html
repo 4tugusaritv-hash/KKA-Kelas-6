@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 1: Algoritma Pagi Sinta - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD 1 INTERAKTIF INDIVIDU (KLIK & SESUAIKAN) === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.2);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #e0f2fe;
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    /* Cerita Pemantik */
+    .cerita-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+
+    /* Kartu Bagian LKPD */
+    .lkpd-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .sec-head h3 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .step-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    /* Kartu Pilihan Klik (Masalah Utama & Alasan) */
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      color: var(--primary-dark);
+    }
+
+    .choice-radio {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .choice-card.selected .choice-radio {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Area Susun Kartu Dekomposisi (2 Kolom) */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bank-box, .board-box {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 260px;
+    }
+
+    .board-box {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .box-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bank-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bank-item {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.89rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .bank-item:hover {
+      border-color: var(--primary);
+      background: #f0f9ff;
+      transform: translateX(2px);
+    }
+
+    .bank-item .plus-badge {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Item di Papan Urutan */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .seq-item {
+      background: #fff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .seq-item.starred {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .seq-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1 1 200px;
+    }
+
+    .seq-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .seq-text {
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .seq-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-btn {
+      min-height: 32px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .mini-btn.star-btn {
+      border-color: #fcd34d;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .mini-btn.star-btn.active {
+      background: #f59e0b;
+      color: #fff;
+      border-color: #d97706;
+    }
+
+    .mini-btn.del-btn {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    /* Status & Umpan Balik */
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .feedback-box.success {
+      display: block;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .feedback-box.warning {
+      display: block;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .feedback-box.error {
+      display: block;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD 1 -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 1 • LANGKAH 2: LKPD 1</span>
+      <h2>LKPD 1: Algoritma Pagi Sinta (Dekomposisi)</h2>
+      <p>Baca cerita di bawah ini, lalu klik dan sesuaikan kartu langkah hingga urutannya tepat.</p>
+    </section>
+
+    <!-- CERITA PEMANTIK -->
+    <div class="cerita-box">
+      <strong>📖 Cerita Pemantik:</strong><br>
+      Setiap pagi <strong>Sinta</strong> sering terlambat ke sekolah. Kadang ia lupa menyiapkan tas, kadang bingung memilih barang yang harus dibawa. Ayo bantu Sinta memecah kegiatan paginya menjadi langkah-langkah kecil yang jelas dan berurutan!
+    </div>
+
+    <!-- BAGIAN 1: TENTUKAN MASALAH UTAMA (KLIK PILIH) -->
+    <section class="lkpd-section">
+      <div class="sec-head">
+        <h3>1. Klik Masalah Utama yang Dialami Sinta</h3>
+        <span class="step-tag">Bagian 1 • Identifikasi Masalah</span>
+      </div>
+
+      <div class="choice-list" id="masalah-choices">
+        <button type="button" class="choice-card" onclick="pilihMasalah(0, this)">
+          <span class="choice-radio">A</span>
+          <span>Sinta belum memiliki urutan langkah persiapan pagi yang jelas sehingga sering terlambat dan lupa membawa perlengkapan.</span>
+        </button>
+        <button type="button" class="choice-card" onclick="pilihMasalah(1, this)">
+          <span class="choice-radio">B</span>
+          <span>Sinta tidak menyukai warna tas sekolahnya yang lama.</span>
+        </button>
+        <button type="button" class="choice-card" onclick="pilihMasalah(2, this)">
+          <span class="choice-radio">C</span>
+          <span>Sekolah Sinta selalu mengganti jadwal pelajaran setiap lima menit sekali.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: SUSUN & SESUAIKAN LANGKAH DEKOMPOSISI -->
+    <section class="lkpd-section">
+      <div class="sec-head">
+        <h3>2. Susun &amp; Sesuaikan Urutan Langkah Pagi Sinta</h3>
+        <span class="step-tag">Bagian 2 • Dekomposisi (7 Langkah)</span>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+        <strong>Cara Kerja:</strong> Klik kartu langkah di kotak kiri untuk memindahkannya ke papan urutan kanan. Gunakan tombol <strong>↑</strong> dan <strong>↓</strong> untuk menyesuaikan urutannya.
+      </p>
+
+      <div class="builder-grid">
+        <!-- BANK KARTU ACAK -->
+        <div class="bank-box">
+          <div class="box-label">
+            <span>🗂️ Bank Kartu Langkah (Klik untuk Tambah)</span>
+            <span id="sisa-bank-count">7 kartu</span>
+          </div>
+          <div class="bank-cards" id="bank-cards-list"></div>
+        </div>
+
+        <!-- PAPAN URUTAN LANGKAH SINTA -->
+        <div class="board-box">
+          <div class="box-label">
+            <span>📋 Papan Urutan Langkah Sinta</span>
+            <button type="button" class="mini-btn" onclick="resetSusunan()">↺ Acak Ulang</button>
+          </div>
+          <div class="seq-list" id="seq-cards-list">
+            <div style="text-align:center; color:#64748b; font-size:0.86rem; padding:40px 10px;">
+              Belum ada kartu dipilih. Klik kartu langkah dari kotak kiri!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: TANDAI BINTANG (★) & PILIH ALASAN -->
+    <section class="lkpd-section">
+      <div class="sec-head">
+        <h3>3. Tandai Bintang (★) &amp; Pilih Alasannya</h3>
+        <span class="step-tag">Bagian 3 • Urutan Tidak Boleh Tertukar</span>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+        Klik tombol <strong>☆ Bintang</strong> pada minimal <strong>2 langkah</strong> di papan urutan atas yang <em>urutannya tidak boleh tertukar</em>, lalu klik alasan yang paling tepat di bawah ini:
+      </p>
+
+      <div class="choice-list" id="alasan-choices">
+        <button type="button" class="choice-card" onclick="pilihAlasan(0, this)">
+          <span class="choice-radio">A</span>
+          <span>Karena semua kegiatan pagi boleh dilakukan secara terbalik tanpa memengaruhi hasil.</span>
+        </button>
+        <button type="button" class="choice-card" onclick="pilihAlasan(1, this)">
+          <span class="choice-radio">B</span>
+          <span>Jika urutan ditukar, seragam bisa basah saat mandi dan buku pelajaran bisa tertinggal saat berangkat ke sekolah.</span>
+        </button>
+        <button type="button" class="choice-card" onclick="pilihAlasan(2, this)">
+          <span class="choice-radio">C</span>
+          <span>Karena Sinta hanya perlu membawa tempat pensil tanpa membawa buku pelajaran.</span>
+        </button>
+      </div>
+
+      <div style="margin-top:18px;">
+        <button type="button" class="btn btn-bab" style="width:100%;" onclick="periksaLkpd1()">
+          ✅ Periksa Hasil LKPD &amp; Simpan Nilai
+        </button>
+      </div>
+
+      <div id="feedback-lkpd1" class="feedback-box"></div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab1-p1-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P1 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    initHalaman({
+      judul: "Pertemuan 1 • LKPD 1: Algoritma Pagi Sinta",
+      homeBab: "Bab1-p1.html"
+    });
+
+    // === DATA KARTU LANGKAH DEKOMPOSISI ===
+    const MASTER_LANGKAH = [
+      { id: "bangun", teks: "Bangun tidur dan merapikan tempat tidur", wajibBintang: false },
+      { id: "mandi", teks: "Mandi hingga bersih", wajibBintang: true },
+      { id: "seragam", teks: "Memakai seragam sekolah dengan rapi", wajibBintang: true },
+      { id: "sarapan", teks: "Sarapan pagi bersama keluarga", wajibBintang: false },
+      { id: "tas", teks: "Memeriksa isi tas sesuai jadwal pelajaran", wajibBintang: true },
+      { id: "pamit", teks: "Berpamitan kepada orang tua", wajibBintang: false },
+      { id: "berangkat", teks: "Berangkat menuju sekolah", wajibBintang: true }
+    ];
+
+    let masalahTerpilih = null;
+    let alasanTerpilih = null;
+    let bankKartu = [];
+    let papanUrutan = [];
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function pilihMasalah(idx, cardEl) {
+      masalahTerpilih = idx;
+      document.querySelectorAll("#masalah-choices .choice-card").forEach(c => c.classList.remove("selected"));
+      cardEl.classList.add("selected");
+    }
+
+    function pilihAlasan(idx, cardEl) {
+      alasanTerpilih = idx;
+      document.querySelectorAll("#alasan-choices .choice-card").forEach(c => c.classList.remove("selected"));
+      cardEl.classList.add("selected");
+    }
+
+    function renderBankDanPapan() {
+      const bankEl = document.getElementById("bank-cards-list");
+      const seqEl = document.getElementById("seq-cards-list");
+      const countEl = document.getElementById("sisa-bank-count");
+
+      countEl.textContent = `${bankKartu.length} kartu`;
+
+      if (bankKartu.length === 0) {
+        bankEl.innerHTML = `<div style="text-align:center; color:#059669; font-weight:700; font-size:0.86rem; padding:30px 10px;">Semua kartu sudah dipindahkan ke papan urutan!</div>`;
+      } else {
+        bankEl.innerHTML = bankKartu.map((item, idx) => `
+          <button type="button" class="bank-item" onclick="tambahKePapan(${idx})">
+            <span>${item.teks}</span>
+            <span class="plus-badge">+ Pilih</span>
+          </button>
+        `).join("");
+      }
+
+      if (papanUrutan.length === 0) {
+        seqEl.innerHTML = `<div style="text-align:center; color:#64748b; font-size:0.86rem; padding:40px 10px;">Belum ada kartu dipilih. Klik kartu langkah dari kotak kiri!</div>`;
+      } else {
+        seqEl.innerHTML = papanUrutan.map((item, idx) => `
+          <div class="seq-item ${item.starred ? "starred" : ""}">
+            <div class="seq-left">
+              <span class="seq-num">${idx + 1}</span>
+              <span class="seq-text">${item.teks}</span>
+            </div>
+            <div class="seq-controls">
+              <button type="button" class="mini-btn star-btn ${item.starred ? "active" : ""}" onclick="toggleBintang(${idx})" title="Tandai langkah yang tidak boleh tertukar">
+                ${item.starred ? "★ Bintang" : "☆ Bintang"}
+              </button>
+              <button type="button" class="mini-btn" onclick="geserKartu(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="Geser naik">↑</button>
+              <button type="button" class="mini-btn" onclick="geserKartu(${idx}, 1)" ${idx === papanUrutan.length - 1 ? "disabled" : ""} title="Geser turun">↓</button>
+              <button type="button" class="mini-btn del-btn" onclick="hapusDariPapan(${idx})" title="Kembalikan ke bank kartu">✕</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function tambahKePapan(bankIdx) {
+      const item = bankKartu.splice(bankIdx, 1)[0];
+      papanUrutan.push({ ...item, starred: false });
+      renderBankDanPapan();
+    }
+
+    function hapusDariPapan(seqIdx) {
+      const item = papanUrutan.splice(seqIdx, 1)[0];
+      bankKartu.push({ id: item.id, teks: item.teks, wajibBintang: item.wajibBintang });
+      renderBankDanPapan();
+    }
+
+    function geserKartu(seqIdx, arah) {
+      const targetIdx = seqIdx + arah;
+      if (targetIdx < 0 || targetIdx >= papanUrutan.length) return;
+      const temp = papanUrutan[seqIdx];
+      papanUrutan[seqIdx] = papanUrutan[targetIdx];
+      papanUrutan[targetIdx] = temp;
+      renderBankDanPapan();
+    }
+
+    function toggleBintang(seqIdx) {
+      papanUrutan[seqIdx].starred = !papanUrutan[seqIdx].starred;
+      renderBankDanPapan();
+    }
+
+    function resetSusunan() {
+      bankKartu = acakArray(MASTER_LANGKAH);
+      papanUrutan = [];
+      renderBankDanPapan();
+      const fb = document.getElementById("feedback-lkpd1");
+      fb.className = "feedback-box";
+      fb.style.display = "none";
+    }
+
+    function periksaLkpd1() {
+      const fb = document.getElementById("feedback-lkpd1");
+
+      if (masalahTerpilih === null) {
+        fb.className = "feedback-box warning";
+        fb.innerHTML = "⚠️ Klik pilihan <strong>Masalah Utama Sinta</strong> pada Bagian 1 terlebih dahulu!";
+        return;
+      }
+
+      if (papanUrutan.length < MASTER_LANGKAH.length) {
+        fb.className = "feedback-box warning";
+        fb.innerHTML = `⚠️ Baru <strong>${papanUrutan.length} dari 7 kartu</strong> yang disusun. Pindahkan semua kartu ke papan urutan lalu sesuaikan urutannya!`;
+        return;
+      }
+
+      if (alasanTerpilih === null) {
+        fb.className = "feedback-box warning";
+        fb.innerHTML = "⚠️ Pilih alasan pada <strong>Bagian 3</strong> sebelum memeriksa hasil LKPD!";
+        return;
+      }
+
+      // 1. Cek Masalah Utama (20 poin)
+      const skorMasalah = masalahTerpilih === 0 ? 20 : 0;
+
+      // 2. Cek Urutan Logis Dekomposisi (50 poin)
+      const urutanIds = papanUrutan.map(x => x.id);
+      const pos = id => urutanIds.indexOf(id);
+      let catatanUrutan = [];
+      let poinUrutan = 50;
+
+      if (pos("bangun") !== 0) {
+        poinUrutan -= 10;
+        catatanUrutan.push("Langkah pertama seharusnya <em>Bangun tidur</em>.");
+      }
+      if (pos("mandi") > pos("seragam")) {
+        poinUrutan -= 15;
+        catatanUrutan.push("<em>Mandi</em> harus dilakukan sebelum <em>Memakai seragam</em>.");
+      }
+      if (pos("tas") > pos("berangkat")) {
+        poinUrutan -= 15;
+        catatanUrutan.push("<em>Memeriksa isi tas</em> harus dilakukan sebelum <em>Berangkat ke sekolah</em>.");
+      }
+      if (pos("pamit") > pos("berangkat") || pos("berangkat") !== urutanIds.length - 1) {
+        poinUrutan -= 10;
+        catatanUrutan.push("<em>Berpamitan</em> dilakukan sebelum berangkat, dan <em>Berangkat menuju sekolah</em> berada di urutan terakhir.");
+      }
+      if (poinUrutan < 0) poinUrutan = 0;
+
+      // 3. Cek Bintang ★ & Alasan (30 poin)
+      const kartuBerbintang = papanUrutan.filter(x => x.starred);
+      const bintangTepat = kartuBerbintang.filter(x => x.wajibBintang).length;
+      let poinBintang = 0;
+      if (kartuBerbintang.length >= 2 && kartuBerbintang.length <= 5 && bintangTepat >= 2) {
+        poinBintang += 15;
+      }
+      if (alasanTerpilih === 1) {
+        poinBintang += 15;
+      }
+
+      const skorTotal = skorMasalah + poinUrutan + poinBintang;
+
+      if (skorTotal >= 80) {
+        fb.className = "feedback-box success";
+        fb.innerHTML = `
+          🎉 <strong>Hebat! Skor LKPD 1 kamu: ${skorTotal}/100</strong><br>
+          Urutan dekomposisi pagi Sinta sudah runtut, jelas, dan tanda bintang (★) beserta alasannya tepat.
+        `;
+      } else {
+        fb.className = "feedback-box error";
+        fb.innerHTML = `
+          🔍 <strong>Skor kamu: ${skorTotal}/100 — Yuk Sesuaikan Lagi!</strong><br>
+          ${skorMasalah === 0 ? "• Pilihan masalah utama pada Bagian 1 belum tepat.<br>" : ""}
+          ${catatanUrutan.length > 0 ? "• " + catatanUrutan.join(" ") + "<br>" : ""}
+          ${kartuBerbintang.length < 2 || bintangTepat < 2 ? "• Beri tanda <strong>★ Bintang</strong> pada 2–4 langkah penting (seperti <em>Mandi</em>, <em>Memakai seragam</em>, atau <em>Memeriksa isi tas</em>).<br>" : ""}
+          ${alasanTerpilih !== 1 ? "• Pilihan alasan pada Bagian 3 belum sesuai dengan akibat jika urutan ditukar." : ""}
+        `;
+      }
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 1", "Pertemuan 1", "LKPD 1", skorTotal);
+      }
+    }
+
+    // Inisialisasi awal bank kartu teracak
+    resetSusunan();
+  </script>
+</body>
+</html>
