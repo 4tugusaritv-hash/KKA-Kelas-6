@@ -3,93 +3,2006 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panduan Guru Bab 1 - KKA Kelas 6</title>
+  <title>Panduan Guru - Bab 1: Logika dan Algoritma - KKA Kelas 6</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .materi-box { margin-bottom: 18px; }
-    .materi-box h3 { border-bottom: 2px solid var(--border); padding-bottom: 6px; margin-bottom: 10px; }
-    .materi-box ul, .materi-box ol { padding-left: 20px; margin-bottom: 10px; }
-    .materi-box li { margin-bottom: 6px; font-size: 0.94rem; }
-    .kunci-box {
-      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;
-      padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    /* === GAYA KHUSUS HALAMAN MATERI GURU & ANIMASI BAB 1 === */
+    .bab-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.2);
+    }
+
+    .bab-banner .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bab-banner h2 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .bab-banner p {
+      color: #e0f2fe;
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    /* Bar Kontrol Mode Guru & Navigasi Sub-Tab */
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .mode-switch-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .sub-tab {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-tab:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Mode Tayang Kelas (Sembunyikan catatan & kunci internal guru) */
+    body.mode-tayang-kelas .guru-only {
+      display: none !important;
+    }
+
+    /* Kotak Khusus Guru (Info, Tips, Pedoman) */
+    .box-guru {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .box-guru-title {
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .box-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .box-info-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    /* Kartu TP */
+    .tp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 860px) {
+      .tp-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tp-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .tp-card.tp2 { border-top-color: var(--accent); }
+    .tp-card.tp3 { border-top-color: var(--warning); }
+
+    .tp-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .tp-card.tp2 .tp-badge { background: var(--accent-soft); color: #065f46; }
+    .tp-card.tp3 .tp-badge { background: var(--warning-soft); color: #92400e; }
+
+    /* Bagian Materi Terstruktur */
+    .materi-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .materi-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .materi-header h3 {
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .pertemuan-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+    }
+
+    .pilar-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 900px) {
+      .pilar-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .pilar-cards { grid-template-columns: 1fr; }
+    }
+
+    .pilar-box {
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .pilar-box.p-dek { border-top: 4px solid #f59e0b; background: #fffbeb; }
+    .pilar-box.p-pol { border-top: 4px solid #ec4899; background: #fdf2f8; }
+    .pilar-box.p-abs { border-top: 4px solid #8b5cf6; background: #f5f3ff; }
+    .pilar-box.p-alg { border-top: 4px solid #10b981; background: #ecfdf5; }
+
+    /* === WADAH ANIMASI INTERAKTIF === */
+    .anim-stage {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .anim-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .anim-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .anim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .anim-canvas-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .anim-status {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+
+    .anim-status.error {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .anim-status.success {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    /* Animasi Keyframes SVG */
+    @keyframes botBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes botShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-7deg); }
+      75% { transform: rotate(7deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(37, 99, 235, 0)); }
+      50% { filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.7)); }
+    }
+
+    .svg-bounce {
+      animation: botBounce 1.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .svg-shake {
+      animation: botShake 0.45s ease-in-out 3;
+      transform-origin: center;
+    }
+
+    .svg-glow {
+      animation: pulseGlow 1.1s ease-in-out infinite;
+    }
+
+    /* Bagan Alur Interaktif */
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 4px;
+    }
+
+    .flow-node {
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 2px solid #94a3b8;
+      background: #fff;
+      color: var(--text);
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .flow-node.oval {
+      border-radius: 999px;
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+    }
+
+    .flow-node.box {
+      border-radius: 10px;
+      background: #fffbeb;
+      border-color: #d97706;
+      color: #78350f;
+    }
+
+    .flow-node.active-step {
+      transform: scale(1.08);
+      background: #1d4ed8 !important;
+      color: #fff !important;
+      border-color: #1e3a8a !important;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4);
+    }
+
+    .flow-node.bug-step {
+      transform: scale(1.08);
+      background: #dc2626 !important;
+      color: #fff !important;
+      border-color: #7f1d1d !important;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+    }
+
+    .flow-arrow {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #64748b;
+    }
+
+    /* Simulator Grid 5x5 Robot Instruksi */
+    .sim-grid-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      width: 100%;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-board {
+      display: grid;
+      grid-template-columns: 28px repeat(5, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 8px;
+      border-radius: 12px;
+      user-select: none;
+    }
+
+    .grid-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--primary-dark);
+    }
+
+    .grid-cell {
+      aspect-ratio: 1 / 1;
+      background: #fff;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      position: relative;
+      border: 1px solid #cbd5e1;
+      transition: background-color 0.2s;
+    }
+
+    .grid-cell.visited {
+      background: #dbeafe;
+    }
+
+    .grid-cell.crash {
+      background: #fee2e2;
+      border-color: #dc2626;
+    }
+
+    .robot-token {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 900;
+      transition: transform 0.3s ease;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+    }
+
+    .cmd-queue {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 48px;
+      padding: 10px;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    .cmd-chip {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: var(--primary-dark);
+      transition: all 0.2s;
+    }
+
+    .cmd-chip.running {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1e3a8a;
+      transform: scale(1.06);
+    }
+
+    .cmd-chip.error-chip {
+      background: #dc2626;
+      color: #fff;
+      border-color: #7f1d1d;
+    }
+
+    /* Timeline Skenario Pertemuan */
+    .timeline-item {
+      border-left: 3px solid var(--primary);
+      padding-left: 14px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-time {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .badge-deep {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+    .badge-mindful { background: #dbeafe; color: #1e3a8a; }
+    .badge-joyful { background: #fef3c7; color: #92400e; }
+    .badge-meaningful { background: #d1fae5; color: #065f46; }
+
+    /* List rapi di dalam kartu */
+    .clean-list {
+      margin: 8px 0 12px 20px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .clean-list li {
+      margin-bottom: 5px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div style="margin-bottom: 16px;">
-      <a href="Admin.html" class="btn btn-bab">← Kembali ke Ruang Guru</a>
-    </div>
 
-    <!-- RINGKASAN BAB -->
-    <div class="card materi-box">
-      <span class="badge-mode">Pegangan Mengajar Guru — Semester 1</span>
-      <h2 style="margin-top:8px;">Bab 1: Berpikir Komputasional & Algoritma</h2>
-      <p style="margin-bottom:8px;"><strong>Tujuan Pembelajaran:</strong> Murid mampu menyusun langkah penyelesaian masalah secara urut (algoritma), memecah masalah besar menjadi bagian kecil (dekomposisi), dan menyaring informasi penting (abstraksi).</p>
-      <p style="margin-bottom:0;"><strong>Pengaturan Perangkat:</strong> Jika menggunakan 14 Chromebook secara bergantian, bagi murid berpasangan (1 Chromebook untuk 2 murid) saat membuka LKPD dan Pojok Game.</p>
-    </div>
+    <!-- BANNER UTAMA BAB 1 -->
+    <section class="bab-banner">
+      <span class="pill-top">KKA KELAS 6 • SEMESTER 1 • FASE C (3 PERTEMUAN / 6 JP)</span>
+      <h2>Bab 1: Logika dan Algoritma</h2>
+      <p>Panduan Materi Lengkap Guru, Tujuan Pembelajaran (TP), Animasi Interaktif Kelas, Skenario Mengajar P1–P3, LKPD 1, dan Latihan.</p>
+    </section>
 
-    <!-- PERTEMUAN 1 -->
-    <div class="card materi-box">
-      <h3>Pertemuan 1: Urutan Langkah Logis (Algoritma)</h3>
-      <ul>
-        <li><strong>Penjelasan Inti untuk Murid:</strong> Komputer tidak bisa menebak maksud manusia. Setiap perintah harus ditulis berurutan, jelas, dan tidak terbalik—inilah yang disebut <em>algoritma</em>.</li>
-        <li><strong>Contoh Kontekstual di Kelas:</strong> Minta murid menyebutkan urutan langkah membuat mie instan atau memakai sepatu. Tunjukkan apa jadinya jika langkah "menuang air panas" dilakukan sebelum "membuka bungkus".</li>
-        <li><strong>Aktivitas Murid:</strong> Membuka <code>Bab1-p1-materi.html</code> (10 menit), mengerjakan <code>Bab1-p1-LKPD.html</code> berpasangan (15 menit), lalu Latihan PG & Pojok Game (15 menit).</li>
-      </ul>
-      <div class="kunci-box">
-        <strong>Kunci Jawaban Latihan P1:</strong> 1. A | 2. B | 3. C | 4. A | 5. D | 6. B | 7. A | 8. C | 9. D | 10. B
+    <!-- KONTROL MODE GURU VS TAYANG KELAS -->
+    <div class="control-strip">
+      <div class="mode-switch-group">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--muted);">Tampilan Layar:</span>
+        <button type="button" id="btn-mode-guru" class="btn btn-warning" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(true)">
+          👩‍🏫 Mode Guru (Lengkap + Kunci)
+        </button>
+        <button type="button" id="btn-mode-kelas" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(false)">
+          🖥️ Mode Tayang Kelas / PID (Sembunyikan Kunci)
+        </button>
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        Sumber: <strong>Buku Pegangan Guru &amp; Modul Ajar KKA Kelas 6 (2026)</strong>
       </div>
     </div>
 
-    <!-- PERTEMUAN 2 -->
-    <div class="card materi-box">
-      <h3>Pertemuan 2: Memecah Masalah (Dekomposisi)</h3>
-      <ul>
-        <li><strong>Penjelasan Inti untuk Murid:</strong> Masalah besar terasa sulit jika dikerjakan sekaligus. <em>Dekomposisi</em> adalah memecah tugas besar menjadi bagian-bagian kecil yang mudah dikerjakan satu per satu.</li>
-        <li><strong>Contoh Kontekstual di Kelas:</strong> Membersihkan ruang kelas dipecah menjadi bagian menyapu lantai, merapikan meja, menghapus papan tulis, dan membuang sampah.</li>
-        <li><strong>Aktivitas Murid:</strong> Membaca materi P2, mengisi tabel pemecahan masalah di LKPD P2, dan menyelesaikan Latihan P2.</li>
-      </ul>
-      <div class="kunci-box">
-        <strong>Kunci Jawaban Latihan P2:</strong> 1. C | 2. A | 3. B | 4. D | 5. A | 6. C | 7. B | 8. D | 9. A | 10. C
-      </div>
+    <!-- NAVIGASI SUB-BAGIAN BAB 1 -->
+    <div class="sub-nav">
+      <button type="button" class="sub-tab active" onclick="bukaTabBab('tab-materi', this)">📚 Materi Lengkap &amp; Animasi (Guru)</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-tp', this)">🎯 Tujuan Pembelajaran (TP) &amp; KKTP</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-skenario', this)">🗓️ Skenario Mengajar (P1–P3)</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-lkpd', this)">📝 LKPD 1 Digital &amp; Pedoman</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-latihan', this)">✍️ Latihan &amp; Uji Pemahaman</button>
     </div>
 
-    <!-- PERTEMUAN 3 -->
-    <div class="card materi-box">
-      <h3>Pertemuan 3: Menyaring Informasi Penting (Abstraksi)</h3>
-      <ul>
-        <li><strong>Penjelasan Inti untuk Murid:</strong> <em>Abstraksi</em> berarti fokus pada informasi yang dibutuhkan untuk menyelesaikan masalah dan mengabaikan detail yang tidak penting.</li>
-        <li><strong>Contoh Kontekstual di Kelas:</strong> Saat menggambar denah jalan dari rumah ke sekolah, kita hanya menggambar belokan jalan dan nama gedung patokan, bukan menggambar warna baju orang di jalan.</li>
-        <li><strong>Aktivitas Murid:</strong> Materi P3, LKPD P3, Latihan P3, dan tantangan logika di Pojok Game P3.</li>
-      </ul>
-      <div class="kunci-box">
-        <strong>Kunci Jawaban Latihan P3:</strong> 1. B | 2. D | 3. A | 4. C | 5. B | 6. A | 7. D | 8. C | 9. B | 10. A
-      </div>
-    </div>
+    <!-- =====================================================================
+         TAB 1: MATERI LENGKAP & PENJELASAN DETAIL + 4 ANIMASI INTERAKTIF
+         ===================================================================== -->
+    <section id="tab-materi" class="tab-panel active">
 
-    <!-- PERTEMUAN 4: ULANGAN BAB -->
-    <div class="card materi-box" style="border-color: var(--warning);">
-      <h3>Pertemuan 4: Ulangan Harian Bab 1</h3>
-      <ul>
-        <li><strong>Pelaksanaan:</strong> Pastikan status kelas di <code>Admin.html</code> dalam keadaan <strong>DIBUKA</strong>. Murid mengerjakan <code>Bab1-kuis.html</code> secara mandiri.</li>
-        <li><strong>Penilaian:</strong> Nilai otomatis masuk ke tab <code>Log_Nilai</code> dan langsung dihitung ke rata-rata harian raport.</li>
-      </ul>
-      <div class="kunci-box">
-        <strong>Kunci Jawaban Ulangan Bab 1:</strong> 1. A | 2. C | 3. B | 4. D | 5. A | 6. B | 7. C | 8. A | 9. D | 10. B
+      <!-- RINGKASAN TP DI ATAS MATERI AGAR GURU LANGSUNG MELIHAT TARGET -->
+      <div class="box-info">
+        <div class="box-info-title">🎯 Fokus Tujuan Pembelajaran (TP) Bab 1</div>
+        <div>
+          <strong>TP 1.1:</strong> Menjelaskan empat pilar berpikir komputasional (dekomposisi, pola, abstraksi, algoritma) dengan contoh sehari-hari. &nbsp;|&nbsp;
+          <strong>TP 1.2:</strong> Memecah masalah sehari-hari menjadi langkah kecil dan menemukan pola. &nbsp;|&nbsp;
+          <strong>TP 1.3:</strong> Menulis algoritma berurutan dengan kosakata baku dan simbol (oval, kotak, panah), lalu mengujinya dan memperbaiki kesalahan (<em>debugging</em>).
+        </div>
       </div>
-    </div>
+
+      <!-- BAGIAN 1: BERPIKIR KOMPUTASIONAL & EMPAT PILAR -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>1. Berpikir Komputasional dan Empat Pilarnya</h3>
+          <span class="pertemuan-tag">Pertemuan 1 • TP 1.1</span>
+        </div>
+
+        <p><strong>Berpikir komputasional (<em>computational thinking</em>)</strong> adalah cara menyelesaikan masalah dengan langkah yang sistematis dan runtut, sehingga pemecahannya dapat dijalankan oleh manusia maupun mesin. Pada jenjang SD, berpikir komputasional dilatih tanpa harus memakai komputer—cukup menggunakan kartu, grid lantai, dan masalah sehari-hari.</p>
+
+        <p>Berpikir komputasional terdiri atas <strong>empat pilar yang saling melengkapi</strong>. Keempatnya tidak harus dipakai berurutan; dalam masalah nyata, pilar-pilar ini bekerja bergantian. Agar mudah dipahami murid Kelas 6, kaitkan keempatnya dengan kegiatan <strong>memasak nasi goreng</strong>:</p>
+
+        <div class="pilar-cards">
+          <div class="pilar-box p-dek">
+            <strong style="color:#b45309; font-size:0.98rem;">1. Dekomposisi</strong>
+            <p style="font-size:0.86rem; margin-top:6px;">Memecah masalah besar menjadi bagian-bagian kecil.</p>
+            <div style="font-size:0.83rem; color:#78350f;"><strong>Contoh Nasi Goreng:</strong> Menyiapkan bahan, mengiris bumbu, menumis, menyajikan.</div>
+            <div style="font-size:0.8rem; margin-top:6px; font-weight:700; color:#92400e;">❓ "Bagian kecil apa saja yang harus dikerjakan?"</div>
+          </div>
+
+          <div class="pilar-box p-pol">
+            <strong style="color:#be185d; font-size:0.98rem;">2. Pengenalan Pola</strong>
+            <p style="font-size:0.86rem; margin-top:6px;">Menemukan kesamaan atau keteraturan yang berulang.</p>
+            <div style="font-size:0.83rem; color:#831843;"><strong>Contoh Nasi Goreng:</strong> Banyak masakan selalu diawali memanaskan minyak dan menumis bumbu.</div>
+            <div style="font-size:0.8rem; margin-top:6px; font-weight:700; color:#9d174d;">❓ "Apa yang berulang atau mirip?"</div>
+          </div>
+
+          <div class="pilar-box p-abs">
+            <strong style="color:#6d28d9; font-size:0.98rem;">3. Abstraksi</strong>
+            <p style="font-size:0.86rem; margin-top:6px;">Memilih informasi yang penting sesuai tujuan dan mengabaikan yang tidak perlu.</p>
+            <div style="font-size:0.83rem; color:#4c1d95;"><strong>Contoh Nasi Goreng:</strong> Fokus pada urutan dan takaran bumbu, mengabaikan warna piring.</div>
+            <div style="font-size:0.8rem; margin-top:6px; font-weight:700; color:#5b21b6;">❓ "Informasi apa yang penting untuk tujuan ini?"</div>
+          </div>
+
+          <div class="pilar-box p-alg">
+            <strong style="color:#047857; font-size:0.98rem;">4. Algoritma</strong>
+            <p style="font-size:0.86rem; margin-top:6px;">Menyusun urutan langkah yang jelas, logis, dan berakhir.</p>
+            <div style="font-size:0.83rem; color:#064e3b;"><strong>Contoh Nasi Goreng:</strong> Resep tertulis berurutan yang bisa diikuti siapa pun hingga matang.</div>
+            <div style="font-size:0.8rem; margin-top:6px; font-weight:700; color:#065f46;">❓ "Langkah apa dan bagaimana urutannya?"</div>
+          </div>
+        </div>
+
+        <!-- INTERAKTIF PILAR: LATIHAN CEPAT DI KELAS -->
+        <div class="anim-stage">
+          <div class="anim-top-bar">
+            <div class="anim-title">🧩 Aktivitas Interaktif PID: Uji Contoh 4 Pilar</div>
+            <div class="anim-controls">
+              <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.82rem;" onclick="tampilContohPilar(0)">Kasus A: Kamar Berantakan</button>
+              <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.82rem;" onclick="tampilContohPilar(1)">Kasus B: Peta Rute Bus</button>
+              <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.82rem;" onclick="tampilContohPilar(2)">Kasus C: Jadwal Piket</button>
+              <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.82rem;" onclick="tampilContohPilar(3)">Kasus D: Resep Teh Manis</button>
+            </div>
+          </div>
+          <div id="pilar-demo-box" class="anim-status">
+            Klik salah satu tombol kasus di atas untuk menampilkan kartu contoh &amp; pembahasan pilarnya di layar kelas!
+          </div>
+        </div>
+      </article>
+
+      <!-- BAGIAN 2: DEKOMPOSISI & ANIMASI ROBOT ROTI -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>2. Dekomposisi: Memecah Sampai Bisa Langsung Dikerjakan</h3>
+          <span class="pertemuan-tag">Pertemuan 1 • TP 1.2</span>
+        </div>
+
+        <p>Masalah besar sering terasa sulit karena murid tidak tahu harus mulai dari mana. <strong>Dekomposisi</strong> memecah masalah besar menjadi bagian-bagian kecil. Patokan kapan pemecahan sudah cukup: <strong>sebuah langkah dianggap cukup kecil jika satu orang dapat langsung mengerjakannya tanpa bertanya lagi</strong>.</p>
+
+        <p><strong>Tiga Ciri Langkah Dekomposisi yang Baik:</strong></p>
+        <ul class="clean-list">
+          <li><strong>Berisi satu tindakan:</strong> Tidak menggabungkan dua pekerjaan berbeda dalam satu kotak langkah.</li>
+          <li><strong>Tidak ambigu (jelas):</strong> Tidak membingungkan orang atau robot yang menjalankannya.</li>
+          <li><strong>Dapat diperiksa:</strong> Kita bisa melihat dengan jelas apakah langkah tersebut sudah selesai atau belum.</li>
+        </ul>
+
+        <div class="table-wrap" style="margin:12px 0;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:32%;">Terlalu Besar (Belum Dekomposisi)</th>
+                <th>Cukup Kecil (Siap Dikerjakan Tanpa Bertanya)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Siapkan tas</strong></td>
+                <td>1) Periksa jadwal pelajaran → 2) Ambil buku sesuai jadwal → 3) Masukkan buku ke tas → 4) Tutup resleting</td>
+              </tr>
+              <tr>
+                <td><strong>Cuci tangan</strong></td>
+                <td>1) Buka keran → 2) Basahi &amp; beri sabun → 3) Gosok seluruh tangan → 4) Bilas dengan air → 5) Keringkan tangan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ANIMASI 1: ROBOT ROTI -->
+        <div class="anim-stage">
+          <div class="anim-top-bar">
+            <div class="anim-title">🤖 Animasi 1: Simulasi "Robot Roti" (Dekomposisi Instruksi)</div>
+            <div class="anim-controls">
+              <button type="button" class="btn btn-warning" style="min-height:36px; font-size:0.83rem;" onclick="simulasiRobotRoti('kabur')">
+                ⚠️ Instruksi Kabur: "Oleskan selai!"
+              </button>
+              <button type="button" class="btn btn-success" style="min-height:36px; font-size:0.83rem;" onclick="simulasiRobotRoti('runtut')">
+                ▶️ Jalankan 4 Langkah Dekomposisi
+              </button>
+              <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.83rem;" onclick="resetRobotRoti()">
+                ↺ Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="anim-canvas-box">
+            <svg id="svg-robot-roti" viewBox="0 0 640 230" width="100%" style="max-width:640px; height:auto;">
+              <!-- Latar Meja -->
+              <rect x="10" y="10" width="620" height="210" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="20" y="165" width="600" height="45" rx="8" fill="#cbd5e1"/>
+
+              <!-- Karakter Robot Bota -->
+              <g id="bota-roti-group" transform="translate(80, 45)">
+                <line x1="45" y1="0" x2="45" y2="16" stroke="#1e3a8a" stroke-width="4"/>
+                <circle cx="45" cy="0" r="6" fill="#f59e0b"/>
+                <rect x="12" y="16" width="66" height="48" rx="12" fill="#1d4ed8"/>
+                <circle cx="32" cy="38" r="7" fill="#fff"/>
+                <circle cx="58" cy="38" r="7" fill="#fff"/>
+                <circle id="bota-eye-l" cx="32" cy="38" r="3" fill="#0f172a"/>
+                <circle id="bota-eye-r" cx="58" cy="38" r="3" fill="#0f172a"/>
+                <rect x="30" y="50" width="30" height="5" rx="2.5" fill="#93c5fd"/>
+                <rect x="18" y="68" width="54" height="52" rx="10" fill="#0284c7"/>
+                <text x="45" y="98" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">BOTA</text>
+                <rect id="bota-arm-l" x="2" y="72" width="12" height="36" rx="6" fill="#1e3a8a"/>
+                <rect id="bota-arm-r" x="76" y="72" width="12" height="36" rx="6" fill="#1e3a8a"/>
+              </g>
+
+              <!-- Gelembung Tanda Tanya (Muncul saat instruksi kabur) -->
+              <g id="bota-question" style="display:none;" transform="translate(175, 35)">
+                <rect x="0" y="0" width="145" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                <text x="72" y="20" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">❓ BINGUNG!</text>
+                <text x="72" y="35" text-anchor="middle" fill="#7f1d1d" font-size="10">Botol tertutup &amp; tanpa pisau</text>
+              </g>
+
+              <!-- Piring Tengah -->
+              <ellipse cx="340" cy="162" rx="65" ry="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+
+              <!-- Roti Tawar -->
+              <g id="obj-roti" transform="translate(220, 125)">
+                <rect x="0" y="6" width="54" height="32" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+                <path d="M-2,10 Q27,-4 56,10" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+                <!-- Lapisan Selai (Muncul di langkah 4) -->
+                <rect id="obj-selai-layer" x="8" y="13" width="38" height="18" rx="4" fill="#dc2626" style="display:none;"/>
+                <text x="27" y="52" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">Roti</text>
+              </g>
+
+              <!-- Botol Selai -->
+              <g id="obj-botol" transform="translate(435, 108)">
+                <rect x="4" y="14" width="42" height="44" rx="7" fill="#fecaca" stroke="#991b1b" stroke-width="2"/>
+                <rect x="8" y="24" width="34" height="24" rx="3" fill="#dc2626"/>
+                <text x="25" y="39" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">SELAI</text>
+                <!-- Tutup Botol -->
+                <rect id="obj-tutup-botol" x="2" y="6" width="46" height="9" rx="3" fill="#475569"/>
+                <text x="25" y="70" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">Botol Selai</text>
+              </g>
+
+              <!-- Pisau Oles -->
+              <g id="obj-pisau" transform="translate(525, 118)">
+                <rect x="14" y="26" width="8" height="22" rx="3" fill="#78350f"/>
+                <path d="M14,26 L14,4 Q22,4 22,18 L22,26 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                <text x="18" y="60" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">Pisau</text>
+              </g>
+
+              <!-- Panel Langkah Aktif di Kanan Atas -->
+              <g transform="translate(345, 22)">
+                <rect x="0" y="0" width="265" height="68" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="12" y="20" fill="#1e3a8a" font-size="11" font-weight="bold">Urutan Dekomposisi:</text>
+                <text id="step-text-1" x="12" y="36" fill="#64748b" font-size="10.5">1. AMBIL roti ke piring</text>
+                <text id="step-text-2" x="12" y="50" fill="#64748b" font-size="10.5">2. BUKA tutup botol selai</text>
+                <text id="step-text-3" x="140" y="36" fill="#64748b" font-size="10.5">3. AMBIL pisau oles</text>
+                <text id="step-text-4" x="140" y="50" fill="#64748b" font-size="10.5">4. OLESKAN selai ke roti</text>
+              </g>
+            </svg>
+          </div>
+          <div id="status-robot-roti" class="anim-status">
+            Klik tombol di atas untuk memperagakan mengapa robot butuh langkah dekomposisi yang rinci.
+          </div>
+        </div>
+
+        <div class="box-guru guru-only">
+          <div class="box-guru-title">👩‍🏫 Naskah Penjelasan Lisan Guru — Permainan "Robot Roti"</div>
+          <p style="margin-bottom:6px;"><em>"Anggap saya robot yang sangat patuh, tetapi tidak bisa menebak. Saya hanya melakukan persis yang kalian katakan. Tolong beri saya instruksi membuat roti selai."</em></p>
+          <p style="margin-bottom:0;">Ketika murid berkata <strong>"Oleskan selai!"</strong>, guru memegang roti dan botol selai tertutup dengan ekspresi bingung lalu bertanya: <em>"Dengan apa? Selai ada di dalam botol tertutup."</em> Biarkan kelas tertawa, lalu simpulkan: <strong>instruksi yang jelas dan berurutan membuat robot berhasil</strong>. Tanyakan: <em>"Langkah apa saja yang tadi hilang?"</em> Jawaban murid menjadi bahan dekomposisi.</p>
+        </div>
+      </article>
+
+      <!-- BAGIAN 3: PENGENALAN POLA -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>3. Pengenalan Pola: Menemukan Kesamaan yang Berulang</h3>
+          <span class="pertemuan-tag">Pertemuan 2 • TP 1.2</span>
+        </div>
+
+        <p><strong>Pola</strong> adalah kesamaan atau keteraturan yang berulang. Murid Kelas 6 sering mengira pola hanya berupa deret gambar atau angka di pelajaran Matematika. Guru perlu menunjukkan bahwa pola juga hadir pada:</p>
+        <ul class="clean-list">
+          <li><strong>Kegiatan harian (rutinitas pagi):</strong> Bangun tidur, mandi, sarapan, dan menyiapkan tas terjadi berulang setiap Senin sampai Jumat.</li>
+          <li><strong>Aturan mingguan sekolah:</strong> Setiap hari Senin melaksanakan upacara bendera, setiap hari Jumat melaksanakan senam pagi, dan jadwal piket kelas berputar berulang.</li>
+          <li><strong>Struktur kalimat / teks prosedur:</strong> Setiap langkah dalam resep selalu diawali kata kerja perintah.</li>
+        </ul>
+
+        <div class="box-info">
+          <div class="box-info-title">💡 Dua Keuntungan Menemukan Pola</div>
+          <div>
+            (1) Kita <strong>tidak perlu menulis ulang</strong> hal yang sama berkali-kali (dasar konsep <em>perulangan / loop</em> di Bab 2), dan (2) kita dapat <strong>memperkirakan apa yang terjadi berikutnya</strong>.
+          </div>
+        </div>
+      </article>
+
+      <!-- BAGIAN 4: ABSTRAKSI & ANIMASI FOTO VS DENAH -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>4. Abstraksi: Memilih Informasi Penting Sesuai Tujuan</h3>
+          <span class="pertemuan-tag">Pertemuan 2 • TP 1.2</span>
+        </div>
+
+        <p><strong>Abstraksi</strong> berarti menyaring informasi: memilih informasi yang penting dan mengabaikan detail yang tidak diperlukan. Kunci pemahaman yang harus ditekankan guru kepada murid:</p>
+        <ul class="clean-list">
+          <li><strong>Penting atau tidaknya informasi bergantung pada tujuan:</strong> Warna tas <em>tidak penting</em> saat tujuannya memilih buku pelajaran yang dibawa, tetapi menjadi <em>sangat penting</em> jika tujuannya mencari tas yang hilang.</li>
+          <li><strong>Contoh nyata — Peta Jalur Bus:</strong> Peta rute bus membuang gambar gedung, pepohonan, awan, dan warna cat rumah, lalu hanya menyisakan garis rute dan nama halte.</li>
+        </ul>
+
+        <!-- ANIMASI 2: VISUALIZER ABSTRAKSI -->
+        <div class="anim-stage">
+          <div class="anim-top-bar">
+            <div class="anim-title">🗺️ Animasi 2: Visualizer Abstraksi (Foto Sekolah → Denah Rute)</div>
+            <div class="anim-controls">
+              <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.83rem;" onclick="setAbstraksi(0)">
+                1. Foto Asli (Semua Detail)
+              </button>
+              <button type="button" class="btn btn-warning" style="min-height:36px; font-size:0.83rem;" onclick="setAbstraksi(1)">
+                2. Saring Detail Tidak Perlu
+              </button>
+              <button type="button" class="btn btn-bab" style="min-height:36px; font-size:0.83rem;" onclick="setAbstraksi(2)">
+                3. Hasil Abstraksi (Denah Rute)
+              </button>
+            </div>
+          </div>
+
+          <div class="anim-canvas-box">
+            <svg viewBox="0 0 640 230" width="100%" style="max-width:640px; height:auto;">
+              <!-- Latar Langit & Rumput -->
+              <rect x="10" y="10" width="620" height="210" rx="14" fill="#e0f2fe" stroke="#cbd5e1" stroke-width="2"/>
+              <rect id="abs-rumput" x="10" y="155" width="620" height="65" rx="10" fill="#86efac" style="transition: opacity 0.6s;"/>
+
+              <!-- Detail Tidak Penting untuk Rute (Matahari, Awan, Pohon, Bendera) -->
+              <g id="abs-decor" style="transition: opacity 0.6s;">
+                <circle cx="570" cy="48" r="22" fill="#facc15"/>
+                <ellipse cx="140" cy="45" rx="36" ry="14" fill="#fff"/>
+                <ellipse cx="430" cy="40" rx="42" ry="15" fill="#fff"/>
+                <!-- Pohon Kiri -->
+                <rect x="52" y="120" width="14" height="40" fill="#78350f"/>
+                <circle cx="59" cy="108" r="26" fill="#16a34a"/>
+                <!-- Pohon Kanan -->
+                <rect x="565" y="120" width="14" height="40" fill="#78350f"/>
+                <circle cx="572" cy="108" r="26" fill="#16a34a"/>
+                <!-- Tiang Bendera -->
+                <line x1="330" y1="65" x2="330" y2="165" stroke="#334155" stroke-width="3"/>
+                <polygon points="330,68 358,76 330,84" fill="#dc2626"/>
+                <!-- Bunga & Murid Hiasan -->
+                <circle cx="295" cy="175" r="5" fill="#ec4899"/>
+                <circle cx="315" cy="182" r="5" fill="#f59e0b"/>
+              </g>
+
+              <!-- Gedung Kelas 6 -->
+              <g id="abs-kelas" transform="translate(95, 85)">
+                <polygon points="-8,20 65,-15 138,20" fill="#dc2626" id="abs-atap-1" style="transition: opacity 0.6s;"/>
+                <rect x="0" y="20" width="130" height="75" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+                <text x="65" y="62" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">RUANG KELAS 6</text>
+                <text x="65" y="80" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="bold">(TITIK MULAI)</text>
+              </g>
+
+              <!-- Gedung Perpustakaan -->
+              <g id="abs-perpus" transform="translate(405, 85)">
+                <polygon points="-8,20 70,-15 148,20" fill="#059669" id="abs-atap-2" style="transition: opacity 0.6s;"/>
+                <rect x="0" y="20" width="140" height="75" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+                <text x="70" y="62" text-anchor="middle" fill="#065f46" font-size="14" font-weight="bold">PERPUSTAKAAN</text>
+                <text x="70" y="80" text-anchor="middle" fill="#047857" font-size="10" font-weight="bold">(TUJUAN)</text>
+              </g>
+
+              <!-- Jalur Rute Abstraksi -->
+              <g id="abs-route" style="opacity: 0.35; transition: all 0.6s;">
+                <path d="M 160 180 L 160 202 L 475 202 L 475 182" fill="none" stroke="#ea580c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <polygon points="475,176 467,188 483,188" fill="#ea580c"/>
+                <rect x="235" y="187" width="165" height="24" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+                <text x="317" y="203" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="bold">Keluar → Belok Kiri → Lurus</text>
+              </g>
+            </svg>
+          </div>
+          <div id="status-abstraksi" class="anim-status">
+            Tahap 1: Foto asli memuat banyak detail (awan, pohon, warna atap, bunga). Klik tahap berikutnya untuk menyaring informasi!
+          </div>
+        </div>
+
+        <div class="box-guru guru-only">
+          <div class="box-guru-title">👩‍🏫 Info Penting untuk Guru — Meluruskan Miskonsepsi Abstraksi</div>
+          <p style="margin-bottom:0;">Murid sering menyamakan abstraksi dengan <em>"membuang semua detail sampai habis"</em>. Luruskan bahwa <strong>abstraksi adalah memilih informasi yang tepat sesuai tujuan</strong>, bukan asal membuang informasi.</p>
+        </div>
+      </article>
+
+      <!-- BAGIAN 5: ALGORITMA, KOSAKATA BAKU, SIMBOL & BAGAN ALUR INTERAKTIF -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>5. Algoritma, Kosakata Baku, dan Simbol Bagan Alur</h3>
+          <span class="pertemuan-tag">Pertemuan 2 • TP 1.3</span>
+        </div>
+
+        <p><strong>Algoritma</strong> adalah urutan langkah yang jelas untuk menyelesaikan masalah. Sebuah algoritma yang baik harus memenuhi <strong>empat syarat</strong>:</p>
+        <ul class="clean-list">
+          <li><strong>Jelas:</strong> Setiap langkah tidak menimbulkan pertanyaan <em>"maksudnya apa?"</em>.</li>
+          <li><strong>Berurutan:</strong> Urutan memengaruhi hasil; menukar langkah dapat mengubah atau merusak hasil.</li>
+          <li><strong>Berakhir:</strong> Memiliki titik selesai yang pasti (tidak berputar tanpa henti).</li>
+          <li><strong>Benar:</strong> Jika dijalankan persis sesuai langkah, tujuan tercapai.</li>
+        </ul>
+
+        <p><strong>Perbedaan Algoritma vs Program Komputer:</strong> Algoritma adalah rancangan langkah logis untuk manusia/mesin, sedangkan <em>program</em> adalah algoritma yang sudah ditulis dalam bahasa pemrograman yang dimengerti komputer. Di Kelas 6, kita menulis algoritma di kertas memakai <strong>kosakata baku dan simbol</strong> agar murid fokus pada ketepatan logika tanpa terhambat sintaks bahasa pemrograman.</p>
+
+        <div class="table-wrap" style="margin:12px 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Simbol / Kata</th>
+                <th>Arti &amp; Fungsi</th>
+                <th>Contoh Penulisan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Oval</strong></td>
+                <td>Titik awal (<code>MULAI</code>) atau titik akhir (<code>SELESAI</code>) algoritma</td>
+                <td><code>MULAI</code> ; <code>SELESAI</code></td>
+              </tr>
+              <tr>
+                <td><strong>Kotak</strong></td>
+                <td>Satu langkah tindakan (diawali kata kerja perintah baku)</td>
+                <td><code>AMBIL gelas</code></td>
+              </tr>
+              <tr>
+                <td><strong>Panah (→)</strong></td>
+                <td>Menunjukkan arah urutan alur dari satu langkah ke langkah berikutnya</td>
+                <td><code>MULAI → AMBIL gelas</code></td>
+              </tr>
+              <tr>
+                <td><strong>Kata Kerja Baku</strong></td>
+                <td>Kata perintah yang tegas di awal setiap langkah</td>
+                <td><code>AMBIL</code>, <code>TUANG</code>, <code>NYALAKAN</code>, <code>MAJU 2 LANGKAH</code>, <code>BELOK KANAN</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ANIMASI 3: BAGAN ALUR INTERAKTIF -->
+        <div class="anim-stage">
+          <div class="anim-top-bar">
+            <div class="anim-title">🔀 Animasi 3: Alur Eksekusi Algoritma Bersimbol</div>
+            <div class="anim-controls">
+              <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="pilihAlurContoh('jalan')">
+                Contoh 1: Menyeberang Jalan
+              </button>
+              <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="pilihAlurContoh('teh')">
+                Contoh 2: Membuat Teh Manis
+              </button>
+              <button type="button" class="btn btn-bab" style="min-height:36px; font-size:0.82rem;" onclick="jalankanAlur(false)">
+                ▶️ Jalankan Urutan Benar
+              </button>
+              <button type="button" class="btn btn-warning" style="min-height:36px; font-size:0.82rem;" onclick="jalankanAlur(true)">
+                ⚠️ Uji Jika Urutan Ditukar (Bug!)
+              </button>
+            </div>
+          </div>
+
+          <div class="anim-canvas-box">
+            <div id="flow-diagram-container" class="flow-diagram"></div>
+          </div>
+          <div id="status-alur" class="anim-status">
+            Klik <strong>Jalankan Urutan Benar</strong> untuk melihat aliran langkah dari Oval MULAI hingga Oval SELESAI.
+          </div>
+        </div>
+      </article>
+
+      <!-- BAGIAN 6: DEBUGGING & SIMULATOR ROBOT INSTRUKSI -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>6. Debugging: Menemukan dan Memperbaiki Kesalahan (Bug)</h3>
+          <span class="pertemuan-tag">Pertemuan 3 • TP 1.3</span>
+        </div>
+
+        <p><strong>Bug</strong> adalah kesalahan pada instruksi atau algoritma, sedangkan <strong>debugging</strong> adalah proses menemukan dan memperbaikinya. Biasakan murid memandang bug sebagai bagian normal dari proses belajar—bukan tanda kegagalan.</p>
+
+        <div class="table-wrap" style="margin:12px 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Jenis Bug</th>
+                <th>Contoh Kesalahan</th>
+                <th>Cara Memperbaiki</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Urutan salah</strong></td>
+                <td><em>"Keringkan tangan"</em> sebelum <em>"Bilas"</em></td>
+                <td>Tukar urutan langkah ke posisi yang logis</td>
+              </tr>
+              <tr>
+                <td><strong>2. Langkah hilang</strong></td>
+                <td><em>"Oleskan selai"</em> tanpa <em>"Ambil pisau"</em></td>
+                <td>Tambahkan langkah yang kurang di tempat tepat</td>
+              </tr>
+              <tr>
+                <td><strong>3. Langkah ambigu</strong></td>
+                <td><em>"Tuang sedikit air"</em> (berapa banyak?)</td>
+                <td>Ganti dengan ukuran jelas, misal <em>"Tuang air 1 gelas"</em></td>
+              </tr>
+              <tr>
+                <td><strong>4. Langkah berlebih</strong></td>
+                <td><em>"Aduk"</em> ditulis dua kali berturut-turut tanpa alasan</td>
+                <td>Hapus langkah yang tidak diperlukan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Empat Strategi Mencari Bug untuk Murid:</strong> (1) Baca ulang dengan suara pelan, (2) Jalankan seperti robot secara harfiah, (3) Ubah <strong>satu hal saja</strong> per percobaan (agar tahu perbaikan mana yang berhasil), lalu (4) Uji lagi.</p>
+
+        <!-- ANIMASI 4: SIMULATOR GRID 5x5 ROBOT INSTRUKSI -->
+        <div class="anim-stage">
+          <div class="anim-top-bar">
+            <div class="anim-title">🎮 Animasi 4: Simulator Grid 5×5 "Robot Instruksi" &amp; Debugging</div>
+            <div class="anim-controls">
+              <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.8rem;" onclick="muatPresetGrid('bug')">
+                Muat Contoh Bug (Tabrak Buku)
+              </button>
+              <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.8rem;" onclick="muatPresetGrid('benar')">
+                Muat Solusi Benar (A5 → D2)
+              </button>
+            </div>
+          </div>
+
+          <div class="anim-canvas-box">
+            <div class="sim-grid-layout">
+              <!-- Papan Grid 5x5 -->
+              <div>
+                <div id="robot-grid-board" class="grid-board"></div>
+                <div style="font-size:0.78rem; color:var(--muted); margin-top:6px; text-align:center;">
+                  🤖 Awal: <strong>A5</strong> (Hadap Utara ↑) &nbsp;|&nbsp; 🚩 Tujuan: <strong>D2</strong> &nbsp;|&nbsp; 📚 Rintangan: <strong>B4, C3, D3</strong>
+                </div>
+              </div>
+
+              <!-- Panel Susun Kartu Perintah -->
+              <div>
+                <div style="font-weight:700; font-size:0.9rem; color:var(--primary-dark); margin-bottom:6px;">
+                  Susun Kartu Perintah Robot (1 Kartu = 1 Tindakan):
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button type="button" class="btn btn-bab" style="min-height:36px; font-size:0.82rem;" onclick="tambahKartuGrid('MAJU 1')">+ MAJU 1</button>
+                  <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="tambahKartuGrid('BELOK KANAN')">+ BELOK KANAN ↱</button>
+                  <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="tambahKartuGrid('BELOK KIRI')">+ BELOK KIRI ↰</button>
+                  <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="hapusKartuTerakhir()">⌫ Hapus</button>
+                </div>
+
+                <div id="cmd-queue-box" class="cmd-queue">
+                  <span style="color:#64748b; font-size:0.84rem;">Belum ada kartu perintah. Klik tombol kartu di atas...</span>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button type="button" id="btn-run-grid" class="btn btn-success" style="min-height:38px; font-size:0.86rem;" onclick="jalankanRobotGrid()">
+                    ▶️ Jalankan Robot
+                  </button>
+                  <button type="button" class="btn btn-home" style="min-height:38px; font-size:0.86rem;" onclick="resetRobotGrid(true)">
+                    ↺ Reset Posisi &amp; Kartu
+                  </button>
+                </div>
+
+                <div style="font-size:0.82rem; color:var(--muted); margin-top:10px; background:#fff; padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
+                  <strong>Aturan Main:</strong> <code>MAJU 1</code> = maju 1 kotak sesuai arah hadap robot. <code>BELOK KANAN / KIRI</code> = berputar 90° di tempat tanpa berpindah kotak.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="status-grid" class="anim-status">
+            Susun kartu perintah dari <strong>A5</strong> menuju <strong>D2</strong> tanpa menabrak tumpukan buku 📚!
+          </div>
+        </div>
+      </article>
+
+      <!-- BAGIAN 7: TABEL KONSEP KUNCI & MISKONSEPSI (PEGANGAN GURU) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>7. Pegangan Cepat Guru: Konsep Kunci &amp; Miskonsepsi Murid</h3>
+          <span class="pertemuan-tag">Rujukan Cepat Kelas</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">Konsep</th>
+                <th style="width:41%;">Penjelasan Sederhana untuk Murid</th>
+                <th style="width:41%;">Miskonsepsi yang Sering Muncul &amp; Pelurusannya</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Berpikir Komputasional</strong></td>
+                <td>Cara menyelesaikan masalah dengan memecah, mencari pola, memilih yang penting, dan menyusun langkah.</td>
+                <td><em>"Harus memakai komputer."</em> → Padahal bisa dilatih dengan kertas, kartu, dan kegiatan harian.</td>
+              </tr>
+              <tr>
+                <td><strong>Dekomposisi</strong></td>
+                <td>Memecah masalah besar menjadi langkah kecil yang dapat langsung dikerjakan.</td>
+                <td>Menulis <em>"berangkat sekolah"</em> sebagai satu langkah. → Langkah harus cukup kecil untuk langsung dikerjakan.</td>
+              </tr>
+              <tr>
+                <td><strong>Pola</strong></td>
+                <td>Kesamaan yang berulang pada kegiatan atau data.</td>
+                <td><em>"Pola hanya berupa gambar atau angka."</em> → Rutinitas harian dan jadwal piket juga pola.</td>
+              </tr>
+              <tr>
+                <td><strong>Abstraksi</strong></td>
+                <td>Memilih informasi yang penting dan mengabaikan yang tidak perlu untuk tujuan tertentu.</td>
+                <td><em>"Informasi yang diabaikan berarti tidak penting selamanya."</em> → Penting tidaknya bergantung pada tujuan.</td>
+              </tr>
+              <tr>
+                <td><strong>Algoritma</strong></td>
+                <td>Urutan langkah yang jelas dan berakhir untuk menyelesaikan masalah.</td>
+                <td><em>"Algoritma sama dengan program komputer; urutan boleh bebas."</em> → Urutan yang tertukar merusak hasil.</td>
+              </tr>
+              <tr>
+                <td><strong>Debugging</strong></td>
+                <td>Menemukan dan memperbaiki kesalahan (bug) pada instruksi.</td>
+                <td><em>"Salah berarti gagal."</em> → Bug dan debugging adalah bagian normal dalam belajar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: TUJUAN PEMBELAJARAN (TP), CP, PEMAHAMAN BERMAKNA & KKTP
+         ===================================================================== -->
+    <section id="tab-tp" class="tab-panel">
+      <div class="card" style="margin-bottom:18px;">
+        <h3>Capaian Pembelajaran (CP) Fase C — Elemen Berpikir Komputasional</h3>
+        <p style="color:var(--text); margin-bottom:0;">
+          Peserta didik mampu memahami masalah sehari-hari, memecahkannya secara sistematis melalui dekomposisi, pengenalan pola, abstraksi, dan penyusunan algoritma, serta menulis instruksi yang logis dan terstruktur dengan kosakata baku atau simbol, lalu mengujinya dan memperbaiki kesalahan (<em>debugging</em>).
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h3>Tujuan Pembelajaran (TP) Utama Bab 1</h3>
+        <div class="tp-grid">
+          <div class="tp-card">
+            <span class="tp-badge">TP 1.1 (Pertemuan 1)</span>
+            <p style="color:var(--text); font-weight:600; margin-bottom:0;">
+              Menjelaskan empat pilar berpikir komputasional (dekomposisi, pola, abstraksi, algoritma) dengan contoh sehari-hari.
+            </p>
+          </div>
+          <div class="tp-card tp2">
+            <span class="tp-badge">TP 1.2 (Pertemuan 1 &amp; 2)</span>
+            <p style="color:var(--text); font-weight:600; margin-bottom:0;">
+              Memecah masalah sehari-hari menjadi langkah kecil dan menemukan pola pada langkah-langkah itu.
+            </p>
+          </div>
+          <div class="tp-card tp3">
+            <span class="tp-badge">TP 1.3 (Pertemuan 2 &amp; 3)</span>
+            <p style="color:var(--text); font-weight:600; margin-bottom:0;">
+              Menulis algoritma berurutan dengan kosakata baku dan simbol (oval, kotak, panah), lalu mengujinya dan memperbaiki kesalahan (<em>debugging</em>).
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:18px;">Indikator Tujuan Pembelajaran Operasional (SMART) per Pertemuan</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pertemuan</th>
+                <th>Kode TP</th>
+                <th>Indikator Capaian Terukur (SMART)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pertemuan 1</strong></td>
+                <td>TP 1.1</td>
+                <td>Menjelaskan arti berpikir komputasional dan empat pilarnya dengan contoh sehari-hari, dibuktikan dengan mencocokkan minimal <strong>6 dari 8 kartu contoh</strong> ke pilar yang tepat.</td>
+              </tr>
+              <tr>
+                <td><strong>Pertemuan 1</strong></td>
+                <td>TP 1.2</td>
+                <td>Memecah masalah sehari-hari (<em>"Sinta berangkat sekolah"</em>) menjadi minimal <strong>6 langkah kecil</strong> yang berisi satu tindakan, jelas, dan dapat diperiksa.</td>
+              </tr>
+              <tr>
+                <td><strong>Pertemuan 2</strong></td>
+                <td>TP 1.2</td>
+                <td>Menemukan pola pada kegiatan harian Senin–Jumat dan memilih <strong>4 dari 8 informasi</strong> yang penting sesuai tujuan beserta alasannya.</td>
+              </tr>
+              <tr>
+                <td><strong>Pertemuan 2</strong></td>
+                <td>TP 1.3</td>
+                <td>Menulis algoritma <em>"Membuat teh manis"</em> minimal <strong>6 langkah</strong> dengan simbol oval, kotak, panah, dan kata kerja baku.</td>
+              </tr>
+              <tr>
+                <td><strong>Pertemuan 3</strong></td>
+                <td>TP 1.3</td>
+                <td>Menemukan dan memperbaiki bug (urutan salah, langkah hilang, ambigu, berlebih) pada algoritma mencuci tangan dan pada kartu perintah <em>Robot Instruksi</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Pertemuan 3</strong></td>
+                <td>TP 1.1–1.3</td>
+                <td>Menyelesaikan Ulangan Harian 1 secara mandiri dengan capaian minimal skor <strong>70</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <h3>Pemahaman Bermakna</h3>
+          <p style="color:var(--text); margin-bottom:0;">
+            Masalah sehari-hari lebih mudah diselesaikan jika dipecah menjadi langkah kecil, dicari polanya, dipilih informasi pentingnya sesuai tujuan, lalu ditulis sebagai algoritma yang jelas, berurutan, berakhir, dan benar. Kesalahan (<em>bug</em>) adalah bagian normal dari belajar, bukan kegagalan.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Pertanyaan Pemantik</h3>
+          <ul class="clean-list" style="margin-bottom:0;">
+            <li><strong>Pertanyaan Bab:</strong> Bagaimana kita memberi tahu "robot" yang sangat patuh, tetapi tidak bisa menebak, agar mengerjakan sesuatu dengan benar?</li>
+            <li><strong>Pertemuan 1:</strong> Mengapa robot berhenti ketika kita hanya berkata "oleskan selai"?</li>
+            <li><strong>Pertemuan 2:</strong> Apa yang berulang pada pagi harimu, dan informasi apa yang benar-benar penting untuk tujuanmu?</li>
+            <li><strong>Pertemuan 3:</strong> Apa yang terjadi jika satu langkah salah urut, dan bagaimana cara menemukannya?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) Bab 1</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rentang Skor</th>
+                <th>Level Capaian</th>
+                <th>Makna</th>
+                <th>Tindak Lanjut Guru</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>0 – 59</strong></td>
+                <td><span class="pill-closed">Perlu Bimbingan</span></td>
+                <td>TP belum tercapai</td>
+                <td>Remedial dengan bimbingan guru memakai kartu langkah fisik</td>
+              </tr>
+              <tr>
+                <td><strong>60 – 69</strong></td>
+                <td><span style="background:#fef3c7; color:#92400e; padding:4px 12px; border-radius:999px; font-weight:700; font-size:0.82rem;">Hampir Tercapai</span></td>
+                <td>Konsep inti ada, penerapan belum mantap</td>
+                <td>Remedial mandiri atau pendampingan tutor sebaya</td>
+              </tr>
+              <tr>
+                <td><strong>70 – 84</strong></td>
+                <td><span class="pill-open">Tercapai</span></td>
+                <td>TP tercapai dengan baik</td>
+                <td>Lanjut ke Bab 2; boleh mengikuti pengayaan</td>
+              </tr>
+              <tr>
+                <td><strong>85 – 100</strong></td>
+                <td><span style="background:#dbeafe; color:#1e3a8a; padding:4px 12px; border-radius:999px; font-weight:700; font-size:0.82rem;">Tercapai Sangat Baik</span></td>
+                <td>TP tercapai dan mampu menjelaskan alasan</td>
+                <td>Tantangan pengayaan dan menjadi tutor sebaya</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: SKENARIO MENGAJAR MENIT DEMI MENIT (P1 - P3) & DIFERENSIASI
+         ===================================================================== -->
+    <section id="tab-skenario" class="tab-panel">
+
+      <!-- PERTEMUAN 1 -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="materi-header">
+          <h3>Pertemuan 1: Berpikir Komputasional dan Dekomposisi (70 Menit)</h3>
+          <span class="pertemuan-tag">TP 1.1 &amp; TP 1.2 • 2 JP</span>
+        </div>
+        <p><strong>Media:</strong> PID, Chromebook (1 per kelompok), bahan Robot Roti (roti, botol selai tertutup, pisau plastik), 4 kartu pilar &amp; 8 kartu contoh, kartu langkah, kartu lalu lintas.</p>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Menit 0–5 • Pendahuluan</div>
+          <p style="margin:4px 0;">Salam, doa, presensi. Apersepsi: <em>"Siapa yang tadi pagi menyiapkan tasnya sendiri? Apa yang kamu kerjakan pertama?"</em> Tayangkan TP di PID, sepakati aturan kelas (<em>"Salah itu bahan belajar"</em>, isyarat tenang angkat tangan hitung mundur 5), bentuk kelompok tetap 3–4 murid dengan peran bergilir (pemrogram, robot, pencatat, juru bicara).</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Menit 5–30 • Kegiatan Inti 1: Memahami <span class="badge-deep badge-mindful">Mindful Learning</span></div>
+          <ul class="clean-list">
+            <li><strong>Asesmen Diagnostik (10 menit):</strong> 4 pertanyaan lisan (urutan menyikat gigi, pengalaman memakai HP/komputer, contoh benda "pintar", pernah melihat PIN/kata sandi) untuk memetakan pendamping kelompok.</li>
+            <li><strong>Permainan Robot Roti (15 menit):</strong> Guru menjadi robot harfiah. Saat murid berkata "oleskan selai", robot berhenti bingung. Simpulkan bahwa instruksi harus jelas dan berurutan.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Menit 30–50 • Kegiatan Inti 2: Mengaplikasi <span class="badge-deep badge-joyful">Joyful Learning</span></div>
+          <p style="margin:4px 0;">Kelompok mengerjakan <strong>LKPD 1 Kegiatan A</strong>: memecah masalah <em>"Sinta berangkat sekolah"</em> menjadi minimal 6 langkah pada kartu langkah, menempel berurutan, memberi tanda bintang (★) pada langkah yang urutannya tidak boleh tertukar beserta alasannya.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Menit 50–65 • Kegiatan Inti 3: Memahami Konsep <span class="badge-deep badge-meaningful">Meaningful Learning</span></div>
+          <p style="margin:4px 0;">Guru menjelaskan 4 pilar berpikir komputasional dengan analogi memasak nasi goreng. Kelompok memainkan <strong>Cocokkan Pilar</strong> (8 kartu contoh dicocokkan ke 4 kartu pilar) dan saling memberi umpan balik <em>"dua bintang, satu harapan"</em>.</p>
+        </div>
+
+        <div class="timeline-item" style="margin-bottom:0;">
+          <div class="timeline-time">Menit 65–70 • Penutup &amp; Jembatan ke Rumah</div>
+          <p style="margin:4px 0;">Kartu keluar P1: (1) arti dekomposisi, (2) 3 langkah awal "menyiapkan tas" yang tidak boleh tertukar. Tugas rumah: menuliskan langkah satu kegiatan rutin di rumah bersama anggota keluarga yang berperan sebagai robot.</p>
+        </div>
+      </div>
+
+      <!-- PERTEMUAN 2 -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="materi-header">
+          <h3>Pertemuan 2: Pola, Abstraksi, dan Algoritma Bersimbol (70 Menit)</h3>
+          <span class="pertemuan-tag">TP 1.2 &amp; TP 1.3 • 2 JP</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Menit 0–5 • Pendahuluan</div>
+          <p style="margin:4px 0;">Ulas satu contoh langkah yang masih keliru dari kartu keluar P1 (tanpa menyebut nama murid) dan dengarkan 1–2 cerita hasil <em>Jembatan ke rumah</em>.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Menit 5–42 • Kegiatan Inti 1: Memahami <span class="badge-deep badge-mindful">Mindful Learning</span></div>
+          <ul class="clean-list">
+            <li><strong>Pola (Menit 5–20):</strong> Mengamati jadwal piket &amp; mengisi tabel kegiatan pagi Senin–Jumat pada <strong>LKPD 1 Kegiatan B bagian 1</strong> (garisbawahi yang sama setiap hari, lingkari yang berbeda).</li>
+            <li><strong>Abstraksi (Menit 20–35):</strong> Membandingkan foto sekolah dengan denah rute ke perpustakaan, lalu memilih 4 dari 8 informasi penting untuk tujuan <em>"mengatur isi tas hari ini"</em> pada <strong>LKPD 1 Kegiatan B bagian 2</strong>.</li>
+            <li><strong>Algoritma &amp; Simbol (Menit 35–42):</strong> Mengenalkan simbol oval, kotak, panah, dan kata kerja baku di PID.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Menit 42–57 • Kegiatan Inti 2: Mengaplikasi <span class="badge-deep badge-joyful">Joyful Learning</span></div>
+          <p style="margin:4px 0;"><strong>LKPD 1 Kegiatan C:</strong> Kelompok menulis algoritma <em>"Membuat teh manis"</em> minimal 6 langkah memakai oval, kotak, panah, dan kata kerja baku di kertas folio.</p>
+        </div>
+
+        <div class="timeline-item" style="margin-bottom:0;">
+          <div class="timeline-time">Menit 57–70 • Merefleksi &amp; Penutup</div>
+          <p style="margin:4px 0;">Kelompok bertukar lembar, menguji algoritma teman "seperti robot", dan memberi umpan balik <em>"dua bintang, satu harapan"</em>. Tutup dengan kartu lalu lintas dan kartu keluar P2 (perbandingan peta jalur bus vs foto bus).</p>
+        </div>
+      </div>
+
+      <!-- PERTEMUAN 3 -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="materi-header">
+          <h3>Pertemuan 3: Debugging, Praktik Robot Instruksi, &amp; Ulangan Harian 1 (70 Menit)</h3>
+          <span class="pertemuan-tag">TP 1.3 • 2 JP</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Menit 0–15 • Pendahuluan &amp; Memahami Bug <span class="badge-deep badge-mindful">Mindful Learning</span></div>
+          <p style="margin:4px 0;">Ulas kartu keluar P2. Jelaskan 4 jenis bug dan 4 cara mencari bug. Kelompok mengerjakan <strong>LKPD 1 Kegiatan D</strong>: memperbaiki algoritma mencuci tangan yang langkah <em>"Keringkan tangan"</em>-nya berada di nomor 1.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Menit 15–35 • Praktik Robot Instruksi <span class="badge-deep badge-joyful">Joyful Learning</span></div>
+          <p style="margin:4px 0;">Berpasangan di grid lantai 5×5 (AWAL di A5, bendera di D2, tiga rintangan buku tebal). Pemrogram menyusun kartu <code>MAJU 1</code>, <code>BELOK KANAN</code>, <code>BELOK KIRI</code>; robot berjalan secara harfiah. Jika salah, cari bug, ubah satu kartu, uji ulang, dan tukar peran.</p>
+        </div>
+
+        <div class="timeline-item" style="margin-bottom:0;">
+          <div class="timeline-time">Menit 35–70 • Ulangan Harian 1 (30 Menit) &amp; Refleksi Bab</div>
+          <p style="margin:4px 0;">Ulangan tanpa perangkat: Bagian A (6 PG × 5 = 30), Bagian B (3 isian/uraian × 10 = 30), Bagian C (tugas kinerja algoritma bersimbol &amp; debugging = 40). Tutup dengan jurnal refleksi Bab 1.</p>
+        </div>
+      </div>
+
+      <!-- DIFERENSIASI & INKLUSI -->
+      <div class="card">
+        <h3>Strategi Pembelajaran Diferensiasi &amp; Inklusi Bab 1</h3>
+        <div class="grid-2">
+          <div>
+            <p style="margin-bottom:6px;"><strong>Dukungan (Murid Butuh Bimbingan):</strong></p>
+            <ul class="clean-list">
+              <li>Sediakan kartu langkah yang sudah terisi sebagian dan petunjuk "langkah pertama".</li>
+              <li>Kurangi syarat jumlah langkah minimal dari 6 menjadi 4 langkah.</li>
+            </ul>
+          </div>
+          <div>
+            <p style="margin-bottom:6px;"><strong>Tantangan (Murid Cepat Memahami) &amp; Akses:</strong></p>
+            <ul class="clean-list">
+              <li>Tulis dua algoritma berbeda untuk tujuan sama dan bandingkan mana yang lebih singkat, atau buat algoritma dengan 1 bug sengaja untuk dicari teman.</li>
+              <li><strong>Inklusi:</strong> Gunakan kartu huruf besar kontras tinggi (<em>low vision</em>), kartu tebal (hambatan motorik), dan tambahan waktu 10 menit pada ulangan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: LKPD 1 DIGITAL & PEDOMAN KUNCI GURU
+         ===================================================================== -->
+    <section id="tab-lkpd" class="tab-panel">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="materi-header">
+          <h3>LKPD 1: Algoritma Pagi Sinta</h3>
+          <span class="pertemuan-tag">Kelompok 3–4 Murid</span>
+        </div>
+        <p><strong>Cerita Pemantik:</strong> Setiap pagi Sinta sering terlambat ke sekolah. Kadang ia lupa menyiapkan tas, kadang bingung memilih barang yang harus dibawa.</p>
+
+        <h4 style="color:var(--primary-dark); margin:14px 0 6px;">Kegiatan A — Memecah Masalah / Dekomposisi (Pertemuan 1)</h4>
+        <ol class="clean-list">
+          <li>Tuliskan masalah utama Sinta.</li>
+          <li>Pecah <em>"berangkat sekolah"</em> menjadi minimal 6 langkah di kartu langkah, lalu tempel berurutan.</li>
+          <li>Beri tanda bintang (★) pada langkah yang urutannya tidak boleh tertukar dan jelaskan alasannya.</li>
+        </ol>
+        <div class="box-guru guru-only">
+          <div class="box-guru-title">🔑 Pedoman &amp; Kunci Guru — Kegiatan A</div>
+          <p style="margin:0;"><strong>Masalah utama:</strong> Sinta tidak memiliki urutan persiapan pagi yang jelas.<br>
+          <strong>Contoh langkah:</strong> (1) Bangun tidur, (2) Mandi, (3) Berpakaian seragam, (4) Sarapan, (5) Memeriksa isi tas sesuai jadwal, (6) Berpamitan, (7) Berangkat ke sekolah.<br>
+          <strong>Tidak boleh tertukar:</strong> Mandi sebelum berpakaian (jika terbalik seragam basah); memeriksa tas sebelum berangkat (jika terbalik buku tertinggal).</p>
+        </div>
+
+        <h4 style="color:var(--primary-dark); margin:16px 0 6px;">Kegiatan B — Pola dan Abstraksi (Pertemuan 2)</h4>
+        <ol class="clean-list">
+          <li>Lengkapi tabel kegiatan pagi Senin–Jumat. Garisbawahi kegiatan yang sama setiap hari dan lingkari yang berbeda.</li>
+          <li>Untuk tujuan <strong>"mengatur isi tas hari ini"</strong>, pilih 4 dari 8 informasi berikut: <em>jadwal pelajaran; warna tas; harga tas; buku yang diminta guru; cuaca; nama merek pensil; tugas yang harus dikumpulkan; nomor sepatu</em>.</li>
+        </ol>
+        <div class="box-guru guru-only">
+          <div class="box-guru-title">🔑 Pedoman &amp; Kunci Guru — Kegiatan B</div>
+          <p style="margin:0;"><strong>Pola:</strong> Bangun, mandi, sarapan berulang setiap hari; yang berbeda misalnya seragam/jadwal upacara Senin &amp; senam Jumat.<br>
+          <strong>4 Informasi Penting:</strong> (1) Jadwal pelajaran, (2) Buku yang diminta guru, (3) Tugas yang harus dikumpulkan, (4) Cuaca (untuk menentukan bawa payung/jas hujan). Terima variasi jawaban murid selama alasannya logis sesuai tujuan.</p>
+        </div>
+
+        <h4 style="color:var(--primary-dark); margin:16px 0 6px;">Kegiatan C — Algoritma Bersimbol (Pertemuan 2)</h4>
+        <p>Tulis algoritma <strong>"Membuat teh manis"</strong> memakai oval (<code>MULAI</code> dan <code>SELESAI</code>), kotak (satu langkah diawali kata kerja baku), dan panah (→) minimal 6 langkah.</p>
+        <div class="box-guru guru-only">
+          <div class="box-guru-title">🔑 Pedoman &amp; Kunci Guru — Kegiatan C</div>
+          <p style="margin:0;"><strong>Contoh Jawaban:</strong> <code>[MULAI] → [AMBIL gelas] → [MASUKKAN teh celup] → [TUANG air panas] → [TAMBAHKAN gula] → [ADUK hingga larut] → [ANGKAT kantong teh] → [SELESAI]</code>.<br>
+          <strong>Cek 3 hal:</strong> Ada oval awal &amp; akhir, setiap kotak diawali kata kerja perintah, dan urutan masuk akal.</p>
+        </div>
+
+        <h4 style="color:var(--primary-dark); margin:16px 0 6px;">Kegiatan D — Debugging (Pertemuan 3)</h4>
+        <p>Algoritma mencuci tangan: <code>(1) Keringkan tangan → (2) Buka keran → (3) Beri sabun dan gosok → (4) Bilas</code>. Temukan kesalahan, jelaskan dampaknya, dan tulis perbaikannya.</p>
+        <div class="box-guru guru-only">
+          <div class="box-guru-title">🔑 Pedoman &amp; Kunci Guru — Kegiatan D</div>
+          <p style="margin:0;"><strong>Kesalahan:</strong> Langkah 1 (<em>Keringkan tangan</em>) salah urutan (jenis bug: <em>urutan salah</em>), seharusnya berada di urutan paling akhir.<br>
+          <strong>Dampak:</strong> Tangan kembali basah setelah dibilas sehingga tidak kering.<br>
+          <strong>Perbaikan:</strong> (1) Buka keran → (2) Beri sabun dan gosok → (3) Bilas → (4) Keringkan tangan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 5: LATIHAN INTERAKTIF BAB 1 (SIMULASI UJI PEMAHAMAN GURU)
+         ===================================================================== -->
+    <section id="tab-latihan" class="tab-panel">
+      <div class="card">
+        <div class="materi-header">
+          <h3>Latihan Pemahaman Bab 1: Logika dan Algoritma</h3>
+          <span class="pertemuan-tag">6 Soal Pilihan Ganda</span>
+        </div>
+        <p>Pilih jawaban yang paling tepat, lalu klik <strong>Periksa Jawaban (Simulasi Guru)</strong> untuk melihat skor dan kunci jawaban di layar kelas.</p>
+
+        <form id="form-latihan-bab1">
+          <div class="soal-item">
+            <strong>1. Cara menyelesaikan masalah dengan memecah masalah, mencari pola, memilih yang penting, dan menyusun langkah disebut…</strong>
+            <label class="opsi-label"><input type="radio" name="q1" value="A"> A. Berpikir komputasional</label>
+            <label class="opsi-label"><input type="radio" name="q1" value="B"> B. Menghafal</label>
+            <label class="opsi-label"><input type="radio" name="q1" value="C"> C. Menebak</label>
+            <label class="opsi-label"><input type="radio" name="q1" value="D"> D. Menyalin</label>
+          </div>
+
+          <div class="soal-item">
+            <strong>2. Memecah masalah besar seperti "menyiapkan pesta" menjadi bagian-bagian kecil disebut…</strong>
+            <label class="opsi-label"><input type="radio" name="q2" value="A"> A. Abstraksi</label>
+            <label class="opsi-label"><input type="radio" name="q2" value="B"> B. Pola</label>
+            <label class="opsi-label"><input type="radio" name="q2" value="C"> C. Dekomposisi</label>
+            <label class="opsi-label"><input type="radio" name="q2" value="D"> D. Debugging</label>
+          </div>
+
+          <div class="soal-item">
+            <strong>3. Warna tas tidak penting untuk memilih buku pelajaran, tetapi penting saat mencari tas yang hilang. Hal ini menunjukkan bahwa penting tidaknya informasi bergantung pada…</strong>
+            <label class="opsi-label"><input type="radio" name="q3" value="A"> A. Harga tas</label>
+            <label class="opsi-label"><input type="radio" name="q3" value="B"> B. Tujuan</label>
+            <label class="opsi-label"><input type="radio" name="q3" value="C"> C. Ukuran buku</label>
+            <label class="opsi-label"><input type="radio" name="q3" value="D"> D. Merek pensil</label>
+          </div>
+
+          <div class="soal-item">
+            <strong>4. Manakah yang BUKAN merupakan syarat algoritma yang baik?</strong>
+            <label class="opsi-label"><input type="radio" name="q4" value="A"> A. Jelas dan tidak membingungkan</label>
+            <label class="opsi-label"><input type="radio" name="q4" value="B"> B. Berurutan secara logis</label>
+            <label class="opsi-label"><input type="radio" name="q4" value="C"> C. Memiliki titik berakhir</label>
+            <label class="opsi-label"><input type="radio" name="q4" value="D"> D. Harus dijalankan dengan komputer</label>
+          </div>
+
+          <div class="soal-item">
+            <strong>5. Instruksi "tuang sedikit air" termasuk kesalahan (bug) jenis…</strong>
+            <label class="opsi-label"><input type="radio" name="q5" value="A"> A. Urutan salah</label>
+            <label class="opsi-label"><input type="radio" name="q5" value="B"> B. Langkah hilang</label>
+            <label class="opsi-label"><input type="radio" name="q5" value="C"> C. Langkah ambigu</label>
+            <label class="opsi-label"><input type="radio" name="q5" value="D"> D. Langkah berlebih</label>
+          </div>
+
+          <div class="soal-item">
+            <strong>6. Algoritma mencuci tangan: (1) Keringkan tangan, (2) Buka keran, (3) Beri sabun dan gosok, (4) Bilas. Perbaikan (debugging) yang tepat adalah…</strong>
+            <label class="opsi-label"><input type="radio" name="q6" value="A"> A. Memindahkan langkah 1 ke urutan paling akhir</label>
+            <label class="opsi-label"><input type="radio" name="q6" value="B"> B. Menghapus langkah 3</label>
+            <label class="opsi-label"><input type="radio" name="q6" value="C"> C. Menukar langkah 2 dan 3</label>
+            <label class="opsi-label"><input type="radio" name="q6" value="D"> D. Tidak ada yang salah</label>
+          </div>
+
+          <button type="button" class="btn btn-bab" style="width:100%;" onclick="periksaLatihanBab1()">
+            Periksa Jawaban (Simulasi Guru)
+          </button>
+        </form>
+
+        <div id="hasil-latihan-bab1" class="anim-status" style="display:none; margin-top:14px;"></div>
+      </div>
+    </section>
+
   </div>
 
   <script src="app.js"></script>
   <script>
-    // Proteksi agar halaman panduan & kunci jawaban guru tidak dibuka murid
-    if (!sessionStorage.getItem("kka_guru_token")) {
-      alert("Halaman ini khusus guru. Silakan login terlebih dahulu di Ruang Guru.");
-      window.location.href = "Admin.html";
+    initHalaman({
+      judul: "Panduan Guru - Bab 1: Logika dan Algoritma",
+      homeBab: "Guru-Bab1.html"
+    });
+
+    // === 1. KONTROL TAB & MODE TAMPILAN GURU ===
+    function bukaTabBab(idPanel, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(idPanel).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
     }
-    initHalaman({ judul: "Panduan Guru — Bab 1" });
+
+    function setTampilanGuru(isGuru) {
+      const btnGuru = document.getElementById("btn-mode-guru");
+      const btnKelas = document.getElementById("btn-mode-kelas");
+      if (isGuru) {
+        document.body.classList.remove("mode-tayang-kelas");
+        btnGuru.className = "btn btn-warning";
+        btnKelas.className = "btn btn-outline";
+      } else {
+        document.body.classList.add("mode-tayang-kelas");
+        btnGuru.className = "btn btn-outline";
+        btnKelas.className = "btn btn-bab";
+      }
+    }
+
+    // === 2. INTERAKTIF CONTOH 4 PILAR ===
+    const DATA_CONTOH_PILAR = [
+      {
+        teks: "Kasus A: Membereskan kamar dipecah menjadi merapikan tempat tidur, menyusun buku, lalu menyapu lantai.",
+        pilar: "DEKOMPOSISI — Tugas besar dipecah menjadi 3 tugas kecil yang jelas."
+      },
+      {
+        teks: "Kasus B: Peta jalur bus hanya memuat garis rute dan titik halte, tanpa gambar gedung dan pohon.",
+        pilar: "ABSTRAKSI — Menyaring detail visual yang tidak perlu agar rute mudah dibaca."
+      },
+      {
+        teks: "Kasus C: Jadwal piket kelas berulang: Ani, Budi, Citra, lalu kembali lagi ke Ani setiap minggu.",
+        pilar: "PENGENALAN POLA — Urutan nama berulang secara teratur."
+      },
+      {
+        teks: "Kasus D: Resep teh manis ditulis berurutan dari mengambil gelas hingga mengaduk gula sehingga bisa diikuti siapa pun.",
+        pilar: "ALGORITMA — Urutan langkah logis dari awal sampai selesai."
+      }
+    ];
+
+    function tampilContohPilar(idx) {
+      const item = DATA_CONTOH_PILAR[idx];
+      const box = document.getElementById("pilar-demo-box");
+      box.className = "anim-status success";
+      box.innerHTML = `<div>${item.teks}</div><div style="margin-top:4px; font-weight:800;">➡️ Pilar: ${item.pilar}</div>`;
+    }
+
+    // === 3. ANIMASI 1: ROBOT ROTI ===
+    let timerRoti = [];
+
+    function bersihkanTimerRoti() {
+      timerRoti.forEach(t => clearTimeout(t));
+      timerRoti = [];
+    }
+
+    function resetRobotRoti() {
+      bersihkanTimerRoti();
+      const bota = document.getElementById("bota-roti-group");
+      const q = document.getElementById("bota-question");
+      const roti = document.getElementById("obj-roti");
+      const tutup = document.getElementById("obj-tutup-botol");
+      const pisau = document.getElementById("obj-pisau");
+      const selai = document.getElementById("obj-selai-layer");
+      const status = document.getElementById("status-robot-roti");
+
+      bota.classList.remove("svg-shake", "svg-bounce");
+      bota.setAttribute("transform", "translate(80, 45)");
+      q.style.display = "none";
+      roti.setAttribute("transform", "translate(220, 125)");
+      tutup.setAttribute("transform", "translate(0, 0)");
+      pisau.setAttribute("transform", "translate(525, 118)");
+      selai.style.display = "none";
+
+      for (let i = 1; i <= 4; i++) {
+        const st = document.getElementById("step-text-" + i);
+        st.setAttribute("fill", "#64748b");
+        st.setAttribute("font-weight", "normal");
+      }
+
+      status.className = "anim-status";
+      status.textContent = "Siap menjalankan instruksi. Pilih mode instruksi di atas.";
+    }
+
+    function simulasiRobotRoti(mode) {
+      resetRobotRoti();
+      const bota = document.getElementById("bota-roti-group");
+      const q = document.getElementById("bota-question");
+      const status = document.getElementById("status-robot-roti");
+
+      if (mode === "kabur") {
+        bota.classList.add("svg-shake");
+        q.style.display = "block";
+        status.className = "anim-status error";
+        status.textContent = "⚠️ BUG (Langkah Hilang): Robot berhenti bingung karena botol selai masih tertutup dan pisau belum diambil!";
+        return;
+      }
+
+      // Mode Runtut 4 Langkah
+      const langkah = [
+        {
+          step: 1,
+          pesan: "Langkah 1: AMBIL roti dan letakkan di atas piring tengah.",
+          aksi: () => document.getElementById("obj-roti").setAttribute("transform", "translate(313, 122)")
+        },
+        {
+          step: 2,
+          pesan: "Langkah 2: BUKA tutup botol selai.",
+          aksi: () => document.getElementById("obj-tutup-botol").setAttribute("transform", "translate(0, -18)")
+        },
+        {
+          step: 3,
+          pesan: "Langkah 3: AMBIL pisau oles menuju piring.",
+          aksi: () => document.getElementById("obj-pisau").setAttribute("transform", "translate(375, 102)")
+        },
+        {
+          step: 4,
+          pesan: "✅ Langkah 4: OLESKAN selai ke roti. Berhasil! Semua langkah jelas dan berurutan.",
+          aksi: () => {
+            document.getElementById("obj-selai-layer").style.display = "block";
+            bota.classList.add("svg-bounce");
+            status.className = "anim-status success";
+          }
+        }
+      ];
+
+      langkah.forEach((item, idx) => {
+        const t = setTimeout(() => {
+          for (let i = 1; i <= 4; i++) {
+            const st = document.getElementById("step-text-" + i);
+            st.setAttribute("fill", i === item.step ? "#1d4ed8" : "#64748b");
+            st.setAttribute("font-weight", i === item.step ? "bold" : "normal");
+          }
+          item.aksi();
+          status.textContent = item.pesan;
+        }, idx * 1150);
+        timerRoti.push(t);
+      });
+    }
+
+    // === 4. ANIMASI 2: VISUALIZER ABSTRAKSI ===
+    function setAbstraksi(tahap) {
+      const decor = document.getElementById("abs-decor");
+      const rumput = document.getElementById("abs-rumput");
+      const atap1 = document.getElementById("abs-atap-1");
+      const atap2 = document.getElementById("abs-atap-2");
+      const route = document.getElementById("abs-route");
+      const status = document.getElementById("status-abstraksi");
+
+      if (tahap === 0) {
+        decor.style.opacity = "1";
+        rumput.style.opacity = "1";
+        atap1.style.opacity = "1";
+        atap2.style.opacity = "1";
+        route.style.opacity = "0.35";
+        status.className = "anim-status";
+        status.textContent = "Tahap 1 (Foto Lengkap): Terlihat matahari, awan, pohon, tiang bendera, dan bunga. Terlalu ramai untuk sekadar mencari jalan.";
+      } else if (tahap === 1) {
+        decor.style.opacity = "0.12";
+        rumput.style.opacity = "0.25";
+        atap1.style.opacity = "0.2";
+        atap2.style.opacity = "0.2";
+        route.style.opacity = "0.75";
+        status.className = "anim-status";
+        status.textContent = "Tahap 2 (Proses Abstraksi): Detail yang tidak berkaitan dengan rute perjalanan mulai disaring dan diabaikan.";
+      } else {
+        decor.style.opacity = "0";
+        rumput.style.opacity = "0.1";
+        atap1.style.opacity = "0";
+        atap2.style.opacity = "0";
+        route.style.opacity = "1";
+        status.className = "anim-status success";
+        status.textContent = "✅ Tahap 3 (Denah Rute): Hanya menyisakan informasi penting sesuai tujuan — Titik Awal (Kelas 6), Arah Belokan, dan Tujuan (Perpustakaan).";
+      }
+    }
+
+    // === 5. ANIMASI 3: BAGAN ALUR INTERAKTIF ===
+    const DATA_ALUR = {
+      jalan: {
+        benar: [
+          { tipe: "oval", teks: "MULAI" },
+          { tipe: "box", teks: "BERHENTI di tepi jalan" },
+          { tipe: "box", teks: "TENGOK kanan dan kiri" },
+          { tipe: "box", teks: "JALAN menyeberang" },
+          { tipe: "oval", teks: "SELESAI" }
+        ],
+        bug: [
+          { tipe: "oval", teks: "MULAI" },
+          { tipe: "box", teks: "JALAN menyeberang", bug: true },
+          { tipe: "box", teks: "TENGOK kanan dan kiri", bug: true },
+          { tipe: "box", teks: "BERHENTI di tepi jalan" },
+          { tipe: "oval", teks: "SELESAI" }
+        ],
+        pesanBenar: "✅ Berhasil! Algoritma menyeberang jalan aman karena berhenti dan menengok dulu sebelum berjalan.",
+        pesanBug: "⚠️ BAHAYA (Bug Urutan Salah): Robot berjalan menyeberang SEBELUM berhenti dan menengok kanan-kiri!"
+      },
+      teh: {
+        benar: [
+          { tipe: "oval", teks: "MULAI" },
+          { tipe: "box", teks: "AMBIL gelas" },
+          { tipe: "box", teks: "MASUKKAN teh & gula" },
+          { tipe: "box", teks: "TUANG air panas" },
+          { tipe: "box", teks: "ADUK hingga larut" },
+          { tipe: "oval", teks: "SELESAI" }
+        ],
+        bug: [
+          { tipe: "oval", teks: "MULAI" },
+          { tipe: "box", teks: "TUANG air panas", bug: true },
+          { tipe: "box", teks: "AMBIL gelas", bug: true },
+          { tipe: "box", teks: "MASUKKAN teh & gula" },
+          { tipe: "oval", teks: "SELESAI" }
+        ],
+        pesanBenar: "✅ Berhasil! Teh manis siap diminum karena gelas diambil terlebih dahulu sebelum air panas dituang.",
+        pesanBug: "⚠️ BUG (Urutan Salah): Air panas dituang ke meja sebelum mengambil gelas!"
+      }
+    };
+
+    let alurAktif = "jalan";
+    let timerAlur = [];
+
+    function renderAlur(modeBug = false) {
+      const container = document.getElementById("flow-diagram-container");
+      const list = modeBug ? DATA_ALUR[alurAktif].bug : DATA_ALUR[alurAktif].benar;
+      container.innerHTML = list.map((node, i) => `
+        <div id="flow-node-${i}" class="flow-node ${node.tipe}">${node.teks}</div>
+        ${i < list.length - 1 ? `<span class="flow-arrow">→</span>` : ""}
+      `).join("");
+    }
+
+    function pilihAlurContoh(jenis) {
+      timerAlur.forEach(t => clearTimeout(t));
+      alurAktif = jenis;
+      renderAlur(false);
+      const status = document.getElementById("status-alur");
+      status.className = "anim-status";
+      status.textContent = "Klik 'Jalankan Urutan Benar' atau 'Uji Jika Urutan Ditukar (Bug!)' untuk menjalankan alur.";
+    }
+
+    function jalankanAlur(modeBug) {
+      timerAlur.forEach(t => clearTimeout(t));
+      timerAlur = [];
+      renderAlur(modeBug);
+      const list = modeBug ? DATA_ALUR[alurAktif].bug : DATA_ALUR[alurAktif].benar;
+      const status = document.getElementById("status-alur");
+      status.className = "anim-status";
+
+      list.forEach((node, idx) => {
+        const t = setTimeout(() => {
+          document.querySelectorAll(".flow-node").forEach(el => el.classList.remove("active-step", "bug-step"));
+          const el = document.getElementById("flow-node-" + idx);
+          if (node.bug) {
+            el.classList.add("bug-step");
+          } else {
+            el.classList.add("active-step");
+          }
+          status.textContent = `Menjalankan langkah ${idx + 1}: ${node.teks}`;
+
+          if (idx === list.length - 1) {
+            status.className = modeBug ? "anim-status error" : "anim-status success";
+            status.textContent = modeBug ? DATA_ALUR[alurAktif].pesanBug : DATA_ALUR[alurAktif].pesanBenar;
+          }
+        }, idx * 800);
+        timerAlur.push(t);
+      });
+    }
+
+    renderAlur(false);
+
+    // === 6. ANIMASI 4: SIMULATOR GRID 5x5 ROBOT INSTRUKSI ===
+    // Koordinat: col 0..4 (A..E), row 0..4 (1..5)
+    // Awal: A5 (col 0, row 4), arah 0 = Utara (0:N, 1:E, 2:S, 3:W)
+    // Bendera: D2 (col 3, row 1)
+    // Rintangan: B4 (1,3), C3 (2,2), D3 (3,2)
+    const RINTANGAN = ["1,3", "2,2", "3,2"];
+    const BENDERA = "3,1";
+    let antreanKartu = [];
+    let robotState = { col: 0, row: 4, dir: 0, visited: ["0,4"], crash: null };
+    let sedangJalan = false;
+
+    function gambarGrid() {
+      const board = document.getElementById("robot-grid-board");
+      const cols = ["", "A", "B", "C", "D", "E"];
+      let html = cols.map(c => `<div class="grid-label">${c}</div>`).join("");
+
+      const panahArah = ["↑", "→", "↓", "←"];
+
+      for (let r = 0; r < 5; r++) {
+        html += `<div class="grid-label">${r + 1}</div>`;
+        for (let c = 0; c < 5; c++) {
+          const key = `${c},${r}`;
+          const isVisited = robotState.visited.includes(key);
+          const isCrash = robotState.crash === key;
+          let isi = "";
+
+          if (robotState.col === c && robotState.row === r) {
+            isi = `<span class="robot-token" title="Robot Bota">${panahArah[robotState.dir]}</span>`;
+          } else if (key === BENDERA) {
+            isi = "🚩";
+          } else if (RINTANGAN.includes(key)) {
+            isi = "📚";
+          }
+
+          html += `<div class="grid-cell ${isVisited ? "visited" : ""} ${isCrash ? "crash" : ""}">${isi}</div>`;
+        }
+      }
+      board.innerHTML = html;
+    }
+
+    function renderAntreanKartu(activeIdx = -1, errorIdx = -1) {
+      const box = document.getElementById("cmd-queue-box");
+      if (antreanKartu.length === 0) {
+        box.innerHTML = `<span style="color:#64748b; font-size:0.84rem;">Belum ada kartu perintah. Klik tombol kartu di atas...</span>`;
+        return;
+      }
+      box.innerHTML = antreanKartu.map((cmd, idx) => `
+        <span class="cmd-chip ${idx === activeIdx ? "running" : ""} ${idx === errorIdx ? "error-chip" : ""}">
+          ${idx + 1}. ${cmd}
+        </span>
+      `).join("");
+    }
+
+    function tambahKartuGrid(cmd) {
+      if (sedangJalan) return;
+      if (antreanKartu.length >= 12) {
+        alert("Maksimal 12 kartu perintah agar rute tetap ringkas.");
+        return;
+      }
+      antreanKartu.push(cmd);
+      renderAntreanKartu();
+    }
+
+    function hapusKartuTerakhir() {
+      if (sedangJalan) return;
+      antreanKartu.pop();
+      renderAntreanKartu();
+    }
+
+    function resetRobotGrid(hapusKartu = false) {
+      if (sedangJalan) return;
+      robotState = { col: 0, row: 4, dir: 0, visited: ["0,4"], crash: null };
+      if (hapusKartu) {
+        antreanKartu = [];
+      }
+      gambarGrid();
+      renderAntreanKartu();
+      const status = document.getElementById("status-grid");
+      status.className = "anim-status";
+      status.textContent = "Robot kembali ke A5 (menghadap Utara ↑). Siap diuji!";
+    }
+
+    function muatPresetGrid(jenis) {
+      if (sedangJalan) return;
+      resetRobotGrid(true);
+      if (jenis === "bug") {
+        // Belok kanan langsung di A5 -> maju ke B5 -> belok kiri -> maju ke B4 (tabrak buku!)
+        antreanKartu = ["BELOK KANAN", "MAJU 1", "BELOK KIRI", "MAJU 1"];
+      } else {
+        // Rute aman: A5 -> A4 -> A3 -> A2 -> Belok Kanan -> B2 -> C2 -> D2
+        antreanKartu = ["MAJU 1", "MAJU 1", "MAJU 1", "BELOK KANAN", "MAJU 1", "MAJU 1", "MAJU 1"];
+      }
+      renderAntreanKartu();
+      const status = document.getElementById("status-grid");
+      status.className = "anim-status";
+      status.textContent = jenis === "bug"
+        ? "Contoh program dengan BUG dimuat. Klik 'Jalankan Robot' untuk melihat di mana robot menabrak!"
+        : "Contoh solusi benar (7 kartu) dimuat. Klik 'Jalankan Robot' untuk mengujinya!";
+    }
+
+    function jalankanRobotGrid() {
+      if (sedangJalan) return;
+      if (antreanKartu.length === 0) {
+        alert("Tambahkan minimal 1 kartu perintah terlebih dahulu.");
+        return;
+      }
+
+      resetRobotGrid(false);
+      sedangJalan = true;
+      const status = document.getElementById("status-grid");
+      let i = 0;
+
+      const interval = setInterval(() => {
+        if (i >= antreanKartu.length) {
+          clearInterval(interval);
+          sedangJalan = false;
+          renderAntreanKartu();
+          const posAkhir = `${robotState.col},${robotState.row}`;
+          if (posAkhir === BENDERA) {
+            status.className = "anim-status success";
+            status.textContent = `🎉 HEBAT! Robot sampai ke bendera D2 dalam ${antreanKartu.length} kartu perintah tanpa menabrak rintangan!`;
+          } else {
+            status.className = "anim-status error";
+            status.textContent = "⚠️ BUG (Langkah Kurang / Salah Arah): Kartu habis tetapi robot belum sampai ke bendera D2.";
+          }
+          return;
+        }
+
+        const cmd = antreanKartu[i];
+        renderAntreanKartu(i, -1);
+
+        if (cmd === "BELOK KANAN") {
+          robotState.dir = (robotState.dir + 1) % 4;
+        } else if (cmd === "BELOK KIRI") {
+          robotState.dir = (robotState.dir + 3) % 4;
+        } else if (cmd === "MAJU 1") {
+          let nextCol = robotState.col;
+          let nextRow = robotState.row;
+          if (robotState.dir === 0) nextRow -= 1; // Utara
+          if (robotState.dir === 1) nextCol += 1; // Timur
+          if (robotState.dir === 2) nextRow += 1; // Selatan
+          if (robotState.dir === 3) nextCol -= 1; // Barat
+
+          // Cek keluar batas grid
+          if (nextCol < 0 || nextCol > 4 || nextRow < 0 || nextRow > 4) {
+            clearInterval(interval);
+            sedangJalan = false;
+            renderAntreanKartu(-1, i);
+            status.className = "anim-status error";
+            status.textContent = `⚠️ BUG pada kartu #${i + 1} (${cmd}): Robot keluar dari batas grid 5×5!`;
+            return;
+          }
+
+          robotState.col = nextCol;
+          robotState.row = nextRow;
+          const posKey = `${nextCol},${nextRow}`;
+          robotState.visited.push(posKey);
+
+          // Cek tabrak rintangan buku
+          if (RINTANGAN.includes(posKey)) {
+            robotState.crash = posKey;
+            gambarGrid();
+            clearInterval(interval);
+            sedangJalan = false;
+            renderAntreanKartu(-1, i);
+            status.className = "anim-status error";
+            status.textContent = `💥 BUG pada kartu #${i + 1} (${cmd}): Robot menabrak rintangan buku! Ubah urutan kartu dan uji lagi.`;
+            return;
+          }
+        }
+
+        gambarGrid();
+        status.textContent = `Menjalankan kartu #${i + 1}: ${cmd}`;
+        i++;
+      }, 650);
+    }
+
+    gambarGrid();
+
+    // === 7. PERIKSA LATIHAN BAB 1 (SIMULASI GURU) ===
+    function periksaLatihanBab1() {
+      const kunci = { q1: "A", q2: "C", q3: "B", q4: "D", q5: "C", q6: "A" };
+      let benar = 0;
+
+      for (let i = 1; i <= 6; i++) {
+        const pilih = document.querySelector(`input[name="q${i}"]:checked`);
+        if (pilih && pilih.value === kunci["q" + i]) {
+          benar++;
+        }
+      }
+
+      const skor = Math.round((benar / 6) * 100);
+      const box = document.getElementById("hasil-latihan-bab1");
+      box.style.display = "block";
+      box.className = skor >= 70 ? "anim-status success" : "anim-status error";
+      box.innerHTML = `Skor Latihan Bab 1: <strong>${skor}</strong> (${benar} dari 6 soal benar) — Kunci: 1.A, 2.C, 3.B, 4.D, 5.C, 6.A`;
+
+      // Dinonaktifkan pada halaman Guru agar simulasi uji coba di kelas tidak mengirim nilai ke rekap murid
+      // if (typeof simpanNilai === "function") {
+      //   simpanNilai("Bab 1", "Latihan Bab", "Latihan PG", skor);
+      // }
+    }
   </script>
 </body>
 </html>
