@@ -654,5 +654,58 @@ cv.addEventListener("pointerdown",e=>{
 },true);
 muatLevel(1);
 </script>
+  <style>
+.titik{align-items:center}
+.titik .keliru{font-size:.85rem;color:#991b1b;margin-left:6px}
+.hasil .kartu{width:min(640px,100%)}
+.hasil #hasil-langkah{columns:2;column-gap:32px;width:100%;font-size:.85rem;line-height:1.5}
+#wawasan{border:2px solid #93c5fd;font-size:.92rem}
+#wawasan p{margin:6px 0}
+@media(max-width:520px){.hasil #hasil-langkah{columns:1}}
+</style>
+<script>
+/* Perbaikan tampilan */
+const muatLevelAwal=muatLevel;
+muatLevel=function(n){
+  muatLevelAwal(n);
+  benda.filter(b=>!b.baris).sort((a,b)=>a.x-b.x).forEach((b,i)=>{b.x=85+158*i;b.w=148});
+};
+segarkan=function(){
+  const h=bota.pegang,s=cr("saji");
+  $("tangan").textContent=h?nama(h)+(h.muat?" (berisi "+h.muat+")":""):"Kosong";
+  const tahap=level===1?[s.roti,s.oles]:level===2?[s.teh,s.gula,s.air,s.jadi]:[s.roti,s.oles,s.minum];
+  $("titik").innerHTML=[...tahap,selesai].map(v=>`<span class="${v?"ok":""}">${v?"✓":""}</span>`).join("")+`<b class="keliru">Keliru: ${keliru}</b>`;
+  $("catatan").innerHTML=catatan.map(x=>`<li>${x}</li>`).join("")||'<li style="list-style:none;color:#64748b">Belum ada langkah.</li>';
+};
+const tamatAwal=tamat;
+tamat=function(){tamatAwal();segarkan()};
+kartu=function(b,t,dekat){
+  const[label,warna,muda]=JENIS[b.jenis],x=b.x-b.w/2,y=b.baris?396:8,h=b.baris?138:182,p=posisi(b),nyala=dekat===b;
+  rr(x,y,b.w,h,16,muda,nyala?"#facc15":warna,nyala?7:4);
+  rr(x+8,y+7,b.w-16,22,11,warna,null);teks(label,b.x,y+19,12,"#fff");
+  const ukuran=b.baris?.68:1;
+  if(b.habis)teks("✔ sudah dipakai",b.x,p.y,15,"#475569",b.w-12);
+  else if(bota.pegang===b||(anim&&anim.item===b)){
+    c.globalAlpha=.22;ikon(b,p.x,p.y,ukuran);c.globalAlpha=1;
+    teks("kembalikan ke sini",b.x,p.y,14,"#0f172a",b.w-14);
+  }else{
+    ikon(b,p.x,p.y+Math.sin(t/400+b.x)*2+(nyala?-5:0),ukuran);
+    if(b.id==="teko"&&!b.no&&Math.random()<.1)uap(p.x+30,p.y-30);
+    if(b.id==="saji"&&b.air&&Math.random()<.08)uap(p.x,p.y-34);
+  }
+  teks(b.nama,b.x,y+h-(b.baris?13:22),b.baris?18:17,"#0f172a",b.w-12);
+  const status=b.buka!==undefined?(b.buka?"🔓 terbuka":"🔒 tertutup"):b.id==="botol"?(b.isi?"💧 berisi":"kosong"):"";
+  if(status)teks(status,b.x,y+43,13,warna);
+};
+GAMBAR.saji=b=>{
+  if(level!==2)return G.saji(b);
+  if(b.air){c.fillStyle=b.jadi?"#a8541c":"#c2761f";c.beginPath();c.moveTo(-23,-14);c.lineTo(23,-14);c.lineTo(19,33);c.lineTo(-19,33);c.fill()}
+  if(b.gula&&!b.jadi)for(let i=0;i<5;i++)rr(-15+i*6,24-(i%2)*5,6,6,1,"#fff","#94a3b8",1);
+  garis([[-28,-32],[-21,36],[21,36],[28,-32]],"#0369a1",4);el(0,-32,28,6,null,"#0369a1");
+  if(b.teh){garis([[4,12],[8,-34],[34,-40]],"#64748b",2);rr(30,-46,18,14,2,"#16a34a");rr(-5,8,18,18,3,"#8b5a2b",null)}
+  if(!b.air&&!b.teh&&!b.gula)teks("kosong",0,2,11,"#475569");
+};
+muatLevel(1);
+</script>
 </body>
 </html>
