@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD Pertemuan 2: Pola, Abstraksi &amp; Bagan Alur - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD PERTEMUAN 2 (KLIK & SESUAIKAN MANDIRI) === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #e0f2fe;
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    /* Kartu Bagian LKPD */
+    .lkpd-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .sec-head h3 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .step-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* === BAGIAN 1: PENGENALAN POLA (JADWAL SENIN-JUMAT & KLIK KATEGORI) === */
+    .jadwal-mini {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+
+    .jadwal-mini th {
+      background: #eff6ff;
+      color: var(--primary-dark);
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      text-align: left;
+    }
+
+    .jadwal-mini td {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    .pola-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pola-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .pola-label {
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--text);
+      flex: 1 1 240px;
+    }
+
+    .pola-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .toggle-pill.active-sama {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    .toggle-pill.active-beda {
+      background: #d97706;
+      color: #fff;
+      border-color: #d97706;
+    }
+
+    /* === BAGIAN 2: ABSTRAKSI (PILIH 4 DARI 8 KARTU INFORMASI) === */
+    .tujuan-banner {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 5px solid #8b5cf6;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 0.91rem;
+      color: #4c1d95;
+    }
+
+    .abs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .abs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .abs-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .abs-chip:hover {
+      border-color: #8b5cf6;
+      background: #f5f3ff;
+    }
+
+    .abs-chip.selected {
+      border-color: #7c3aed;
+      background: #ede9fe;
+      color: #4c1d95;
+    }
+
+    .abs-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #94a3b8;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .abs-chip.selected .abs-check {
+      border-color: #7c3aed;
+      background: #7c3aed;
+      color: #fff;
+    }
+
+    /* === BAGIAN 3: ALGORITMA BERSIMBOL MEMBUAT TEH MANIS === */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bank-box, .flow-board {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 280px;
+    }
+
+    .flow-board {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .box-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bank-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bank-simbol-btn {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.87rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .bank-simbol-btn:hover {
+      border-color: #059669;
+      background: #ecfdf5;
+    }
+
+    .tag-bentuk {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .tag-oval {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .tag-kotak {
+      background: #dcfce7;
+      color: #065f46;
+    }
+
+    /* Visual Bagan Alur di Papan Kanan */
+    .flow-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .flow-arrow-down {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #059669;
+      line-height: 1;
+    }
+
+    .flow-node-card {
+      width: 100%;
+      background: #fff;
+      border: 2px solid #059669;
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .flow-node-card.bentuk-oval {
+      border-radius: 999px;
+      border-color: #1d4ed8;
+      background: #eff6ff;
+      padding: 9px 18px;
+    }
+
+    .flow-node-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 190px;
+    }
+
+    .flow-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #059669;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-node-card.bentuk-oval .flow-num {
+      background: #1d4ed8;
+    }
+
+    .flow-text {
+      font-size: 0.87rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mini-btn {
+      min-height: 30px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .mini-btn.del-btn {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    /* Umpan Balik */
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .feedback-box.success {
+      display: block;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .feedback-box.warning {
+      display: block;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .feedback-box.error {
+      display: block;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD PERTEMUAN 2 -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 2 • LANGKAH 2: LKPD (KEGIATAN B &amp; C)</span>
+      <h2>LKPD 1 Lanjutan: Pola, Abstraksi &amp; Algoritma Bersimbol</h2>
+      <p>Selesaikan Kegiatan B (Pengenalan Pola &amp; Abstraksi) dan Kegiatan C (Algoritma Bersimbol Membuat Teh Manis) dengan cara klik dan sesuaikan.</p>
+    </section>
+
+    <!-- =====================================================================
+         KEGIATAN B1: PENGENALAN POLA (JADWAL KEGIATAN PAGI SENIN–JUMAT)
+         ===================================================================== -->
+    <section class="lkpd-section">
+      <div class="sec-head">
+        <h3>1. Kegiatan B1 — Temukan Pola Kegiatan Pagi Sinta (Senin–Jumat)</h3>
+        <span class="step-tag">Pengenalan Pola</span>
+      </div>
+
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+        Amati tabel rutinitas pagi Sinta berikut, lalu klik tombol <strong>Sama Setiap Hari (Pola)</strong> atau <strong>Berbeda Sesuai Hari</strong> untuk masing-masing kegiatan:
+      </p>
+
+      <div class="table-wrap">
+        <table class="jadwal-mini">
+          <thead>
+            <tr>
+              <th>Senin</th>
+              <th>Selasa</th>
+              <th>Rabu</th>
+              <th>Kamis</th>
+              <th>Jumat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bangun, mandi, sarapan, pakai seragam putih-merah, bawa buku Matematika, upacara bendera.</td>
+              <td>Bangun, mandi, sarapan, pakai seragam putih-merah, bawa buku IPAS, literasi pagi.</td>
+              <td>Bangun, mandi, sarapan, pakai seragam batik, bawa buku Bahasa Indonesia, senam pagi.</td>
+              <td>Bangun, mandi, sarapan, pakai seragam batik, bawa pakaian olahraga, praktik PJOK.</td>
+              <td>Bangun, mandi, sarapan, pakai seragam pramuka, bawa buku KKA, Jumat bersih.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pola-list" id="daftar-pola-sinta"></div>
+    </section>
+
+    <!-- =====================================================================
+         KEGIATAN B2: ABSTRAKSI (MEMILIH 4 INFORMASI PENTING)
+         ===================================================================== -->
+    <section class="lkpd-section">
+      <div class="sec-head">
+        <h3>2. Kegiatan B2 — Abstraksi: Pilih 4 Informasi Penting</h3>
+        <span class="step-tag" id="hitung-abs-tag">Terpilih: 0 / 4</span>
+      </div>
+
+      <div class="tujuan-banner">
+        <strong>🎯 Tujuan Sinta:</strong> <em>"Mengatur isi tas sekolah untuk hari ini agar tidak ada perlengkapan belajar yang tertinggal."</em><br>
+        Klik tepat <strong>4 informasi penting</strong> yang dibutuhkan sesuai tujuan di atas (abaikan 4 informasi yang tidak perlu):
+      </div>
+
+      <div class="abs-grid" id="grid-abstraksi"></div>
+    </section>
+
+    <!-- =====================================================================
+         KEGIATAN C: ALGORITMA BERSIMBOL (MEMBUAT TEH MANIS)
+         ===================================================================== -->
+    <section class="lkpd-section">
+      <div class="sec-head">
+        <h3>3. Kegiatan C — Susun Algoritma Bersimbol "Membuat Teh Manis"</h3>
+        <span class="step-tag">Simbol Oval, Kotak &amp; Panah</span>
+      </div>
+
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+        Klik kartu simbol di kotak kiri untuk menyusun <strong>7 langkah algoritma bersimbol</strong> (diawali oval <code>MULAI</code>, diikuti kotak tindakan berurutan, dan diakhiri oval <code>SELESAI</code>). Gunakan <strong>↑</strong> dan <strong>↓</strong> untuk menyesuaikan urutannya.
+      </p>
+
+      <div class="builder-grid">
+        <!-- BANK SIMBOL ACAK -->
+        <div class="bank-box">
+          <div class="box-label">
+            <span>🧩 Bank Simbol &amp; Langkah</span>
+            <span id="sisa-simbol-count">7 kartu</span>
+          </div>
+          <div class="bank-cards" id="bank-simbol-list"></div>
+        </div>
+
+        <!-- PAPAN BAGAN ALUR -->
+        <div class="flow-board">
+          <div class="box-label">
+            <span>📊 Bagan Alur Membuat Teh Manis</span>
+            <button type="button" class="mini-btn" onclick="resetBaganTeh()">↺ Acak Ulang</button>
+          </div>
+          <div id="papan-bagan-teh">
+            <div style="text-align:center; color:#64748b; font-size:0.86rem; padding:45px 10px;">
+              Belum ada simbol dipilih. Klik simbol <strong>MULAI</strong> terlebih dahulu dari kotak kiri!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <button type="button" class="btn btn-bab" style="width:100%;" onclick="periksaLkpdP2()">
+          ✅ Periksa Hasil LKPD Pertemuan 2 &amp; Simpan Nilai
+        </button>
+      </div>
+
+      <div id="feedback-lkpd-p2" class="feedback-box"></div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab1-p2-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P2 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    initHalaman({
+      judul: "Pertemuan 2 • LKPD: Pola, Abstraksi & Algoritma Bersimbol",
+      homeBab: "Bab1-p2.html"
+    });
+
+    // =========================================================================
+    // DATA & LOGIKA KEGIATAN B1: PENGENALAN POLA
+    // =========================================================================
+    const DATA_POLA = [
+      { id: "p1", teks: "Bangun tidur, mandi, dan sarapan pagi", kunci: "sama" },
+      { id: "p2", teks: "Jenis seragam sekolah yang dipakai", kunci: "beda" },
+      { id: "p3", teks: "Buku pelajaran yang dimasukkan ke dalam tas", kunci: "beda" },
+      { id: "p4", teks: "Berpamitan kepada orang tua sebelum berangkat", kunci: "sama" },
+      { id: "p5", teks: "Kegiatan pembiasaan pagi (upacara, literasi, senam)", kunci: "beda" }
+    ];
+
+    let jawabanPola = {}; // { p1: "sama" | "beda" }
+
+    function renderPola() {
+      const box = document.getElementById("daftar-pola-sinta");
+      box.innerHTML = DATA_POLA.map(item => {
+        const pil = jawabanPola[item.id] || "";
+        return `
+          <div class="pola-row">
+            <div class="pola-label">${item.teks}</div>
+            <div class="pola-btns">
+              <button type="button" class="toggle-pill ${pil === "sama" ? "active-sama" : ""}" onclick="pilihPola('${item.id}', 'sama')">
+                🔁 Sama Setiap Hari (Pola)
+              </button>
+              <button type="button" class="toggle-pill ${pil === "beda" ? "active-beda" : ""}" onclick="pilihPola('${item.id}', 'beda')">
+                🔀 Berbeda Sesuai Hari
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pilihPola(id, nilai) {
+      jawabanPola[id] = nilai;
+      renderPola();
+    }
+
+    // =========================================================================
+    // DATA & LOGIKA KEGIATAN B2: ABSTRAKSI (8 INFORMASI)
+    // =========================================================================
+    const DATA_ABSTRAKSI = [
+      { id: "a1", teks: "Jadwal pelajaran hari ini", penting: true },
+      { id: "a2", teks: "Warna tas sekolah", penting: false },
+      { id: "a3", teks: "Harga tas saat dibeli", penting: false },
+      { id: "a4", teks: "Buku khusus yang diminta guru", penting: true },
+      { id: "a5", teks: "Perkiraan cuaca (bawa payung/jas hujan)", penting: true },
+      { id: "a6", teks: "Nama merek pensil", penting: false },
+      { id: "a7", teks: "Tugas atau PR yang harus dikumpulkan", penting: true },
+      { id: "a8", teks: "Nomor ukuran sepatu", penting: false }
+    ];
+
+    let pilihanAbstraksi = new Set();
+
+    function renderAbstraksi() {
+      const grid = document.getElementById("grid-abstraksi");
+      document.getElementById("hitung-abs-tag").textContent = `Terpilih: ${pilihanAbstraksi.size} / 4`;
+
+      grid.innerHTML = DATA_ABSTRAKSI.map(item => {
+        const aktif = pilihanAbstraksi.has(item.id);
+        return `
+          <button type="button" class="abs-chip ${aktif ? "selected" : ""}" onclick="toggleAbstraksi('${item.id}')">
+            <span>${item.teks}</span>
+            <span class="abs-check">${aktif ? "✓" : ""}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleAbstraksi(id) {
+      if (pilihanAbstraksi.has(id)) {
+        pilihanAbstraksi.delete(id);
+      } else {
+        if (pilihanAbstraksi.size >= 4) {
+          alert("Maksimal pilih 4 informasi penting! Klik salah satu kartu yang sudah dipilih jika ingin menggantinya.");
+          return;
+        }
+        pilihanAbstraksi.add(id);
+      }
+      renderAbstraksi();
+    }
+
+    // =========================================================================
+    // DATA & LOGIKA KEGIATAN C: ALGORITMA BERSIMBOL MEMBUAT TEH MANIS
+    // =========================================================================
+    const MASTER_SIMBOL_TEH = [
+      { id: "mulai", bentuk: "oval", teks: "MULAI" },
+      { id: "gelas", bentuk: "kotak", teks: "AMBIL gelas bersih" },
+      { id: "teh", bentuk: "kotak", teks: "MASUKKAN kantong teh celup ke gelas" },
+      { id: "air", bentuk: "kotak", teks: "TUANG air panas secukupnya ke gelas" },
+      { id: "gula", bentuk: "kotak", teks: "TAMBAHKAN 2 sendok gula pasir" },
+      { id: "aduk", bentuk: "kotak", teks: "ADUK dengan sendok hingga gula larut" },
+      { id: "selesai", bentuk: "oval", teks: "SELESAI" }
+    ];
+
+    let bankSimbol = [];
+    let papanSimbol = [];
+
+    function acakArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderBaganTeh() {
+      const bankEl = document.getElementById("bank-simbol-list");
+      const papanEl = document.getElementById("papan-bagan-teh");
+      document.getElementById("sisa-simbol-count").textContent = `${bankSimbol.length} kartu`;
+
+      if (bankSimbol.length === 0) {
+        bankEl.innerHTML = `<div style="text-align:center; color:#059669; font-weight:700; font-size:0.86rem; padding:30px 10px;">Semua simbol sudah dipindahkan ke bagan alur!</div>`;
+      } else {
+        bankEl.innerHTML = bankSimbol.map((item, idx) => `
+          <button type="button" class="bank-simbol-btn" onclick="tambahSimbol(${idx})">
+            <span>${item.teks}</span>
+            <span class="tag-bentuk ${item.bentuk === "oval" ? "tag-oval" : "tag-kotak"}">
+              ${item.bentuk === "oval" ? "Oval" : "Kotak"}
+            </span>
+          </button>
+        `).join("");
+      }
+
+      if (papanSimbol.length === 0) {
+        papanEl.innerHTML = `<div style="text-align:center; color:#64748b; font-size:0.86rem; padding:45px 10px;">Belum ada simbol dipilih. Klik simbol <strong>MULAI</strong> terlebih dahulu dari kotak kiri!</div>`;
+      } else {
+        papanEl.innerHTML = `
+          <div class="flow-stack">
+            ${papanSimbol.map((item, idx) => `
+              ${idx > 0 ? `<div class="flow-arrow-down">↓</div>` : ""}
+              <div class="flow-node-card ${item.bentuk === "oval" ? "bentuk-oval" : ""}">
+                <div class="flow-node-left">
+                  <span class="flow-num">${idx + 1}</span>
+                  <span class="flow-text">${item.teks}</span>
+                </div>
+                <div style="display:flex; gap:4px;">
+                  <button type="button" class="mini-btn" onclick="geserSimbol(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="Geser naik">↑</button>
+                  <button type="button" class="mini-btn" onclick="geserSimbol(${idx}, 1)" ${idx === papanSimbol.length - 1 ? "disabled" : ""} title="Geser turun">↓</button>
+                  <button type="button" class="mini-btn del-btn" onclick="hapusSimbol(${idx})" title="Hapus">✕</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function tambahSimbol(bankIdx) {
+      const item = bankSimbol.splice(bankIdx, 1)[0];
+      papanSimbol.push(item);
+      renderBaganTeh();
+    }
+
+    function hapusSimbol(seqIdx) {
+      const item = papanSimbol.splice(seqIdx, 1)[0];
+      bankSimbol.push(item);
+      renderBaganTeh();
+    }
+
+    function geserSimbol(seqIdx, arah) {
+      const target = seqIdx + arah;
+      if (target < 0 || target >= papanSimbol.length) return;
+      const tmp = papanSimbol[seqIdx];
+      papanSimbol[seqIdx] = papanSimbol[target];
+      papanSimbol[target] = tmp;
+      renderBaganTeh();
+    }
+
+    function resetBaganTeh() {
+      bankSimbol = acakArray(MASTER_SIMBOL_TEH);
+      papanSimbol = [];
+      renderBaganTeh();
+      const fb = document.getElementById("feedback-lkpd-p2");
+      fb.className = "feedback-box";
+      fb.style.display = "none";
+    }
+
+    // =========================================================================
+    // KOREKSI OTOMATIS LKPD PERTEMUAN 2 & SIMPAN NILAI
+    // =========================================================================
+    function periksaLkpdP2() {
+      const fb = document.getElementById("feedback-lkpd-p2");
+
+      // Validasi kelengkapan
+      if (Object.keys(jawabanPola).length < DATA_POLA.length) {
+        fb.className = "feedback-box warning";
+        fb.innerHTML = "⚠️ Lengkapi dulu semua pilihan pada <strong>Kegiatan B1 (Pola Kegiatan Pagi)</strong>!";
+        return;
+      }
+
+      if (pilihanAbstraksi.size < 4) {
+        fb.className = "feedback-box warning";
+        fb.innerHTML = `⚠️ Baru <strong>${pilihanAbstraksi.size} dari 4</strong> informasi penting dipilih pada <strong>Kegiatan B2 (Abstraksi)</strong>!`;
+        return;
+      }
+
+      if (papanSimbol.length < MASTER_SIMBOL_TEH.length) {
+        fb.className = "feedback-box warning";
+        fb.innerHTML = `⚠️ Baru <strong>${papanSimbol.length} dari 7 simbol</strong> disusun pada <strong>Kegiatan C (Bagan Alur)</strong>!`;
+        return;
+      }
+
+      // 1. Hitung Skor B1: Pengenalan Pola (30 poin)
+      let polaBenar = 0;
+      DATA_POLA.forEach(item => {
+        if (jawabanPola[item.id] === item.kunci) polaBenar++;
+      });
+      const skorPola = Math.round((polaBenar / DATA_POLA.length) * 30);
+
+      // 2. Hitung Skor B2: Abstraksi (30 poin)
+      let absBenar = 0;
+      DATA_ABSTRAKSI.forEach(item => {
+        if (item.penting && pilihanAbstraksi.has(item.id)) absBenar++;
+      });
+      const skorAbs = Math.round((absBenar / 4) * 30);
+
+      // 3. Hitung Skor C: Bagan Alur Membuat Teh Manis (40 poin)
+      const ids = papanSimbol.map(x => x.id);
+      const pos = id => ids.indexOf(id);
+      let skorBagan = 40;
+      let catatanBagan = [];
+
+      if (pos("mulai") !== 0) {
+        skorBagan -= 10;
+        catatanBagan.push("Simbol oval <strong>MULAI</strong> harus berada di urutan pertama.");
+      }
+      if (pos("selesai") !== ids.length - 1) {
+        skorBagan -= 10;
+        catatanBagan.push("Simbol oval <strong>SELESAI</strong> harus berada di urutan paling akhir.");
+      }
+      if (pos("gelas") > pos("teh") || pos("gelas") > pos("air") || pos("gelas") > pos("gula")) {
+        skorBagan -= 10;
+        catatanBagan.push("<strong>AMBIL gelas bersih</strong> harus dilakukan sebelum memasukkan bahan dan menuang air.");
+      }
+      if (pos("gula") > pos("aduk") || pos("air") > pos("aduk")) {
+        skorBagan -= 10;
+        catatanBagan.push("<strong>ADUK dengan sendok</strong> dilakukan setelah air dan gula masuk ke gelas.");
+      }
+      if (skorBagan < 0) skorBagan = 0;
+
+      const totalSkor = skorPola + skorAbs + skorBagan;
+
+      if (totalSkor >= 80) {
+        fb.className = "feedback-box success";
+        fb.innerHTML = `
+          🎉 <strong>Luar Biasa! Skor LKPD Pertemuan 2 kamu: ${totalSkor}/100</strong><br>
+          • Pola kegiatan pagi: <strong>${polaBenar}/5 tepat</strong><br>
+          • Abstraksi informasi isi tas: <strong>${absBenar}/4 tepat</strong><br>
+          • Bagan alur membuat teh manis tersusun runtut dari <code>MULAI</code> hingga <code>SELESAI</code>!
+        `;
+      } else {
+        fb.className = "feedback-box error";
+        fb.innerHTML = `
+          🔍 <strong>Skor kamu: ${totalSkor}/100 — Yuk Periksa Bagian yang Masih Perlu Disesuaikan:</strong><br>
+          ${polaBenar < 5 ? `• <strong>Kegiatan B1:</strong> ${polaBenar} dari 5 pernyataan pola tepat. Ingat, kegiatan yang sama setiap hari adalah <em>bangun/mandi/sarapan</em> dan <em>berpamitan</em>.<br>` : ""}
+          ${absBenar < 4 ? `• <strong>Kegiatan B2:</strong> ${absBenar} dari 4 informasi abstraksi tepat. Fokus pada informasi yang memengaruhi isi tas (jadwal, buku khusus, cuaca, tugas).<br>` : ""}
+          ${catatanBagan.length > 0 ? `• <strong>Kegiatan C:</strong> ${catatanBagan.join(" ")}` : ""}
+        `;
+      }
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 1", "Pertemuan 2", "LKPD P2", totalSkor);
+      }
+    }
+
+    // Inisialisasi tampilan awal
+    renderPola();
+    renderAbstraksi();
+    resetBaganTeh();
+  </script>
+</body>
+</html>
