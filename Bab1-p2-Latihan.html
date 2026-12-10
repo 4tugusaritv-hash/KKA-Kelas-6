@@ -116,7 +116,8 @@
       font-weight: 700;
       color: var(--text);
       margin-bottom: 12px;
-      line-height: 1.5;
+      line-height: 1.55;
+      white-space: pre-line;
     }
 
     .opsi-group {
@@ -249,7 +250,7 @@
     <section class="latihan-hero">
       <span class="pill-top">BAB 1 • PERTEMUAN 2 • LANGKAH 3: LATIHAN MANDIRI</span>
       <h2>Latihan Pertemuan 2: Pola, Abstraksi &amp; Algoritma Bersimbol</h2>
-      <p>Pilih satu jawaban yang paling tepat untuk setiap soal (10 soal × 10 poin = 100).</p>
+      <p>Bacalah setiap soal dan pilihan jawaban dengan teliti sebelum memilih (10 soal × 10 poin = 100).</p>
     </section>
 
     <!-- STRIP PROGRES -->
@@ -296,135 +297,163 @@
       homeBab: "Bab1-p2.html"
     });
 
-    // === BANK 10 SOAL LATIHAN PERTEMUAN 2 ===
-    const SOAL_P2 = [
+    // === BANK 10 SOAL PERTEMUAN 2 (40% MUDAH, 30% SEDANG, 30% SULIT/HOTS) ===
+    const BANK_SOAL_P2 = [
+      // --- 4 SOAL MUDAH (40%) ---
       {
         nomor: 1,
-        tanya: "Kemampuan menemukan kesamaan, kemiripan, atau keteraturan yang berulang dalam suatu masalah disebut…",
-        opsi: {
-          A: "Abstraksi",
-          B: "Pengenalan pola",
-          C: "Dekomposisi",
-          D: "Debugging"
-        },
-        kunci: "B",
-        bahas: "Pengenalan pola adalah proses mengamati kesamaan atau keteraturan yang berulang agar masalah baru lebih cepat diselesaikan."
+        tanya: "Dalam berpikir komputasional, proses mengamati kesamaan, kemiripan, atau keteraturan yang berulang pada beberapa kejadian disebut…",
+        pilihan: [
+          { teks: "Pengenalan pola", benar: true },
+          { teks: "Dekomposisi masalah", benar: false },
+          { teks: "Abstraksi informasi", benar: false },
+          { teks: "Pengujian algoritma", benar: false }
+        ],
+        bahas: "Pengenalan pola adalah kemampuan menemukan kesamaan atau keteraturan yang berulang agar masalah baru lebih cepat dipecahkan."
       },
       {
         nomor: 2,
-        tanya: "Perhatikan deret bilangan berikut: 3, 6, 9, 12, …. Berdasarkan pola keteraturannya, bilangan berikutnya adalah…",
-        opsi: {
-          A: "13",
-          B: "14",
-          C: "15",
-          D: "18"
-        },
-        kunci: "C",
-        bahas: "Setiap bilangan pada deret tersebut selalu bertambah 3 dari bilangan sebelumnya (12 + 3 = 15)."
+        tanya: "Manakah kegiatan pagi Sinta dari Senin sampai Jumat yang termasuk pola tetap berulang setiap hari sekolah?",
+        pilihan: [
+          { teks: "Bangun tidur, mandi, sarapan pagi, dan berpamitan sebelum berangkat", benar: true },
+          { teks: "Memakai jenis seragam sekolah yang sama dari Senin sampai Jumat", benar: false },
+          { teks: "Membawa buku mata pelajaran yang sama persis setiap hari", benar: false },
+          { teks: "Mengikuti upacara bendera di lapangan sekolah setiap pagi", benar: false }
+        ],
+        bahas: "Bangun tidur, mandi, sarapan, dan berpamitan dilakukan berulang setiap hari, sedangkan seragam, buku pelajaran, dan pembiasaan pagi berganti sesuai hari."
       },
       {
         nomor: 3,
-        tanya: "Dalam kegiatan rutinitas pagi Sinta dari hari Senin sampai Jumat, manakah kegiatan yang termasuk pola berulang sama setiap hari?",
-        opsi: {
-          A: "Bangun tidur, mandi, dan sarapan pagi",
-          B: "Warna seragam sekolah yang dipakai",
-          C: "Buku mata pelajaran yang dibawa",
-          D: "Kegiatan pembiasaan pagi di lapangan"
-        },
-        kunci: "A",
-        bahas: "Bangun tidur, mandi, dan sarapan dilakukan berulang setiap hari, sedangkan seragam dan buku pelajaran berganti sesuai jadwal hari."
+        tanya: "Tujuan utama melakukan langkah abstraksi saat menyelesaikan suatu masalah adalah…",
+        pilihan: [
+          { teks: "Menyaring informasi penting yang sesuai tujuan dan mengabaikan detail yang tidak perlu", benar: true },
+          { teks: "Memecah masalah besar menjadi bagian-bagian kecil agar mudah dikerjakan", benar: false },
+          { teks: "Mencari kesalahan urutan langkah pada bagan alur yang sudah dibuat", benar: false },
+          { teks: "Mengumpulkan semua informasi sedetail mungkin tanpa ada yang dibuang", benar: false }
+        ],
+        bahas: "Abstraksi berfokus pada informasi penting yang relevan dengan tujuan dan membuang detail yang tidak berpengaruh."
       },
       {
         nomor: 4,
-        tanya: "Memilih informasi yang penting sesuai tujuan dan mengabaikan detail yang tidak diperlukan merupakan pengertian dari…",
-        opsi: {
-          A: "Algoritma",
-          B: "Pengenalan pola",
-          C: "Abstraksi",
-          D: "Urutan langkah"
-        },
-        kunci: "C",
-        bahas: "Abstraksi berfokus menyaring informasi yang relevan dengan tujuan dan membuang informasi yang tidak dibutuhkan."
+        tanya: "Pada bagan alur (flowchart) sederhana, pasangan bentuk simbol dan fungsinya yang paling tepat adalah…",
+        pilihan: [
+          { teks: "Oval untuk menandai MULAI/SELESAI dan kotak untuk menulis langkah tindakan", benar: true },
+          { teks: "Kotak untuk menandai MULAI/SELESAI dan oval untuk menulis langkah tindakan", benar: false },
+          { teks: "Oval untuk menunjukkan arah urutan dan panah untuk menandai titik SELESAI", benar: false },
+          { teks: "Panah untuk menulis langkah tindakan dan kotak untuk menghubungkan antar simbol", benar: false }
+        ],
+        bahas: "Simbol oval (terminator) menandai awal (MULAI) dan akhir (SELESAI), kotak berisi langkah tindakan, sedangkan panah menunjukkan arah urutan."
       },
+
+      // --- 3 SOAL SEDANG (30%) ---
       {
         nomor: 5,
-        tanya: "Bayu ingin membuat denah rute jalan kaki dari rumahnya ke sekolah. Informasi manakah yang PALING penting dicantumkan?",
-        opsi: {
-          A: "Warna cat pagar rumah tetangga",
-          B: "Nama jalan, pertigaan, dan arah belokan",
-          C: "Jumlah burung yang hinggap di pohon",
-          D: "Merek sepatu yang dipakai Bayu"
-        },
-        kunci: "B",
-        bahas: "Untuk tujuan mencari rute perjalanan, informasi penting adalah nama jalan, persimpangan, dan arah belokan."
+        tanya: "Perhatikan pola bilangan berjenjang berikut:\n2, 4, 7, 11, 16, …\nBilangan yang tepat untuk melanjutkan pola tersebut adalah…",
+        pilihan: [
+          { teks: "22, karena selisih antar bilangannya bertambah secara teratur (+2, +3, +4, +5, +6)", benar: true },
+          { teks: "21, karena setiap bilangan pada barisan selalu ditambah 5 dari bilangan sebelumnya", benar: false },
+          { teks: "20, karena polanya selalu melompat 4 angka pada dua suku terakhir", benar: false },
+          { teks: "23, karena bilangan ganjil dan genap selalu muncul bergantian secara tetap", benar: false }
+        ],
+        bahas: "Selisih tiap bilangan berturut-turut adalah +2 (2 ke 4), +3 (4 ke 7), +4 (7 ke 11), +5 (11 ke 16), sehingga berikutnya +6 (16 + 6 = 22)."
       },
       {
         nomor: 6,
-        tanya: "Sinta ingin mengatur isi tas sekolah untuk besok pagi. Informasi manakah yang BOLEH diabaikan karena tidak memengaruhi isi tas?",
-        opsi: {
-          A: "Jadwal pelajaran hari besok",
-          B: "Tugas atau PR yang harus dikumpulkan",
-          C: "Harga tas saat dibeli di toko",
-          D: "Perlengkapan praktik yang diminta guru"
-        },
-        kunci: "C",
-        bahas: "Harga tas tidak berpengaruh pada buku atau alat tulis yang harus dimasukkan ke dalam tas."
+        tanya: "Perhatikan catatan persiapan Sinta:\n(1) Jadwal pelajaran hari ini\n(2) Warna sampul buku tulis\n(3) Tugas PR yang harus dikumpulkan\n(4) Harga tas saat dibeli di toko\n(5) Perkiraan cuaca hari ini\n\nJika tujuan Sinta adalah menyiapkan isi tas agar tidak ada perlengkapan sekolah yang tertinggal, informasi mana saja yang perlu diperhatikan?",
+        pilihan: [
+          { teks: "(1), (3), dan (5)", benar: true },
+          { teks: "(1), (2), dan (3)", benar: false },
+          { teks: "(2), (3), dan (4)", benar: false },
+          { teks: "(1), (4), dan (5)", benar: false }
+        ],
+        bahas: "Jadwal pelajaran menentukan buku yang dibawa, tugas PR wajib dibawa agar tidak tertinggal, dan perkiraan cuaca menentukan perlu tidaknya membawa payung/jas hujan. Warna sampul dan harga tas dapat diabaikan."
       },
       {
         nomor: 7,
-        tanya: "Agar langkah algoritma mudah dipahami dan tidak membingungkan, setiap langkah tindakan sebaiknya diawali dengan…",
-        opsi: {
-          A: "Kata kerja perintah baku yang jelas (seperti AMBIL, TUANG, ADUK)",
-          B: "Kalimat cerita yang sangat panjang",
-          C: "Kata tanya seperti mengapa dan bagaimana",
-          D: "Nama merek alat yang digunakan"
-        },
-        kunci: "A",
-        bahas: "Kata kerja perintah baku membuat setiap langkah tindakan langsung jelas dikerjakan."
+        tanya: "Perhatikan penggalan langkah algoritma berikut:\n[MULAI] → [AMBIL gelas bersih] → [TUANG air panas] → [ADUK hingga larut] → [MASUKKAN teh celup & gula] → [SELESAI]\n\nMengapa susunan bagan alur di atas belum tepat?",
+        pilihan: [
+          { teks: "Langkah mengaduk dilakukan sebelum teh celup dan gula dimasukkan ke dalam gelas", benar: true },
+          { teks: "Simbol MULAI seharusnya ditulis di dalam kotak, bukan di dalam simbol oval", benar: false },
+          { teks: "Gelas bersih seharusnya diambil paling akhir setelah air panas dituang", benar: false },
+          { teks: "Tanda panah seharusnya mengarah ke atas dari SELESAI menuju MULAI", benar: false }
+        ],
+        bahas: "Secara logis, teh celup dan gula harus dimasukkan ke dalam gelas terlebih dahulu sebelum diaduk agar gula dapat larut."
       },
+
+      // --- 3 SOAL SULIT / PENALARAN HOTS (30%) ---
       {
         nomor: 8,
-        tanya: "Dalam bagan alur (flowchart) sederhana, simbol berbentuk OVAL digunakan untuk menandai…",
-        opsi: {
-          A: "Langkah menghitung angka",
-          B: "Titik MULAI dan titik SELESAI",
-          C: "Arah belokan ke kanan",
-          D: "Langkah mengaduk minuman"
-        },
-        kunci: "B",
-        bahas: "Simbol oval (terminator) menandai awal (MULAI) dan akhir (SELESAI) suatu bagan alur."
+        tanya: "Lampu hias di gerbang sekolah menyala mengikuti urutan warna berulang berikut:\nMerah – Kuning – Hijau – Biru – Merah – Kuning – Hijau – Biru – …\n\nJika lampu ke-1 berwarna Merah, warna lampu yang menyala pada urutan ke-19 adalah…",
+        pilihan: [
+          { teks: "Hijau, karena setiap 4 urutan warna berulang dan sisa pembagian 19 oleh 4 adalah 3", benar: true },
+          { teks: "Biru, karena urutan ke-19 berada tepat sebelum kelipatan 5 yaitu urutan ke-20", benar: false },
+          { teks: "Kuning, karena urutan ke-19 merupakan bilangan ganjil setelah urutan ke-17", benar: false },
+          { teks: "Merah, karena setiap urutan yang mendekati angka 20 selalu kembali ke warna pertama", benar: false }
+        ],
+        bahas: "Pola berulang setiap 4 warna (1=Merah, 2=Kuning, 3=Hijau, 4=Biru). Karena 16 adalah kelipatan 4 (Biru), maka ke-17 Merah, ke-18 Kuning, dan ke-19 Hijau."
       },
       {
         nomor: 9,
-        tanya: "Simbol berbentuk KOTAK persegi panjang dalam bagan alur berfungsi untuk menuliskan…",
-        opsi: {
-          A: "Judul buku pelajaran",
-          B: "Titik berhenti selamanya",
-          C: "Satu langkah tindakan atau proses yang dikerjakan",
-          D: "Hiasan tepi halaman"
-        },
-        kunci: "C",
-        bahas: "Simbol kotak berisi langkah tindakan/proses yang dijalankan secara berurutan."
+        tanya: "Dina diminta membuat peta petunjuk jalan kaki dari gerbang sekolah menuju rumah neneknya untuk diberikan kepada sepupunya yang baru pertama kali berkunjung. Agar peta tersebut efektif (menerapkan abstraksi dengan tepat), keputusan terbaik yang harus diambil Dina adalah…",
+        pilihan: [
+          { teks: "Mencantumkan nama jalan, persimpangan arah belok, serta patokan bangunan besar yang mudah dikenali", benar: true },
+          { teks: "Menggambar semua pohon, warna cat pagar setiap rumah, dan jumlah kendaraan di sepanjang jalan", benar: false },
+          { teks: "Hanya menuliskan jarak total dalam meter tanpa menyebutkan arah belokan maupun nama jalan", benar: false },
+          { teks: "Mencantumkan daftar harga makanan di warung sepanjang jalan dan jam buka setiap toko", benar: false }
+        ],
+        bahas: "Abstraksi pada peta rute mempertahankan informasi penunjuk arah (nama jalan, belokan, patokan utama) dan membuang detail yang terlalu ramai atau terlalu minim sehingga sepupu tidak tersesat."
       },
       {
         nomor: 10,
-        tanya: "Fungsi garis PANAH (→ atau ↓) yang menghubungkan antar simbol dalam bagan alur adalah…",
-        opsi: {
-          A: "Menunjukkan arah urutan langkah berikutnya",
-          B: "Menghapus langkah yang salah",
-          C: "Menandai informasi yang harus diabaikan",
-          D: "Menggantikan simbol MULAI"
-        },
-        kunci: "A",
-        bahas: "Garis panah menunjukkan aliran atau arah urutan langkah dari satu simbol ke simbol selanjutnya."
+        tanya: "Robot Bota diprogram secara harfiah (hanya menjalankan perintah persis seperti yang tertulis) untuk memindahkan 1 buah apel dari meja ke dalam keranjang tertutup di lantai. Manakah rangkaian perintah bersimbol yang paling lengkap agar Bota tidak gagal?",
+        pilihan: [
+          { teks: "[MULAI] → [DEKATI meja] → [AMBIL apel] → [DEKATI keranjang] → [BUKA tutup keranjang] → [LETAKKAN apel ke keranjang] → [TUTUP keranjang] → [SELESAI]", benar: true },
+          { teks: "[MULAI] → [AMBIL apel di meja] → [MASUKKAN apel ke keranjang tertutup] → [SELESAI]", benar: false },
+          { teks: "[MULAI] → [BUKA tutup keranjang] → [DEKATI meja] → [LETAKKAN apel] → [AMBIL apel] → [SELESAI]", benar: false },
+          { teks: "[AMBIL apel] → [DEKATI keranjang] → [BUKA tutup keranjang] → [MASUKKAN apel] → [SELESAI]", benar: false }
+        ],
+        bahas: "Karena robot bekerja secara harfiah dan keranjang dalam keadaan tertutup, tutup keranjang wajib dibuka terlebih dahulu sebelum apel diletakkan, serta diawali MULAI dan diakhiri SELESAI."
       }
     ];
 
+    let soalAktif = [];
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function siapkanSoal() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalAktif = BANK_SOAL_P2.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+    }
+
     function renderSoalP2() {
+      siapkanSoal();
       const wadah = document.getElementById("wadah-soal-p2");
-      wadah.innerHTML = SOAL_P2.map(item => `
+      wadah.innerHTML = soalAktif.map(item => `
         <article class="soal-card" id="card-soal-${item.nomor}">
-          <span class="soal-nomor">Soal ${item.nomor} dari ${SOAL_P2.length}</span>
+          <span class="soal-nomor">Soal ${item.nomor} dari ${soalAktif.length}</span>
           <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
           <div class="opsi-group">
             ${Object.entries(item.opsi).map(([huruf, teks]) => `
@@ -443,20 +472,20 @@
 
     function updateProgres() {
       let terjawab = 0;
-      SOAL_P2.forEach(item => {
+      soalAktif.forEach(item => {
         if (document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
           terjawab++;
         }
       });
-      document.getElementById("teks-progres").textContent = `Terjawab: ${terjawab} dari ${SOAL_P2.length} soal`;
-      document.getElementById("bar-progres").style.width = `${(terjawab / SOAL_P2.length) * 100}%`;
+      document.getElementById("teks-progres").textContent = `Terjawab: ${terjawab} dari ${soalAktif.length} soal`;
+      document.getElementById("bar-progres").style.width = `${(terjawab / soalAktif.length) * 100}%`;
     }
 
     function periksaLatihanP2() {
       const hasilBox = document.getElementById("hasil-latihan-p2");
 
       let belumDijawab = [];
-      SOAL_P2.forEach(item => {
+      soalAktif.forEach(item => {
         if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
           belumDijawab.push(item.nomor);
         }
@@ -471,7 +500,7 @@
 
       let jumlahBenar = 0;
 
-      SOAL_P2.forEach(item => {
+      soalAktif.forEach(item => {
         const card = document.getElementById(`card-soal-${item.nomor}`);
         const bahas = document.getElementById(`bahas-q${item.nomor}`);
         const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
@@ -498,21 +527,21 @@
         bahas.style.display = "block";
       });
 
-      const skorAkhir = Math.round((jumlahBenar / SOAL_P2.length) * 100);
+      const skorAkhir = Math.round((jumlahBenar / soalAktif.length) * 100);
 
       if (skorAkhir >= 70) {
         hasilBox.className = "hasil-panel lulus";
         hasilBox.innerHTML = `
           <div>🎉 <strong>Selamat! Kamu telah menguasai materi Pertemuan 2.</strong></div>
           <div class="skor-angka">Skor: ${skorAkhir} / 100</div>
-          <div>Jawaban benar: <strong>${jumlahBenar} dari ${SOAL_P2.length} soal</strong>. Nilai otomatis dicatat.</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${soalAktif.length} soal</strong>. Nilai otomatis dicatat.</div>
         `;
       } else {
         hasilBox.className = "hasil-panel ulang";
         hasilBox.innerHTML = `
           <div>🔍 <strong>Skor kamu belum mencapai KKTP (70). Yuk baca pembahasan di atas dan coba lagi!</strong></div>
           <div class="skor-angka">Skor: ${skorAkhir} / 100</div>
-          <div>Jawaban benar: <strong>${jumlahBenar} dari ${SOAL_P2.length} soal</strong>.</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${soalAktif.length} soal</strong>.</div>
         `;
       }
 
@@ -524,16 +553,8 @@
     }
 
     function ulangiLatihanP2() {
-      document.getElementById("form-latihan-p2").reset();
+      renderSoalP2();
       updateProgres();
-      SOAL_P2.forEach(item => {
-        const card = document.getElementById(`card-soal-${item.nomor}`);
-        card.classList.remove("benar", "salah");
-        document.getElementById(`bahas-q${item.nomor}`).style.display = "none";
-        ["A", "B", "C", "D"].forEach(h => {
-          document.getElementById(`lbl-q${item.nomor}-${h}`).classList.remove("kunci-benar", "pilihan-salah");
-        });
-      });
       const hasilBox = document.getElementById("hasil-latihan-p2");
       hasilBox.className = "hasil-panel";
       hasilBox.style.display = "none";
