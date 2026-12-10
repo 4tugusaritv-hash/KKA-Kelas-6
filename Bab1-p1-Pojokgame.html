@@ -390,5 +390,170 @@ function loop(t){
 muatLevel(1);
 requestAnimationFrame(loop);
 </script>
+  <script>
+/* Perbaikan Jelajah Dapur Bota */
+let keliru=0;
+const cr=id=>benda.find(b=>b.id===id&&!b.no);
+const tolak=t=>{keliru++;salah(t);segarkan()};
+Object.assign(MISI,{
+ 1:["<b>🎯 Roti Selai:</b> sajikan roti selai, lalu rapikan dapur. Periksa setiap benda dengan teliti!"],
+ 2:["<b>🎯 Teh Manis:</b> buat teh manis hangat, lalu rapikan dapur. Ada benda yang mirip!"],
+ 3:["<b>🎯 Bekal Sinta:</b> siapkan roti selai dan air minum, lalu rapikan dapur."]});
+
+muatLevel=function(n){
+  level=n;catatan=[];keliru=0;selesai=false;tujuan=rencana=anim=sorot=null;partikel=[];arah={};goyang=0;clearTimeout(timerHasil);
+  bota={x:480,y:335,pegang:null,fase:0,jalan:false,hadap:1};
+  const B=(id,nama,jenis,e={})=>({id,nama,jenis,baris:0,ambil:true,w:152,...e});
+  const roti=[B("roti","Roti Tawar","bahan"),B("roti","Roti Tawar","bahan",{no:"Lihat bintik hijaunya. Roti ini berjamur!"})];
+  const pisau=B("pisau","Pisau Oles","alat"),selai=B("selai","Botol Selai","bahan",{buka:false});
+  let atas,bawah=[B("meja","Meja Buka Tutup","buka"),B("saji",["Piring Saji","Gelas","Kotak Bekal"][n-1],"saji")];
+  if(n===1)atas=[...roti,selai,B("selai","Botol Selai","bahan",{buka:false,exp:1,no:"Cek tanggalnya. Selai ini sudah kedaluwarsa!"}),pisau,B("pisau","Pisau Daging","alat",{no:"Pisau daging terlalu tajam dan berbahaya untuk mengoles."})];
+  if(n===2){
+    atas=[B("teh","Sachet Minuman","bahan"),B("teh","Sachet Minuman","bahan",{no:"Baca labelnya. Ini kopi, bukan teh."}),
+      B("gula","Stoples Putih","bahan",{buka:false}),B("gula","Stoples Putih","bahan",{buka:false,no:"Baca labelnya. Ini garam!"}),
+      B("sendok","Sendok","alat"),B("garpu","Garpu","alat",{no:"Garpu bercelah, gula akan berjatuhan."})];
+    bawah.splice(1,0,B("teko","Teko Air","air"),B("teko","Teko Air","air",{no:"Perhatikan suhunya. Air ini dingin, tidak ada uap."}));
+  }
+  if(n===3){
+    atas=[...roti,selai,pisau,B("botol","Botol Minum","alat",{isi:false}),B("botol","Botol Minum","alat",{isi:false,no:"Lihat retakannya. Botol ini akan bocor!"})];
+    bawah.splice(1,0,B("dispenser","Dispenser Air","air",{ambil:false}));
+  }
+  atas.sort(()=>Math.random()-.5).forEach((b,i)=>b.x=80+160*i);
+  bawah.forEach((b,i)=>{b.baris=1;b.w=210;b.x=bawah.length===2?[240,700][i]:bawah.length===3?170+310*i:120+240*i;if(b.id==="meja"||b.id==="saji")b.ambil=false});
+  benda=[...atas,...bawah];
+  for(let i=1;i<4;i++){$("tab"+i).classList.toggle("active",i===n);$("tab"+i).classList.toggle("done",!!beres[i])}
+  $("misi-teks").innerHTML=MISI[n][0];$("hasil").classList.remove("show");
+  bicara("Pikirkan urutannya dulu, lalu amati benda sebelum memakainya.");segarkan();ukur();
+};
+segarkan=function(){
+  $("tangan").textContent=bota.pegang?nama(bota.pegang)+(bota.pegang.muat?" (berisi "+bota.pegang.muat+")":""):"Kosong";
+  $("titik").textContent=`Langkah: ${catatan.length} | Keliru: ${keliru}`;
+  $("catatan").innerHTML=catatan.map(x=>`<li>${x}</li>`).join("")||'<li style="list-style:none">Belum ada langkah.</li>';
+};
+const jadi=()=>{const s=cr("saji");return level===1?s.oles:level===2?s.jadi:s.oles&&s.minum};
+function cek(){
+  if(!jadi())return;
+  if(!bota.pegang&&!benda.some(b=>b.buka))tamat();
+  else bicara("Hidangan siap, tapi misi belum selesai. Tutup stoples dan kembalikan semua benda.","ok");
+}
+// benda tetap dipegang setelah dipakai, kecuali bahan yang habis
+function lakukan(h,t,gaya,ubah,langkah,habis){
+  pakai(h,t,gaya,()=>{ubah();h.pernah=true;if(habis)h.habis=true;else bota.pegang=h;catat(langkah,"Bagus! Apa langkah berikutnya?");cek()});
+}
+interaksi=function(t){
+  if(anim||selesai)return;
+  const h=bota.pegang,s=cr("saji");
+  if(h===t)return kembali();
+  if(!h){
+    if(!t.ambil)return tolak("Ambil bahan atau alat dulu.");
+    bota.pegang=t;segarkan();return bicara(`Bota mengambil ${nama(t)}. Sudah yakin ini yang tepat?`);
+  }
+  if(t.id==="meja"){
+    if(h.buka===undefined)return tolak("Meja ini untuk membuka atau menutup stoples.");
+    const aksi=h.buka?"TUTUP":"BUKA";
+    return lakukan(h,t,"buka",()=>h.buka=!h.buka,`${aksi} ${h.nama.toLowerCase()}`);
+  }
+  if(t.buka!==undefined){
+    const alat=level===2?"sendok":"pisau";
+    if(h.id!==alat&&!(h.id==="garpu"&&level===2))return tolak("Gunakan alat yang tepat untuk mengambil isinya.");
+    if(!t.buka)return tolak("Stoples masih tertutup.");
+    if(h.no||t.no)return tolak(h.no||t.no);
+    const isi=t.id;
+    if(h.muat||(isi==="gula"?s.gula:s.selai))return tolak("Sudah cukup. Jangan boros!");
+    if(isi==="selai"&&!s.roti)return tolak("Siapkan roti dulu sebelum mengambil selai.");
+    return lakukan(h,t,"aduk",()=>h.muat=isi,`AMBIL ${isi} secukupnya dengan ${h.nama.toLowerCase()}`);
+  }
+  if(t.id==="dispenser"){
+    if(h.id!=="botol")return tolak("Dispenser hanya untuk mengisi botol.");
+    if(h.no)return tolak(h.no);
+    if(h.isi)return tolak("Botol sudah penuh.");
+    return lakukan(h,t,"isi",()=>h.isi=true,"ISI botol dengan air");
+  }
+  if(t.id!=="saji")return tolak("Tangan Bota penuh. Kembalikan dulu ke tempat asalnya.");
+  if(h.no)return tolak(h.no);
+  if(h.buka!==undefined)return tolak("Jangan dituang langsung, nanti boros. Ambil secukupnya dengan alat.");
+  if(h.id==="roti"&&!s.roti)return lakukan(h,t,"taruh",()=>s.roti=true,"LETAKKAN roti",true);
+  if(h.id==="pisau"&&h.muat)return lakukan(h,t,"oles",()=>{s.selai=s.oles=true;h.muat=null},"OLESKAN selai ke roti");
+  if(h.id==="teh"&&!s.teh)return lakukan(h,t,"taruh",()=>s.teh=true,"MASUKKAN teh ke gelas",true);
+  if(h.id==="sendok"&&h.muat)return lakukan(h,t,"taruh",()=>{s.gula=true;h.muat=null},"MASUKKAN gula ke gelas");
+  if(h.id==="teko"){
+    if(!s.teh||!s.gula)return tolak("Masukkan teh dan gula dulu, baru air panas.");
+    if(s.air)return tolak("Gelas sudah berisi air.");
+    return lakukan(h,t,"tuang",()=>s.air=true,"TUANG air panas");
+  }
+  if(h.id==="sendok"&&s.air&&!s.jadi)return lakukan(h,t,"aduk",()=>s.jadi=true,"ADUK sampai gula larut");
+  if(h.id==="botol"){
+    if(!h.isi)return tolak("Botol masih kosong.");
+    return lakukan(h,t,"taruh",()=>s.minum=true,"MASUKKAN botol ke kotak bekal",true);
+  }
+  tolak("Belum saatnya. Pikirkan lagi urutannya.");
+};
+function kembali(){
+  const h=bota.pegang;
+  if(h.muat)return tolak("Alat masih berisi. Gunakan dulu isinya.");
+  bota.pegang=null;
+  if(h.pernah){h.pernah=false;catat(`KEMBALIKAN ${h.nama.toLowerCase()}`,"Rapi!")}else{segarkan();bicara(`${h.nama} dikembalikan.`)}
+  cek();
+}
+taruh=function(){
+  if(anim||selesai)return;
+  const h=bota.pegang;if(!h)return salah("Tangan Bota kosong.");
+  terdekat()===h?kembali():salah(`Bawa ${h.nama} ke tempat asalnya dulu.`);
+};
+petunjuk=function(){
+  if(anim||selesai)return;
+  const s=cr("saji");
+  bicara("Petunjuk: "+(jadi()?"Apakah semua stoples sudah tertutup dan semua alat sudah kembali?":
+    level===2?(!s.teh||!s.gula?"Apa isi kering gelas? Gula diambil dengan alat dari stoples yang terbuka.":!s.air?"Air seperti apa yang melarutkan teh?":"Bagaimana agar gula larut?"):
+    !s.roti?"Apa alas untuk selai? Pilih yang masih layak.":!s.oles?"Buka stoples, kembalikan ke rak, lalu ambil selai dengan alat.":"Sinta juga perlu minum. Periksa botolnya."));
+};
+const WAWASAN=[
+ ["Dekomposisi: tugas “membuat roti selai” dipecah menjadi menyiapkan roti, mengambil selai, mengoles, dan merapikan.","Teliti memilih: tanggal kedaluwarsa dan jamur adalah informasi penting untuk keputusan.","Kegiatan apa di rumahmu yang bisa dipecah seperti ini?"],
+ ["Urutan penting: teh dan gula disiapkan, dituang air panas, lalu diaduk. Langkah berurutan ini disebut algoritma.","Abstraksi: fokus pada ciri penting (label dan suhu), bukan bentuk atau warna yang mirip.","Apa akibatnya jika kamu mengaduk sebelum menuang air?"],
+ ["Tugas besar dapat dibagi menjadi sub-tugas: membuat roti, menyiapkan minum, dan merapikan.","Sub-tugas roti dan minum tidak saling bergantung, jadi boleh dikerjakan mana saja lebih dulu. Langkah di dalamnya tetap berurutan.","Coba pecah tugas “menyiapkan tas sekolah” menjadi sub-tugas."]];
+tamat=function(){
+  selesai=true;beres[level]=true;$("tab"+level).classList.add("done");percik(bota.x,bota.y-60,80);
+  let w=$("wawasan");
+  if(!w){w=document.createElement("div");w.id="wawasan";w.style.cssText="text-align:left;background:#eff6ff;border-radius:12px;padding:10px 14px;margin-bottom:12px;line-height:1.5";$("hasil-langkah").after(w)}
+  const [a,b,q]=WAWASAN[level-1];
+  w.innerHTML=`<b>💡 Apa yang kita pelajari?</b><p>${a}</p><p>${b}</p><p><b>Diskusikan:</b> ${q}</p>`;
+  timerHasil=setTimeout(()=>{
+    $("hasil-judul").textContent=`Misi ${level} selesai! Keliru: ${keliru} kali`;
+    $("hasil").querySelector(".bintang").textContent="⭐".repeat(keliru===0?3:keliru<4?2:1);
+    $("hasil-langkah").innerHTML=catatan.map(x=>`<li>${x}</li>`).join("");
+    $("h-lanjut").style.display=level<3?"":"none";$("h-kecil").style.display=penuh?"":"none";
+    $("hasil").classList.add("show");
+  },1000);
+};
+/* gambar benda baru dan pengecoh */
+const G={...GAMBAR};
+GAMBAR.roti=b=>{G.roti(b);if(b.no)for(const[x,y]of[[-13,2],[11,15],[8,-8]])el(x,y,6,5,"#4d7c0f",null)};
+GAMBAR.selai=b=>{G.selai(b);teks(b.exp?"EXP 2025":"EXP 2028",0,26,9,"#fff")};
+GAMBAR.gula=b=>{G.gula(b);if(b.no){rr(-21,-18,42,14,3,"#e0f2fe",null);teks("GARAM",0,-11,11)}};
+GAMBAR.teh=b=>{G.teh(b);if(b.no){rr(-14,-6,28,13,2,"#f5f0dc",null);teks("KOPI",0,1,10)}};
+GAMBAR.teko=b=>{G.teko(b);rr(-18,1,36,20,5,"#e2e8f0",null);teks(b.no?"28°C":"100°C",0,11,11)};
+GAMBAR.botol=b=>{G.botol(b);if(b.no)garis([[12,-14],[2,0],[11,9],[1,26]],"#334155",2)};
+GAMBAR.pisau=b=>{if(b.no){c.scale(1.2,1.1);G.pisau(b);rr(-8,6,16,34,4,"#111827")}else G.pisau(b)};
+GAMBAR.garpu=()=>{rr(-4,-4,8,44,4,"#cbd5e1","#475569");rr(-13,-16,26,14,4,"#cbd5e1","#475569");for(const x of[-10,0,10])garis([[x,-16],[x,-38]],"#475569",5)};
+GAMBAR.saji=b=>{G.saji(b);if(level===2&&!b.air&&(b.teh||b.gula)){rr(-19,-6,38,16,2,"#f3e8ff",null);if(b.teh)garis([[4,10],[7,-22]],"#64748b",2)}};
+const ikonLama=ikon;
+ikon=function(b,x,y,s=1,rot=0){ikonLama(b,x,y,s,rot);if(b.muat)el(x,y-24*s,11*s,8*s,b.muat==="selai"?"#dc2626":"#fff","#475569",2)};
+kartu=function(b,t,dekat){
+  const[label,warna,muda]=JENIS[b.jenis],x=b.x-b.w/2,y=b.baris?396:8,h=b.baris?138:182,p=posisi(b);
+  rr(x,y,b.w,h,16,muda,dekat===b?"#facc15":warna,dekat===b?7:4);
+  teks(label,b.x,y+17,13,warna);
+  if(b.habis)teks("✔ terpakai",b.x,p.y,15);
+  else if(bota.pegang===b||(anim&&anim.item===b))teks("kembalikan ke sini",b.x,p.y,14,"#475569",b.w-12);
+  else{ikon(b,p.x,p.y,b.baris?.68:1.05);if(b.id==="teko"&&!b.no&&Math.random()<.1)uap(p.x+30,p.y-30)}
+  teks(b.nama,b.x,y+h-(b.baris?13:24),17,"#0f172a",b.w-10);
+  if(b.buka!==undefined)teks(b.buka?"🔓 terbuka":"🔒 tertutup",b.x,y+39,13,warna);
+};
+cv.addEventListener("pointerdown",e=>{
+  if(selesai)return;
+  const p=titikDunia(e),b=benda.find(b=>!b.habis&&Math.abs(p.x-b.x)<=(b.baris?105:80)&&(b.baris?p.y>388:p.y<205));
+  if(b){e.preventDefault();e.stopImmediatePropagation();tujuan=berdiri(b);rencana=b}
+},true);
+muatLevel(1);
+</script>
 </body>
 </html>
