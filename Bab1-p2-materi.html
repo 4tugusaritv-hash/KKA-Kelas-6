@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Pertemuan 2: Pola, Abstraksi &amp; Algoritma Bersimbol - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS HALAMAN MATERI PERTEMUAN 2 === */
+    .materi-hero {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 65%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22);
+    }
+
+    .materi-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .materi-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .materi-hero p {
+      color: #e0f2fe;
+      font-size: 0.94rem;
+      margin: 0;
+    }
+
+    /* Kata Kunci Buku Siswa */
+    .keyword-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+
+    .kw-chip {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    /* Blok Konten Materi */
+    .materi-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .materi-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .materi-box-head h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .rubrik-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .rubrik-tag.hijau {
+      background: var(--accent-soft);
+      color: #065f46;
+    }
+
+    .rubrik-tag.kuning {
+      background: var(--warning-soft);
+      color: #92400e;
+    }
+
+    /* Kotak Cerita / Pengamatan */
+    .cerita-card {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 5px solid #0284c7;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .tanya-pemantik {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* Dua Kolom Pola vs Abstraksi */
+    .konsep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 720px) {
+      .konsep-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .konsep-card {
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: #fdf2f8;
+      border-top: 4px solid #ec4899;
+    }
+
+    .konsep-card.abstraksi {
+      background: #f5f3ff;
+      border-top-color: #8b5cf6;
+    }
+
+    .konsep-card h4 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+
+    .konsep-card p {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+    }
+
+    .konsep-contoh {
+      font-size: 0.85rem;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+    }
+
+    /* Kartu 3 Simbol Bagan Alur */
+    .simbol-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 760px) {
+      .simbol-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .simbol-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .simbol-visual {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .bentuk-oval {
+      width: 130px;
+      height: 44px;
+      border-radius: 999px;
+      background: #dbeafe;
+      border: 2.5px solid #1d4ed8;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bentuk-kotak {
+      width: 145px;
+      height: 46px;
+      border-radius: 6px;
+      background: #dcfce7;
+      border: 2.5px solid #059669;
+      color: #065f46;
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bentuk-panah {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #d97706;
+    }
+
+    /* Kosakata Perintah Baku */
+    .vocab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .vocab-pill {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    /* Wadah Simulasi Interaktif */
+    .sim-stage {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sim-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sim-canvas {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .sim-status {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .sim-status.success {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    /* Rangkuman & Navigasi Bawah */
+    .rangkuman-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+
+    .rangkuman-box h4 {
+      color: #065f46;
+      margin: 0 0 8px;
+    }
+
+    .rangkuman-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .rangkuman-box li {
+      margin-bottom: 5px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER MATERI PERTEMUAN 2 -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 2 • LANGKAH 1: MATERI</span>
+      <h2>Pengenalan Pola, Abstraksi, dan Algoritma Bersimbol</h2>
+      <p>Belajar menemukan keteraturan yang berulang, menyaring informasi penting sesuai tujuan, dan menggambar algoritma dengan simbol bagan alur.</p>
+    </section>
+
+    <!-- KATA KUNCI BUKU SISWA -->
+    <div class="keyword-bar">
+      <strong>🔑 Kata Kunci:</strong>
+      <span class="kw-chip">Pengenalan Pola</span>
+      <span class="kw-chip">Abstraksi</span>
+      <span class="kw-chip">Kata Kerja Baku</span>
+      <span class="kw-chip">Bagan Alur (Flowchart)</span>
+      <span class="kw-chip">Simbol Oval</span>
+      <span class="kw-chip">Simbol Kotak</span>
+      <span class="kw-chip">Panah Alur</span>
+    </div>
+
+    <!-- BAGIAN 1: AYO MENGAMATI -->
+    <section class="materi-box">
+      <div class="materi-box-head">
+        <h3>A. Ayo Mengamati: Rutinitas Sekolah dan Informasi Penting</h3>
+        <span class="rubrik-tag kuning">Ayo Mengamati</span>
+      </div>
+
+      <div class="cerita-card">
+        <strong>🏫 Mengamati Kegiatan di Sekolah:</strong><br>
+        Setiap hari Senin sampai Sabtu, kegiatan pagi di sekolah memiliki <strong>urutan yang berulang</strong>: bel masuk berbunyi, siswa berbaris di depan kelas, berdoa bersama, lalu mulai belajar. Selain itu, saat membaca papan pengumuman lomba kelas, tidak semua tulisan perlu dicatat—kita cukup mengambil <strong>hari, waktu, dan perlengkapan yang dibawa</strong>.
+      </div>
+
+      <div class="tanya-pemantik">
+        <strong>💭 Pertanyaan Pemantik:</strong>
+        <ol style="margin:6px 0 0 20px;">
+          <li>Kegiatan apa saja di rumah atau sekolah yang selalu berulang dengan urutan yang sama?</li>
+          <li>Jika kamu ingin pergi ke rumah teman untuk belajar kelompok, informasi apa yang penting diketahui dan informasi apa yang boleh diabaikan?</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: PENGENALAN POLA & ABSTRAKSI -->
+    <section class="materi-box">
+      <div class="materi-box-head">
+        <h3>B. Pengenalan Pola dan Abstraksi</h3>
+        <span class="rubrik-tag">Materi Inti 1 • TP 1.3</span>
+      </div>
+
+      <div class="konsep-grid">
+        <div class="konsep-card">
+          <h4 style="color:#be185d;">1. Pengenalan Pola</h4>
+          <p><strong>Pengenalan pola</strong> adalah kemampuan menemukan kesamaan, kemiripan, atau keteraturan yang berulang sehingga masalah baru lebih cepat diselesaikan.</p>
+          <div class="konsep-contoh">
+            <strong>Contoh Sehari-hari:</strong><br>
+            • Rutinitas menyiapkan seragam: Senin–Selasa merah putih, Rabu–Kamis batik, Jumat–Sabtu pramuka.<br>
+            • Pola bilangan: <code>2, 4, 6, 8, ...</code> (selalu bertambah 2).
+          </div>
+        </div>
+
+        <div class="konsep-card abstraksi">
+          <h4 style="color:#6d28d9;">2. Abstraksi</h4>
+          <p><strong>Abstraksi</strong> adalah memilih informasi yang penting sesuai tujuan dan mengabaikan detail yang tidak diperlukan.</p>
+          <div class="konsep-contoh">
+            <strong>Contoh Sehari-hari:</strong><br>
+            • Saat mencari rute menuju sekolah, kita fokus pada <strong>nama jalan dan belokan</strong>, lalu mengabaikan warna pagar rumah atau jenis pohon di pinggir jalan.
+          </div>
+        </div>
+      </div>
+
+      <!-- UJI INTERAKTIF POLA & ABSTRAKSI -->
+      <div class="sim-stage">
+        <div class="sim-header">
+          <div class="sim-title">🧩 Ayo Mencoba 1: Tebak Pola &amp; Pilih Informasi Penting (Abstraksi)</div>
+          <div class="sim-controls">
+            <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.82rem;" onclick="ujiPolaAbstraksi(0)">Pola Lampu: 🔴 🟡 🟢 🔴 🟡 ...</button>
+            <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.82rem;" onclick="ujiPolaAbstraksi(1)">Pola Angka: 5, 10, 15, 20, ...</button>
+            <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.82rem;" onclick="ujiPolaAbstraksi(2)">Abstraksi: Pinjam Buku Perpus</button>
+          </div>
+        </div>
+        <div id="box-uji-pa" class="sim-status">
+          Klik salah satu tombol di atas untuk melihat analisis Pola atau Abstraksinya!
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: ALGORITMA BERURUTAN & SIMBOL BAGAN ALUR -->
+    <section class="materi-box">
+      <div class="materi-box-head">
+        <h3>C. Menyusun Algoritma dengan Kata Kerja Baku dan Simbol Bagan Alur</h3>
+        <span class="rubrik-tag hijau">Materi Inti 2 &amp; Simulasi • TP 1.4</span>
+      </div>
+
+      <p>Agar algoritma mudah dibaca oleh siapa saja dan tidak menimbulkan salah paham, setiap langkah tindakan diawali dengan <strong>kata kerja perintah baku</strong> yang jelas:</p>
+
+      <div class="vocab-strip">
+        <span class="vocab-pill">AMBIL</span>
+        <span class="vocab-pill">BUKA</span>
+        <span class="vocab-pill">MASUKKAN</span>
+        <span class="vocab-pill">TUANG</span>
+        <span class="vocab-pill">ADUK</span>
+        <span class="vocab-pill">TUTUP</span>
+        <span class="vocab-pill">SIMPAN</span>
+      </div>
+
+      <p>Selain ditulis dalam bentuk daftar bernomor, algoritma berurutan dapat digambarkan menjadi <strong>bagan alur sederhana</strong> menggunakan tiga simbol utama berikut:</p>
+
+      <div class="simbol-grid">
+        <div class="simbol-card">
+          <div class="simbol-visual">
+            <div class="bentuk-oval">MULAI / SELESAI</div>
+          </div>
+          <h4 style="margin:0 0 5px; color:#1e3a8a;">1. Simbol Oval (Terminator)</h4>
+          <p style="margin:0; font-size:0.87rem; color:var(--muted);">Menandai titik <strong>MULAI</strong> di bagian paling atas dan titik <strong>SELESAI</strong> di bagian paling bawah.</p>
+        </div>
+
+        <div class="simbol-card">
+          <div class="simbol-visual">
+            <div class="bentuk-kotak">LANGKAH TINDAKAN</div>
+          </div>
+          <h4 style="margin:0 0 5px; color:#065f46;">2. Simbol Kotak (Proses)</h4>
+          <p style="margin:0; font-size:0.87rem; color:var(--muted);">Berisi <strong>satu langkah perintah</strong> yang dikerjakan (contoh: <em>AMBIL gelas</em>, <em>TUANG air</em>).</p>
+        </div>
+
+        <div class="simbol-card">
+          <div class="simbol-visual">
+            <div class="bentuk-panah">↓ &nbsp; →</div>
+          </div>
+          <h4 style="margin:0 0 5px; color:#92400e;">3. Garis Panah (Alur)</h4>
+          <p style="margin:0; font-size:0.87rem; color:var(--muted);">Menunjukkan <strong>arah urutan langkah</strong> dari satu simbol menuju simbol berikutnya.</p>
+        </div>
+      </div>
+
+      <!-- SIMULASI VISUAL BAGAN ALUR MEMBUAT SUSU -->
+      <div class="sim-stage">
+        <div class="sim-header">
+          <div class="sim-title">📊 Simulasi Interaktif: Jalannya Bagan Alur "Membuat Susu Hangat"</div>
+          <div class="sim-controls">
+            <button type="button" class="btn btn-success" style="min-height:36px; font-size:0.83rem;" onclick="jalankanBaganAlur()">
+              ▶️ Jalankan Aliran Simbol
+            </button>
+            <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.83rem;" onclick="resetBaganAlur()">
+              ↺ Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-canvas">
+          <svg viewBox="0 0 640 260" width="100%" style="max-width:640px; height:auto;">
+            <rect x="8" y="8" width="624" height="244" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+
+            <!-- Baris Atas: MULAI -> Kotak 1 -> Kotak 2 -->
+            <g id="node-1">
+              <rect x="28" y="32" width="110" height="44" rx="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+              <text x="83" y="59" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">MULAI</text>
+            </g>
+
+            <line x1="138" y1="54" x2="182" y2="54" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="182,49 192,54 182,59" fill="#64748b"/>
+
+            <g id="node-2">
+              <rect x="194" y="30" width="175" height="48" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/>
+              <text x="281" y="51" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">1. AMBIL gelas &amp;</text>
+              <text x="281" y="66" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">MASUKKAN bubuk susu</text>
+            </g>
+
+            <line x1="369" y1="54" x2="412" y2="54" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="412,49 422,54 412,59" fill="#64748b"/>
+
+            <g id="node-3">
+              <rect x="424" y="30" width="185" height="48" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/>
+              <text x="516" y="51" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">2. TUANG air hangat</text>
+              <text x="516" y="66" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">secukupnya ke gelas</text>
+            </g>
+
+            <!-- Panah turun ke baris bawah -->
+            <path d="M516,78 L516,120 L281,120 L281,152" fill="none" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="276,152 281,162 286,152" fill="#64748b"/>
+
+            <!-- Baris Bawah: Kotak 3 -> SELESAI -->
+            <g id="node-4">
+              <rect x="194" y="164" width="175" height="48" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/>
+              <text x="281" y="185" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">3. ADUK susu hingga</text>
+              <text x="281" y="200" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">larut merata</text>
+            </g>
+
+            <line x1="369" y1="188" x2="438" y2="188" stroke="#64748b" stroke-width="2.5"/>
+            <polygon points="438,183 448,188 438,193" fill="#64748b"/>
+
+            <g id="node-5">
+              <rect x="450" y="166" width="120" height="44" rx="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+              <text x="510" y="193" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">SELESAI</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="status-bagan-alur" class="sim-status">
+          Klik tombol <strong>Jalankan Aliran Simbol</strong> untuk melihat urutan kerja setiap simbol dari MULAI hingga SELESAI!
+        </div>
+      </div>
+    </section>
+
+    <!-- RANGKUMAN PERTEMUAN 2 -->
+    <section class="rangkuman-box">
+      <h4>📌 Rangkuman Pertemuan 2</h4>
+      <ul>
+        <li><strong>Pengenalan pola</strong> membantu kita menemukan keteraturan berulang sehingga langkah penyelesaian tidak perlu diulang dari nol.</li>
+        <li><strong>Abstraksi</strong> menyaring informasi penting sesuai tujuan dan membuang detail yang tidak diperlukan.</li>
+        <li><strong>Algoritma bersimbol (bagan alur)</strong> menggunakan simbol <strong>oval</strong> untuk <em>Mulai/Selesai</em>, <strong>kotak</strong> untuk <em>langkah tindakan</em> berawalan kata kerja baku, dan <strong>panah</strong> untuk menunjukkan arah urutan.</li>
+      </ul>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab1-p2-LKPD.html" class="btn btn-bab" style="text-decoration:none;">
+        Lanjut ke LKPD P2 (Langkah 2) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    initHalaman({
+      judul: "Pertemuan 2 • Materi: Pola, Abstraksi & Algoritma Bersimbol",
+      homeBab: "Bab1-p2.html"
+    });
+
+    // === 1. UJI POLA & ABSTRAKSI ===
+    const DATA_PA = [
+      {
+        judul: "Pola Lampu Lalu Lintas: 🔴 🟡 🟢 🔴 🟡 ...",
+        hasil: "PENGENALAN POLA — Urutan warnanya berulang setiap 3 lampu (Merah – Kuning – Hijau), sehingga lampu berikutnya pasti 🟢 Hijau!"
+      },
+      {
+        judul: "Pola Bilangan: 5, 10, 15, 20, ...",
+        hasil: "PENGENALAN POLA — Setiap bilangan selalu bertambah +5 dari bilangan sebelumnya, sehingga angka berikutnya adalah 25!"
+      },
+      {
+        judul: "Tujuan: Meminjam Buku Cerita di Perpustakaan Sekolah",
+        hasil: "ABSTRAKSI — Informasi penting: judul buku, nomor rak, dan kartu anggota. Informasi yang diabaikan: warna meja petugas atau merek kipas angin."
+      }
+    ];
+
+    function ujiPolaAbstraksi(idx) {
+      const box = document.getElementById("box-uji-pa");
+      box.className = "sim-status success";
+      box.innerHTML = `<div><strong>${DATA_PA[idx].judul}</strong></div><div style="margin-top:4px;">➡️ ${DATA_PA[idx].hasil}</div>`;
+    }
+
+    // === 2. SIMULASI BAGAN ALUR ===
+    let timerBagan = [];
+
+    function resetBaganAlur() {
+      timerBagan.forEach(t => clearTimeout(t));
+      timerBagan = [];
+      for (let i = 1; i <= 5; i++) {
+        const rect = document.querySelector(`#node-${i} rect`);
+        if (i === 1 || i === 5) {
+          rect.setAttribute("fill", "#dbeafe");
+          rect.setAttribute("stroke", "#1d4ed8");
+        } else {
+          rect.setAttribute("fill", "#dcfce7");
+          rect.setAttribute("stroke", "#059669");
+        }
+      }
+      const st = document.getElementById("status-bagan-alur");
+      st.className = "sim-status";
+      st.innerHTML = "Klik tombol <strong>Jalankan Aliran Simbol</strong> untuk melihat urutan kerja setiap simbol dari MULAI hingga SELESAI!";
+    }
+
+    function jalankanBaganAlur() {
+      resetBaganAlur();
+      const st = document.getElementById("status-bagan-alur");
+      const alur = [
+        { node: 1, teks: "1️⃣ Simbol OVAL: MULAI — Algoritma membuat susu hangat dimulai." },
+        { node: 2, teks: "2️⃣ Simbol KOTAK 1: AMBIL gelas dan MASUKKAN bubuk susu." },
+        { node: 3, teks: "3️⃣ Simbol KOTAK 2: Ikuti arah panah → TUANG air hangat ke dalam gelas." },
+        { node: 4, teks: "4️⃣ Simbol KOTAK 3: Ikuti arah panah → ADUK susu hingga larut merata." },
+        { node: 5, teks: "✅ Simbol OVAL: SELESAI — Susu hangat siap diminum!" }
+      ];
+
+      alur.forEach((step, idx) => {
+        const t = setTimeout(() => {
+          for (let i = 1; i <= 5; i++) {
+            const rect = document.querySelector(`#node-${i} rect`);
+            if (i === step.node) {
+              rect.setAttribute("fill", "#fef08a");
+              rect.setAttribute("stroke", "#d97706");
+            } else if (i === 1 || i === 5) {
+              rect.setAttribute("fill", "#dbeafe");
+              rect.setAttribute("stroke", "#1d4ed8");
+            } else {
+              rect.setAttribute("fill", "#dcfce7");
+              rect.setAttribute("stroke", "#059669");
+            }
+          }
+          st.textContent = step.teks;
+          if (step.node === 5) st.className = "sim-status success";
+        }, idx * 1100);
+        timerBagan.push(t);
+      });
+    }
+  </script>
+</body>
+</html>
