@@ -1,1012 +1,394 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pojok Game P1: Jelajah Dapur Bota - KKA Kelas 6</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* === GAYA KHUSUS POJOK GAME P1: JELAJAH DAPUR BOTA === */
-    .game-hero {
-      background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #10b981 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 20px 24px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
-    }
-
-    .game-hero .pill-top {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .game-hero h2 {
-      color: #fff;
-      font-size: 1.38rem;
-      margin-bottom: 5px;
-    }
-
-    .game-hero p {
-      color: #d1fae5;
-      font-size: 0.92rem;
-      margin: 0;
-    }
-
-    /* Bar Level & Skor */
-    .level-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-    }
-
-    .level-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .lvl-btn {
-      min-height: 36px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--text);
-      font-size: 0.83rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .lvl-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .lvl-btn.done {
-      border-color: #10b981;
-      background: #ecfdf5;
-      color: #065f46;
-    }
-
-    .lvl-btn.done.active {
-      background: #059669;
-      color: #fff;
-    }
-
-    .score-pill {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 800;
-    }
-
-    /* Tata Letak Utama Game: Canvas Kiri + Buku Dekomposisi Kanan */
-    .game-arena {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-      align-items: start;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 840px) {
-      .game-arena {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stage-card, .log-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .misi-banner {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-left: 5px solid var(--primary);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-      color: var(--primary-dark);
-    }
-
-    .canvas-wrap {
-      position: relative;
-      width: 100%;
-      background: #f1f5f9;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-    }
-
-    canvas#dapurCanvas {
-      display: block;
-      width: 100%;
-      max-width: 560px;
-      height: auto;
-      background: #fefce8;
-    }
-
-    /* Bar Status Inventori & Pesan Bota */
-    .hud-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      padding: 9px 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.86rem;
-    }
-
-    .bota-speech {
-      margin-top: 10px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      font-size: 0.9rem;
-      font-weight: 600;
-      min-height: 46px;
-      display: flex;
-      align-items: center;
-    }
-
-    .bota-speech.warn {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: #991b1b;
-    }
-
-    .bota-speech.ok {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
-      color: #065f46;
-    }
-
-    /* Kontrol Gerak Sentuh / Layar (Chromebook & Tablet) */
-    .touch-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
-    }
-
-    .dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 46px);
-      grid-template-rows: repeat(2, 42px);
-      gap: 5px;
-    }
-
-    .dpad-btn {
-      border-radius: 10px;
-      border: 1.5px solid #94a3b8;
-      background: #f8fafc;
-      color: var(--primary-dark);
-      font-size: 1.1rem;
-      font-weight: 900;
-      cursor: pointer;
-      user-select: none;
-      touch-action: manipulation;
-    }
-
-    .dpad-btn:active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .aksi-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1 1 170px;
-    }
-
-    .btn-aksi-utama {
-      min-height: 46px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      font-size: 0.94rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
-    }
-
-    .btn-aksi-utama:active {
-      transform: scale(0.98);
-    }
-
-    /* Buku Catatan Dekomposisi Otomatis (Kanan) */
-    .log-card h3 {
-      font-size: 1.06rem;
-      color: var(--primary-dark);
-      margin: 0 0 6px;
-    }
-
-    .log-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-
-    .log-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-height: 220px;
-      max-height: 310px;
-      overflow-y: auto;
-    }
-
-    .log-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #065f46;
-      animation: fadeSlide 0.2s ease;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .log-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #059669;
-      color: #fff;
-      font-size: 0.75rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .rekap-box {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      font-size: 0.85rem;
-      color: #78350f;
-    }
-
-    .nav-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 600px) {
-      .nav-footer .btn {
-        width: 100%;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pojok Game P1: Jelajah Dapur Bota - KKA Kelas 6</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.game-hero{background:linear-gradient(135deg,#14532d,#3f9b2f 70%,#7bc043);color:#fff;border-radius:16px;padding:18px 22px;margin-bottom:14px;border-bottom:6px solid #6b4423}
+.game-hero .pill-top{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:3px 12px;border-radius:999px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.game-hero h2{color:#fff;font-size:1.35rem;margin:0 0 4px}.game-hero p{color:#e8ffd8;font-size:.9rem;margin:0}
+.level-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.level-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.lvl-btn{min-height:36px;padding:6px 14px;border-radius:6px;border:2px solid #94a3b8;background:#f8fafc;color:var(--text);font-size:.83rem;font-weight:800;cursor:pointer}
+.lvl-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.lvl-btn.done{border-color:#16a34a;background:#dcfce7;color:#14532d}
+.lvl-btn.done.active{background:#16a34a;color:#fff}
+.score-pill{background:#fef3c7;color:#92400e;border:2px solid #fcd34d;padding:6px 14px;border-radius:6px;font-size:.86rem;font-weight:800}
+.game-arena{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start;margin-bottom:16px}
+@media(max-width:840px){.game-arena{grid-template-columns:1fr}}
+.stage-card,.log-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.misi-banner{background:#fffbeb;border:2px solid #f59e0b;border-left:8px solid #f59e0b;border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:.9rem;color:#78350f;line-height:1.5}
+.prog-wrap{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.82rem;font-weight:800;color:#14532d}
+.prog{flex:1;height:14px;background:#d1d5db;border:2px solid #374151;border-radius:3px;overflow:hidden}
+#prog-fill{height:100%;width:0;background:repeating-linear-gradient(90deg,#4ade80 0 10px,#22c55e 10px 12px);transition:width .3s}
+.canvas-wrap{border:4px solid #4b3621;border-radius:8px;overflow:hidden;background:#87ceeb}
+canvas#dapurCanvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.hud-strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;padding:8px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;font-size:.86rem}
+.bota-speech{margin-top:10px;padding:10px 14px;border-radius:8px;background:#eff6ff;border:2px solid #bfdbfe;color:#1e3a8a;font-size:.9rem;font-weight:600;min-height:46px;display:flex;align-items:center}
+.bota-speech.warn{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.bota-speech.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.touch-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9}
+.dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,42px);gap:5px}
+.dpad-btn{border-radius:6px;border:2px solid #64748b;background:#e2e8f0;color:var(--primary-dark);font-size:1.1rem;font-weight:900;cursor:pointer;user-select:none;touch-action:manipulation}
+.dpad-btn:active{background:var(--primary);color:#fff}
+.aksi-group{display:flex;flex-direction:column;gap:8px;flex:1 1 170px}
+.btn-aksi-utama{min-height:46px;border-radius:8px;border:none;border-bottom:4px solid #14532d;background:#22a447;color:#fff;font-size:.94rem;font-weight:800;cursor:pointer}
+.btn-aksi-utama:active{transform:translateY(2px);border-bottom-width:2px}
+.log-card h3{font-size:1.06rem;color:var(--primary-dark);margin:0 0 6px}
+.log-sub{font-size:.84rem;color:var(--muted);margin:0 0 10px}
+.log-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;min-height:200px;max-height:320px;overflow-y:auto}
+.log-item{display:flex;align-items:center;gap:9px;background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #16a34a;border-radius:6px;padding:7px 10px;font-size:.85rem;font-weight:700;color:#065f46}
+.log-num{width:22px;height:22px;border-radius:3px;background:#16a34a;color:#fff;font-size:.75rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.rekap-box{margin-top:12px;padding:10px;border-radius:8px;background:#fffbeb;border:1px solid #fde68a;font-size:.84rem;color:#78350f;line-height:1.5}
+.nav-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:600px){.nav-footer .btn{width:100%}}
+</style>
 </head>
 <body>
-  <div class="container">
+<div class="container">
 
-    <!-- BANNER POJOK GAME -->
-    <section class="game-hero">
-      <span class="pill-top">BAB 1 • PERTEMUAN 1 • LANGKAH 4: POJOK GAME</span>
-      <h2>🎮 Jelajah Dapur Bota: Misi Dekomposisi</h2>
-      <p>Gerakkan Robot Bota mengelilingi dapur, periksa benda-benda di meja, dan pecahkan tugas besar menjadi langkah kecil yang berurutan!</p>
-    </section>
+<section class="game-hero">
+  <span class="pill-top">BAB 1 • PERTEMUAN 1 • LANGKAH 4: POJOK GAME</span>
+  <h2>⛏️ Jelajah Dapur Bota: Misi Dekomposisi</h2>
+  <p>Jelajahi dapur blok 3D bersama Robot Bota. Pecah tugas besar menjadi langkah kecil yang berurutan, lalu selesaikan 3 misi!</p>
+</section>
 
-    <!-- PILIH LEVEL & TOTAL SKOR -->
-    <div class="level-bar">
-      <div class="level-tabs">
-        <button type="button" id="tab-lvl-1" class="lvl-btn active" onclick="muatLevel(1)">Level 1: Roti Selai</button>
-        <button type="button" id="tab-lvl-2" class="lvl-btn" onclick="muatLevel(2)">Level 2: Teh Manis</button>
-        <button type="button" id="tab-lvl-3" class="lvl-btn" onclick="muatLevel(3)">Level 3: Bekal Sinta</button>
-      </div>
-      <div class="score-pill" id="total-skor-pill">🏆 Skor Game: 0 / 100</div>
-    </div>
-
-    <!-- ARENA UTAMA GAME -->
-    <div class="game-arena">
-
-      <!-- KIRI: DAPUR INTERAKTIF & KONTROL GERAK -->
-      <section class="stage-card">
-        <div class="misi-banner" id="misi-teks">
-          <strong>🎯 Misi Level 1:</strong> Buat <strong>Roti Selai</strong> di atas piring! Jelajahi dapur dan pikirkan langkah kecil apa saja yang dibutuhkan.
-        </div>
-
-        <div class="canvas-wrap">
-          <canvas id="dapurCanvas" width="560" height="360"></canvas>
-        </div>
-
-        <!-- STATUS TANGAN BOTA & PETUNJUK LOGIS -->
-        <div class="hud-strip">
-          <div>🦾 <strong>Tangan Bota:</strong> <span id="tangan-status">Kosong</span></div>
-          <div>👣 <strong>Gerakan:</strong> <span id="langkah-count">0</span></div>
-        </div>
-
-        <div class="bota-speech" id="bota-dialog">
-          Gunakan tombol panah keyboard (↑ ↓ ← →) atau tombol arah di bawah untuk berjalan mendekati meja dapur!
-        </div>
-
-        <!-- KONTROL LAYAR SENTUH / MOUSE CHROMEBOOK -->
-        <div class="touch-controls">
-          <div class="dpad">
-            <div></div>
-            <button type="button" class="dpad-btn" onmousedown="mulaiGerak('up')" onmouseup="hentiGerak()" onmouseleave="hentiGerak()" ontouchstart="mulaiGerak('up', event)" ontouchend="hentiGerak()">↑</button>
-            <div></div>
-            <button type="button" class="dpad-btn" onmousedown="mulaiGerak('left')" onmouseup="hentiGerak()" onmouseleave="hentiGerak()" ontouchstart="mulaiGerak('left', event)" ontouchend="hentiGerak()">←</button>
-            <button type="button" class="dpad-btn" onmousedown="mulaiGerak('down')" onmouseup="hentiGerak()" onmouseleave="hentiGerak()" ontouchstart="mulaiGerak('down', event)" ontouchend="hentiGerak()">↓</button>
-            <button type="button" class="dpad-btn" onmousedown="mulaiGerak('right')" onmouseup="hentiGerak()" onmouseleave="hentiGerak()" ontouchstart="mulaiGerak('right', event)" ontouchend="hentiGerak()">→</button>
-          </div>
-
-          <div class="aksi-group">
-            <button type="button" class="btn-aksi-utama" onclick="aksiInteraksi()">
-              ✋ Ambil / Gunakan Benda (Spasi)
-            </button>
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="btn btn-outline" style="flex:1; min-height:36px; font-size:0.8rem;" onclick="letakkanBenda()">
-                ⬇️ Taruh Benda
-              </button>
-              <button type="button" class="btn btn-outline" style="flex:1; min-height:36px; font-size:0.8rem;" onclick="muatLevel(levelAktif)">
-                ↺ Ulang Level
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- KANAN: BUKU CATATAN DEKOMPOSISI OTOMATIS -->
-      <aside class="log-card">
-        <h3>📒 Buku Catatan Dekomposisi Bota</h3>
-        <p class="log-sub">Setiap langkah kecil yang berhasil kamu lakukan di dapur akan tercatat otomatis di sini:</p>
-
-        <ul class="log-list" id="catatan-langkah-list">
-          <li style="color:#64748b; font-size:0.85rem; padding:20px 8px; text-align:center;">
-            Belum ada tindakan berhasil. Gerakkan Bota mendekati benda di meja dapur lalu tekan <strong>Ambil / Gunakan</strong>!
-          </li>
-        </ul>
-
-        <div class="rekap-box">
-          <strong>💡 Tips Penjelajah Dapur:</strong><br>
-          Bota bekerja secara harfiah! Jika wadah masih tertutup atau wadah belum diletakkan di meja saji, Bota tidak bisa menebak sendiri.
-        </div>
-      </aside>
-
-    </div>
-
-    <!-- NAVIGASI BAWAH -->
-    <div class="nav-footer">
-      <a href="Bab1-p1.html" class="btn btn-outline" style="text-decoration:none;">
-        ← Kembali ke Menu Pertemuan 1
-      </a>
-      <a href="Bab1.html" class="btn btn-bab" style="text-decoration:none;">
-        Selesai Pertemuan 1 • Ke Dashboard Bab 1 →
-      </a>
-    </div>
-
+<div class="level-bar">
+  <div class="level-tabs">
+    <button type="button" id="tab-lvl-1" class="lvl-btn active" onclick="muatLevel(1)">Misi 1: Roti Selai</button>
+    <button type="button" id="tab-lvl-2" class="lvl-btn" onclick="muatLevel(2)">Misi 2: Teh Manis</button>
+    <button type="button" id="tab-lvl-3" class="lvl-btn" onclick="muatLevel(3)">Misi 3: Bekal Sinta</button>
   </div>
+  <div class="score-pill" id="total-skor-pill">🏆 Skor Game: 0 / 100</div>
+</div>
 
-  <script src="app.js"></script>
-  <script>
-    initHalaman({
-      judul: "Pertemuan 1 • Pojok Game: Jelajah Dapur Bota",
-      homeBab: "Bab1-p1.html"
-    });
+<div class="game-arena">
+  <section class="stage-card">
+    <div class="misi-banner" id="misi-teks"></div>
+    <div class="prog-wrap"><span>Progres Misi</span><div class="prog"><div id="prog-fill"></div></div><span id="prog-teks">0/0</span></div>
 
-    const canvas = document.getElementById("dapurCanvas");
-    const ctx = canvas.getContext("2d");
+    <div class="canvas-wrap"><canvas id="dapurCanvas" width="640" height="380"></canvas></div>
 
-    // === STATUS GLOBAL GAME ===
-    let levelAktif = 1;
-    let levelSelesai = { 1: false, 2: false, 3: false };
-    let totalSkor = 0;
+    <div class="hud-strip">
+      <div>🦾 <strong>Tangan Bota:</strong> <span id="tangan-status">Kosong</span></div>
+      <div>👣 <strong>Langkah:</strong> <span id="langkah-count">0</span></div>
+    </div>
+    <div class="bota-speech" id="bota-dialog"></div>
 
-    let bota = { x: 260, y: 215, r: 20, speed: 3.4, pegang: null };
-    let jumlahGerak = 0;
-    let catatanLangkah = [];
-    let bendaDapur = [];
-    let mejaDapur = [];
-    let tombolArah = { up: false, down: false, left: false, right: false };
-    let intervalTouch = null;
-    let misiTuntas = false;
+    <div class="touch-controls">
+      <div class="dpad">
+        <div></div>
+        <button type="button" class="dpad-btn" onpointerdown="mulaiGerak('up',event)" onpointerup="hentiGerak()" onpointerleave="hentiGerak()">↑</button>
+        <div></div>
+        <button type="button" class="dpad-btn" onpointerdown="mulaiGerak('left',event)" onpointerup="hentiGerak()" onpointerleave="hentiGerak()">←</button>
+        <button type="button" class="dpad-btn" onpointerdown="mulaiGerak('down',event)" onpointerup="hentiGerak()" onpointerleave="hentiGerak()">↓</button>
+        <button type="button" class="dpad-btn" onpointerdown="mulaiGerak('right',event)" onpointerup="hentiGerak()" onpointerleave="hentiGerak()">→</button>
+      </div>
+      <div class="aksi-group">
+        <button type="button" class="btn-aksi-utama" onclick="aksiInteraksi()">✋ Ambil / Gunakan (Spasi)</button>
+        <button type="button" id="btn-next" class="btn btn-bab" style="display:none;min-height:40px" onclick="muatLevel(levelAktif+1)">Misi Berikutnya ▶</button>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn btn-outline" style="flex:1;min-height:36px;font-size:.8rem" onclick="letakkanBenda()">⬇️ Taruh Benda</button>
+          <button type="button" class="btn btn-outline" style="flex:1;min-height:36px;font-size:.8rem" onclick="muatLevel(levelAktif)">↺ Ulang</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // Definisi tata letak meja dapur (rintangan padat)
-    const MEJA_TETAP = [
-      { id: "meja_atas_kiri", x: 24, y: 20, w: 220, h: 58, label: "MEJA BAHAN" },
-      { id: "meja_atas_kanan", x: 316, y: 20, w: 220, h: 58, label: "MEJA ALAT" },
-      { id: "meja_bawah_kiri", x: 24, y: 282, w: 210, h: 58, label: "MEJA BUKA WADAH" },
-      { id: "meja_bawah_kanan", x: 326, y: 282, w: 210, h: 58, label: "MEJA SAJI" }
-    ];
+  <aside class="log-card">
+    <h3>📒 Buku Catatan Dekomposisi</h3>
+    <p class="log-sub">Setiap langkah kecil yang berhasil akan tercatat otomatis di sini:</p>
+    <ul class="log-list" id="catatan-langkah-list"></ul>
+    <div class="rekap-box">
+      <strong>💡 Tips:</strong> Bota bekerja secara harfiah. Wadah tertutup harus dibuka dulu, dan urutan langkah harus masuk akal. Benda pengecoh tidak dibutuhkan (abstraksi!).<br>
+      <strong>🎮 Kontrol:</strong> ↑ ke arah meja bahan, ↓ ke arah meja saji, ← → geser kiri/kanan. Dekati benda sampai menyala kuning, lalu tekan Spasi.
+    </div>
+  </aside>
+</div>
 
-    function setDialog(teks, tipe = "info") {
-      const el = document.getElementById("bota-dialog");
-      el.textContent = teks;
-      el.className = "bota-speech" + (tipe === "warn" ? " warn" : tipe === "ok" ? " ok" : "");
+<div class="nav-footer">
+  <a href="Bab1-p1.html" class="btn btn-outline" style="text-decoration:none">← Kembali ke Menu Pertemuan 1</a>
+  <a href="Bab1.html" class="btn btn-bab" style="text-decoration:none">Selesai Pertemuan 1 • Ke Dashboard Bab 1 →</a>
+</div>
+</div>
+
+<script src="app.js"></script>
+<script>
+initHalaman({judul:"Pertemuan 1 • Pojok Game: Jelajah Dapur Bota", homeBab:"Bab1-p1.html"});
+
+const canvas=document.getElementById("dapurCanvas"), ctx=canvas.getContext("2d");
+const TW=56, TH=28, OX=264, OY=62, GW=11, GH=7, CH=20;
+const TARGET={1:4,2:5,3:6};
+let levelAktif=1, levelSelesai={1:false,2:false,3:false}, totalSkor=0;
+let bota={gx:5,gy:2,rx:5,ry:2,pegang:null}, jumlahGerak=0, catatanLangkah=[], bendaDapur=[], misiTuntas=false;
+let tombolArah={up:false,down:false,left:false,right:false}, partikel=[];
+const DIR={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const BLOK_TENGAH="5,3";
+
+/* ===== UI ===== */
+function setDialog(t,tipe="info"){const e=document.getElementById("bota-dialog");e.textContent=t;e.className="bota-speech"+(tipe==="warn"?" warn":tipe==="ok"?" ok":"")}
+const W=m=>setDialog("⚠️ "+m,"warn"), G=m=>setDialog("✅ "+m,"ok");
+function updateHUD(){
+  document.getElementById("tangan-status").textContent=bota.pegang?`${bota.pegang.ikon} ${bota.pegang.nama}`:"Kosong";
+  document.getElementById("langkah-count").textContent=jumlahGerak;
+  const n=catatanLangkah.length,T=TARGET[levelAktif];
+  document.getElementById("prog-fill").style.width=Math.min(100,n/T*100)+"%";
+  document.getElementById("prog-teks").textContent=`${n}/${T}`;
+}
+function catatLangkah(t){
+  catatanLangkah.push(t);
+  const l=document.getElementById("catatan-langkah-list");
+  l.innerHTML=catatanLangkah.map((x,i)=>`<li class="log-item"><span class="log-num">${i+1}</span><span>${x}</span></li>`).join("");
+  l.scrollTop=l.scrollHeight;
+  const [px,py]=P(bota.rx+.5,bota.ry+.5,40);
+  for(let i=0;i<14;i++)partikel.push({x:px,y:py,vx:(Math.random()-.5)*5,vy:-Math.random()*5-1,l:40,c:["#4ade80","#facc15","#60a5fa"][i%3]});
+  updateHUD();
+}
+function hitungSkorTotal(){
+  totalSkor=(levelSelesai[1]?35:0)+(levelSelesai[2]?35:0)+(levelSelesai[3]?30:0);
+  document.getElementById("total-skor-pill").textContent=`🏆 Skor Game: ${totalSkor} / 100`;
+  if(typeof simpanNilai==="function"&&totalSkor>0)simpanNilai("Bab 1","Pertemuan 1","Pojok Game P1",totalSkor);
+}
+function tandaiLevelSelesai(lvl,pesan){
+  if(misiTuntas)return;
+  misiTuntas=true;levelSelesai[lvl]=true;
+  document.getElementById(`tab-lvl-${lvl}`).classList.add("done");
+  hitungSkorTotal();setDialog(pesan,"ok");
+  if(lvl<3)document.getElementById("btn-next").style.display="block";
+}
+
+/* ===== LEVEL ===== */
+const MISI={
+ 1:`<strong>🎯 MISI 1 – Roti Selai:</strong> Sajikan <strong>roti beroles selai</strong> di piring pada Meja Saji. Kamu harus menemukan sendiri urutan <strong>4 langkah kecilnya</strong>. Awas, ada benda pengecoh!`,
+ 2:`<strong>🎯 MISI 2 – Teh Manis:</strong> Buat <strong>segelas teh manis hangat</strong> di Meja Saji. Temukan urutan <strong>5 langkah kecilnya</strong>. Ingat: air panas dulu, baru teh!`,
+ 3:`<strong>🎯 MISI 3 – Bekal Sinta:</strong> Selesaikan <strong>2 bagian tugas</strong> (6 langkah): (A) kotak bekal berisi roti selai, DAN (B) botol minum terisi air di samping kotak bekal.`
+};
+function muatLevel(lvl){
+  levelAktif=lvl;misiTuntas=false;partikel=[];
+  bota={gx:5,gy:2,rx:5,ry:2,pegang:null};
+  jumlahGerak=0;catatanLangkah=[];
+  document.getElementById("btn-next").style.display="none";
+  document.querySelectorAll(".lvl-btn").forEach(b=>b.classList.remove("active"));
+  document.getElementById(`tab-lvl-${lvl}`).classList.add("active");
+  document.getElementById("catatan-langkah-list").innerHTML=`<li style="color:#64748b;font-size:.85rem;padding:20px 8px;text-align:center">Belum ada langkah berhasil. Dekati benda di meja lalu tekan Spasi!</li>`;
+  document.getElementById("misi-teks").innerHTML=MISI[lvl];
+  const o=(id,nama,ikon,gx,gy,x={})=>Object.assign({id,nama,ikon,gx,gy,dapatDiambil:true},x);
+  const s=(id,nama,ikon,gx,gy,st,x={})=>Object.assign({id,nama,ikon,gx,gy,dapatDiambil:false,stasiun:st},x);
+  if(lvl===1){
+    bendaDapur=[o("roti","Roti Tawar","🍞",1,0),o("selai","Botol Selai (Tertutup)","🫙",3,0,{terbuka:false}),o("pisau","Pisau Oles","🔪",7,0),
+      o("buku","Buku Cerita","📕",9,0,{pengecoh:true}),s("pembuka","Meja Buka Tutup","🔓",2,6,"buka_selai"),s("piring","Piring Saji","🍽️",8,6,"piring_roti",{adaRoti:false,adaSelai:false})];
+    setDialog("Misi 1 dimulai! Jelajahi meja-meja dapur dan pikirkan langkah kecilnya.");
+  }else if(lvl===2){
+    bendaDapur=[o("teh","Kantong Teh","🫖",1,0),o("gula","Stoples Gula (Tertutup)","🍬",3,0,{terbuka:false}),o("sendok","Sendok Aduk","🥄",7,0),
+      o("apel","Apel Merah","🍎",9,0,{pengecoh:true}),s("pembuka_gula","Meja Buka Tutup","🔓",1,6,"buka_gula"),s("teko","Teko Air Panas","♨️",4,6,"teko_air"),
+      s("gelas","Gelas Kosong","🥛",8,6,"gelas_teh",{adaAir:false,adaTeh:false,adaGula:false})];
+    setDialog("Misi 2 dimulai! Pikirkan langkah kecil membuat teh manis.");
+  }else{
+    bendaDapur=[o("roti","Roti Tawar","🍞",1,0),o("selai","Botol Selai (Tertutup)","🫙",3,0,{terbuka:false}),o("botol_minum","Botol Minum Kosong","🧴",5,0,{terisi:false}),
+      o("pisau","Pisau Oles","🔪",7,0),s("dispenser","Dispenser Air","🚰",9,0,"dispenser"),s("pembuka","Meja Buka Tutup","🔓",2,6,"buka_selai"),
+      s("kotak","Kotak Bekal Sinta","🍱",8,6,"bekal_sinta",{adaRoti:false,adaSelai:false,rotiSiap:false,adaMinum:false})];
+    setDialog("Misi 3 (Tantangan Akhir)! Pecah tugas menjadi dua bagian lalu kerjakan berurutan.");
+  }
+  updateHUD();
+}
+
+/* ===== INTERAKSI ===== */
+function cariObjekTerdekat(){
+  let t=null,min=1.5;
+  for(const ob of bendaDapur){
+    if(ob.diambil)continue;
+    const d=Math.hypot(bota.gx-ob.gx,bota.gy-ob.gy);
+    if(d<=min){min=d;t=ob}
+  }
+  return t;
+}
+function letakkanBenda(){
+  if(!bota.pegang){W("Tangan Bota kosong, tidak ada yang perlu ditaruh.");return}
+  const i=bota.pegang;i.diambil=false;bota.pegang=null;updateHUD();
+  setDialog(`Bota mengembalikan ${i.nama} ke tempat semula.`);
+}
+function aksiInteraksi(){
+  const t=cariObjekTerdekat(),h=bota.pegang;
+  if(!t){W("Tidak ada benda di dekat Bota. Dekati meja sampai benda menyala kuning!");return}
+  if(t.dapatDiambil){
+    if(h){W(`Tangan Bota sedang memegang ${h.nama}. Gunakan dulu atau tekan 'Taruh Benda'!`);return}
+    if(t.pengecoh){W(`${t.nama} tidak dibutuhkan untuk misi ini (Abstraksi: abaikan yang tidak perlu!).`);return}
+    t.diambil=true;bota.pegang=t;updateHUD();G(`Bota mengambil ${t.nama}.`);return;
+  }
+  const st=t.stasiun;
+  if(st==="buka_selai"||st==="buka_gula"){
+    const id=st==="buka_selai"?"selai":"gula",nm=st==="buka_selai"?"botol selai":"stoples gula";
+    if(h&&h.id===id){
+      if(h.terbuka)W("Tutupnya sudah terbuka!");
+      else{h.terbuka=true;h.nama=h.nama.replace("Tertutup","Terbuka");catatLangkah(`BUKA tutup ${nm}`);G(`Berhasil membuka tutup ${nm}!`)}
+    }else W(`Bawa ${nm} yang masih tertutup ke meja ini!`);
+    return;
+  }
+  if(st==="piring_roti"){
+    if(!h){W("Piring siap. Ambil Roti Tawar dari Meja Bahan dulu!");return}
+    if(h.id==="roti"){t.adaRoti=true;t.ikon="🍞";bota.pegang=null;catatLangkah("LETAKKAN roti di piring saji");G("Roti sudah di atas piring!")}
+    else if(h.id==="selai"){
+      if(!t.adaRoti)W("Robot bingung: letakkan roti di piring dulu!");
+      else if(!h.terbuka)W("Robot bingung: tutup botol selai masih terkunci! Buka dulu di Meja Buka Tutup.");
+      else{t.adaSelai=true;t.ikon="🥪";bota.pegang=null;catatLangkah("TUANG selai di atas roti");G("Selai sudah dituang! Tinggal diratakan dengan Pisau Oles.")}
+    }else if(h.id==="pisau"){
+      if(!t.adaRoti||!t.adaSelai)W("Robot bingung: belum ada roti dan selai untuk dioleskan!");
+      else{t.ikon="✨🥪✨";bota.pegang=null;catatLangkah("OLESKAN selai dengan pisau oles");tandaiLevelSelesai(1,"🎉 MISI 1 SELESAI! Kamu memecah tugas Roti Selai menjadi 4 langkah berurutan!")}
+    }else W("Benda ini belum bisa dipakai di sini.");
+    return;
+  }
+  if(st==="teko_air"){W("Teko air panas tidak bisa dipindah. Datangi Gelas di Meja Saji dengan tangan kosong untuk menuang air!");return}
+  if(st==="gelas_teh"){
+    if(!h){
+      if(!t.adaAir){t.adaAir=true;t.ikon="🥛♨️";catatLangkah("TUANG air panas ke gelas");G("Air panas dituang! Sekarang masukkan teh dan gula.")}
+      else W("Ambil Kantong Teh, Gula, atau Sendok untuk melanjutkan!");
+      return;
     }
-
-    function updateHUD() {
-      document.getElementById("tangan-status").textContent = bota.pegang ? `${bota.pegang.ikon} ${bota.pegang.nama}` : "Kosong";
-      document.getElementById("langkah-count").textContent = jumlahGerak;
+    if(h.id==="teh"){
+      if(!t.adaAir)W("Robot bingung: tuang air panas dulu sebelum mencelupkan teh!");
+      else{t.adaTeh=true;t.ikon="🫖☕";bota.pegang=null;catatLangkah("MASUKKAN kantong teh ke air panas");G("Kantong teh dimasukkan! Air berubah kecokelatan.")}
+    }else if(h.id==="gula"){
+      if(!h.terbuka)W("Robot bingung: stoples gula masih tertutup! Buka dulu di Meja Buka Tutup.");
+      else if(!t.adaTeh)W("Robot bingung: masukkan teh dulu sebelum gula!");
+      else{t.adaGula=true;bota.pegang=null;catatLangkah("TAMBAHKAN gula ke gelas");G("Gula masuk! Tinggal diaduk dengan sendok.")}
+    }else if(h.id==="sendok"){
+      if(!t.adaGula)W("Robot bingung: belum ada gula untuk diaduk!");
+      else{t.ikon="✨☕✨";bota.pegang=null;catatLangkah("ADUK teh dan gula sampai larut");tandaiLevelSelesai(2,"🎉 MISI 2 SELESAI! Urutan langkah Teh Manis sangat logis dan tepat!")}
+    }else W("Benda ini belum bisa dipakai di sini.");
+    return;
+  }
+  if(st==="dispenser"){
+    if(h&&h.id==="botol_minum"){
+      if(h.terisi)W("Botol minum sudah penuh!");
+      else{h.terisi=true;h.nama="Botol Minum (Terisi Air)";catatLangkah("ISI botol minum dengan air dispenser");G("Botol terisi! Bawa ke Kotak Bekal di Meja Saji.")}
+    }else W("Bawa Botol Minum Kosong ke dispenser ini!");
+    return;
+  }
+  if(st==="bekal_sinta"){
+    if(!h){W("Kotak bekal menunggu roti selai dan botol minum. Ambil bahan di meja atas!");return}
+    if(h.id==="roti"){t.adaRoti=true;bota.pegang=null;catatLangkah("MASUKKAN roti ke kotak bekal");G("Roti masuk ke kotak bekal!")}
+    else if(h.id==="selai"){
+      if(!t.adaRoti)W("Masukkan roti ke kotak bekal dulu!");
+      else if(!h.terbuka)W("Tutup botol selai masih terkunci! Buka dulu di Meja Buka Tutup.");
+      else{t.adaSelai=true;bota.pegang=null;catatLangkah("TUANG selai di atas roti bekal");G("Selai dituang! Ratakan dengan Pisau Oles.")}
+    }else if(h.id==="pisau"){
+      if(!t.adaRoti||!t.adaSelai)W("Letakkan roti dan selai dulu sebelum mengoles!");
+      else{t.rotiSiap=true;bota.pegang=null;catatLangkah("OLESKAN selai pada roti bekal");cekTuntasLevel3(t)}
+    }else if(h.id==="botol_minum"){
+      if(!h.terisi)W("Botol minum masih kosong! Isi dulu di Dispenser Air.");
+      else{t.adaMinum=true;bota.pegang=null;catatLangkah("LETAKKAN botol minum di samping kotak bekal");cekTuntasLevel3(t)}
     }
+  }
+}
+function cekTuntasLevel3(t){
+  if(t.rotiSiap&&t.adaMinum){t.ikon="✨🍱🧴✨";tandaiLevelSelesai(3,"🏆 LUAR BIASA! Semua misi Jelajah Dapur Bota tuntas dan nilai tersimpan!")}
+  else if(t.rotiSiap)G("Bagian A selesai (roti bekal siap)! Sekarang kerjakan bagian B: isi botol minum.");
+  else if(t.adaMinum)G("Bagian B selesai (botol minum siap)! Sekarang kerjakan bagian A: roti selai.");
+}
 
-    function catatLangkah(teks) {
-      catatanLangkah.push(teks);
-      const listEl = document.getElementById("catatan-langkah-list");
-      listEl.innerHTML = catatanLangkah.map((item, idx) => `
-        <li class="log-item">
-          <span class="log-num">${idx + 1}</span>
-          <span>${item}</span>
-        </li>
-      `).join("");
-      listEl.scrollTop = listEl.scrollHeight;
+/* ===== GERAK (GRID BLOK) ===== */
+function bisaJalan(x,y){return x>=0&&x<GW&&y>=1&&y<=GH-2&&`${x},${y}`!==BLOK_TENGAH}
+function langkah(dir){
+  const [dx,dy]=DIR[dir],nx=bota.gx+dx,ny=bota.gy+dy;
+  if(bisaJalan(nx,ny)){bota.gx=nx;bota.gy=ny;jumlahGerak++;updateHUD()}
+}
+const KEYMAP={ArrowUp:"up",w:"up",W:"up",ArrowDown:"down",s:"down",S:"down",ArrowLeft:"left",a:"left",A:"left",ArrowRight:"right",d:"right",D:"right"};
+window.addEventListener("keydown",e=>{
+  if(KEYMAP[e.key]||e.key===" ")e.preventDefault();
+  if(KEYMAP[e.key])tombolArah[KEYMAP[e.key]]=true;
+  if((e.key===" "||e.key==="Enter")&&!e.repeat)aksiInteraksi();
+});
+window.addEventListener("keyup",e=>{if(KEYMAP[e.key])tombolArah[KEYMAP[e.key]]=false});
+function mulaiGerak(a,ev){if(ev)ev.preventDefault();tombolArah[a]=true}
+function hentiGerak(){tombolArah={up:false,down:false,left:false,right:false}}
+
+/* ===== RENDER ISOMETRIK BLOK ===== */
+function P(x,y,z){return[OX+(x-y)*TW/2,OY+(x+y)*TH/2-z]}
+function poly(pts,fill){
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+  ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle="rgba(0,0,0,.3)";ctx.lineWidth=1;ctx.stroke();
+}
+function box(x,y,w,d,z0,h,c){
+  const zt=z0+h;
+  poly([P(x,y,zt),P(x+w,y,zt),P(x+w,y+d,zt),P(x,y+d,zt)],c[0]);
+  poly([P(x,y+d,zt),P(x+w,y+d,zt),P(x+w,y+d,z0),P(x,y+d,z0)],c[1]);
+  poly([P(x+w,y,zt),P(x+w,y+d,zt),P(x+w,y+d,z0),P(x+w,y,z0)],c[2]);
+}
+function tekstur(x,y,z,seed){
+  ctx.fillStyle="rgba(0,0,0,.13)";
+  for(let i=0;i<4;i++){
+    const r1=((seed*37+i*53)%100)/100*.8+.1,r2=((seed*91+i*29)%100)/100*.8+.1,p=P(x+r1,y+r2,z);
+    ctx.fillRect(p[0]-3,p[1]-1.5,6,3);
+  }
+}
+const C={
+  rumput:[["#6cbf3e","#8b5a2b","#6e4522"],["#5fae35","#8b5a2b","#6e4522"]],
+  kayu:["#c8934f","#a8743a","#8a5c2c"],batu:["#aab4bf","#7d8893","#667079"],tukang:["#8a6a3b","#5a3f1d","#46300f"],
+  bota:["#3b82f6","#2563eb","#1d4ed8"],kulit:["#f1c27d","#d9a65e","#bf8f4c"]
+};
+function gambarBota(t){
+  const b=Math.sin(t/180)*1.5,x=bota.rx,y=bota.ry;
+  box(x+.22,y+.3,.22,.4,0+b,12,C.tukang);box(x+.54,y+.3,.22,.4,0+b,12,C.tukang);
+  box(x+.2,y+.22,.6,.56,12+b,22,C.bota);
+  box(x+.25,y+.25,.5,.5,34+b,18,C.kulit);
+  ctx.fillStyle="#fff";
+  for(const ex of[.3,.62]){const p=P(x+ex+.05,y+.75,34+b+10);ctx.fillRect(p[0]-2,p[1]-2,5,5)}
+  ctx.fillStyle="#0f172a";
+  for(const ex of[.3,.62]){const p=P(x+ex+.05,y+.75,34+b+10);ctx.fillRect(p[0],p[1]-1,3,4)}
+  if(bota.pegang){ctx.font="24px serif";ctx.textAlign="center";ctx.textBaseline="middle";const p=P(x+.5,y+.5,68+b);ctx.fillText(bota.pegang.ikon,p[0],p[1])}
+}
+function gambar(t){
+  const g=ctx.createLinearGradient(0,0,0,canvas.height);g.addColorStop(0,"#7ec8f0");g.addColorStop(1,"#d9f1ff");
+  ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  [[70,40],[520,60],[400,25]].forEach(([cx,cy])=>{ctx.fillRect(cx,cy,60,14);ctx.fillRect(cx+12,cy-10,36,12)});
+  const dekat=cariObjekTerdekat(),peta={};
+  bendaDapur.forEach(o=>{peta[o.gx+","+o.gy]=o});
+  for(let gy=0;gy<GH;gy++)for(let gx=0;gx<GW;gx++){
+    box(gx,gy,1,1,-14,14,C.rumput[(gx+gy)%2]);tekstur(gx,gy,0,gx*7+gy*3);
+    const ob=peta[gx+","+gy],tepi=gy===0||gy===GH-1;
+    if(tepi){
+      box(gx,gy,1,1,0,CH,ob&&ob.stasiun?C.batu:C.kayu);
+      if(ob&&ob.stasiun){const p=P(gx+.5,gy+.5,CH);ctx.fillStyle="#facc15";ctx.fillRect(p[0]-4,p[1]-2,8,4)}
+    }else if(`${gx},${gy}`===BLOK_TENGAH){box(gx,gy,1,1,0,24,C.tukang);tekstur(gx,gy,24,5)}
+    if(ob&&!ob.diambil){
+      const aktif=dekat&&dekat.id===ob.id,bob=aktif?Math.sin(t/150)*3:0;
+      if(aktif){const z=CH;poly([P(gx,gy,z),P(gx+1,gy,z),P(gx+1,gy+1,z),P(gx,gy+1,z)],"rgba(255,235,0,.55)")}
+      ctx.font="28px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+      const p=P(gx+.5,gy+.5,CH+16+bob);ctx.fillText(ob.ikon,p[0],p[1]);
     }
-
-    function hitungSkorTotal() {
-      let s = 0;
-      if (levelSelesai[1]) s += 35;
-      if (levelSelesai[2]) s += 35;
-      if (levelSelesai[3]) s += 30;
-      totalSkor = s;
-      document.getElementById("total-skor-pill").textContent = `🏆 Skor Game: ${totalSkor} / 100`;
-
-      if (typeof simpanNilai === "function" && totalSkor > 0) {
-        simpanNilai("Bab 1", "Pertemuan 1", "Pojok Game P1", totalSkor);
-      }
-    }
-
-    function tandaiLevelSelesai(lvl, pesanAkhir) {
-      if (misiTuntas) return;
-      misiTuntas = true;
-      levelSelesai[lvl] = true;
-      document.getElementById(`tab-lvl-${lvl}`).classList.add("done");
-      hitungSkorTotal();
-      setDialog(pesanAkhir, "ok");
-    }
-
-    // === INISIALISASI SETIAP LEVEL ===
-    function muatLevel(lvl) {
-      levelAktif = lvl;
-      misiTuntas = false;
-      bota = { x: 280, y: 185, r: 19, speed: 3.5, pegang: null };
-      jumlahGerak = 0;
-      catatanLangkah = [];
-      mejaDapur = MEJA_TETAP;
-
-      document.querySelectorAll(".lvl-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(`tab-lvl-${lvl}`).classList.add("active");
-
-      const listEl = document.getElementById("catatan-langkah-list");
-      listEl.innerHTML = `<li style="color:#64748b; font-size:0.85rem; padding:20px 8px; text-align:center;">Belum ada tindakan berhasil. Gerakkan Bota mendekati benda di meja dapur!</li>`;
-
-      if (lvl === 1) {
-        document.getElementById("misi-teks").innerHTML =
-          `<strong>🎯 Misi Level 1 (Roti Selai):</strong> Sajikan <strong>Roti beroles Selai</strong> di Meja Saji! (Hati-hati, ada benda pengecoh di dapur).`;
-        bendaDapur = [
-          { id: "roti", nama: "Roti Tawar", ikon: "🍞", x: 75, y: 48, dapatDiambil: true },
-          { id: "selai", nama: "Botol Selai (Tertutup)", ikon: "🫙", x: 180, y: 48, dapatDiambil: true, terbuka: false },
-          { id: "pisau", nama: "Pisau Oles", ikon: "🔪", x: 375, y: 48, dapatDiambil: true },
-          { id: "buku_pengecoh", nama: "Buku Cerita", ikon: "📕", x: 480, y: 48, dapatDiambil: true, pengecoh: true },
-          { id: "pembuka", nama: "Alat Buka Tutup", ikon: "🔓", x: 125, y: 310, dapatDiambil: false, stasiun: "buka_selai" },
-          { id: "piring", nama: "Piring Saji", ikon: "🍽️", x: 430, y: 310, dapatDiambil: false, stasiun: "piring_roti", adaRoti: false, adaSelai: false }
-        ];
-        setDialog("Level 1 dimulai! Jelajahi meja-meja dapur untuk menyiapkan Roti Selai.");
-      } else if (lvl === 2) {
-        document.getElementById("misi-teks").innerHTML =
-          `<strong>🎯 Misi Level 2 (Teh Manis):</strong> Buat <strong>Teh Manis hangat</strong> di Meja Saji! Ingat urutan langkah yang masuk akal.`;
-        bendaDapur = [
-          { id: "teh", nama: "Kantong Teh", ikon: "🫖", x: 70, y: 48, dapatDiambil: true },
-          { id: "gula", nama: "Stoples Gula (Tertutup)", ikon: "🍬", x: 185, y: 48, dapatDiambil: true, terbuka: false },
-          { id: "sendok", nama: "Sendok Aduk", ikon: "🥄", x: 375, y: 48, dapatDiambil: true },
-          { id: "apel_pengecoh", nama: "Apel Merah", ikon: "🍎", x: 485, y: 48, dapatDiambil: true, pengecoh: true },
-          { id: "pembuka_gula", nama: "Meja Buka Stoples", ikon: "🔓", x: 80, y: 310, dapatDiambil: false, stasiun: "buka_gula" },
-          { id: "teko", nama: "Teko Air Panas", ikon: "♨️", x: 185, y: 310, dapatDiambil: false, stasiun: "teko_air" },
-          { id: "gelas", nama: "Gelas Kosong", ikon: "🥛", x: 430, y: 310, dapatDiambil: false, stasiun: "gelas_teh", adaAir: false, adaTeh: false, adaGula: false, teraduk: false }
-        ];
-        setDialog("Level 2 dimulai! Pikirkan apa saja langkah kecil untuk membuat segelas teh manis.");
-      } else if (lvl === 3) {
-        document.getElementById("misi-teks").innerHTML =
-          `<strong>🎯 Misi Level 3 (Bekal Sinta):</strong> Selesaikan 2 bagian tugas: isi <strong>Kotak Bekal dengan Roti Selai</strong> DAN isi <strong>Botol Minum dengan Air</strong>!`;
-        bendaDapur = [
-          { id: "roti", nama: "Roti Tawar", ikon: "🍞", x: 65, y: 48, dapatDiambil: true },
-          { id: "selai", nama: "Botol Selai (Tertutup)", ikon: "🫙", x: 145, y: 48, dapatDiambil: true, terbuka: false },
-          { id: "botol_minum", nama: "Botol Minum Kosong", ikon: "🧴", x: 215, y: 48, dapatDiambil: true, terisi: false },
-          { id: "pisau", nama: "Pisau Oles", ikon: "🔪", x: 370, y: 48, dapatDiambil: true },
-          { id: "dispenser", nama: "Dispenser Air", ikon: "🚰", x: 485, y: 48, dapatDiambil: false, stasiun: "dispenser" },
-          { id: "pembuka", nama: "Alat Buka Tutup", ikon: "🔓", x: 125, y: 310, dapatDiambil: false, stasiun: "buka_selai" },
-          { id: "kotak_bekal", nama: "Kotak Bekal Sinta", ikon: "🍱", x: 430, y: 310, dapatDiambil: false, stasiun: "bekal_sinta", adaRoti: false, adaSelai: false, adaMinum: false }
-        ];
-        setDialog("Level 3 (Tantangan Akhir)! Pecah tugas bekal Sinta menjadi dua bagian lalu kerjakan berurutan.");
-      }
-
-      updateHUD();
-    }
-
-    // === CARI OBJEK TERDEKAT DI SEKITAR BOTA ===
-    function cariObjekTerdekat() {
-      let terdekat = null;
-      let jarakMin = 72;
-      for (const obj of bendaDapur) {
-        if (obj.diambil) continue;
-        const dx = bota.x - obj.x;
-        const dy = bota.y - obj.y;
-        const d = Math.hypot(dx, dy);
-        if (d < jarakMin) {
-          jarakMin = d;
-          terdekat = obj;
-        }
-      }
-      return terdekat;
-    }
-
-    function letakkanBenda() {
-      if (!bota.pegang) {
-        setDialog("Tangan Bota sedang kosong, tidak ada benda yang perlu ditaruh.", "warn");
-        return;
-      }
-      const item = bota.pegang;
-      item.diambil = false;
-      bota.pegang = null;
-      updateHUD();
-      setDialog(`Bota mengembalikan ${item.nama} ke tempat semula.`);
-    }
-
-    // === LOGIKA INTERAKSI HARFIAH ROBOT BOTA ===
-    function aksiInteraksi() {
-      const target = cariObjekTerdekat();
-      if (!target) {
-        setDialog("Tidak ada benda di dekat Bota. Dekati salah satu ikon di meja dapur terlebih dahulu!", "warn");
-        return;
-      }
-
-      // 1. Jika target adalah benda yang bisa diambil ke tangan
-      if (target.dapatDiambil) {
-        if (bota.pegang) {
-          setDialog(`Tangan Bota sedang memegang ${bota.pegang.nama}. Gunakan dulu atau klik 'Taruh Benda'!`, "warn");
-          return;
-        }
-        if (target.pengecoh) {
-          setDialog(`Hmm, ${target.nama} tidak dibutuhkan untuk misi ini (Abstraksi: abaikan benda yang tidak perlu!).`, "warn");
-          return;
-        }
-        target.diambil = true;
-        bota.pegang = target;
-        updateHUD();
-        setDialog(`Bota mengambil ${target.nama}.`, "ok");
-        return;
-      }
-
-      // 2. Interaksi dengan Stasiun Kerja (Meja Buka Wadah / Teko / Dispenser / Piring / Gelas / Bekal)
-      if (target.stasiun === "buka_selai") {
-        if (bota.pegang && bota.pegang.id === "selai") {
-          if (bota.pegang.terbuka) {
-            setDialog("Tutup botol selai sudah terbuka!", "warn");
-          } else {
-            bota.pegang.terbuka = true;
-            bota.pegang.nama = "Botol Selai (Terbuka)";
-            updateHUD();
-            catatLangkah("BUKA tutup botol selai");
-            setDialog("✅ Berhasil membuka tutup botol selai! Sekarang selai siap dioleskan.", "ok");
-          }
-        } else {
-          setDialog("Bawa Botol Selai yang masih tertutup ke meja ini untuk membuka tutupnya!", "warn");
-        }
-        return;
-      }
-
-      if (target.stasiun === "buka_gula") {
-        if (bota.pegang && bota.pegang.id === "gula") {
-          if (bota.pegang.terbuka) {
-            setDialog("Stoples gula sudah terbuka!", "warn");
-          } else {
-            bota.pegang.terbuka = true;
-            bota.pegang.nama = "Stoples Gula (Terbuka)";
-            updateHUD();
-            catatLangkah("BUKA tutup stoples gula");
-            setDialog("✅ Berhasil membuka tutup stoples gula!", "ok");
-          }
-        } else {
-          setDialog("Bawa Stoples Gula yang masih tertutup ke meja ini untuk membukanya!", "warn");
-        }
-        return;
-      }
-
-      if (target.stasiun === "piring_roti") {
-        if (!bota.pegang) {
-          setDialog("Piring saji siap. Ambil Roti Tawar dari Meja Bahan terlebih dahulu!", "warn");
-          return;
-        }
-        if (bota.pegang.id === "roti") {
-          target.adaRoti = true;
-          target.ikon = "🍞";
-          bota.pegang = null;
-          updateHUD();
-          catatLangkah("AMBIL roti dan letakkan di piring saji");
-          setDialog("✅ Roti sudah diletakkan di atas piring!", "ok");
-        } else if (bota.pegang.id === "selai") {
-          if (!target.adaRoti) {
-            setDialog("⚠️ Robot bingung: Letakkan Roti Tawar di atas piring terlebih dahulu!", "warn");
-          } else if (!bota.pegang.terbuka) {
-            setDialog("⚠️ Robot bingung: Tutup botol selai masih terkunci! Buka dulu di Meja Buka Wadah.", "warn");
-          } else {
-            target.adaSelai = true;
-            target.ikon = "🥪";
-            bota.pegang = null;
-            updateHUD();
-            catatLangkah("TUANG selai di atas roti");
-            setDialog("✅ Selai sudah dituang ke atas roti! Tinggal ratakan dengan Pisau Oles.", "ok");
-          }
-        } else if (bota.pegang.id === "pisau") {
-          if (!target.adaRoti || !target.adaSelai) {
-            setDialog("⚠️ Robot bingung: Belum ada roti dan selai di piring untuk dioleskan!", "warn");
-          } else {
-            target.ikon = "✨🥪✨";
-            bota.pegang = null;
-            updateHUD();
-            catatLangkah("OLESKAN selai menggunakan pisau oles");
-            tandaiLevelSelesai(1, "🎉 LEVEL 1 SELESAI! Kamu berhasil memecah tugas Roti Selai menjadi 4 langkah berurutan!");
-          }
-        }
-        return;
-      }
-
-      // === STASIUN LEVEL 2: TEH MANIS ===
-      if (target.stasiun === "teko_air") {
-        setDialog("Teko air panas tidak boleh dipindah-pindah. Tuang langsung ke gelas di Meja Saji, atau bawa gelas/bahan ke Meja Saji!", "warn");
-        return;
-      }
-
-      if (target.stasiun === "gelas_teh") {
-        if (!bota.pegang) {
-          // Jika tangan kosong di dekat gelas, cek apakah bisa menuang air panas
-          if (!target.adaAir) {
-            target.adaAir = true;
-            target.ikon = "🥛♨️";
-            catatLangkah("TUANG air panas ke dalam gelas");
-            setDialog("✅ Air panas dituang ke dalam gelas! Sekarang masukkan kantong teh dan gula.", "ok");
-          } else {
-            setDialog("Ambil Kantong Teh, Gula, atau Sendok untuk melanjutkan pembuatan teh manis!", "warn");
-          }
-          return;
-        }
-
-        if (bota.pegang.id === "teh") {
-          if (!target.adaAir) {
-            setDialog("⚠️ Robot bingung: Tuang air panas ke gelas terlebih dahulu sebelum mencelupkan teh!", "warn");
-          } else {
-            target.adaTeh = true;
-            target.ikon = "🫖☕";
-            bota.pegang = null;
-            updateHUD();
-            catatLangkah("MASUKKAN kantong teh ke gelas berisi air panas");
-            setDialog("✅ Kantong teh dimasukkan! Air berubah kecokelatan.", "ok");
-          }
-        } else if (bota.pegang.id === "gula") {
-          if (!bota.pegang.terbuka) {
-            setDialog("⚠️ Robot bingung: Stoples gula masih tertutup! Buka dulu di Meja Buka Wadah.", "warn");
-          } else if (!target.adaTeh) {
-            setDialog("⚠️ Robot bingung: Masukkan kantong teh terlebih dahulu sebelum memberi gula!", "warn");
-          } else {
-            target.adaGula = true;
-            bota.pegang = null;
-            updateHUD();
-            catatLangkah("TAMBAHKAN gula ke dalam gelas");
-            setDialog("✅ Gula sudah dimasukkan ke gelas! Tinggal aduk dengan sendok.", "ok");
-          }
-        } else if (bota.pegang.id === "sendok") {
-          if (!target.adaGula) {
-            setDialog("⚠️ Robot bingung: Belum ada gula di dalam gelas untuk diaduk!", "warn");
-          } else {
-            target.teraduk = true;
-            target.ikon = "✨☕✨";
-            bota.pegang = null;
-            updateHUD();
-            catatLangkah("ADUK teh dan gula hingga larut");
-            tandaiLevelSelesai(2, "🎉 LEVEL 2 SELESAI! Urutan langkah membuat Teh Manis sangat logis dan tepat!");
-          }
-        }
-        return;
-      }
-
-      // === STASIUN LEVEL 3: BEKAL SINTA ===
-      if (target.stasiun === "dispenser") {
-        if (bota.pegang && bota.pegang.id === "botol_minum") {
-          if (bota.pegang.terisi) {
-            setDialog("Botol minum sudah terisi penuh!", "warn");
-          } else {
-            bota.pegang.terisi = true;
-            bota.pegang.nama = "Botol Minum (Terisi Air)";
-            updateHUD();
-            catatLangkah("ISI botol minum dengan air dari dispenser");
-            setDialog("✅ Botol minum terisi air! Bawa ke Kotak Bekal Sinta di Meja Saji.", "ok");
-          }
-        } else {
-          setDialog("Bawa Botol Minum Kosong ke dispenser ini untuk mengisinya!", "warn");
-        }
-        return;
-      }
-
-      if (target.stasiun === "bekal_sinta") {
-        if (!bota.pegang) {
-          setDialog("Kotak bekal menunggu Roti Selai dan Botol Minum. Ambil bahan di meja atas!", "warn");
-          return;
-        }
-        if (bota.pegang.id === "roti") {
-          target.adaRoti = true;
-          bota.pegang = null;
-          updateHUD();
-          catatLangkah("MASUKKAN roti ke dalam kotak bekal");
-          setDialog("✅ Roti masuk ke kotak bekal!", "ok");
-        } else if (bota.pegang.id === "selai") {
-          if (!target.adaRoti) {
-            setDialog("⚠️ Masukkan roti ke kotak bekal terlebih dahulu!", "warn");
-          } else if (!bota.pegang.terbuka) {
-            setDialog("⚠️ Tutup botol selai masih terkunci! Buka dulu di Meja Buka Wadah.", "warn");
-          } else {
-            target.adaSelai = true;
-            bota.pegang = null;
-            updateHUD();
-            catatLangkah("TUANG selai di atas roti bekal");
-            setDialog("✅ Selai dituang! Ratakan memakai Pisau Oles.", "ok");
-          }
-        } else if (bota.pegang.id === "pisau") {
-          if (!target.adaRoti || !target.adaSelai) {
-            setDialog("⚠️ Letakkan roti dan selai dulu sebelum mengoles dengan pisau!", "warn");
-          } else {
-            target.rotiSiap = true;
-            bota.pegang = null;
-            updateHUD();
-            catatLangkah("OLESKAN selai pada roti bekal dengan pisau");
-            cekTuntasLevel3(target);
-          }
-        } else if (bota.pegang.id === "botol_minum") {
-          if (!bota.pegang.terisi) {
-            setDialog("⚠️ Botol minum masih kosong! Isi air dulu di Dispenser Air (kanan atas).", "warn");
-          } else {
-            target.adaMinum = true;
-            bota.pegang = null;
-            updateHUD();
-            catatLangkah("LETAKKAN botol minum di samping kotak bekal");
-            cekTuntasLevel3(target);
-          }
-        }
-      }
-    }
-
-    function cekTuntasLevel3(target) {
-      if (target.rotiSiap && target.adaMinum) {
-        target.ikon = "✨🍱🧴✨";
-        tandaiLevelSelesai(3, "🏆 LUAR BIASA! Semua level Jelajah Dapur Bota tuntas dan nilai berhasil disimpan!");
-      } else if (target.rotiSiap) {
-        setDialog("✅ Roti bekal sudah siap! Tinggal isi Botol Minum di dispenser dan taruh di sini.", "ok");
-      } else if (target.adaMinum) {
-        setDialog("✅ Botol minum sudah siap! Tinggal siapkan Roti Selai di kotak bekal.", "ok");
-      }
-    }
-
-    // === DETEKSI TABRAKAN MEJA & GERAKAN BEBAS BOTA ===
-    function tabrakMeja(nx, ny) {
-      if (nx - bota.r < 10 || nx + bota.r > canvas.width - 10 || ny - bota.r < 10 || ny + bota.r > canvas.height - 10) {
-        return true;
-      }
-      for (const m of mejaDapur) {
-        const dekatX = Math.max(m.x, Math.min(nx, m.x + m.w));
-        const dekatY = Math.max(m.y, Math.min(ny, m.y + m.h));
-        if (Math.hypot(nx - dekatX, ny - dekatY) < bota.r) {
-          return true;
-        }
-      }
-      return false;
-    }
-
-    function gerakBota(dx, dy) {
-      if (dx === 0 && dy === 0) return;
-      let bergerak = false;
-      if (!tabrakMeja(bota.x + dx, bota.y)) {
-        bota.x += dx;
-        bergerak = true;
-      }
-      if (!tabrakMeja(bota.x, bota.y + dy)) {
-        bota.y += dy;
-        bergerak = true;
-      }
-      if (bergerak) {
-        jumlahGerak++;
-        if (jumlahGerak % 8 === 0) {
-          document.getElementById("langkah-count").textContent = Math.floor(jumlahGerak / 8);
-        }
-      }
-    }
-
-    // Kontrol Keyboard (Panah & WASD & Spasi)
-    window.addEventListener("keydown", (e) => {
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
-        e.preventDefault();
-      }
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") tombolArah.up = true;
-      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") tombolArah.down = true;
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") tombolArah.left = true;
-      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") tombolArah.right = true;
-      if (e.key === " " || e.key === "Enter") aksiInteraksi();
-    });
-
-    window.addEventListener("keyup", (e) => {
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") tombolArah.up = false;
-      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") tombolArah.down = false;
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") tombolArah.left = false;
-      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") tombolArah.right = false;
-    });
-
-    function mulaiGerak(arah, ev) {
-      if (ev) ev.preventDefault();
-      tombolArah[arah] = true;
-    }
-
-    function hentiGerak() {
-      tombolArah = { up: false, down: false, left: false, right: false };
-    }
-
-    // === RENDER CANVAS DAPUR BOTA ===
-    function gambarDapur() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Pola ubin lantai dapur
-      ctx.strokeStyle = "#fef08a";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < canvas.width; x += 40) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
-      }
-      for (let y = 0; y < canvas.height; y += 40) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
-      }
-
-      // Gambar 4 Meja Dapur
-      for (const m of mejaDapur) {
-        ctx.fillStyle = "#e2e8f0";
-        ctx.strokeStyle = "#64748b";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(m.x, m.y, m.w, m.h, 10);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#475569";
-        ctx.font = "bold 9px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(m.label, m.x + m.w / 2, m.y + m.h - 5);
-      }
-
-      const terdekat = cariObjekTerdekat();
-
-      // Gambar Benda di Meja Dapur
-      for (const obj of bendaDapur) {
-        if (obj.diambil) continue;
-
-        // Sorotan lingkaran jika Bota berada cukup dekat untuk berinteraksi
-        if (terdekat && terdekat.id === obj.id) {
-          ctx.beginPath();
-          ctx.arc(obj.x, obj.y - 4, 24, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(37, 99, 235, 0.18)";
-          ctx.fill();
-          ctx.strokeStyle = "#2563eb";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        }
-
-        ctx.font = "24px serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(obj.ikon, obj.x, obj.y - 5);
-      }
-
-      // Label nama benda terdekat di atas meja
-      if (terdekat) {
-        ctx.fillStyle = "#1e3a8a";
-        ctx.font = "bold 11px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(`[Spasi] ${terdekat.nama}`, bota.x, bota.y - 28);
-      }
-
-      // Gambar Karakter Robot Bota
-      ctx.beginPath();
-      ctx.arc(bota.x, bota.y, bota.r, 0, Math.PI * 2);
-      ctx.fillStyle = "#1d4ed8";
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "#ffffff";
-      ctx.stroke();
-
-      // Mata Bota
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(bota.x - 6, bota.y - 3, 4, 0, Math.PI * 2);
-      ctx.arc(bota.x + 6, bota.y - 3, 4, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#0f172a";
-      ctx.beginPath();
-      ctx.arc(bota.x - 6, bota.y - 3, 2, 0, Math.PI * 2);
-      ctx.arc(bota.x + 6, bota.y - 3, 2, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Tampilkan ikon benda yang sedang dipegang Bota
-      if (bota.pegang) {
-        ctx.font = "18px serif";
-        ctx.fillText(bota.pegang.ikon, bota.x + 18, bota.y - 12);
-      }
-    }
-
-    function loopGame() {
-      let dx = 0;
-      let dy = 0;
-      if (tombolArah.up) dy -= bota.speed;
-      if (tombolArah.down) dy += bota.speed;
-      if (tombolArah.left) dx -= bota.speed;
-      if (tombolArah.right) dx += bota.speed;
-
-      gerakBota(dx, dy);
-      gambarDapur();
-      requestAnimationFrame(loopGame);
-    }
-
-    muatLevel(1);
-    loopGame();
-  </script>
+    if(Math.round(bota.rx)===gx&&Math.round(bota.ry)===gy)gambarBota(t);
+  }
+  if(dekat){
+    const p=P(dekat.gx+.5,dekat.gy+.5,CH+48);
+    const txt=`[Spasi] ${dekat.nama}`;ctx.font="bold 12px sans-serif";
+    const w=ctx.measureText(txt).width+14;
+    ctx.fillStyle="rgba(15,23,42,.85)";ctx.fillRect(p[0]-w/2,p[1]-10,w,20);
+    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(txt,p[0],p[1]);
+  }
+  partikel=partikel.filter(q=>q.l>0);
+  for(const q of partikel){q.x+=q.vx;q.y+=q.vy;q.vy+=.25;q.l--;ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,6,6)}
+  if(misiTuntas){
+    ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,canvas.height/2-34,canvas.width,68);
+    ctx.fillStyle="#facc15";ctx.font="bold 30px sans-serif";ctx.textAlign="center";
+    ctx.fillText("⭐ MISI SELESAI! ⭐",canvas.width/2,canvas.height/2);
+  }
+}
+function loop(t){
+  const bergerak=Math.abs(bota.rx-bota.gx)>.02||Math.abs(bota.ry-bota.gy)>.02;
+  if(bergerak){
+    bota.rx+=Math.sign(bota.gx-bota.rx)*Math.min(.2,Math.abs(bota.gx-bota.rx));
+    bota.ry+=Math.sign(bota.gy-bota.ry)*Math.min(.2,Math.abs(bota.gy-bota.ry));
+  }else{
+    bota.rx=bota.gx;bota.ry=bota.gy;
+    for(const d of["up","down","left","right"])if(tombolArah[d]){langkah(d);break}
+  }
+  gambar(t);requestAnimationFrame(loop);
+}
+muatLevel(1);
+requestAnimationFrame(loop);
+</script>
 </body>
 </html>
