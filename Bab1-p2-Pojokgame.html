@@ -45,7 +45,7 @@ canvas#lab{display:block;width:100%;max-width:calc((100vh - 110px)*16/9);aspect-
 .catatan ol,.hasil ol{margin:0;padding-left:22px;line-height:1.7;font-weight:700;color:#0369a1}
 .hasil{position:absolute;inset:0;background:rgba(15,23,42,.68);display:none;align-items:center;justify-content:center;padding:14px;z-index:5;border-radius:inherit}
 .hasil.show{display:flex}
-.kartu{background:#fff;border-radius:20px;border:5px solid #facc15;padding:20px 24px;width:min(640px,100%);max-height:100%;overflow:auto;text-align:center;animation:muncul .45s cubic-bezier(.2,1.5,.4,1)}
+.kartu{background:#fff;border-radius:20px;border:5px solid #facc15;padding:20px 24px;width:min(650px,100%);max-height:100%;overflow:auto;text-align:center;animation:muncul .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes muncul{from{transform:scale(.4);opacity:0}}
 .kartu .bintang{font-size:2.5rem}
 .kartu h3{margin:4px 0 10px;font-size:1.35rem}
@@ -75,16 +75,16 @@ canvas#lab{display:block;width:100%;max-width:calc((100vh - 110px)*16/9);aspect-
 <div class="container">
 
 <section class="game-hero">
-  <h2>🔬 Jelajah Lab Simbol Bota: Pola, Abstraksi &amp; Bagan Alur</h2>
-  <p>Bantu Robot Bota memecahkan pola sinyal, menyaring informasi penting, dan merakit mesin bagan alur di laboratorium!</p>
+  <h2>🔬 Jelajah Lab &amp; Kamar Sinta: Pola, Abstraksi &amp; Bagan Alur</h2>
+  <p>Bantu Robot Bota memecahkan pola sinyal berjenjang, menyaring isi tas di meja belajar Sinta, dan merakit bagan alur teh manis!</p>
 </section>
 
 <div id="game">
   <div class="bar">
     <div class="tabs">
       <button type="button" class="gbtn" id="tab1" onclick="muatLevel(1)">1. Detektif Pola</button>
-      <button type="button" class="gbtn" id="tab2" onclick="muatLevel(2)">2. Saring Isi Tas</button>
-      <button type="button" class="gbtn" id="tab3" onclick="muatLevel(3)">3. Mesin Bagan Alur</button>
+      <button type="button" class="gbtn" id="tab2" onclick="muatLevel(2)">2. Tas Sekolah Sinta</button>
+      <button type="button" class="gbtn" id="tab3" onclick="muatLevel(3)">3. Bagan Alur Teh Manis</button>
     </div>
     <button type="button" class="gbtn yellow" id="btn-full" onclick="aturPenuh(!penuh)">⛶ Perbesar Layar</button>
   </div>
@@ -93,7 +93,7 @@ canvas#lab{display:block;width:100%;max-width:calc((100vh - 110px)*16/9);aspect-
     <div class="titik" id="titik" aria-label="Progres misi"></div>
   </div>
   <div class="stage" id="stage">
-    <canvas id="lab" aria-label="Laboratorium Bota. Ketuk benda untuk dipakai."></canvas>
+    <canvas id="lab" aria-label="Area Eksplorasi Bota. Ketuk benda untuk dipakai."></canvas>
   </div>
   <div class="bicara" id="bicara" aria-live="polite"></div>
   <div class="kontrol">
@@ -121,16 +121,16 @@ canvas#lab{display:block;width:100%;max-width:calc((100vh - 110px)*16/9);aspect-
         <button type="button" class="gbtn green" id="h-lanjut" onclick="muatLevel(level+1)">Misi Berikutnya ▶</button>
         <button type="button" class="gbtn" onclick="muatLevel(level)">↺ Main Lagi</button>
         <button type="button" class="gbtn yellow" id="h-kecil" onclick="aturPenuh(false)">🗗 Kecilkan Layar</button>
-        <button type="button" class="gbtn" onclick="$('hasil').classList.remove('show')">Lihat Lab</button>
+        <button type="button" class="gbtn" onclick="$('hasil').classList.remove('show')">Lihat Area</button>
       </div>
     </div>
   </div>
 </div>
 
 <div class="catatan">
-  <h3>📒 Buku Log Laboratorium Bota</h3>
+  <h3>📒 Buku Log Aktivitas Bota</h3>
   <ol id="catatan"></ol>
-  <p style="margin:8px 0 0;font-size:.88rem">👆 Ketuk benda di rak atas atau mesin di meja bawah: Bota berjalan lalu memakainya. Keyboard: panah/WASD dan Spasi.</p>
+  <p style="margin:8px 0 0;font-size:.88rem">👆 Ketuk benda di rak atas atau meja bawah: Bota berjalan lalu memakainya. Keyboard: panah/WASD dan Spasi.</p>
 </div>
 
 <div class="nav-footer">
@@ -141,41 +141,42 @@ canvas#lab{display:block;width:100%;max-width:calc((100vh - 110px)*16/9);aspect-
 
 <script src="app.js"></script>
 <script>
-if(typeof initHalaman==="function")initHalaman({judul:"Pertemuan 2 • Pojok Game: Jelajah Lab Simbol Bota",homeBab:"Bab1-p2.html"});
+if(typeof initHalaman==="function")initHalaman({judul:"Pertemuan 2 • Pojok Game: Jelajah Lab & Kamar Sinta",homeBab:"Bab1-p2.html"});
 
 const $=id=>document.getElementById(id);
 const cv=$("lab"),c=cv.getContext("2d");
 const W=960,H=540,Y_ATAS=290,Y_BAWAH=376,X_MIN=55,X_MAX=905;
 
 const JENIS={
-  sampel:["SAMPEL","#0369a1","#e0f2fe"],
-  info:["INFORMASI","#6d28d9","#f5f3ff"],
-  simbol:["SIMBOL","#15803d","#dcfce7"],
-  mesin:["TERMINAL","#b45309","#fef3c7"],
+  sampel:["SAMPEL UJI","#0369a1","#e0f2fe"],
+  kamar:["BARANG KAMAR","#6d28d9","#f5f3ff"],
+  simbol:["KARTU SIMBOL","#15803d","#dcfce7"],
+  mesin:["TERMINAL POLA","#b45309","#fef3c7"],
+  jadwal:["PAPAN JADWAL","#0f766e","#ccfbf1"],
   saji:["TARGET UTAMA","#1d4ed8","#dbeafe"]
 };
 
 const MISI={
-  1:["<b>🎯 Detektif Pola:</b> amati 3 mesin di meja bawah, lalu ambil sampel penerus pola yang tepat dari rak atas!"],
-  2:["<b>🎯 Abstraksi Isi Tas:</b> tujuanmu <b>menyiapkan isi tas hari ini</b>. Ambil hanya <b>4 informasi penting</b> ke Tas Sekolah!"],
-  3:["<b>🎯 Mesin Bagan Alur:</b> susun <b>5 simbol membuat teh manis</b> secara berurutan dari <code>MULAI</code> sampai <code>SELESAI</code>!"]
+  1:["<b>🎯 Detektif Pola:</b> hitung aturan tiap deret di meja bawah! Hati-hati, ada sampel pengecoh yang sekilas mirip."],
+  2:["<b>🎯 Siapkan Tas Sinta:</b> baca <b>Papan Jadwal Kamar</b> di kiri bawah, lalu masukkan hanya <b>3 barang penting</b> hari ini ke <b>Tas Ransel</b>!"],
+  3:["<b>🎯 Bagan Alur Teh Manis:</b> rangkai <b>7 simbol</b> secara berurutan dari <code>MULAI</code>, memasukkan teh &amp; gula, menyeduh, hingga <code>SELESAI</code>!"]
 };
 
 const WAWASAN=[
   [
-    "Pengenalan Pola: dengan melihat keteraturan warna (🔴🟡🟢), kelipatan angka (+3), dan bentuk (▲■), kita bisa menebak kelanjutannya tanpa menebak acak.",
-    "Mengabaikan kapsul pengecoh mencegah mesin sinyal mengalami kesalahan urutan.",
-    "Pola apa di kelasmu yang selalu berulang setiap minggu?"
+    "Pengenalan Pola Berjenjang: pola tidak selalu bertambah tetap (+2 atau +3), tetapi bisa bertingkat (+2, +3, +4, +5) atau berulang dalam siklus 3–4 langkah.",
+    "Menguji selisih antar suku menghindarkan kita dari jebakan angka pengecoh.",
+    "Bagaimana cara memastikan apakah sebuah pola bertambah tetap atau bertingkat?"
   ],
   [
-    "Abstraksi: fokus hanya pada data yang memengaruhi tujuan (jadwal, buku khusus, cuaca, tugas) dan abaikan detail seperti warna atau merek.",
-    "Dengan abstraksi, tas sekolah menjadi ringan dan tidak ada perlengkapan penting yang tertinggal.",
-    "Jika tujuanmu mencari rute rumah teman, informasi apa yang penting dan mana yang diabaikan?"
+    "Abstraksi Kontekstual: buku pelajaran yang penting hari ini berbeda dengan buku pelajaran besok—semua bergantung pada tujuan dan jadwal.",
+    "Dengan menyaring barang kamar (mengabaikan Buku IPAS besok, komik, dan mainan), tas Sinta tetap ringan dan lengkap.",
+    "Jika besok jadwalnya olahraga dan cuaca cerah, barang apa yang masuk dan apa yang dikeluarkan dari tas?"
   ],
   [
-    "Algoritma Bersimbol: simbol OVAL menandai awal (MULAI) dan akhir (SELESAI), sedangkan simbol KOTAK berisi setiap langkah tindakan berurutan.",
-    "Garis panah memastikan tindakan dijalankan secara berurutan (ambil gelas dulu, baru tuang air, lalu aduk).",
-    "Mengapa simbol kotak tidak boleh diletakkan sebelum simbol oval MULAI?"
+    "Algoritma Bersimbol Lengkap: simbol OVAL mengapit awal (MULAI) dan akhir (SELESAI), sedangkan 5 simbol KOTAK merinci tiap tindakan membuat teh manis.",
+    "Memasukkan teh dan gula sebelum mengaduk memastikan seluruh bahan tercampur rata.",
+    "Apa yang terjadi jika langkah 'ADUK hingga larut' diletakkan sebelum 'TAMBAHKAN gula'?"
   ]
 ];
 
@@ -191,51 +192,68 @@ function muatLevel(n){
   let atas=[],bawah=[];
 
   if(n===1){
-    // Level 1: Pengenalan Pola (3 mesin pola di bawah, 6 sampel di atas)
+    // Level 1: Pola Berjenjang & Siklus 4 Warna / 3 Bentuk (pengecoh kuat)
     atas=[
       B("kapsul_hijau","Lampu Hijau","sampel",{kode:"hijau",sub:"🟢 Warna"}),
-      B("kapsul_biru","Lampu Biru","sampel",{kode:"biru",sub:"🔵 Warna",no:"Lihat polanya: 🔴 🟡 🟢 🔴 🟡 ... berikutnya bukan biru!"}),
-      B("angka_12","Angka 12","sampel",{kode:"12",sub:"+3 Pola"}),
-      B("angka_10","Angka 10","sampel",{kode:"10",sub:"Angka",no:"Deretnya 3, 6, 9, ... selalu bertambah 3, bukan +1!"}),
-      B("bentuk_segitiga","Segitiga ▲","sampel",{kode:"segitiga",sub:"▲ Bentuk"}),
-      B("bentuk_lingkaran","Lingkaran ●","sampel",{kode:"lingkaran",sub:"● Bentuk",no:"Polanya ▲ ■ ▲ ■ ... berikutnya bukan lingkaran!"})
+      B("kapsul_biru","Lampu Biru","sampel",{kode:"biru",sub:"🔵 Warna",no:"Hati-hati! Siklusnya 4 warna: 🔴 🟡 🟢 🔵 | 🔴 🟡 [🟢], bukan Biru!"}),
+      B("angka_16","Angka 16","sampel",{kode:"16",sub:"Bilangan"}),
+      B("angka_15","Angka 15","sampel",{kode:"15",sub:"Bilangan",no:"Periksa selisihnya! +2, +3, +4, berikutnya +5 (11 + 5 = 16), bukan +4!"}),
+      B("bentuk_lingkaran","Lingkaran ●","sampel",{kode:"lingkaran",sub:"● Bangun"}),
+      B("bentuk_segitiga","Segitiga ▲","sampel",{kode:"segitiga",sub:"▲ Bangun",no:"Siklusnya 3 bangun: ▲ ■ ● | ▲ ■ [●], bukan langsung kembali ke ▲!"})
     ];
     bawah=[
-      B("mesin_warna","Pola: 🔴 🟡 🟢 🔴 🟡 ❓","mesin",{baris:1,ambil:false,w:265,butuh:"hijau",isi:false,labelSlot:"?"}),
-      B("mesin_angka","Pola: 3 - 6 - 9 - ❓","mesin",{baris:1,ambil:false,w:265,butuh:"12",isi:false,labelSlot:"?"}),
-      B("mesin_bentuk","Pola: ▲ ■ ▲ ■ ❓","mesin",{baris:1,ambil:false,w:265,butuh:"segitiga",isi:false,labelSlot:"?"})
+      B("mesin_warna","🔴 🟡 🟢 🔵 🔴 🟡 ❓","mesin",{baris:1,ambil:false,w:275,butuh:"hijau",isi:false,labelSlot:"?"}),
+      B("mesin_angka","2 - 4 - 7 - 11 - ❓","mesin",{baris:1,ambil:false,w:275,butuh:"16",isi:false,labelSlot:"?"}),
+      B("mesin_bentuk","▲ ■ ● ▲ ■ ❓","mesin",{baris:1,ambil:false,w:275,butuh:"lingkaran",isi:false,labelSlot:"?"})
     ];
   }else if(n===2){
-    // Level 2: Abstraksi (6 kartu info di atas, 4 penting + 2 pengecoh)
+    // Level 2: Kamar Belajar Sinta (7 barang kamar + Papan Jadwal + Tas Ransel)
     atas=[
-      B("info_jadwal","Jadwal Pelajaran","info",{sub:"Senin–Sabtu",penting:true}),
-      B("info_warna","Warna Tas","info",{sub:"Biru Tua",no:"Warna tas tidak memengaruhi buku yang dibawa. Abaikan!"}),
-      B("info_tugas","Tugas / PR Hari Ini","info",{sub:"Dikumpulkan",penting:true}),
-      B("info_cuaca","Perkiraan Cuaca","info",{sub:"Mendung/Hujan",penting:true}),
-      B("info_harga","Harga Sepatu","info",{sub:"Rp150.000",no:"Harga sepatu tidak ada hubungannya dengan isi tas sekolah!"}),
-      B("info_buku","Buku Praktik KKA","info",{sub:"Diminta Guru",penting:true})
+      B("buku_kka","Buku KKA","kamar",{sub:"Jadwal Hari Ini",penting:true}),
+      B("buku_ipas","Buku IPAS","kamar",{sub:"Jadwal Besok",no:"Cek Papan Jadwal! IPAS adalah jadwal BESOK, bukan hari ini."}),
+      B("buku_pr","Buku PR Mat","kamar",{sub:"Dikumpulkan",penting:true}),
+      B("payung","Payung Lipat","kamar",{sub:"Cuaca Mendung",penting:true}),
+      B("komik","Komik Seru","kamar",{sub:"Bacaan Santai",no:"Komik tidak dibutuhkan untuk belajar di kelas. Tinggalkan di rak kamar!"}),
+      B("mobil_mainan","Mobil Mainan","kamar",{sub:"Mainan Kamar",no:"Mainan tidak boleh dibawa ke sekolah. Fokus pada tujuan belajar!"}),
+      B("kacamata_renang","Kacamata Renang","kamar",{sub:"Alat Renang",no:"Tidak ada jadwal renang hari ini. Abaikan detail yang tidak relevan!"})
     ];
     bawah=[
-      B("saji","Tas Sekolah Sinta","saji",{baris:1,ambil:false,w:360,terkumpul:[]})
+      B("jadwal_kamar","Info Hari Ini: KKA, PR Mat & Mendung","jadwal",{baris:1,ambil:false,w:360}),
+      B("saji","Tas Ransel Sekolah Sinta","saji",{baris:1,ambil:false,w:420,terkumpul:[]})
     ];
   }else{
-    // Level 3: Algoritma Bersimbol (6 simbol di atas: 5 benar + 1 pengecoh)
+    // Level 3: Bagan Alur Lengkap Teh Manis (7 simbol benar + 1 pengecoh = 8 kartu)
     atas=[
       B("sim_mulai","MULAI","simbol",{bentuk:"oval",urutan:1,sub:"Oval Awal"}),
-      B("sim_gelas","AMBIL gelas","simbol",{bentuk:"kotak",urutan:2,sub:"Kotak Aksi"}),
-      B("sim_air","TUANG air panas","simbol",{bentuk:"kotak",urutan:3,sub:"Kotak Aksi"}),
-      B("sim_aduk","ADUK teh & gula","simbol",{bentuk:"kotak",urutan:4,sub:"Kotak Aksi"}),
-      B("sim_selesai","SELESAI","simbol",{bentuk:"oval",urutan:5,sub:"Oval Akhir"}),
-      B("sim_tidur","TIDUR siang","simbol",{bentuk:"kotak",no:"Langkah 'Tidur siang' tidak termasuk algoritma membuat teh manis!"})
+      B("sim_gelas","AMBIL gelas","simbol",{bentuk:"kotak",urutan:2,sub:"Kotak 1"}),
+      B("sim_teh","MASUKKAN teh","simbol",{bentuk:"kotak",urutan:3,sub:"Kotak 2"}),
+      B("sim_gula","TAMBAHKAN gula","simbol",{bentuk:"kotak",urutan:4,sub:"Kotak 3"}),
+      B("sim_air","TUANG air panas","simbol",{bentuk:"kotak",urutan:5,sub:"Kotak 4"}),
+      B("sim_aduk","ADUK hingga larut","simbol",{bentuk:"kotak",urutan:6,sub:"Kotak 5"}),
+      B("sim_selesai","SELESAI","simbol",{bentuk:"oval",urutan:7,sub:"Oval Akhir"}),
+      B("sim_es","TUANG sirup jeruk","simbol",{bentuk:"kotak",no:"Tujuan kita membuat TEH MANIS, bukan sirup jeruk!"})
     ];
     bawah=[
-      B("saji","Papan Sirkuit Bagan Alur","saji",{baris:1,ambil:false,w:580,terpasang:[]})
+      B("saji","Papan Sirkuit Bagan Alur (7 Langkah)","saji",{baris:1,ambil:false,w:840,terpasang:[]})
     ];
   }
 
-  atas.sort(()=>Math.random()-0.5).forEach((b,i)=>{b.x=85+158*i;b.w=148});
+  // Atur posisi horizontal rak atas secara otomatis agar muat rapi (6, 7, atau 8 kartu)
+  const jumlahAtas=atas.length;
+  const marginX=32;
+  const ruang=W-marginX*2;
+  const stepX=ruang/jumlahAtas;
+  const lebarKartu=Math.min(146,Math.floor(stepX-8));
+  atas.sort(()=>Math.random()-.5).forEach((b,i)=>{
+    b.x=marginX+stepX*(i+0.5);
+    b.w=lebarKartu;
+  });
+
   if(bawah.length===3){
     bawah.forEach((b,i)=>{b.x=175+305*i});
+  }else if(bawah.length===2){
+    bawah[0].x=250;
+    bawah[1].x=690;
   }else{
     bawah[0].x=480;
   }
@@ -244,7 +262,7 @@ function muatLevel(n){
   for(let i=1;i<4;i++){$("tab"+i).classList.toggle("active",i===n);$("tab"+i).classList.toggle("done",!!beres[i])}
   $("misi-teks").innerHTML=MISI[n][0];
   $("hasil").classList.remove("show");
-  bicara("Amati petunjuk di meja bawah, lalu ketuk sampel atau simbol yang tepat di rak atas!");
+  bicara(n===2?"Periksa Papan Jadwal kamar di kiri bawah, lalu pilih 3 barang penting ke dalam Tas Ransel!":"Amati petunjuk di meja bawah, lalu ketuk kartu yang tepat di rak atas!");
   segarkan();ukur();
 }
 
@@ -259,10 +277,10 @@ function segarkan(){
     tahap=[cari("mesin_warna")?.isi,cari("mesin_angka")?.isi,cari("mesin_bentuk")?.isi];
   }else if(level===2){
     const k=cari("saji")?.terkumpul.length||0;
-    tahap=[k>=1,k>=2,k>=3,k>=4];
+    tahap=[k>=1,k>=2,k>=3];
   }else{
     const p=cari("saji")?.terpasang.length||0;
-    tahap=[p>=1,p>=2,p>=3,p>=4,p>=5];
+    tahap=[p>=1,p>=2,p>=3,p>=4,p>=5,p>=6,p>=7];
   }
   $("titik").innerHTML=tahap.map(v=>`<span class="${v?"ok":""}">${v?"✓":""}</span>`).join("")+`<b class="keliru">Keliru: ${keliru}</b>`;
   $("catatan").innerHTML=catatan.map(x=>`<li>${x}</li>`).join("")||'<li style="list-style:none;color:#64748b">Belum ada langkah tercatat.</li>';
@@ -274,7 +292,7 @@ function catat(teks,pesan){catatan.push(teks);segarkan();bicara(pesan,"ok");perc
 
 function pakai(item,target,jenis,akhir){
   const p=posisi(target);bota.pegang=null;segarkan();
-  anim={item,jenis,x0:bota.x+34*bota.hadap,y0:bota.y-48,x1:p.x,y1:p.y,t:0,dur:42,akhir};
+  anim={item,jenis,x0:bota.x+34*bota.hadap,y0:bota.y-48,x1:p.x,y1:p.y,t:0,dur:40,akhir};
 }
 
 function hitungSkorGame(){
@@ -316,6 +334,12 @@ function interaksi(t){
 
   if(h===t){taruh();return}
 
+  // Klik papan jadwal di level 2
+  if(t.id==="jadwal_kamar"){
+    bicara("Jadwal Hari Ini: Pelajaran KKA, kumpulkan PR Matematika, dan cuaca mendung berawan!","ok");
+    return;
+  }
+
   // Mengambil kartu dari rak atas
   if(t.ambil){
     if(h){salah(`Tangan Bota masih memegang ${h.nama}. Pasang dulu atau klik Taruh!`);return}
@@ -327,7 +351,7 @@ function interaksi(t){
 
   // Menaruh ke meja/terminal bawah
   if(!h){
-    salah("Tangan Bota kosong! Ambil dulu sampel atau simbol dari rak atas.");
+    salah("Tangan Bota kosong! Ambil dulu barang atau simbol dari rak atas.");
     return;
   }
 
@@ -335,7 +359,7 @@ function interaksi(t){
   if(level===1){
     if(t.isi){salah("Terminal pola ini sudah terisi benar!");return}
     if(h.kode!==t.butuh){
-      salah(`Belum cocok! Perhatikan aturan pola pada "${t.nama}".`);
+      salah(`Belum cocok! Hitung kembali aturan perubahan pada "${t.nama}".`);
       return;
     }
     pakai(h,t,"pasang",()=>{
@@ -346,25 +370,29 @@ function interaksi(t){
     return;
   }
 
-  // === LOGIKA LEVEL 2: ABSTRAKSI ISI TAS ===
+  // === LOGIKA LEVEL 2: ABSTRAKSI KAMAR SINTA ===
   if(level===2){
-    if(!h.penting){salah("Informasi ini tidak diperlukan untuk menyiapkan isi tas!");return}
+    if(!h.penting){salah("Barang ini tidak sesuai dengan jadwal hari ini!");return}
     pakai(h,t,"pasang",()=>{
-      t.terkumpul.push(h.nama);h.habis=true;
-      catat(`PILIH info penting: ${h.nama}`,`Bagus! (${t.terkumpul.length}/4 informasi penting terkumpul).`);
-      if(t.terkumpul.length>=4)tamat();
+      t.terkumpul.push(h);h.habis=true;
+      catat(`MASUKKAN ke tas: ${h.nama}`,`Tepat! ${h.nama} masuk ke Tas Ransel (${t.terkumpul.length}/3 barang).`);
+      if(t.terkumpul.length>=3)tamat();
     });
     return;
   }
 
-  // === LOGIKA LEVEL 3: MESIN BAGAN ALUR ===
+  // === LOGIKA LEVEL 3: MESIN BAGAN ALUR 7 SIMBOL ===
   if(level===3){
     const langkahBerikutnya=t.terpasang.length+1;
     if(h.urutan!==langkahBerikutnya){
       if(langkahBerikutnya===1){
         salah("Setiap bagan alur wajib diawali simbol OVAL 'MULAI' terlebih dahulu!");
-      }else if(h.urutan===5){
+      }else if(h.urutan===7){
         salah("Simbol OVAL 'SELESAI' diletakkan paling akhir setelah semua langkah selesai!");
+      }else if(h.id==="sim_aduk"&&langkahBerikutnya<6){
+        salah("Belum bisa diaduk! Pastikan gelas, teh, gula, dan air panas sudah masuk terlebih dahulu.");
+      }else if(h.id==="sim_air"&&langkahBerikutnya<4){
+        salah("Siapkan dulu gelas, masukkan kantong teh, dan tambahkan gula sebelum menuang air panas!");
       }else{
         salah(`Urutan langkah belum tepat! Setelah "${t.terpasang[t.terpasang.length-1].nama}", pikirkan langkah berikutnya.`);
       }
@@ -374,7 +402,7 @@ function interaksi(t){
       t.terpasang.push(h);h.habis=true;
       const jenisSim=h.bentuk==="oval"?"OVAL":"KOTAK";
       catat(`PASANG [${jenisSim}] ${h.nama}`,`Simbol ${h.nama} terpasang pada urutan ke-${h.urutan}!`);
-      if(t.terpasang.length>=5)tamat();
+      if(t.terpasang.length>=7)tamat();
     });
   }
 }
@@ -395,12 +423,12 @@ function petunjuk(){
     const sampelCocok=benda.find(b=>b.ambil&&!b.habis&&b.kode===targetMesin.butuh);
     if(h&&h!==sampelCocok){bicara("Petunjuk: Tekan Taruh dulu karena Bota sedang memegang benda lain.");return}
     if(h===sampelCocok){sorot=targetMesin.id;bicara(`Petunjuk: Pasang ${h.nama} ke ${targetMesin.nama}.`);}
-    else{sorot=sampelCocok.id;bicara(`Petunjuk: Amati ${targetMesin.nama}, lalu ambil ${sampelCocok.nama}.`);}
+    else{sorot=sampelCocok.id;bicara(`Petunjuk: Hitung aturan ${targetMesin.nama}, lalu ambil ${sampelCocok.nama}.`);}
   }else if(level===2){
     const sisa=benda.find(b=>b.ambil&&!b.habis&&b.penting);
     if(!sisa)return;
-    if(h){sorot="saji";bicara(`Petunjuk: Masukkan ${h.nama} ke Tas Sekolah Sinta.`);}
-    else{sorot=sisa.id;bicara(`Petunjuk: Ambil informasi penting "${sisa.nama}".`);}
+    if(h){sorot="saji";bicara(`Petunjuk: Masukkan ${h.nama} ke Tas Ransel Sekolah Sinta.`);}
+    else{sorot=sisa.id;bicara(`Petunjuk: Sesuai jadwal hari ini, ambil "${sisa.nama}".`);}
   }else{
     const urutBerikut=(cari("saji")?.terpasang.length||0)+1;
     const simCocok=benda.find(b=>b.ambil&&!b.habis&&b.urutan===urutBerikut);
@@ -430,7 +458,7 @@ let seret=null;
 cv.addEventListener("pointerdown",e=>{
   e.preventDefault();if(selesai)return;
   const p=titikDunia(e);
-  const b=benda.find(b=>!b.habis&&Math.abs(p.x-b.x)<=b.w/2+10&&(b.baris?p.y>388:p.y<205));
+  const b=benda.find(b=>!b.habis&&Math.abs(p.x-b.x)<=b.w/2+8&&(b.baris?p.y>388:p.y<205));
   if(b){tujuan=berdiri(b);rencana=b;return}
   seret=e.pointerId;cv.setPointerCapture(e.pointerId);rencana=null;tujuan=batas({x:p.x,y:p.y+30});
 });
@@ -498,64 +526,117 @@ function el(x,y,rx,ry,isi,garis="#1e293b",tebal=3){
 function garis(pts,warna,tebal){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=warna;c.lineWidth=tebal;c.lineCap=c.lineJoin="round";c.stroke()}
 function teks(t,x,y,uk,warna="#0f172a",maks){c.font=`800 ${uk}px system-ui,sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle=warna;c.fillText(t,x,y,maks)}
 
+function gambarBuku(warnaCover,warnaPunggung,label){
+  rr(-24,-28,48,56,5,warnaCover);
+  rr(-24,-28,9,56,2,warnaPunggung,null);
+  rr(-10,-16,28,18,3,"#fef9c3",null);
+  teks(label,4,-7,9,"#0f172a",26);
+  rr(-22,22,44,5,2,"#fff",null);
+}
+
 function ikonBenda(b,x,y,s=1){
   c.save();c.translate(x,y);c.scale(s,s);
   if(b.id==="kapsul_hijau"){el(0,0,26,26,"#22c55e","#14532d",4);el(-7,-7,7,7,"#bbf7d0",null)}
   else if(b.id==="kapsul_biru"){el(0,0,26,26,"#3b82f6","#1e3a8a",4);el(-7,-7,7,7,"#dbeafe",null)}
-  else if(b.id==="angka_12"||b.id==="angka_10"){
+  else if(b.id==="angka_16"||b.id==="angka_15"){
     rr(-26,-24,52,48,12,"#fef08a","#a16207",3);
     teks(b.kode,0,1,22,"#713f12");
+  }else if(b.id==="bentuk_lingkaran"){
+    el(0,0,24,24,"#a855f7","#581c87",3);
   }else if(b.id==="bentuk_segitiga"){
     c.beginPath();c.moveTo(0,-26);c.lineTo(26,22);c.lineTo(-26,22);c.closePath();
     c.fillStyle="#f97316";c.fill();c.strokeStyle="#7c2d12";c.lineWidth=3;c.stroke();
-  }else if(b.id==="bentuk_lingkaran"){
-    el(0,0,24,24,"#a855f7","#581c87",3);
-  }else if(b.jenis==="info"){
-    rr(-30,-24,60,48,10,"#fff","#6d28d9",3);
-    garis([[-18,-10],[18,-10]],"#8b5cf6",4);
-    garis([[-18,2],[14,2]],"#cbd5e1",4);
-    garis([[-18,13],[8,13]],"#cbd5e1",4);
-  }else if(b.jenis==="simbol"){
+  }
+  // === ILUSTRASI BARANG KAMAR SINTA ===
+  else if(b.id==="buku_kka")gambarBuku("#0284c7","#0c4a6e","KKA");
+  else if(b.id==="buku_ipas")gambarBuku("#16a34a","#14532d","IPAS");
+  else if(b.id==="buku_pr")gambarBuku("#f59e0b","#92400e","PR");
+  else if(b.id==="payung"){
+    c.beginPath();c.arc(0,-4,25,Math.PI,0);c.fillStyle="#ec4899";c.fill();c.strokeStyle="#831843";c.lineWidth=3;c.stroke();
+    garis([[0,-4],[0,22],[-7,22]],"#334155",4);
+  }else if(b.id==="komik"){
+    gambarBuku("#a855f7","#581c87","KOMIK");
+    el(14,-18,8,8,"#facc15","#854d0e",2);
+  }else if(b.id==="mobil_mainan"){
+    rr(-24,-4,48,18,6,"#ef4444");
+    rr(-14,-16,28,14,5,"#fca5a5");
+    el(-14,15,7,7,"#1e293b");el(14,15,7,7,"#1e293b");
+  }else if(b.id==="kacamata_renang"){
+    rr(-26,-10,22,16,7,"#38bdf8","#0369a1",3);
+    rr(4,-10,22,16,7,"#38bdf8","#0369a1",3);
+    garis([[-4,-3],[4,-3]],"#0369a1",4);
+  }else if(b.id==="jadwal_kamar"){
+    rr(-150,-28,300,52,10,"#fff","#0f766e",2.5);
+    teks("📅 Mapel: KKA  |  📝 PR: Mat  |  ☁️ Mendung",0,-2,12.5,"#115e59",285);
+  }else if(b.id==="saji"&&level===2){
+    // Ilustrasi Tas Ransel + lencana barang yang sudah masuk
+    rr(-44,-26,88,52,16,"#2563eb","#1e3a8a",3);
+    rr(-28,-4,56,24,8,"#60a5fa","#1e3a8a",2);
+    c.beginPath();c.arc(0,-26,14,Math.PI,0);c.strokeStyle="#1e3a8a";c.lineWidth=5;c.stroke();
+    teks(`${b.terkumpul.length}/3`,0,8,14,"#fff");
+    if(b.terkumpul.length>0){
+      const labelMasuk=b.terkumpul.map(it=>it.nama).join(" • ");
+      teks(labelMasuk,0,-34,11,"#1e3a8a",390);
+    }
+  }
+  // === SIMBOL BAGAN ALUR LEVEL 3 ===
+  else if(b.jenis==="simbol"){
     if(b.bentuk==="oval"){
-      rr(-46,-20,92,40,20,"#dbeafe","#1d4ed8",3.5);
-      teks(b.nama,0,1,13,"#1e3a8a",80);
+      rr(-42,-18,84,36,18,"#dbeafe","#1d4ed8",3);
+      teks(b.nama,0,1,12,"#1e3a8a",74);
     }else{
-      rr(-48,-22,96,44,6,"#dcfce7","#15803d",3.5);
-      teks(b.nama,0,1,11,"#065f46",86);
+      rr(-44,-20,88,40,6,"#dcfce7","#15803d",3);
+      teks(b.nama,0,1,10.5,"#065f46",80);
     }
   }else if(b.jenis==="mesin"){
-    rr(-95,-26,190,46,10,b.isi?"#dcfce7":"#fff",b.isi?"#16a34a":"#d97706",3);
-    teks(b.isi?`✔ ${b.labelSlot}`:"Slot Kosong (?)",0,-3,14,b.isi?"#15803d":"#92400e",175);
-  }else if(b.id==="saji"&&level===2){
-    rr(-110,-26,220,48,14,"#dbeafe","#1d4ed8",3);
-    teks(`🎒 Terkumpul: ${b.terkumpul.length} / 4 info penting`,0,-2,14,"#1e3a8a",205);
+    rr(-105,-26,210,46,10,b.isi?"#dcfce7":"#fff",b.isi?"#16a34a":"#d97706",3);
+    teks(b.isi?`✔ ${b.labelSlot}`:"Slot Kosong (?)",0,-3,14,b.isi?"#15803d":"#92400e",195);
   }else if(b.id==="saji"&&level===3){
-    const slotW=92,gap=14,startX=-((5*slotW+4*gap)/2)+slotW/2;
-    for(let i=0;i<5;i++){
+    const slotW=102,gap=12,startX=-((7*slotW+6*gap)/2)+slotW/2;
+    for(let i=0;i<7;i++){
       const sx=startX+i*(slotW+gap);
       const item=b.terpasang[i];
       if(i>0){
         garis([[sx-slotW/2-gap+2,-2],[sx-slotW/2-3,-2]],item?"#16a34a":"#94a3b8",3);
       }
-      const isOval=(i===0||i===4);
+      const isOval=(i===0||i===6);
       rr(sx-slotW/2,-24,slotW,44,isOval?22:6,item?(isOval?"#dbeafe":"#dcfce7"):"#fff",item?"#15803d":"#94a3b8",2.5);
-      teks(item?item.nama:`${i+1}`,sx,-1,item?10:13,item?"#0f172a":"#64748b",slotW-8);
+      teks(item?item.nama:`${i+1}`,sx,-1,item?9.5:13,item?"#0f172a":"#64748b",slotW-8);
     }
   }
   c.restore();
 }
 
 function latar(){
-  c.fillStyle="#f0f9ff";c.fillRect(0,0,W,H);
-  // Ubin lantai laboratorium
-  for(let y=205;y<H;y+=48)for(let x=0;x<W;x+=48){
-    c.fillStyle=((x+y-205)/48)%2?"#e0f2fe":"#f8fafc";
-    c.fillRect(x,y,48,48);
-  }
-  // Meja rak atas & meja kerja bawah
-  for(const[y,h]of[[0,205],[388,152]]){
-    c.fillStyle="#cbd5e1";c.fillRect(0,y,W,h);
-    c.fillStyle="#64748b";c.fillRect(0,y?y:y+h-12,W,12);
+  if(level===2){
+    // Suasana Kamar Belajar Sinta yang hangat
+    c.fillStyle="#fef3c7";c.fillRect(0,0,W,H);
+    // Jendela kamar di dinding tengah
+    rr(680,218,170,115,12,"#bae6fd","#92400e",5);
+    garis([[765,218],[765,333]],"#92400e",4);
+    garis([[680,275],[850,275]],"#92400e",4);
+    // Awan mendung di luar jendela sebagai petunjuk cuaca
+    el(730,248,22,12,"#64748b",null);el(746,246,18,11,"#475569",null);
+    // Lantai kayu kamar
+    for(let y=205;y<H;y+=36){
+      c.fillStyle=(y/36)%2?"#fde68a":"#fef9c3";
+      c.fillRect(0,y,W,36);
+    }
+    // Rak atas kamar & Meja belajar kayu bawah
+    for(const[y,h]of[[0,205],[388,152]]){
+      c.fillStyle="#b45309";c.fillRect(0,y,W,h);
+      c.fillStyle="#78350f";c.fillRect(0,y?y:y+h-12,W,12);
+    }
+  }else{
+    c.fillStyle="#f0f9ff";c.fillRect(0,0,W,H);
+    for(let y=205;y<H;y+=48)for(let x=0;x<W;x+=48){
+      c.fillStyle=((x+y-205)/48)%2?"#e0f2fe":"#f8fafc";
+      c.fillRect(x,y,48,48);
+    }
+    for(const[y,h]of[[0,205],[388,152]]){
+      c.fillStyle="#cbd5e1";c.fillRect(0,y,W,h);
+      c.fillStyle="#64748b";c.fillRect(0,y?y:y+h-12,W,12);
+    }
   }
 }
 
@@ -566,20 +647,20 @@ function kartu(b,t,dekat){
 
   rr(x,y,b.w,h,16,muda,nyala||tunjuk?"#facc15":warna,nyala||tunjuk?7:4);
   rr(x+8,y+6,b.w-16,22,11,warna,null);
-  teks(label,b.x,y+17,12,"#fff",b.w-20);
+  teks(label,b.x,y+17,11.5,"#fff",b.w-18);
 
   if(b.habis){
-    teks("✔ sudah dipasang",b.x,p.y,14,"#475569",b.w-12);
+    teks("✔ sudah masuk",b.x,p.y,13,"#475569",b.w-10);
   }else if(bota.pegang===b||(anim&&anim.item===b)){
     c.globalAlpha=.22;ikonBenda(b,p.x,p.y,1);c.globalAlpha=1;
-    teks("dibawa Bota",b.x,p.y,14,"#0f172a",b.w-12);
+    teks("dibawa Bota",b.x,p.y,13,"#0f172a",b.w-10);
   }else{
     const naik=b.baris?0:Math.sin(t/380+b.x)*2.5+(nyala?-4:0);
     ikonBenda(b,p.x,p.y+naik,1);
   }
 
-  teks(b.nama,b.x,y+h-(b.baris?13:22),b.baris?15:16,"#0f172a",b.w-12);
-  if(!b.baris&&b.sub)teks(b.sub,b.x,y+41,13,warna,b.w-12);
+  teks(b.nama,b.x,y+h-(b.baris?13:22),b.baris?15:14.5,"#0f172a",b.w-10);
+  if(!b.baris&&b.sub)teks(b.sub,b.x,y+41,11.5,warna,b.w-10);
 
   if(tunjuk){
     const j=Math.abs(Math.sin(t/200))*14,ay=b.baris?y-8-j:y+h+8+j,d=b.baris?-1:1;
