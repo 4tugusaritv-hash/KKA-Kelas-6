@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertemuan 2: Pengenalan Pola, Abstraksi &amp; Algoritma Bersimbol - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS PAPAN ALUR PERTEMUAN 2 === */
+    .p-hero {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 65%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22);
+    }
+
+    .p-hero .pill-pertemuan {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .p-hero h2 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .p-hero p {
+      color: #e0f2fe;
+      font-size: 0.94rem;
+      margin: 0;
+    }
+
+    /* Kotak Petunjuk Kerja Mandiri */
+    .panduan-bar {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 5px solid #0284c7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .panduan-bar strong {
+      color: #0369a1;
+    }
+
+    /* Daftar Alur Langkah 1 - 4 */
+    .alur-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 6px solid #0284c7;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .step-card.step-lkpd { border-left-color: var(--primary); }
+    .step-card.step-latihan { border-left-color: var(--warning); }
+    .step-card.step-game { border-left-color: var(--accent); background: #f0fdf4; }
+
+    .step-info {
+      flex: 1 1 320px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .step-card.step-lkpd .step-badge { background: var(--primary-soft); color: var(--primary-dark); }
+    .step-card.step-latihan .step-badge { background: var(--warning-soft); color: #92400e; }
+    .step-card.step-game .step-badge { background: var(--accent-soft); color: #065f46; }
+
+    .step-info h3 {
+      font-size: 1.12rem;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .step-info p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .step-action {
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .step-action, .step-action .btn {
+        width: 100%;
+      }
+    }
+
+    /* Navigasi Bawah */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER PERTEMUAN 2 -->
+    <section class="p-hero">
+      <span class="pill-pertemuan">BAB 1 • PERTEMUAN 2 (2 JP)</span>
+      <h2>Pengenalan Pola, Abstraksi, dan Algoritma Bersimbol</h2>
+      <p>Tujuan Hari Ini: Menemukan pola berulang, menyaring informasi penting sesuai tujuan, dan menyusun algoritma berurutan memakai simbol bagan alur.</p>
+    </section>
+
+    <!-- PETUNJUK BELAJAR MANDIRI -->
+    <div class="panduan-bar">
+      <strong>🧭 Petunjuk Belajar:</strong> Kerjakan <strong>Langkah 1 sampai Langkah 4 secara berurutan</strong> agar kamu memahami cara menyusun pola, abstraksi, dan simbol bagan alur sebelum bermain.
+    </div>
+
+    <!-- 4 LANGKAH BELAJAR BERURUTAN -->
+    <section class="alur-list">
+
+      <!-- LANGKAH 1: MATERI -->
+      <article class="step-card">
+        <div class="step-info">
+          <span class="step-badge">LANGKAH 1 • MEMAHAMI KONSEP</span>
+          <h3>📖 Materi P2: Pola, Abstraksi &amp; Bagan Alur</h3>
+          <p>Pelajari cara menemukan pola berulang, melakukan abstraksi, memakai kata kerja perintah baku, serta menggambar simbol <strong>oval</strong>, <strong>kotak</strong>, dan <strong>panah</strong>.</p>
+        </div>
+        <div class="step-action">
+          <a href="Bab1-p2-materi.html" class="btn btn-bab" style="text-decoration:none;">
+            Buka Materi P2 →
+          </a>
+        </div>
+      </article>
+
+      <!-- LANGKAH 2: LKPD -->
+      <article class="step-card step-lkpd">
+        <div class="step-info">
+          <span class="step-badge">LANGKAH 2 • AKTIVITAS INTERAKTIF</span>
+          <h3>📝 LKPD 2: Menyaring Informasi &amp; Bagan Alur</h3>
+          <p>Latihan klik dan sesuaikan untuk menyaring informasi penting (abstraksi) dan menyusun simbol bagan alur berurutan.</p>
+        </div>
+        <div class="step-action">
+          <a href="Bab1-p2-LKPD.html" class="btn btn-bab" style="text-decoration:none;">
+            Buka LKPD P2 →
+          </a>
+        </div>
+      </article>
+
+      <!-- LANGKAH 3: LATIHAN -->
+      <article class="step-card step-latihan">
+        <div class="step-info">
+          <span class="step-badge">LANGKAH 3 • UJI PEMAHAMAN</span>
+          <h3>✍️ Latihan Pertemuan 2</h3>
+          <p>Kerjakan 10 soal pilihan ganda tentang pengenalan pola, abstraksi, kata kerja perintah, dan arti simbol bagan alur.</p>
+        </div>
+        <div class="step-action">
+          <a href="Bab1-p2-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+            Mulai Latihan P2 →
+          </a>
+        </div>
+      </article>
+
+      <!-- LANGKAH 4: POJOK GAME -->
+      <article class="step-card step-game">
+        <div class="step-info">
+          <span class="step-badge">LANGKAH 4 • TANTANGAN SERU</span>
+          <h3>🎮 Pojok Game: Jelajah Lab Simbol Bota</h3>
+          <p>Gerakkan Robot Bota menjelajahi ruang laboratorium untuk mengumpulkan data penting dan merangkai simbol bagan alur.</p>
+        </div>
+        <div class="step-action">
+          <a href="Bab1-p2-Pojokgame.html" class="btn btn-success" style="text-decoration:none;">
+            Mainkan Pojok Game →
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- TOMBOL KEMBALI KE DASHBOARD BAB 1 -->
+    <div class="bottom-nav">
+      <a href="Bab1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Dashboard Bab 1
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    initHalaman({
+      judul: "Bab 1 • Pertemuan 2: Pola, Abstraksi & Algoritma Bersimbol",
+      homeBab: "Bab1.html"
+    });
+  </script>
+</body>
+</html>
