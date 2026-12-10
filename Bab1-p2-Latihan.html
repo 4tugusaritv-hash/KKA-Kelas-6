@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Pertemuan 2: Pola, Abstraksi &amp; Algoritma Bersimbol - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LATIHAN PERTEMUAN 2 === */
+    .latihan-hero {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22);
+    }
+
+    .latihan-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .latihan-hero h2 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .latihan-hero p {
+      color: #e0f2fe;
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    /* Bar Status Progres Mengerjakan */
+    .progress-strip {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .progress-bar-wrap {
+      flex: 1 1 200px;
+      max-width: 280px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    /* Kartu Soal */
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #0284c7;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Kotak Pembahasan per Soal */
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Hasil Akhir */
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LATIHAN PERTEMUAN 2 -->
+    <section class="latihan-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 2 • LANGKAH 3: LATIHAN MANDIRI</span>
+      <h2>Latihan Pertemuan 2: Pola, Abstraksi &amp; Algoritma Bersimbol</h2>
+      <p>Pilih satu jawaban yang paling tepat untuk setiap soal (10 soal × 10 poin = 100).</p>
+    </section>
+
+    <!-- STRIP PROGRES -->
+    <div class="progress-strip">
+      <div class="progress-text" id="teks-progres">Terjawab: 0 dari 10 soal</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="bar-progres"></div>
+      </div>
+    </div>
+
+    <!-- DAFTAR 10 SOAL PILIHAN GANDA -->
+    <form id="form-latihan-p2" onchange="updateProgres()">
+      <div id="wadah-soal-p2"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-bab" onclick="periksaLatihanP2()">
+          ✅ Periksa Jawaban &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" onclick="ulangiLatihanP2()">
+          ↺ Ulangi Latihan
+        </button>
+      </div>
+    </form>
+
+    <!-- KOTAK SKOR AKHIR -->
+    <div id="hasil-latihan-p2" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab1-p2-Pojokgame.html" class="btn btn-success" style="text-decoration:none;">
+        Lanjut ke Pojok Game P2 (Langkah 4) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    initHalaman({
+      judul: "Pertemuan 2 • Latihan: Pola, Abstraksi & Algoritma Bersimbol",
+      homeBab: "Bab1-p2.html"
+    });
+
+    // === BANK 10 SOAL LATIHAN PERTEMUAN 2 ===
+    const SOAL_P2 = [
+      {
+        nomor: 1,
+        tanya: "Kemampuan menemukan kesamaan, kemiripan, atau keteraturan yang berulang dalam suatu masalah disebut…",
+        opsi: {
+          A: "Abstraksi",
+          B: "Pengenalan pola",
+          C: "Dekomposisi",
+          D: "Debugging"
+        },
+        kunci: "B",
+        bahas: "Pengenalan pola adalah proses mengamati kesamaan atau keteraturan yang berulang agar masalah baru lebih cepat diselesaikan."
+      },
+      {
+        nomor: 2,
+        tanya: "Perhatikan deret bilangan berikut: 3, 6, 9, 12, …. Berdasarkan pola keteraturannya, bilangan berikutnya adalah…",
+        opsi: {
+          A: "13",
+          B: "14",
+          C: "15",
+          D: "18"
+        },
+        kunci: "C",
+        bahas: "Setiap bilangan pada deret tersebut selalu bertambah 3 dari bilangan sebelumnya (12 + 3 = 15)."
+      },
+      {
+        nomor: 3,
+        tanya: "Dalam kegiatan rutinitas pagi Sinta dari hari Senin sampai Jumat, manakah kegiatan yang termasuk pola berulang sama setiap hari?",
+        opsi: {
+          A: "Bangun tidur, mandi, dan sarapan pagi",
+          B: "Warna seragam sekolah yang dipakai",
+          C: "Buku mata pelajaran yang dibawa",
+          D: "Kegiatan pembiasaan pagi di lapangan"
+        },
+        kunci: "A",
+        bahas: "Bangun tidur, mandi, dan sarapan dilakukan berulang setiap hari, sedangkan seragam dan buku pelajaran berganti sesuai jadwal hari."
+      },
+      {
+        nomor: 4,
+        tanya: "Memilih informasi yang penting sesuai tujuan dan mengabaikan detail yang tidak diperlukan merupakan pengertian dari…",
+        opsi: {
+          A: "Algoritma",
+          B: "Pengenalan pola",
+          C: "Abstraksi",
+          D: "Urutan langkah"
+        },
+        kunci: "C",
+        bahas: "Abstraksi berfokus menyaring informasi yang relevan dengan tujuan dan membuang informasi yang tidak dibutuhkan."
+      },
+      {
+        nomor: 5,
+        tanya: "Bayu ingin membuat denah rute jalan kaki dari rumahnya ke sekolah. Informasi manakah yang PALING penting dicantumkan?",
+        opsi: {
+          A: "Warna cat pagar rumah tetangga",
+          B: "Nama jalan, pertigaan, dan arah belokan",
+          C: "Jumlah burung yang hinggap di pohon",
+          D: "Merek sepatu yang dipakai Bayu"
+        },
+        kunci: "B",
+        bahas: "Untuk tujuan mencari rute perjalanan, informasi penting adalah nama jalan, persimpangan, dan arah belokan."
+      },
+      {
+        nomor: 6,
+        tanya: "Sinta ingin mengatur isi tas sekolah untuk besok pagi. Informasi manakah yang BOLEH diabaikan karena tidak memengaruhi isi tas?",
+        opsi: {
+          A: "Jadwal pelajaran hari besok",
+          B: "Tugas atau PR yang harus dikumpulkan",
+          C: "Harga tas saat dibeli di toko",
+          D: "Perlengkapan praktik yang diminta guru"
+        },
+        kunci: "C",
+        bahas: "Harga tas tidak berpengaruh pada buku atau alat tulis yang harus dimasukkan ke dalam tas."
+      },
+      {
+        nomor: 7,
+        tanya: "Agar langkah algoritma mudah dipahami dan tidak membingungkan, setiap langkah tindakan sebaiknya diawali dengan…",
+        opsi: {
+          A: "Kata kerja perintah baku yang jelas (seperti AMBIL, TUANG, ADUK)",
+          B: "Kalimat cerita yang sangat panjang",
+          C: "Kata tanya seperti mengapa dan bagaimana",
+          D: "Nama merek alat yang digunakan"
+        },
+        kunci: "A",
+        bahas: "Kata kerja perintah baku membuat setiap langkah tindakan langsung jelas dikerjakan."
+      },
+      {
+        nomor: 8,
+        tanya: "Dalam bagan alur (flowchart) sederhana, simbol berbentuk OVAL digunakan untuk menandai…",
+        opsi: {
+          A: "Langkah menghitung angka",
+          B: "Titik MULAI dan titik SELESAI",
+          C: "Arah belokan ke kanan",
+          D: "Langkah mengaduk minuman"
+        },
+        kunci: "B",
+        bahas: "Simbol oval (terminator) menandai awal (MULAI) dan akhir (SELESAI) suatu bagan alur."
+      },
+      {
+        nomor: 9,
+        tanya: "Simbol berbentuk KOTAK persegi panjang dalam bagan alur berfungsi untuk menuliskan…",
+        opsi: {
+          A: "Judul buku pelajaran",
+          B: "Titik berhenti selamanya",
+          C: "Satu langkah tindakan atau proses yang dikerjakan",
+          D: "Hiasan tepi halaman"
+        },
+        kunci: "C",
+        bahas: "Simbol kotak berisi langkah tindakan/proses yang dijalankan secara berurutan."
+      },
+      {
+        nomor: 10,
+        tanya: "Fungsi garis PANAH (→ atau ↓) yang menghubungkan antar simbol dalam bagan alur adalah…",
+        opsi: {
+          A: "Menunjukkan arah urutan langkah berikutnya",
+          B: "Menghapus langkah yang salah",
+          C: "Menandai informasi yang harus diabaikan",
+          D: "Menggantikan simbol MULAI"
+        },
+        kunci: "A",
+        bahas: "Garis panah menunjukkan aliran atau arah urutan langkah dari satu simbol ke simbol selanjutnya."
+      }
+    ];
+
+    function renderSoalP2() {
+      const wadah = document.getElementById("wadah-soal-p2");
+      wadah.innerHTML = SOAL_P2.map(item => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari ${SOAL_P2.length}</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="q${item.nomor}" value="${huruf}">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updateProgres() {
+      let terjawab = 0;
+      SOAL_P2.forEach(item => {
+        if (document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          terjawab++;
+        }
+      });
+      document.getElementById("teks-progres").textContent = `Terjawab: ${terjawab} dari ${SOAL_P2.length} soal`;
+      document.getElementById("bar-progres").style.width = `${(terjawab / SOAL_P2.length) * 100}%`;
+    }
+
+    function periksaLatihanP2() {
+      const hasilBox = document.getElementById("hasil-latihan-p2");
+
+      let belumDijawab = [];
+      SOAL_P2.forEach(item => {
+        if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          belumDijawab.push(item.nomor);
+        }
+      });
+
+      if (belumDijawab.length > 0) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = `⚠️ Masih ada soal yang belum dijawab: <strong>Nomor ${belumDijawab.join(", ")}</strong>. Lengkapi dulu semua jawabanmu ya!`;
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let jumlahBenar = 0;
+
+      SOAL_P2.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        const bahas = document.getElementById(`bahas-q${item.nomor}`);
+        const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
+
+        ["A", "B", "C", "D"].forEach(h => {
+          const lbl = document.getElementById(`lbl-q${item.nomor}-${h}`);
+          lbl.classList.remove("kunci-benar", "pilihan-salah");
+        });
+
+        const lblKunci = document.getElementById(`lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.remove("salah");
+          card.classList.add("benar");
+        } else {
+          card.classList.remove("benar");
+          card.classList.add("salah");
+          const lblSalah = document.getElementById(`lbl-q${item.nomor}-${terpilih}`);
+          lblSalah.classList.add("pilihan-salah");
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = Math.round((jumlahBenar / SOAL_P2.length) * 100);
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Selamat! Kamu telah menguasai materi Pertemuan 2.</strong></div>
+          <div class="skor-angka">Skor: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${SOAL_P2.length} soal</strong>. Nilai otomatis dicatat.</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor kamu belum mencapai KKTP (70). Yuk baca pembahasan di atas dan coba lagi!</strong></div>
+          <div class="skor-angka">Skor: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${SOAL_P2.length} soal</strong>.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 1", "Pertemuan 2", "Latihan P2", skorAkhir);
+      }
+    }
+
+    function ulangiLatihanP2() {
+      document.getElementById("form-latihan-p2").reset();
+      updateProgres();
+      SOAL_P2.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        card.classList.remove("benar", "salah");
+        document.getElementById(`bahas-q${item.nomor}`).style.display = "none";
+        ["A", "B", "C", "D"].forEach(h => {
+          document.getElementById(`lbl-q${item.nomor}-${h}`).classList.remove("kunci-benar", "pilihan-salah");
+        });
+      });
+      const hasilBox = document.getElementById("hasil-latihan-p2");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderSoalP2();
+  </script>
+</body>
+</html>
