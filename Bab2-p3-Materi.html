@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P3 Bab 2: Program Kertas &amp; Pengujian - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MATERI PERTEMUAN 3 BAB 2 === */
+    .materi-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.22);
+    }
+
+    .materi-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .materi-hero h2 {
+      color: #fff;
+      font-size: 1.44rem;
+      margin: 0 0 6px;
+    }
+
+    .materi-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .materi-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .materi-card h3 {
+      color: #134e4a;
+      font-size: 1.18rem;
+      margin: 0 0 10px;
+    }
+
+    .materi-card p {
+      color: var(--text);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin: 0 0 12px;
+    }
+
+    /* 3 Pilar Struktur Program Kertas (Gambar 2.15 Buku Murid) */
+    .pilar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    @media (max-width: 680px) {
+      .pilar-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pilar-item {
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      border: 2px solid;
+    }
+
+    .pilar-item.urutan {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .pilar-item.cabang {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      color: #1e3a8a;
+    }
+
+    .pilar-item.ulang {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+
+    .pilar-item h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+
+    /* Kode Program Kertas Robot Penyiram */
+    .kode-kertas {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      margin: 12px 0;
+    }
+
+    .kode-kertas .kw-loop {
+      color: #fbbf24;
+      font-weight: 800;
+    }
+
+    .kode-kertas .kw-if {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .kode-kertas .kw-step {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .note-box {
+      background: #f0fdfa;
+      border-left: 5px solid #0d9488;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.91rem;
+      color: #115e59;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+
+    /* Tabel Jejak Program & 4 Susunan Uji */
+    .tabel-materi {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 12px 0 14px;
+    }
+
+    .tabel-materi th,
+    .tabel-materi td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 11px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .tabel-materi th {
+      background: #0f766e;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tabel-materi tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .badge-kering {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .badge-basah {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .badge-siram {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .badge-lewati {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    /* Simulator Interaktif 4 Susunan Pot (Gambar 2.9 Buku Murid) */
+    .sim-pot-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .susunan-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pot-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto 12px;
+    }
+
+    .pot-card {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 10px;
+    }
+
+    .pot-card.kering {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .pot-card.basah {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .tahukah-box {
+      background: #eef2ff;
+      border: 1.5px solid #6366f1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      color: #312e81;
+      font-size: 0.91rem;
+      line-height: 1.55;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER MATERI P3 BAB 2 -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 3 • LANGKAH 1: MATERI INTI</span>
+      <h2>Program Kertas Gabungan &amp; Pengujian Multi-Susunan</h2>
+      <p>Menggabungkan urutan, percabangan, dan perulangan menjadi program kertas <strong>Robot Penyiram</strong> serta mengujinya pada berbagai susunan pot.</p>
+    </section>
+
+    <!-- BAGIAN D: MENGGABUNGKAN URUTAN, PERCABANGAN, DAN PERULANGAN -->
+    <section class="materi-card">
+      <h3>A. Tiga Struktur Dasar Program Kertas</h3>
+      <p>
+        Hampir semua program komputer, sesederhana apa pun, tersusun dari tiga struktur dasar yang bekerja bersama:
+      </p>
+
+      <div class="pilar-grid">
+        <div class="pilar-item urutan">
+          <h4>1. URUTAN</h4>
+          <p style="margin:0;font-size:0.86rem;">Langkah demi langkah dikerjakan berurutan dari atas ke bawah.</p>
+        </div>
+        <div class="pilar-item cabang">
+          <h4>2. PERCABANGAN</h4>
+          <p style="margin:0;font-size:0.86rem;">Memilih satu jalan berdasarkan kondisi (<code>JIKA–MAKA–JIKA TIDAK</code>).</p>
+        </div>
+        <div class="pilar-item ulang">
+          <h4>3. PERULANGAN</h4>
+          <p style="margin:0;font-size:0.86rem;">Mengulang langkah yang sama hingga batas tertentu (<code>ULANGI</code>).</p>
+        </div>
+      </div>
+
+      <p>Berikut <strong>Program Kertas Robot Penyiram</strong> untuk memeriksa 3 pot tanaman secara berurutan:</p>
+
+      <div class="kode-kertas">
+        <span class="kw-loop">ULANGI 3 KALI:</span><br>
+        &nbsp;&nbsp;<span class="kw-if">JIKA</span> tanah KERING <span class="kw-if">MAKA</span> SIRAM<br>
+        &nbsp;&nbsp;<span class="kw-if">JIKA TIDAK</span> LEWATI<br>
+        &nbsp;&nbsp;<span class="kw-step">MAJU 1</span><br>
+        <span class="kw-loop">SELESAI ULANG</span>
+      </div>
+
+      <div class="note-box">
+        <strong>🔍 Perhatikan Letak Perintah <code>MAJU 1</code>:</strong><br>
+        Perintah <code>MAJU 1</code> berada <strong>di dalam perulangan</strong>, tetapi <strong>di luar percabangan</strong>. Artinya, baik pot itu disiram maupun dilewati, robot <strong>selalu maju 1 langkah</strong> ke pot berikutnya setelah mengambil keputusan!
+      </div>
+
+      <h4 style="color:#134e4a;margin:14px 0 6px;">Jejak Program (Tracing) untuk Susunan: KERING, BASAH, KERING</h4>
+      <table class="tabel-materi">
+        <thead>
+          <tr>
+            <th>Putaran</th>
+            <th>Robot di</th>
+            <th>Tanah KERING?</th>
+            <th>Tindakan</th>
+            <th>Lalu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>Pot 1 (<span class="badge-kering">KERING</span>)</td>
+            <td><strong>YA</strong></td>
+            <td><span class="badge-siram">SIRAM</span></td>
+            <td>MAJU 1</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>Pot 2 (<span class="badge-basah">BASAH</span>)</td>
+            <td><strong>TIDAK</strong></td>
+            <td><span class="badge-lewati">LEWATI</span></td>
+            <td>MAJU 1</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>Pot 3 (<span class="badge-kering">KERING</span>)</td>
+            <td><strong>YA</strong></td>
+            <td><span class="badge-siram">SIRAM</span></td>
+            <td>MAJU 1, selesai</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- BAGIAN E: MENGUJI PROGRAM PADA LEBIH DARI SATU SUSUNAN -->
+    <section class="materi-card">
+      <h3>B. Menguji Program (Testing) pada Empat Susunan Pot</h3>
+      <p>
+        Menguji program bukan sekadar mencoba satu kali. Ujilah dengan beberapa susunan yang berbeda, termasuk <strong>kasus ekstrem</strong> (semua pot kering atau semua pot basah). Program yang benar pada semua susunan berarti kamu menulis <strong>aturan umum</strong>, bukan tebakan untuk satu kasus saja!
+      </p>
+
+      <!-- SIMULATOR INTERAKTIF 4 SUSUNAN GAMBAR 2.9 BUKU MURID -->
+      <div class="sim-pot-box">
+        <div style="font-weight:800;color:#134e4a;margin-bottom:10px;">🧪 Uji Program Robot Penyiram pada 4 Susunan Buku Murid:</div>
+        <div class="susunan-btns">
+          <button type="button" class="btn btn-primary" onclick="ujiSusunan(1)">Susunan 1 (K–B–K)</button>
+          <button type="button" class="btn btn-warning" onclick="ujiSusunan(2)">Susunan 2 (Semua Kering)</button>
+          <button type="button" class="btn btn-bab" onclick="ujiSusunan(3)">Susunan 3 (Semua Basah)</button>
+          <button type="button" class="btn btn-success" onclick="ujiSusunan(4)">Susunan 4 (B–K–B)</button>
+        </div>
+
+        <div class="pot-row" id="wadah-pot-sim"></div>
+        <div id="info-susunan-sim" style="font-size:0.9rem;font-weight:700;color:#0f766e;"></div>
+      </div>
+
+      <div class="tahukah-box">
+        <strong>💡 Tahukah Kamu?</strong><br>
+        Pada pemrograman sungguhan, kebiasaan menguji program dengan berbagai kasus beragam (termasuk kasus ekstrem) disebut <strong>“testing”</strong>.
+      </div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p3.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 3
+      </a>
+      <a href="Bab2-p3-LKPD.html" class="btn btn-bab" style="text-decoration:none;">
+        Lanjut ke LKPD 2C (Langkah 2) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 3 • Materi: Program Kertas & Pengujian",
+        homeBab: "Bab2-p3.html"
+      });
+    }
+
+    const SUSUNAN_POT = {
+      1: {
+        nama: "Susunan 1 (Kering – Basah – Kering)",
+        pots: ["KERING", "BASAH", "KERING"],
+        ket: "Pot 1 dan Pot 3 disiram, sedangkan Pot 2 dilewati."
+      },
+      2: {
+        nama: "Susunan 2 — Kasus Ekstrem (Semua Pot Kering: K – K – K)",
+        pots: ["KERING", "KERING", "KERING"],
+        ket: "Semua kondisi bernilai YA, sehingga ketiga pot disiram seluruhnya!"
+      },
+      3: {
+        nama: "Susunan 3 — Kasus Ekstrem (Semua Pot Basah: B – B – B)",
+        pots: ["BASAH", "BASAH", "BASAH"],
+        ket: "Semua kondisi bernilai TIDAK, sehingga robot tetap berjalan melewati ketiga pot tanpa menyiram satu pun!"
+      },
+      4: {
+        nama: "Susunan 4 (Basah – Kering – Basah)",
+        pots: ["BASAH", "KERING", "BASAH"],
+        ket: "Hanya Pot 2 yang disiram, sedangkan Pot 1 dan Pot 3 dilewati."
+      }
+    };
+
+    function ujiSusunan(nomor) {
+      const data = SUSUNAN_POT[nomor];
+      const wadah = document.getElementById("wadah-pot-sim");
+      wadah.innerHTML = data.pots.map((kond, idx) => {
+        const isKering = kond === "KERING";
+        return `
+          <div class="pot-card ${isKering ? "kering" : "basah"}">
+            <div style="font-size:0.78rem;font-weight:800;color:#475569;">Pot ${idx + 1}</div>
+            <div style="font-size:1.7rem;margin:4px 0;">🌱</div>
+            <div><span class="${isKering ? "badge-kering" : "badge-basah"}">${kond}</span></div>
+            <div style="margin-top:8px;">
+              <span class="${isKering ? "badge-siram" : "badge-lewati"}">${isKering ? "💧 SIRAM" : "⏭️ LEWATI"}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("info-susunan-sim").innerHTML = `<strong>${data.nama}:</strong> ${data.ket}`;
+    }
+
+    ujiSusunan(1);
+  </script>
+</body>
+</html>
