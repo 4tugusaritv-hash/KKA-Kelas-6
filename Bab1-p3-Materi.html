@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Pertemuan 3: Pengujian &amp; Debugging Algoritma - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MATERI PERTEMUAN 3 === */
+    .materi-hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #6366f1 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);
+    }
+
+    .materi-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .materi-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .materi-hero p {
+      color: #e0e7ff;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .section-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-card h3 {
+      font-size: 1.15rem;
+      color: #312e81;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-card p {
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0 0 12px;
+    }
+
+    /* Kartu Konsep Bug vs Debugging */
+    .konsep-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .konsep-duo {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box-konsep {
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid;
+    }
+
+    .box-konsep.bug {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .box-konsep.debug {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .box-konsep h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .box-konsep p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: inherit;
+    }
+
+    /* Grid 4 Jenis Bug */
+    .bug-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .bug-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bug-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+
+    .bug-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag-urutan { background: #fef3c7; color: #92400e; }
+    .tag-hilang { background: #fee2e2; color: #991b1b; }
+    .tag-ambigu { background: #e0e7ff; color: #3730a3; }
+    .tag-berlebih { background: #f3e8ff; color: #6b21a8; }
+
+    .bug-item h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .bug-item p {
+      font-size: 0.88rem;
+      margin: 0 0 8px;
+    }
+
+    .contoh-mini {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .contoh-mini .salah-txt { color: #b91c1c; font-weight: 700; }
+    .contoh-mini .benar-txt { color: #047857; font-weight: 700; }
+
+    /* Alur 4 Langkah Debugging */
+    .alur-debug {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .alur-debug {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .alur-debug {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .langkah-db {
+      background: #eef2ff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .langkah-db .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #4f46e5;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .langkah-db h5 {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
+      color: #312e81;
+    }
+
+    .langkah-db p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #4338ca;
+      line-height: 1.4;
+    }
+
+    /* === SIMULATOR UJI HARFIAH ROBOT BOTA === */
+    .sim-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      border: 2px solid #818cf8;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .sim-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sim-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #a5b4fc;
+      background: #fff;
+      color: #312e81;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .sim-tab.active {
+      background: #4f46e5;
+      border-color: #312e81;
+      color: #fff;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kode-panel, .panggung-panel {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kode-panel h4, .panggung-panel h4 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: #1e293b;
+    }
+
+    .baris-kode {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      margin-bottom: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .baris-kode .no-baris {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .baris-kode.aktif {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      transform: translateX(4px);
+    }
+
+    .baris-kode.sukses {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .baris-kode.gagal {
+      border-color: #ef4444;
+      background: #fef2f2;
+      color: #991b1b;
+      animation: getar 0.35s;
+    }
+
+    @keyframes getar {
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .panggung-visual {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bota-ikon {
+      font-size: 2.6rem;
+      line-height: 1;
+    }
+
+    .status-sim {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .status-sim.error {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .status-sim.ok {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .sim-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sim-btns .btn {
+      flex: 1 1 130px;
+      font-size: 0.86rem;
+      padding: 9px 12px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER MATERI PERTEMUAN 3 -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 3 • LANGKAH 1: MATERI INTI</span>
+      <h2>Pengujian (Testing) &amp; Perbaikan Kesalahan (Debugging)</h2>
+      <p>Komputer dan robot menjalankan perintah <strong>persis seperti yang tertulis</strong>. Jika ada satu langkah tertukar atau terlewat, hasilnya bisa gagal!</p>
+    </section>
+
+    <!-- BAGIAN 1: APA ITU BUG & DEBUGGING? -->
+    <section class="section-card">
+      <h3>🤖 1. Mengenal Bug, Testing, dan Debugging</h3>
+      <p>
+        Dalam permainan <strong>Robot Instruksi</strong>, teman yang berperan sebagai robot tidak boleh menebak-nebak maksud pembuat perintah. Ia hanya melakukan tindakan sesuai tulisan pada bagan alur. Cara menguji langkah demi langkah secara apa adanya disebut <strong>pengujian harfiah (<em>testing</em>)</strong>.
+      </p>
+
+      <div class="konsep-duo">
+        <div class="box-konsep bug">
+          <h4>🐞 Apa itu Bug?</h4>
+          <p><strong>Bug</strong> adalah kesalahan atau kekurangan pada susunan perintah algoritma yang membuat robot berhenti macet, salah arah, atau gagal mencapai tujuan.</p>
+        </div>
+        <div class="box-konsep debug">
+          <h4>🛠️ Apa itu Debugging?</h4>
+          <p><strong>Debugging</strong> adalah proses menelusuri langkah algoritma untuk <strong>menemukan letak bug</strong>, <strong>memperbaikinya</strong>, lalu <strong>mengujinya ulang</strong> sampai berhasil.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: 4 JENIS KESALAHAN UMUM (BUG) -->
+    <section class="section-card">
+      <h3>🔍 2. Empat Jenis Kesalahan Umum (Bug) pada Algoritma</h3>
+      <p>Saat menguji algoritma teman atau hasil buatanmu sendiri, periksalah empat jenis kesalahan berikut:</p>
+
+      <div class="bug-grid">
+        <div class="bug-item">
+          <span class="bug-tag tag-urutan">JENIS BUG 1</span>
+          <h4>1. Urutan yang Salah</h4>
+          <p>Semua langkah sudah benar, tetapi posisinya tertukar sehingga tidak masuk akal saat dijalankan.</p>
+          <div class="contoh-mini">
+            <div class="salah-txt">❌ Salah: Oleskan selai → Ambil roti tawar</div>
+            <div class="benar-txt">✔ Perbaikan: Ambil roti tawar → Oleskan selai</div>
+          </div>
+        </div>
+
+        <div class="bug-item">
+          <span class="bug-tag tag-hilang">JENIS BUG 2</span>
+          <h4>2. Langkah yang Hilang / Terlewat</h4>
+          <p>Ada tindakan penting yang lupa dituliskan sehingga langkah berikutnya tidak bisa dikerjakan robot.</p>
+          <div class="contoh-mini">
+            <div class="salah-txt">❌ Salah: Ambil toples selai → Sendok selai</div>
+            <div class="benar-txt">✔ Perbaikan: Ambil toples → <u>Buka tutup toples</u> → Sendok selai</div>
+          </div>
+        </div>
+
+        <div class="bug-item">
+          <span class="bug-tag tag-ambigu">JENIS BUG 3</span>
+          <h4>3. Langkah yang Ambigu (Tidak Jelas)</h4>
+          <p>Perintah bermakna ganda atau kurang rinci ukuran dan arahnya sehingga robot bingung.</p>
+          <div class="contoh-mini">
+            <div class="salah-txt">❌ Salah: "Jalan ke depan lalu belok"</div>
+            <div class="benar-txt">✔ Perbaikan: "Maju <u>3 langkah</u> lalu belok <u>kanan 90°</u>"</div>
+          </div>
+        </div>
+
+        <div class="bug-item">
+          <span class="bug-tag tag-berlebih">JENIS BUG 4</span>
+          <h4>4. Langkah yang Berlebih / Tidak Perlu</h4>
+          <p>Terdapat perintah yang tidak ada hubungannya dengan tujuan sehingga algoritma menjadi boros waktu.</p>
+          <div class="contoh-mini">
+            <div class="salah-txt">❌ Salah: Ambil gelas → <u>Melompat 2 kali</u> → Tuang air</div>
+            <div class="benar-txt">✔ Perbaikan: Hapus perintah "Melompat 2 kali"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: SIMULATOR INTERAKTIF DEBUGGING -->
+    <section class="sim-box">
+      <h3 style="margin:0 0 6px;color:#312e81;font-size:1.15rem;">🧪 3. Simulator Uji Harfiah Robot Bota</h3>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:#334155;">
+        Pilih kasus di bawah, klik <strong>▶ Jalankan Uji Harfiah</strong> untuk melihat di baris mana Robot Bota mengalami <em>bug</em>, lalu klik <strong>🛠️ Perbaiki Bug</strong> dan uji ulang!
+      </p>
+
+      <div class="sim-tabs">
+        <button type="button" class="sim-tab active" id="stab-0" onclick="pilihKasus(0)">Kasus 1: Membuat Roti Selai</button>
+        <button type="button" class="sim-tab" id="stab-1" onclick="pilihKasus(1)">Kasus 2: Menyikat Gigi</button>
+        <button type="button" class="sim-tab" id="stab-2" onclick="pilihKasus(2)">Kasus 3: Robot Menuju Pintu</button>
+      </div>
+
+      <div class="sim-layout">
+        <div class="kode-panel">
+          <h4 id="judul-kasus">Daftar Instruksi Algoritma</h4>
+          <div id="wadah-baris"></div>
+        </div>
+
+        <div class="panggung-panel">
+          <h4>Layar Pantau Robot Bota</h4>
+          <div class="panggung-visual">
+            <div class="bota-ikon" id="sim-ikon">🤖</div>
+            <div id="sim-aksi" style="font-weight:800;font-size:0.95rem;">Siap menguji algoritma...</div>
+          </div>
+          <div class="status-sim" id="sim-status">
+            Klik tombol <strong>Jalankan Uji Harfiah</strong> untuk menelusuri perintah baris demi baris.
+          </div>
+          <div class="sim-btns">
+            <button type="button" class="btn btn-bab" id="btn-uji" onclick="jalankanUji()">▶ Jalankan Uji Harfiah</button>
+            <button type="button" class="btn btn-success" id="btn-fix" onclick="perbaikiBug()" style="display:none;">🛠️ Perbaiki Bug</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: 4 LANGKAH KERJA DEBUGGING -->
+    <section class="section-card">
+      <h3>🧭 4. Empat Langkah Sistematis Melakukan Debugging</h3>
+      <div class="alur-debug">
+        <div class="langkah-db">
+          <div class="num">1</div>
+          <h5>Uji Harfiah</h5>
+          <p>Jalankan langkah dari MULAI satu per satu tanpa menebak.</p>
+        </div>
+        <div class="langkah-db">
+          <div class="num">2</div>
+          <h5>Tandai Titik Gagal</h5>
+          <p>Hentikan penelusuran tepat di baris tempat masalah muncul.</p>
+        </div>
+        <div class="langkah-db">
+          <div class="num">3</div>
+          <h5>Kenali Jenis Bug</h5>
+          <p>Cek apakah urutan salah, langkah hilang, ambigu, atau berlebih.</p>
+        </div>
+        <div class="langkah-db">
+          <div class="num">4</div>
+          <h5>Perbaiki &amp; Uji Ulang</h5>
+          <p>Ubah instruksi lalu jalankan kembali hingga mencapai SELESAI.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1-p3.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 3
+      </a>
+      <a href="Bab1-p3-LKPD.html" class="btn btn-primary" style="text-decoration:none;">
+        Lanjut ke LKPD P3 (Langkah 2) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Pertemuan 3 • Materi: Pengujian & Debugging Algoritma",
+        homeBab: "Bab1-p3.html"
+      });
+    }
+
+    try {
+      localStorage.setItem("kka_bab1_p3_materi", "1");
+    } catch (e) {}
+
+    const KASUS_SIM = [
+      {
+        judul: "Kasus 1: Algoritma Membuat Roti Selai (Bug: Langkah Hilang)",
+        rusak: [
+          { teks: "[MULAI]", ikon: "🟢", ket: "Robot Bota aktif dan siap bekerja." },
+          { teks: "AMBIL 1 lembar roti tawar", ikon: "🍞", ket: "Roti tawar sudah di piring." },
+          { teks: "AMBIL toples selai cokelat", ikon: "🫙", ket: "Toples selai masih tertutup rapat di meja." },
+          { teks: "SENDOK selai dari dalam toples", ikon: "💥", gagal: true, ket: "GAGAL! Sendok menabrak tutup toples karena belum ada perintah BUKA tutup toples!" },
+          { teks: "OLESKAN selai ke atas roti", ikon: "🔪", ket: "" },
+          { teks: "[SELESAI]", ikon: "🏁", ket: "" }
+        ],
+        benar: [
+          { teks: "[MULAI]", ikon: "🟢", ket: "Robot Bota aktif dan siap bekerja." },
+          { teks: "AMBIL 1 lembar roti tawar", ikon: "🍞", ket: "Roti tawar sudah di piring." },
+          { teks: "AMBIL toples selai cokelat", ikon: "🫙", ket: "Toples selai dipegang Bota." },
+          { teks: "BUKA tutup toples selai", ikon: "🔓", ket: "Perbaikan berhasil! Tutup toples selai terbuka." },
+          { teks: "SENDOK selai dari dalam toples", ikon: "🥄", ket: "Selai berhasil diambil dengan sendok." },
+          { teks: "OLESKAN selai ke atas roti", ikon: "🥪", ket: "Selai teroles rapi di atas roti tawar." },
+          { teks: "[SELESAI]", ikon: "🎉", ket: "BERHASIL! Roti selai cokelat siap disajikan." }
+        ]
+      },
+      {
+        judul: "Kasus 2: Algoritma Menyikat Gigi (Bug: Urutan Salah)",
+        rusak: [
+          { teks: "[MULAI]", ikon: "🟢", ket: "Bota berdiri di depan wastafel." },
+          { teks: "AMBIL sikat gigi bersih", ikon: "🪥", ket: "Sikat gigi sudah di tangan kanan." },
+          { teks: "SIKAT seluruh permukaan gigi", ikon: "💥", gagal: true, ket: "GAGAL! Bota menyikat gigi dengan sikat kering tanpa pasta gigi!" },
+          { teks: "TUANGKAN pasta gigi ke bulu sikat", ikon: "🧴", ket: "" },
+          { teks: "BERKUMUR dengan air bersih", ikon: "💧", ket: "" },
+          { teks: "[SELESAI]", ikon: "🏁", ket: "" }
+        ],
+        benar: [
+          { teks: "[MULAI]", ikon: "🟢", ket: "Bota berdiri di depan wastafel." },
+          { teks: "AMBIL sikat gigi bersih", ikon: "🪥", ket: "Sikat gigi sudah di tangan kanan." },
+          { teks: "TUANGKAN pasta gigi ke bulu sikat", ikon: "🧴", ket: "Urutan diperbaiki! Pasta gigi sudah di atas sikat." },
+          { teks: "SIKAT seluruh permukaan gigi", ikon: "✨", ket: "Gigi disikat bersih dengan pasta gigi." },
+          { teks: "BERKUMUR dengan air bersih", ikon: "💧", ket: "Mulut dibilas hingga bersih." },
+          { teks: "[SELESAI]", ikon: "🎉", ket: "BERHASIL! Gigi bersih dan segar." }
+        ]
+      },
+      {
+        judul: "Kasus 3: Robot Menuju Pintu (Bug: Langkah Ambigu)",
+        rusak: [
+          { teks: "[MULAI]", ikon: "🟢", ket: "Bota berada di tengah ruang kelas." },
+          { teks: "MAJU 2 langkah ke depan", ikon: "👣", ket: "Bota maju 2 langkah menuju lorong." },
+          { teks: "BELOK menuju arah pintu", ikon: "💥", gagal: true, ket: "GAGAL! Perintah 'BELOK' terlalu ambigu — Bota bingung harus belok kiri atau kanan!" },
+          { teks: "MAJU 3 langkah keluar pintu", ikon: "🚪", ket: "" },
+          { teks: "[SELESAI]", ikon: "🏁", ket: "" }
+        ],
+        benar: [
+          { teks: "[MULAI]", ikon: "🟢", ket: "Bota berada di tengah ruang kelas." },
+          { teks: "MAJU 2 langkah ke depan", ikon: "👣", ket: "Bota maju 2 langkah menuju lorong." },
+          { teks: "BELOK KANAN 90 derajat", ikon: "↪️", ket: "Perintah jelas! Bota berputar ke kanan menghadap pintu." },
+          { teks: "MAJU 3 langkah keluar pintu", ikon: "🚪", ket: "Bota berjalan tepat melewati pintu." },
+          { teks: "[SELESAI]", ikon: "🎉", ket: "BERHASIL! Bota tiba di luar pintu tanpa menabrak." }
+        ]
+      }
+    ];
+
+    let kasusIdx = 0;
+    let sudahDiperbaiki = false;
+    let timerSim = null;
+
+    function pilihKasus(idx) {
+      clearInterval(timerSim);
+      kasusIdx = idx;
+      sudahDiperbaiki = false;
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`stab-${i}`).classList.toggle("active", i === idx);
+      }
+      document.getElementById("btn-fix").style.display = "none";
+      document.getElementById("btn-uji").disabled = false;
+      document.getElementById("sim-ikon").textContent = "🤖";
+      document.getElementById("sim-aksi").textContent = "Siap menguji algoritma...";
+      const st = document.getElementById("sim-status");
+      st.className = "status-sim";
+      st.innerHTML = "Klik <strong>▶ Jalankan Uji Harfiah</strong> untuk melihat jalannya perintah baris demi baris.";
+      renderBarisKode();
+    }
+
+    function renderBarisKode() {
+      const data = KASUS_SIM[kasusIdx];
+      const daftar = sudahDiperbaiki ? data.benar : data.rusak;
+      document.getElementById("judul-kasus").textContent = sudahDiperbaiki
+        ? data.judul.replace(/\(Bug:.*\)/, "(✔ Sudah Diperbaiki)")
+        : data.judul;
+
+      document.getElementById("wadah-baris").innerHTML = daftar.map((item, i) => `
+        <div class="baris-kode" id="baris-${i}">
+          <span class="no-baris">${i + 1}</span>
+          <span>${item.teks}</span>
+        </div>
+      `).join("");
+    }
+
+    function jalankanUji() {
+      clearInterval(timerSim);
+      renderBarisKode();
+      const data = KASUS_SIM[kasusIdx];
+      const daftar = sudahDiperbaiki ? data.benar : data.rusak;
+      const btnUji = document.getElementById("btn-uji");
+      const btnFix = document.getElementById("btn-fix");
+      const st = document.getElementById("sim-status");
+
+      btnUji.disabled = true;
+      st.className = "status-sim";
+      st.textContent = "Menelusuri langkah demi langkah secara harfiah...";
+
+      let step = 0;
+      timerSim = setInterval(() => {
+        if (step > 0) {
+          const prev = document.getElementById(`baris-${step - 1}`);
+          if (prev && !prev.classList.contains("gagal")) {
+            prev.classList.remove("aktif");
+            prev.classList.add("sukses");
+          }
+        }
+
+        const barisEl = document.getElementById(`baris-${step}`);
+        const item = daftar[step];
+        barisEl.classList.add("aktif");
+        document.getElementById("sim-ikon").textContent = item.ikon;
+        document.getElementById("sim-aksi").textContent = `Baris ${step + 1}: ${item.teks}`;
+
+        if (item.gagal) {
+          clearInterval(timerSim);
+          barisEl.classList.remove("aktif");
+          barisEl.classList.add("gagal");
+          st.className = "status-sim error";
+          st.textContent = item.ket;
+          btnUji.disabled = false;
+          btnFix.style.display = "inline-flex";
+          return;
+        }
+
+        st.textContent = item.ket;
+        step++;
+
+        if (step >= daftar.length) {
+          clearInterval(timerSim);
+          barisEl.classList.remove("aktif");
+          barisEl.classList.add("sukses");
+          st.className = "status-sim ok";
+          st.textContent = item.ket;
+          btnUji.disabled = false;
+        }
+      }, 950);
+    }
+
+    function perbaikiBug() {
+      clearInterval(timerSim);
+      sudahDiperbaiki = true;
+      renderBarisKode();
+      document.getElementById("btn-fix").style.display = "none";
+      document.getElementById("sim-ikon").textContent = "🛠️";
+      document.getElementById("sim-aksi").textContent = "Instruksi telah diperbaiki!";
+      const st = document.getElementById("sim-status");
+      st.className = "status-sim";
+      st.innerHTML = "Bug sudah diperbaiki. Klik <strong>▶ Jalankan Uji Harfiah</strong> sekali lagi untuk memastikan berhasil sampai SELESAI!";
+    }
+
+    pilihKasus(0);
+  </script>
+</body>
+</html>
