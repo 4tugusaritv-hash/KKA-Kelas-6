@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P2 Bab 2: Perulangan &amp; Kondisi Berhenti - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MATERI PERTEMUAN 2 BAB 2 === */
+    .materi-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.22);
+    }
+
+    .materi-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .materi-hero h2 {
+      color: #fff;
+      font-size: 1.44rem;
+      margin: 0 0 6px;
+    }
+
+    .materi-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .materi-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .materi-card h3 {
+      color: #134e4a;
+      font-size: 1.18rem;
+      margin: 0 0 10px;
+    }
+
+    .materi-card p {
+      color: var(--text);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin: 0 0 12px;
+    }
+
+    /* Perbandingan 8 Baris vs 3 Baris (Gambar 2.5 Buku Murid) */
+    .banding-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0 16px;
+    }
+
+    @media (max-width: 680px) {
+      .banding-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kode-panel {
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px solid;
+    }
+
+    .kode-panel.boros {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+
+    .kode-panel.hemat {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+
+    .kode-panel h4 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+    }
+
+    .kode-panel.boros h4 {
+      color: #991b1b;
+    }
+
+    .kode-panel.hemat h4 {
+      color: #065f46;
+    }
+
+    .kode-kertas {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .kode-kertas .kw {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .kode-kertas .cond {
+      color: #facc15;
+      font-weight: 700;
+    }
+
+    /* Tabel Bentuk Perulangan */
+    .tabel-materi {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 12px 0 16px;
+    }
+
+    .tabel-materi th,
+    .tabel-materi td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tabel-materi th {
+      background: #0f766e;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tabel-materi tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Simulasi Interaktif ULANGI SAMPAI gelas penuh */
+    .sim-gelas {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .gelas-visual {
+      width: 96px;
+      height: 140px;
+      margin: 12px auto;
+      border: 4px solid #334155;
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .air-fill {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      transition: height 0.35s ease;
+    }
+
+    /* Kotak Peringatan & Tips */
+    .bahaya-box {
+      background: #fef2f2;
+      border: 2px solid #ef4444;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      color: #991b1b;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .tips-box {
+      background: #f0fdfa;
+      border: 1.5px solid #14b8a6;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      color: #115e59;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .tips-box ol {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER MATERI P2 BAB 2 -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 2 • LANGKAH 1: MATERI INTI</span>
+      <h2>Perulangan: ULANGI n KALI, ULANGI SAMPAI &amp; Kondisi Berhenti</h2>
+      <p>Menyingkat langkah yang berpola agar ringkas, mudah dibaca, dan tidak membuat robot terjebak selamanya.</p>
+    </section>
+
+    <!-- BAGIAN C.1: MENGAPA PERLU PERULANGAN -->
+    <section class="materi-card">
+      <h3>A. Menyingkat Langkah yang Berpola (ULANGI n KALI)</h3>
+      <p>
+        Ingatkah kamu cerita Sinta yang ingin meminta Robot Beta mengelap meja 10 kali? Jika sebuah langkah berulang dengan pola yang sama, kita tidak perlu menulisnya berkali-kali. <strong>Perulangan</strong> menuliskannya satu kali, lalu menyatakan berapa kali atau sampai kapan langkah itu diulang.
+      </p>
+
+      <div class="banding-grid">
+        <div class="kode-panel boros">
+          <h4>❌ Tanpa Perulangan: 8 Baris (Capek Menulis!)</h4>
+          <div class="kode-kertas">
+            MAJU 2<br>
+            BELOK KANAN<br>
+            MAJU 2<br>
+            BELOK KANAN<br>
+            MAJU 2<br>
+            BELOK KANAN<br>
+            MAJU 2<br>
+            BELOK KANAN
+          </div>
+        </div>
+
+        <div class="kode-panel hemat">
+          <h4>✅ Dengan Perulangan: 4 Baris Ringkas!</h4>
+          <div class="kode-kertas">
+            <span class="kw">ULANGI</span> <span class="cond">4 KALI</span>:<br>
+            &nbsp;&nbsp;MAJU 2<br>
+            &nbsp;&nbsp;BELOK KANAN<br>
+            <span class="kw">SELESAI ULANG</span>
+          </div>
+          <p style="font-size:0.86rem;color:#065f46;margin:10px 0 0;">
+            Hasil geraknya sama persis (robot berjalan membentuk persegi), tetapi instruksinya jauh lebih singkat!
+          </p>
+        </div>
+      </div>
+
+      <!-- TABEL DUA BENTUK PERULANGAN -->
+      <table class="tabel-materi">
+        <thead>
+          <tr>
+            <th>Bentuk Perulangan</th>
+            <th>Cara Penulisan Baku</th>
+            <th>Contoh Penerapan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Perulangan dengan jumlah tetap</strong></td>
+            <td><code>ULANGI n KALI:<br>&nbsp;&nbsp;langkah<br>SELESAI ULANG</code></td>
+            <td><code>ULANGI 4 KALI:<br>&nbsp;&nbsp;MAJU 2, BELOK KANAN<br>SELESAI ULANG</code></td>
+          </tr>
+          <tr>
+            <td><strong>2. Perulangan dengan syarat berhenti</strong></td>
+            <td><code>ULANGI SAMPAI kondisi:<br>&nbsp;&nbsp;langkah<br>SELESAI ULANG</code></td>
+            <td><code>ULANGI SAMPAI gelas penuh:<br>&nbsp;&nbsp;TUANG air<br>SELESAI ULANG</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- BAGIAN C.2: SIMULASI ULANGI SAMPAI GELAS PENUH -->
+    <section class="materi-card">
+      <h3>B. Cara Kerja ULANGI SAMPAI (Periksa Kondisi Dulu!)</h3>
+      <p>
+        Pada perintah <strong>ULANGI SAMPAI kondisi</strong>, robot memeriksa kondisi berhenti lebih dulu sebelum menuang. Jika kondisi berhenti belum terpenuhi (jawabannya <strong>TIDAK</strong>), langkah dijalankan lagi lalu kembali memeriksa kondisi. Jika sudah terpenuhi (<strong>YA</strong>), perulangan berhenti!
+      </p>
+
+      <div class="sim-gelas">
+        <div style="font-weight:800;color:#134e4a;">🧪 Simulasi Interaktif: <code>ULANGI SAMPAI gelas penuh: TUANG air</code></div>
+        <div class="gelas-visual">
+          <div class="air-fill" id="air-gelas"></div>
+        </div>
+        <div id="status-gelas" style="font-size:0.92rem;font-weight:700;color:#0f766e;margin-bottom:10px;">
+          Keadaan awal: Gelas kosong (0%). Apakah gelas penuh? → TIDAK.
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button type="button" class="btn btn-primary" id="btn-tuang" onclick="tuangAirSim()">💧 Jalankan 1 Putaran (TUANG air)</button>
+          <button type="button" class="btn btn-outline" onclick="resetGelasSim()">↺ Kosongkan Gelas</button>
+        </div>
+      </div>
+
+      <!-- PERINGATAN PENTING: ULANGI SELAMANYA -->
+      <div class="bahaya-box">
+        <strong>🚨 PENTING! Bahaya Perulangan Tanpa Kondisi Berhenti:</strong><br>
+        Setiap perulangan <strong>wajib memiliki kondisi berhenti</strong>. Perintah seperti <code>ULANGI SELAMANYA: TEPUK</code> tidak pernah berhenti karena tidak ada jalan keluar—robot akan terus bertepuk tangan dan terjebak selamanya!
+      </div>
+
+      <!-- TIPS MENULIS PERULANGAN -->
+      <div class="tips-box">
+        <strong>💡 Tips Menulis Perulangan yang Benar:</strong>
+        <ol>
+          <li>Masukkan ke dalam perulangan <strong>hanya langkah yang sama</strong> pada setiap putaran.</li>
+          <li>Tentukan dulu batasnya: diulang <strong>berapa kali</strong> (<code>ULANGI n KALI</code>), atau <strong>sampai kondisi apa</strong> (<code>ULANGI SAMPAI</code>)?</li>
+          <li>Selalu tutup blok perulangan dengan kata baku <strong>SELESAI ULANG</strong> agar batasnya jelas.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab2-p2-LKPD.html" class="btn btn-bab" style="text-decoration:none;">
+        Lanjut ke LKPD 2B (Langkah 2) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 2 • Materi: Perulangan",
+        homeBab: "Bab2-p2.html"
+      });
+    }
+
+    let persenAir = 0;
+
+    function tuangAirSim() {
+      const airEl = document.getElementById("air-gelas");
+      const statusEl = document.getElementById("status-gelas");
+      const btnTuang = document.getElementById("btn-tuang");
+
+      if (persenAir >= 100) return;
+
+      persenAir += 25;
+      airEl.style.height = persenAir + "%";
+
+      if (persenAir < 100) {
+        statusEl.innerHTML = `💧 Robot menuang air (${persenAir}%). Cek kembali: <strong>Apakah gelas penuh? → TIDAK</strong> (ulang lagi!).`;
+      } else {
+        statusEl.innerHTML = `✅ Gelas terisi 100%! Cek kondisi: <strong>Apakah gelas penuh? → YA → SELESAI ULANG!</strong>`;
+        btnTuang.disabled = true;
+      }
+    }
+
+    function resetGelasSim() {
+      persenAir = 0;
+      document.getElementById("air-gelas").style.height = "0%";
+      document.getElementById("status-gelas").innerHTML = "Keadaan awal: Gelas kosong (0%). Apakah gelas penuh? → TIDAK.";
+      document.getElementById("btn-tuang").disabled = false;
+    }
+  </script>
+</body>
+</html>
