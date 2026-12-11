@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD Pertemuan 3: Detektif Bug Algoritma - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD PERTEMUAN 3 === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #6366f1 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #e0e7ff;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .misi-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .misi-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .misi-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .poin-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .misi-card h3 {
+      font-size: 1.14rem;
+      color: #312e81;
+      margin: 0 0 6px;
+    }
+
+    .misi-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    /* === MISI 1: DIAGNOSIS 4 JENIS BUG === */
+    .diag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diag-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+
+    .diag-item.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .diag-item.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .diag-kasus {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .diag-opsi {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .diag-opsi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pill-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: #4f46e5;
+      background: #eef2ff;
+    }
+
+    .pill-btn.aktif {
+      border-color: #4f46e5;
+      background: #4f46e5;
+      color: #fff;
+    }
+
+    /* === MISI 2: SUSUN ULANG & SISIPKAN BAGAN ALUR === */
+    .kasus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .kasus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .alur-box {
+      border: 1.5px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+
+    .alur-box.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .alur-box.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .alur-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: #312e81;
+    }
+
+    .alur-hint {
+      font-size: 0.84rem;
+      color: #475569;
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .step-row.fixed {
+      background: #eef2ff;
+      border-color: #a5b4fc;
+      color: #312e81;
+      justify-content: center;
+    }
+
+    .step-row.buang {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      text-decoration: line-through;
+      color: #991b1b;
+    }
+
+    .mini-ctrl {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: #f1f5f9;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #e0e7ff;
+      border-color: #4f46e5;
+    }
+
+    .mini-btn.del {
+      background: #fef2f2;
+      border-color: #f87171;
+      color: #991b1b;
+    }
+
+    .sisip-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      font-size: 0.85rem;
+    }
+
+    .sisip-box label {
+      display: block;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .sisip-box select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    /* === MISI 3: PETA ROBOT BOTA 4x4 === */
+    .peta-wrap {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .peta-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-4x4 {
+      display: grid;
+      grid-template-columns: repeat(4, 54px);
+      grid-template-rows: repeat(4, 54px);
+      gap: 4px;
+      background: #cbd5e1;
+      padding: 6px;
+      border-radius: 12px;
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    .sel-peta {
+      background: #fff;
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      position: relative;
+    }
+
+    .sel-peta small {
+      font-size: 0.62rem;
+      color: #64748b;
+      position: absolute;
+      top: 2px;
+      left: 4px;
+    }
+
+    .sel-peta.tembok {
+      background: #334155;
+      color: #fff;
+    }
+
+    .sel-peta.start {
+      background: #dbeafe;
+      border: 2px solid #2563eb;
+    }
+
+    .sel-peta.finis {
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+    }
+
+    .kode-robot {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kode-robot ol {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.75;
+      color: #1e293b;
+    }
+
+    .tanya-robot {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .tanya-robot {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tanya-robot label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #312e81;
+      margin-bottom: 5px;
+    }
+
+    .tanya-robot select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .feedback-mini {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Hasil Akhir */
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD PERTEMUAN 3 -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 3 • LANGKAH 2: LKPD INTERAKTIF</span>
+      <h2>LKPD 2: Detektif Bug &amp; Uji Harfiah Algoritma</h2>
+      <p>Selesaikan 3 misi pemeriksaan algoritma berikut secara teliti untuk menemukan dan memperbaiki kesalahan (<em>bug</em>)!</p>
+    </section>
+
+    <!-- ================= MISI 1: DIAGNOSIS 4 JENIS BUG ================= -->
+    <section class="misi-card" id="sec-misi1">
+      <div class="misi-header">
+        <span class="misi-badge">MISI 1 • KLASIFIKASI KESALAHAN</span>
+        <span class="poin-badge">Bobot: 40 Poin (4 × 10)</span>
+      </div>
+      <h3>1. Diagnosis Jenis Bug pada Cuplikan Perintah</h3>
+      <p class="misi-desc">Bacalah setiap cuplikan algoritma di bawah ini, lalu klik tombol jenis kesalahan (<em>bug</em>) yang paling tepat!</p>
+
+      <div class="diag-list" id="wadah-diag"></div>
+      <div class="feedback-mini" id="fb-misi1"></div>
+    </section>
+
+    <!-- ================= MISI 2: PERBAIKI 2 BAGAN ALUR RUSAK ================= -->
+    <section class="misi-card" id="sec-misi2">
+      <div class="misi-header">
+        <span class="misi-badge">MISI 2 • BEDAH BAGAN ALUR</span>
+        <span class="poin-badge">Bobot: 40 Poin (2 × 20)</span>
+      </div>
+      <h3>2. Perbaiki Dua Bagan Alur yang Bermasalah</h3>
+      <p class="misi-desc">Gunakan tombol panah <strong>▲ / ▼</strong> untuk menukar urutan, tombol <strong>✕</strong> untuk mencoret langkah berlebih, dan pilih posisi sisipan langkah yang hilang.</p>
+
+      <div class="kasus-grid">
+        <!-- KASUS A: MENCUCI TANGAN (URUTAN TERTUKAR + LANGKAH BERLEBIH) -->
+        <div class="alur-box" id="box-kasus-a">
+          <h4>Kasus A: Mencuci Tangan Pakai Sabun</h4>
+          <p class="alur-hint">Perbaiki urutan yang tertukar dan coret <strong>1 langkah yang tidak perlu</strong>!</p>
+
+          <div class="step-row fixed">[OVAL] MULAI</div>
+          <div id="list-kasus-a"></div>
+          <div class="step-row fixed">[OVAL] SELESAI</div>
+          <div class="feedback-mini" id="fb-kasus-a"></div>
+        </div>
+
+        <!-- KASUS B: MENYALAKAN PROYEKTOR (LANGKAH HILANG) -->
+        <div class="alur-box" id="box-kasus-b">
+          <h4>Kasus B: Menyalakan Proyektor Kelas</h4>
+          <p class="alur-hint">Langkah <strong>"TEKAN tombol POWER pada proyektor"</strong> terlewat! Pilih di mana langkah tersebut harus disisipkan:</p>
+
+          <div class="step-row fixed">1. [OVAL] MULAI</div>
+          <div class="step-row">2. [KOTAK] COLOKKAN kabel listrik proyektor ke stopkontak</div>
+          <div class="step-row">3. [KOTAK] SAMBUNGKAN kabel HDMI laptop ke proyektor</div>
+          <div class="step-row">4. [KOTAK] TUNGGU hingga tampilan layar muncul di papan</div>
+          <div class="step-row fixed">5. [OVAL] SELESAI</div>
+
+          <div class="sisip-box">
+            <label for="pilih-sisip-b">Sisipkan langkah "TEKAN tombol POWER pada proyektor":</label>
+            <select id="pilih-sisip-b">
+              <option value="">-- Pilih posisi sisipan yang tepat --</option>
+              <option value="sebelum2">Sebelum Langkah 2 (sebelum kabel listrik dicolokkan)</option>
+              <option value="setelah2">Setelah Langkah 2 (setelah kabel listrik dicolokkan)</option>
+              <option value="setelah4">Setelah Langkah 4 (setelah layar muncul di papan)</option>
+            </select>
+          </div>
+          <div class="feedback-mini" id="fb-kasus-b"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MISI 3: UJI HARFIAH JALUR ROBOT BOTA ================= -->
+    <section class="misi-card" id="sec-misi3">
+      <div class="misi-header">
+        <span class="misi-badge">MISI 3 • TRACING PETA ROBOT</span>
+        <span class="poin-badge">Bobot: 20 Poin (2 × 10)</span>
+      </div>
+      <h3>3. Lacak Titik Gagal Robot Bota di Peta 4×4</h3>
+      <p class="misi-desc">
+        Bota mulai dari kotak <strong>(A1)</strong> menghadap ke <strong>KANAN</strong> menuju bendera finis di <strong>(C4)</strong>. Kotak gelap 🧱 adalah tembok penghalang. Telusuri 5 baris perintah di samping secara harfiah!
+      </p>
+
+      <div class="peta-wrap">
+        <!-- PETA 4x4 -->
+        <div class="grid-4x4" aria-label="Peta 4 kali 4 Robot Bota">
+          <div class="sel-peta start"><small>A1</small>🤖➡️</div>
+          <div class="sel-peta"><small>A2</small>·</div>
+          <div class="sel-peta"><small>A3</small>·</div>
+          <div class="sel-peta tembok"><small>A4</small>🧱</div>
+
+          <div class="sel-peta"><small>B1</small>·</div>
+          <div class="sel-peta tembok"><small>B2</small>🧱</div>
+          <div class="sel-peta"><small>B3</small>·</div>
+          <div class="sel-peta"><small>B4</small>·</div>
+
+          <div class="sel-peta"><small>C1</small>·</div>
+          <div class="sel-peta"><small>C2</small>·</div>
+          <div class="sel-peta"><small>C3</small>·</div>
+          <div class="sel-peta finis"><small>C4</small>🏁</div>
+
+          <div class="sel-peta"><small>D1</small>·</div>
+          <div class="sel-peta"><small>D2</small>·</div>
+          <div class="sel-peta"><small>D3</small>·</div>
+          <div class="sel-peta"><small>D4</small>·</div>
+        </div>
+
+        <!-- PROGRAM ROBOT & PERTANYAAN -->
+        <div class="kode-robot">
+          <strong style="display:block;margin-bottom:6px;color:#312e81;">Daftar Perintah Robot Bota:</strong>
+          <ol>
+            <li><code>MAJU 2 langkah</code> (dari A1 ke A3)</li>
+            <li><code>BELOK KANAN 90°</code> (menghadap ke bawah)</li>
+            <li><code>MAJU 2 langkah</code> (dari A3 ke C3)</li>
+            <li><code>BELOK KANAN 90°</code> (menghadap ke kiri)</li>
+            <li><code>MAJU 1 langkah</code> (menuju kotak finis?)</li>
+          </ol>
+
+          <div class="tanya-robot">
+            <div>
+              <label for="robot-baris">A. Perintah nomor berapa yang membuat arah Bota keliru?</label>
+              <select id="robot-baris">
+                <option value="">-- Pilih nomor perintah --</option>
+                <option value="1">Perintah Nomor 1</option>
+                <option value="2">Perintah Nomor 2</option>
+                <option value="3">Perintah Nomor 3</option>
+                <option value="4">Perintah Nomor 4</option>
+              </select>
+            </div>
+            <div>
+              <label for="robot-perbaikan">B. Apa perintah perbaikan agar Bota sampai di C4?</label>
+              <select id="robot-perbaikan">
+                <option value="">-- Pilih perintah pengganti --</option>
+                <option value="kiri">Ganti menjadi BELOK KIRI 90° (menghadap ke kanan)</option>
+                <option value="mundur">Ganti menjadi MUNDUR 3 langkah ke atas</option>
+                <option value="putar">Ganti menjadi BERPUTAR 360° di tempat</option>
+              </select>
+            </div>
+          </div>
+          <div class="feedback-mini" id="fb-misi3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOMBOL AKSI -->
+    <div class="action-row">
+      <button type="button" class="btn btn-bab" onclick="periksaLkpdP3()">
+        ✅ Periksa LKPD &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" onclick="resetLkpdP3()">
+        ↺ Reset Semua Jawaban
+      </button>
+    </div>
+
+    <!-- PANEL HASIL AKHIR -->
+    <div id="hasil-lkpd-p3" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1-p3.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 3
+      </a>
+      <a href="Bab1-p3-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P3 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Pertemuan 3 • LKPD 2: Detektif Bug Algoritma",
+        homeBab: "Bab1-p3.html"
+      });
+    }
+
+    /* === DATA MISI 1 === */
+    const DATA_DIAG = [
+      {
+        id: "d1",
+        teks: "1. Membuat mi instan: [Rebus mi] → [Tuang bumbu ke mangkuk] → [Buka bungkus bumbu].",
+        kunci: "Urutan Salah",
+        ket: "Tepat! Bungkus bumbu harus dibuka dulu sebelum dituang (Urutan Salah)."
+      },
+      {
+        id: "d2",
+        teks: "2. Menulis di buku: [Ambil pensil] → [Ambil buku tulis] → [Mulai menulis catatan].",
+        kunci: "Langkah Hilang",
+        ket: "Tepat! Langkah 'Buka buku tulis' terlewat sehingga pensil tidak bisa menulis di halaman dalam (Langkah Hilang)."
+      },
+      {
+        id: "d3",
+        teks: "3. Perintah mencari ruang UKS: [Keluar kelas] → [Jalan terus] → [Belok].",
+        kunci: "Langkah Ambigu",
+        ket: "Tepat! Tidak disebutkan berapa langkah berjalan dan belok ke kiri atau kanan (Langkah Ambigu)."
+      },
+      {
+        id: "d4",
+        teks: "4. Memakai sepatu sekolah: [Ambil kaus kaki] → [Pakai kaus kaki] → [Berdiri satu kaki 5 detik] → [Pakai sepatu].",
+        kunci: "Langkah Berlebih",
+        ket: "Tepat! 'Berdiri satu kaki 5 detik' tidak diperlukan untuk memakai sepatu (Langkah Berlebih)."
+      }
+    ];
+
+    const JENIS_PILIHAN = ["Urutan Salah", "Langkah Hilang", "Langkah Ambigu", "Langkah Berlebih"];
+    const jawabanDiag = {};
+
+    function renderMisi1() {
+      const wadah = document.getElementById("wadah-diag");
+      wadah.innerHTML = DATA_DIAG.map(item => `
+        <div class="diag-item" id="box-${item.id}">
+          <div class="diag-kasus">${item.teks}</div>
+          <div class="diag-opsi">
+            ${JENIS_PILIHAN.map(jenis => `
+              <button type="button" class="pill-btn ${jawabanDiag[item.id] === jenis ? "aktif" : ""}"
+                onclick="pilihDiag('${item.id}', '${jenis}')">${jenis}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function pilihDiag(id, jenis) {
+      jawabanDiag[id] = jenis;
+      renderMisi1();
+    }
+
+    /* === DATA MISI 2 KASUS A (SUSUN ULANG + CORET BERLEBIH) === */
+    const AWAL_KASUS_A = [
+      { id: "bilas", teks: "[KOTAK] BILAS tangan dengan air hingga bersih" },
+      { id: "basahi", teks: "[KOTAK] BASAHI kedua telapak tangan dengan air mengalir" },
+      { id: "tepuk", teks: "[KOTAK] TEPUK tangan 3 kali sambil melompat" },
+      { id: "sabun", teks: "[KOTAK] TUANGKAN sabun dan gosok sela-sela jari" }
+    ];
+
+    let listKasusA = [];
+    let dicoretA = {};
+
+    function initKasusA() {
+      listKasusA = AWAL_KASUS_A.map(x => ({ ...x }));
+      dicoretA = {};
+      renderKasusA();
+    }
+
+    function renderKasusA() {
+      const wadah = document.getElementById("list-kasus-a");
+      wadah.innerHTML = listKasusA.map((item, idx) => `
+        <div class="step-row ${dicoretA[item.id] ? "buang" : ""}">
+          <span>${idx + 1}. ${item.teks}</span>
+          <div class="mini-ctrl">
+            <button type="button" class="mini-btn" title="Geser naik" onclick="geserA(${idx}, -1)">▲</button>
+            <button type="button" class="mini-btn" title="Geser turun" onclick="geserA(${idx}, 1)">▼</button>
+            <button type="button" class="mini-btn del" title="Coret / batalkan coret" onclick="toggleCoretA('${item.id}')">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function geserA(idx, arah) {
+      const target = idx + arah;
+      if (target < 0 || target >= listKasusA.length) return;
+      [listKasusA[idx], listKasusA[target]] = [listKasusA[target], listKasusA[idx]];
+      renderKasusA();
+    }
+
+    function toggleCoretA(id) {
+      dicoretA[id] = !dicoretA[id];
+      renderKasusA();
+    }
+
+    /* === PERIKSA & PENILAIAN OTOMATIS LKPD P3 === */
+    function periksaLkpdP3() {
+      const hasilBox = document.getElementById("hasil-lkpd-p3");
+
+      // Validasi kelengkapan
+      const belumDiag = DATA_DIAG.filter(d => !jawabanDiag[d.id]);
+      const sisipB = document.getElementById("pilih-sisip-b").value;
+      const robBaris = document.getElementById("robot-baris").value;
+      const robPerbaikan = document.getElementById("robot-perbaikan").value;
+
+      if (belumDiag.length > 0 || !sisipB || !robBaris || !robPerbaikan) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = "⚠️ Masih ada bagian LKPD yang belum dipilih. Lengkapi Misi 1, Misi 2, dan Misi 3 terlebih dahulu ya!";
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let skorTotal = 0;
+
+      // 1. Cek Misi 1 (40 poin)
+      let benarM1 = 0;
+      DATA_DIAG.forEach(item => {
+        const box = document.getElementById(`box-${item.id}`);
+        box.classList.remove("benar", "salah");
+        if (jawabanDiag[item.id] === item.kunci) {
+          benarM1++;
+          box.classList.add("benar");
+        } else {
+          box.classList.add("salah");
+        }
+      });
+      skorTotal += benarM1 * 10;
+      const fbM1 = document.getElementById("fb-misi1");
+      fbM1.style.display = "block";
+      fbM1.innerHTML = `<strong>Hasil Misi 1:</strong> Benar ${benarM1} dari 4 diagnosis (${benarM1 * 10}/40 poin).`;
+
+      // 2A. Cek Kasus A (20 poin): langkah tersisa (tidak dicoret) harus tepat [basahi, sabun, bilas] dan 'tepuk' dicoret
+      const aktifA = listKasusA.filter(x => !dicoretA[x.id]).map(x => x.id);
+      const kasusABenar = dicoretA["tepuk"] === true &&
+        aktifA.length === 3 &&
+        aktifA[0] === "basahi" &&
+        aktifA[1] === "sabun" &&
+        aktifA[2] === "bilas";
+
+      const boxA = document.getElementById("box-kasus-a");
+      const fbA = document.getElementById("fb-kasus-a");
+      boxA.classList.remove("benar", "salah");
+      fbA.style.display = "block";
+      if (kasusABenar) {
+        skorTotal += 20;
+        boxA.classList.add("benar");
+        fbA.innerHTML = "✅ <strong>Tepat!</strong> Urutan benar: Basahi tangan → Sabun & gosok → Bilas bersih, dan langkah melompat sudah dicoret.";
+      } else {
+        boxA.classList.add("salah");
+        fbA.innerHTML = "❌ <strong>Belum tepat.</strong> Coret langkah 'Tepuk tangan 3 kali' dengan tombol ✕, lalu susun: Basahi → Sabun → Bilas.";
+      }
+
+      // 2B. Cek Kasus B (20 poin): sisipkan setelah langkah 2 (setelah kabel listrik dicolokkan)
+      const boxB = document.getElementById("box-kasus-b");
+      const fbB = document.getElementById("fb-kasus-b");
+      boxB.classList.remove("benar", "salah");
+      fbB.style.display = "block";
+      if (sisipB === "setelah2") {
+        skorTotal += 20;
+        boxB.classList.add("benar");
+        fbB.innerHTML = "✅ <strong>Tepat!</strong> Setelah kabel listrik dicolokkan ke stopkontak, tombol POWER baru bisa ditekan untuk menyalakan proyektor.";
+      } else {
+        boxB.classList.add("salah");
+        fbB.innerHTML = "❌ <strong>Belum tepat.</strong> Proyektor butuh aliran listrik dulu sebelum tombol POWER ditekan (Setelah Langkah 2).";
+      }
+
+      // 3. Cek Misi 3 Peta Robot (20 poin)
+      let poinM3 = 0;
+      if (robBaris === "4") poinM3 += 10;
+      if (robPerbaikan === "kiri") poinM3 += 10;
+      skorTotal += poinM3;
+
+      const fbM3 = document.getElementById("fb-misi3");
+      fbM3.style.display = "block";
+      if (poinM3 === 20) {
+        fbM3.innerHTML = "✅ <strong>Sempurna!</strong> Di kotak C3 Bota sedang menghadap ke bawah; jika BELOK KANAN Bota menghadap ke kiri (menjauhi C4). Seharusnya BELOK KIRI 90° agar menghadap ke kanan menuju C4.";
+      } else {
+        fbM3.innerHTML = `🔍 <strong>Skor Misi 3: ${poinM3}/20.</strong> Saat tiba di C3 Bota menghadap ke bawah. Agar menghadap ke kanan (menuju C4), perintah nomor 4 harus diganti menjadi BELOK KIRI 90°.`;
+      }
+
+      // Tampilkan Rekap Skor
+      if (skorTotal >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Hebat! Kamu berhasil menyelesaikan LKPD 2 Detektif Bug.</strong></div>
+          <div class="skor-angka">Skor LKPD: ${skorTotal} / 100</div>
+          <div>Nilai otomatis tersimpan. Silakan lanjut ke <strong>Latihan P3</strong>!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Periksa catatan koreksi di tiap misi dan coba perbaiki lagi!</strong></div>
+          <div class="skor-angka">Skor LKPD: ${skorTotal} / 100</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 1", "Pertemuan 3", "LKPD P3", skorTotal);
+      }
+    }
+
+    function resetLkpdP3() {
+      for (const k in jawabanDiag) delete jawabanDiag[k];
+      renderMisi1();
+      initKasusA();
+      document.getElementById("pilih-sisip-b").value = "";
+      document.getElementById("robot-baris").value = "";
+      document.getElementById("robot-perbaikan").value = "";
+
+      ["box-kasus-a", "box-kasus-b"].forEach(id => {
+        document.getElementById(id).classList.remove("benar", "salah");
+      });
+      ["fb-misi1", "fb-kasus-a", "fb-kasus-b", "fb-misi3"].forEach(id => {
+        document.getElementById(id).style.display = "none";
+      });
+
+      const hasilBox = document.getElementById("hasil-lkpd-p3");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderMisi1();
+    initKasusA();
+  </script>
+</body>
+</html>
