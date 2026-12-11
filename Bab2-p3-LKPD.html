@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 2C: Rencana Program Kertas &amp; Lembar Uji - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD PERTEMUAN 3 BAB 2 === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .tugas-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tugas-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tugas-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    .poin-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .tugas-card h3 {
+      font-size: 1.14rem;
+      color: #134e4a;
+      margin: 0 0 6px;
+    }
+
+    .tugas-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    /* Tabel Rencana & Lembar Uji */
+    .tabel-lkpd {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .tabel-lkpd th,
+    .tabel-lkpd td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .tabel-lkpd th {
+      background: #0f766e;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tabel-lkpd tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .tabel-lkpd select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #0d9488;
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    /* Rakit Kode Program Kertas */
+    .kode-builder {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.94rem;
+      line-height: 2.15;
+    }
+
+    .kode-builder .kw-loop {
+      color: #fbbf24;
+      font-weight: 800;
+    }
+
+    .kode-builder .kw-if {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .kode-builder select {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #38bdf8;
+      background: #1e293b;
+      color: #facc15;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .badge-kering {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .badge-basah {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .feedback-mini {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD 2C -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 3 • LANGKAH 2: LKPD DIGITAL 2C</span>
+      <h2>LKPD 2 Kegiatan C: Rencana Program Kertas &amp; Lembar Uji</h2>
+      <p>Susun rencana program kertas gabungan <strong>Robot Penyiram 4 Pot</strong>, rakit blok kodenya, lalu uji programmu pada 3 susunan kartu pot (termasuk kasus ekstrem)!</p>
+    </section>
+
+    <!-- TUGAS C1: TABEL RENCANA PROGRAM KERTAS -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN C1 • TABEL RENCANA PROGRAM KERTAS</span>
+        <span class="poin-badge">Bobot: 40 Poin</span>
+      </div>
+      <h3>1. Lengkapi Tabel Rencana Robot Penyiram (4 Pot Tanaman)</h3>
+      <p class="tugas-desc">Robot harus memeriksa 4 pot tanaman secara berurutan, menyiram pot yang tanahnya kering, dan melewati pot yang sudah basah:</p>
+
+      <table class="tabel-lkpd">
+        <thead>
+          <tr>
+            <th style="width:35%;">Komponen Rencana</th>
+            <th>Pilihan Isian</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kondisi yang Diperiksa (YA/TIDAK)</strong></td>
+            <td>
+              <select id="c1-kondisi">
+                <option value="">-- Pilih kondisi yang pasti --</option>
+                <option value="kering">Apakah tanah pot KERING?</option>
+                <option value="cantik">Apakah bunga di pot terlihat cantik?</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Cabang YA (Jika Kondisi Terpenuhi)</strong></td>
+            <td>
+              <select id="c1-ya">
+                <option value="">-- Pilih tindakan saat YA --</option>
+                <option value="siram">SIRAM pot tersebut</option>
+                <option value="lewati">LEWATI tanpa menyiram</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Cabang TIDAK (Jika Tidak Terpenuhi)</strong></td>
+            <td>
+              <select id="c1-tidak">
+                <option value="">-- Pilih tindakan saat TIDAK --</option>
+                <option value="lewati">LEWATI pot tersebut</option>
+                <option value="siram">SIRAM dua kali lipat</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Batas Perulangan (4 Pot)</strong></td>
+            <td>
+              <select id="c1-ulang">
+                <option value="">-- Pilih batas perulangan --</option>
+                <option value="4kali">ULANGI 4 KALI (satu putaran untuk tiap pot)</option>
+                <option value="selamanya">ULANGI SELAMANYA tanpa berhenti</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback-mini" id="fb-c1"></div>
+    </section>
+
+    <!-- TUGAS C2: SUSUN PROGRAM KERTAS GABUNGAN -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN C2 • MENYUSUN PROGRAM KERTAS</span>
+        <span class="poin-badge">Bobot: 30 Poin</span>
+      </div>
+      <h3>2. Lengkapi Struktur Program Kertas Robot Penyiram 4 Pot</h3>
+      <p class="tugas-desc">Perhatikan posisi perintah <code>MAJU 1</code> agar robot selalu berpindah ke pot berikutnya baik setelah menyiram maupun melewati pot:</p>
+
+      <div class="kode-builder">
+        <span class="kw-loop">ULANGI 4 KALI:</span><br>
+        &nbsp;&nbsp;<span class="kw-if">JIKA</span> tanah KERING <span class="kw-if">MAKA</span>
+        <select id="c2-ya">
+          <option value="">-- aksi YA --</option>
+          <option value="siram">SIRAM</option>
+          <option value="lewati">LEWATI</option>
+        </select>
+        <br>
+        &nbsp;&nbsp;<span class="kw-if">JIKA TIDAK</span>
+        <select id="c2-tidak">
+          <option value="">-- aksi TIDAK --</option>
+          <option value="lewati">LEWATI</option>
+          <option value="siram">SIRAM</option>
+        </select>
+        <br>
+        &nbsp;&nbsp;
+        <select id="c2-maju">
+          <option value="">-- langkah pindah pot --</option>
+          <option value="maju1">MAJU 1 (di luar JIKA, di dalam ULANGI)</option>
+          <option value="diam">DIAM di Pot 1 selamanya</option>
+        </select>
+        <br>
+        <span class="kw-loop">SELESAI ULANG</span>
+      </div>
+      <div class="feedback-mini" id="fb-c2"></div>
+    </section>
+
+    <!-- TUGAS C3: LEMBAR UJI 3 SUSUNAN POT (TERMASUK KASUS EKSTREM) -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN C3 • LEMBAR UJI MULTI-SUSUNAN (TESTING)</span>
+        <span class="poin-badge">Bobot: 30 Poin</span>
+      </div>
+      <h3>3. Isi Hasil Uji Program pada 3 Susunan Kartu Pot</h3>
+      <p class="tugas-desc">Telusuri program kertas di atas pada 3 susunan kartu berikut, lalu tentukan hasil akhir pot mana saja yang disiram:</p>
+
+      <table class="tabel-lkpd">
+        <thead>
+          <tr>
+            <th>Susunan Uji</th>
+            <th>Kartu Pot 1 – Pot 4</th>
+            <th>Hasil Tindakan Robot Penyiram</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Uji 1 (Campuran)</strong></td>
+            <td>
+              <span class="badge-kering">K</span> –
+              <span class="badge-basah">B</span> –
+              <span class="badge-kering">K</span> –
+              <span class="badge-basah">B</span>
+            </td>
+            <td>
+              <select id="c3-uji1">
+                <option value="">-- Pilih hasil Uji 1 --</option>
+                <option value="1_3">Pot 1 &amp; Pot 3 disiram; Pot 2 &amp; Pot 4 dilewati</option>
+                <option value="2_4">Pot 2 &amp; Pot 4 disiram; Pot 1 &amp; Pot 3 dilewati</option>
+                <option value="semua">Semua pot disiram</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Uji 2 (Ekstrem: Semua Kering)</strong></td>
+            <td>
+              <span class="badge-kering">K</span> –
+              <span class="badge-kering">K</span> –
+              <span class="badge-kering">K</span> –
+              <span class="badge-kering">K</span>
+            </td>
+            <td>
+              <select id="c3-uji2">
+                <option value="">-- Pilih hasil Uji 2 --</option>
+                <option value="semua_siram">Keempat pot (Pot 1, 2, 3, 4) disiram semua</option>
+                <option value="tidak_ada">Tidak ada satu pun pot yang disiram</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Uji 3 (Ekstrem: Semua Basah)</strong></td>
+            <td>
+              <span class="badge-basah">B</span> –
+              <span class="badge-basah">B</span> –
+              <span class="badge-basah">B</span> –
+              <span class="badge-basah">B</span>
+            </td>
+            <td>
+              <select id="c3-uji3">
+                <option value="">-- Pilih hasil Uji 3 --</option>
+                <option value="semua_lewati">Keempat pot dilewati semua (0 pot disiram), robot tetap maju sampai selesai</option>
+                <option value="berhenti_pot1">Robot langsung berhenti di Pot 1 dan tidak maju</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback-mini" id="fb-c3"></div>
+    </section>
+
+    <!-- TOMBOL AKSI -->
+    <div class="action-row">
+      <button type="button" class="btn btn-bab" onclick="periksaLkpd2C()">
+        ✅ Periksa LKPD 2C &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" onclick="resetLkpd2C()">
+        ↺ Reset Jawaban
+      </button>
+    </div>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-lkpd-2c" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p3.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 3
+      </a>
+      <a href="Bab2-p3-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P3 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 3 • LKPD 2C: Program Kertas & Pengujian",
+        homeBab: "Bab2-p3.html"
+      });
+    }
+
+    function periksaLkpd2C() {
+      const hasilBox = document.getElementById("hasil-lkpd-2c");
+
+      const ids = ["c1-kondisi", "c1-ya", "c1-tidak", "c1-ulang", "c2-ya", "c2-tidak", "c2-maju", "c3-uji1", "c3-uji2", "c3-uji3"];
+      const belum = ids.some(id => !document.getElementById(id).value);
+
+      if (belum) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = "⚠️ Masih ada bagian pada Kegiatan C1, C2, atau C3 yang belum dipilih. Lengkapi semuanya dulu ya!";
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let skorTotal = 0;
+
+      // C1 (40 poin: 10 x 4)
+      let poinC1 = 0;
+      if (document.getElementById("c1-kondisi").value === "kering") poinC1 += 10;
+      if (document.getElementById("c1-ya").value === "siram") poinC1 += 10;
+      if (document.getElementById("c1-tidak").value === "lewati") poinC1 += 10;
+      if (document.getElementById("c1-ulang").value === "4kali") poinC1 += 10;
+      skorTotal += poinC1;
+      const fbC1 = document.getElementById("fb-c1");
+      fbC1.style.display = "block";
+      fbC1.innerHTML = poinC1 === 40
+        ? "✅ <strong>Sempurna!</strong> Semua komponen rencana program kertas Robot Penyiram 4 pot sudah tepat."
+        : `🔍 <strong>Skor C1: ${poinC1}/40.</strong> Kondisi pasti: 'Apakah tanah pot KERING?', cabang YA: SIRAM, cabang TIDAK: LEWATI, batas: ULANGI 4 KALI.`;
+
+      // C2 (30 poin: 10 x 3)
+      let poinC2 = 0;
+      if (document.getElementById("c2-ya").value === "siram") poinC2 += 10;
+      if (document.getElementById("c2-tidak").value === "lewati") poinC2 += 10;
+      if (document.getElementById("c2-maju").value === "maju1") poinC2 += 10;
+      skorTotal += poinC2;
+      const fbC2 = document.getElementById("fb-c2");
+      fbC2.style.display = "block";
+      fbC2.innerHTML = poinC2 === 30
+        ? "✅ <strong>Tepat!</strong> Perintah <code>MAJU 1</code> berada di dalam perulangan dan di luar percabangan sehingga robot selalu maju ke pot berikutnya."
+        : `🔍 <strong>Skor C2: ${poinC2}/30.</strong> Pastikan JIKA tanah KERING MAKA SIRAM, JIKA TIDAK LEWATI, lalu MAJU 1.`;
+
+      // C3 (30 poin: 10 x 3)
+      let poinC3 = 0;
+      if (document.getElementById("c3-uji1").value === "1_3") poinC3 += 10;
+      if (document.getElementById("c3-uji2").value === "semua_siram") poinC3 += 10;
+      if (document.getElementById("c3-uji3").value === "semua_lewati") poinC3 += 10;
+      skorTotal += poinC3;
+      const fbC3 = document.getElementById("fb-c3");
+      fbC3.style.display = "block";
+      fbC3.innerHTML = poinC3 === 30
+        ? "✅ <strong>Hebat!</strong> Program kertasmu lolos seluruh uji campuran maupun dua kasus ekstrem (semua kering & semua basah)!"
+        : `🔍 <strong>Skor C3: ${poinC3}/30.</strong> Periksa kembali: Uji 1 menyiram Pot 1 & 3; Uji 2 menyiram keempat pot; Uji 3 melewati keempat pot.`;
+
+      if (skorTotal >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Bagus Sekali! Kamu berhasil menyelesaikan LKPD 2C: Program Kertas &amp; Lembar Uji.</strong></div>
+          <div class="skor-angka">Skor LKPD 2C: ${skorTotal} / 100</div>
+          <div>Nilai otomatis tersimpan. Silakan lanjut ke <strong>Latihan P3</strong>!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Periksa catatan koreksi di atas dan coba lagi!</strong></div>
+          <div class="skor-angka">Skor LKPD 2C: ${skorTotal} / 100</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 2", "Pertemuan 3", "LKPD P3", skorTotal);
+      }
+    }
+
+    function resetLkpd2C() {
+      ["c1-kondisi", "c1-ya", "c1-tidak", "c1-ulang", "c2-ya", "c2-tidak", "c2-maju", "c3-uji1", "c3-uji2", "c3-uji3"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      ["fb-c1", "fb-c2", "fb-c3"].forEach(id => {
+        document.getElementById(id).style.display = "none";
+      });
+      const hasilBox = document.getElementById("hasil-lkpd-2c");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
