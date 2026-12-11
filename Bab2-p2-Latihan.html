@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan P2 Bab 2: Perulangan &amp; Kondisi Berhenti - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LATIHAN PERTEMUAN 2 BAB 2 === */
+    .latihan-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    .latihan-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .latihan-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .latihan-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #ccfbf1;
+      color: #115e59;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      border-color: #0d9488;
+      background: #f0fdfa;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #0d9488;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LATIHAN P2 BAB 2 -->
+    <section class="latihan-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 2 • LANGKAH 3: LATIHAN MANDIRI</span>
+      <h2>Latihan Mandiri: Perulangan &amp; Kondisi Berhenti</h2>
+      <p>Jawablah 10 soal pilihan ganda berikut (masing-masing 10 poin, total 100) tentang perulangan jumlah tetap (ULANGI n KALI), perulangan syarat berhenti (ULANGI SAMPAI), dan kondisi berhenti.</p>
+    </section>
+
+    <!-- WADAH SOAL -->
+    <form id="form-latihan-b2p2">
+      <div id="wadah-soal-latihan"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-bab" onclick="periksaLatihanB2P2()">
+          ✅ Periksa Jawaban &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" onclick="ulangLatihanB2P2()">
+          ↺ Ulangi Latihan (Acak Ulang Pilihan)
+        </button>
+      </div>
+    </form>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-latihan-b2p2" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab2-p2-Pojokgame.html" class="btn btn-success" style="text-decoration:none;">
+        Lanjut ke Pojok Game P2 (Langkah 4) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 2 • Latihan Mandiri",
+        homeBab: "Bab2-p2.html"
+      });
+    }
+
+    // === BANK 10 SOAL PERTEMUAN 2 (4 MUDAH [40%], 3 SEDANG [30%], 3 HOTS [30%]) ===
+    const BANK_SOAL_B2P2 = [
+      // --- 4 SOAL MUDAH (40%) ---
+      {
+        nomor: 1,
+        tanya: "Tujuan utama penggunaan struktur perulangan dalam menyusun algoritma adalah…",
+        pilihan: [
+          { teks: "Menyingkat penulisan langkah yang sama dan berpola agar lebih ringkas", benar: true },
+          { teks: "Menghapus semua langkah penting dalam sebuah program", benar: false },
+          { teks: "Membuat robot bekerja tanpa aturan yang jelas", benar: false },
+          { teks: "Mengganti simbol oval menjadi simbol belah ketupat", benar: false }
+        ],
+        bahas: "Perulangan menuliskan langkah berpola satu kali lalu menyatakan berapa kali atau sampai kapan diulang."
+      },
+      {
+        nomor: 2,
+        tanya: "Arti dari instruksi:\nULANGI 3 KALI:\n  LOMPAT\nSELESAI ULANG\nadalah…",
+        pilihan: [
+          { teks: "Melompat sebanyak tiga kali secara berurutan lalu berhenti", benar: true },
+          { teks: "Melompat satu kali saja lalu berbelok ke kanan", benar: false },
+          { teks: "Melompat terus-menerus tanpa pernah berhenti", benar: false },
+          { teks: "Berhenti selama tiga detik tanpa melakukan gerakan", benar: false }
+        ],
+        bahas: "ULANGI 3 KALI menjalankan perintah di dalamnya (LOMPAT) tepat 3 putaran."
+      },
+      {
+        nomor: 3,
+        tanya: "Kata baku yang wajib dituliskan di bagian akhir blok perulangan untuk menandai batas akhir langkah yang diulang adalah…",
+        pilihan: [
+          { teks: "SELESAI ULANG", benar: true },
+          { teks: "JIKA TIDAK", benar: false },
+          { teks: "BELOK KIRI", benar: false },
+          { teks: "MULAI LAGI", benar: false }
+        ],
+        bahas: "Blok perulangan ditutup dengan SELESAI ULANG agar batas langkah yang diulang jelas."
+      },
+      {
+        nomor: 4,
+        tanya: "Perintah “ULANGI SELAMANYA: TEPUK” bermasalah ketika dijalankan oleh robot karena…",
+        pilihan: [
+          { teks: "Tidak memiliki kondisi berhenti sehingga robot terus bertepuk dan terjebak", benar: true },
+          { teks: "Kata TEPUK tidak boleh ditulis dengan huruf kapital", benar: false },
+          { teks: "Perintahnya terlalu singkat untuk dibaca komputer", benar: false },
+          { teks: "Robot tidak memiliki tangan untuk bertepuk", benar: false }
+        ],
+        bahas: "Setiap perulangan membutuhkan kondisi berhenti; tanpa syarat berhenti robot terjebak dalam infinite loop."
+      },
+
+      // --- 3 SOAL SEDANG (30%) ---
+      {
+        nomor: 5,
+        tanya: "Perhatikan urutan langkah berikut:\nTEPUK, TEPUK, TEPUK, TEPUK, TEPUK\nPenulisan yang paling singkat menggunakan struktur perulangan adalah…",
+        pilihan: [
+          { teks: "ULANGI 5 KALI: TEPUK, SELESAI ULANG", benar: true },
+          { teks: "ULANGI 4 KALI: TEPUK, SELESAI ULANG", benar: false },
+          { teks: "JIKA TEPUK MAKA ULANGI 5 KALI", benar: false },
+          { teks: "ULANGI SAMPAI 1 KALI: TEPUK", benar: false }
+        ],
+        bahas: "Kata TEPUK muncul 5 kali berturut-turut sehingga disingkat menjadi ULANGI 5 KALI: TEPUK, SELESAI ULANG."
+      },
+      {
+        nomor: 6,
+        tanya: "Pada perintah:\nULANGI SAMPAI gelas penuh:\n  TUANG air\nSELESAI ULANG\nApa yang dilakukan robot pertama kali sebelum menuang air?",
+        pilihan: [
+          { teks: "Memeriksa kondisi apakah gelas sudah penuh atau belum", benar: true },
+          { teks: "Langsung menuang seluruh air hingga tumpah ke meja", benar: false },
+          { teks: "Menghitung sampai 100 sebelum mengambil gelas", benar: false },
+          { teks: "Langsung melompat ke perintah SELESAI ULANG tanpa memeriksa gelas", benar: false }
+        ],
+        bahas: "Pada ULANGI SAMPAI, robot memeriksa kondisi terlebih dahulu; jika belum terpenuhi barulah tindakan dijalankan."
+      },
+      {
+        nomor: 7,
+        tanya: "Sinta ingin menyederhanakan langkah:\nLOMPAT, LOMPAT, LOMPAT, TEPUK\nManakah penulisan perulangan yang PALING TEPAT?",
+        pilihan: [
+          { teks: "ULANGI 3 KALI: LOMPAT, SELESAI ULANG; lalu TEPUK", benar: true },
+          { teks: "ULANGI 3 KALI: LOMPAT, TEPUK, SELESAI ULANG", benar: false },
+          { teks: "ULANGI 4 KALI: LOMPAT, SELESAI ULANG", benar: false },
+          { teks: "ULANGI 3 KALI: TEPUK, SELESAI ULANG; lalu LOMPAT", benar: false }
+        ],
+        bahas: "Hanya langkah yang sama pada setiap putaran (LOMPAT sebanyak 3 kali) yang dimasukkan ke dalam ULANGI, sedangkan TEPUK dilakukan sekali setelahnya."
+      },
+
+      // --- 3 SOAL SULIT / PENALARAN HOTS (30%) ---
+      {
+        nomor: 8,
+        tanya: "Robot Beta berada di sudut lapangan berbentuk persegi. Untuk mengelilingi keempat sisi lapangan dan kembali ke titik awal, Budi menulis:\nULANGI 4 KALI:\n  MAJU 3\n  BELOK KANAN 90°\nSELESAI ULANG\n\nJika Budi lupa menuliskan perintah BELOK KANAN 90° di dalam blok perulangan, apa yang akan terjadi pada Robot Beta?",
+        pilihan: [
+          { teks: "Robot hanya berjalan lurus ke depan sejauh 12 langkah dan tidak membentuk persegi", benar: true },
+          { teks: "Robot tetap berjalan membentuk persegi sempurna karena sudah diulang 4 kali", benar: false },
+          { teks: "Robot berputar di tempat sebanyak 4 kali tanpa berpindah posisi", benar: false },
+          { teks: "Robot langsung berhenti pada langkah pertama karena tidak ada belokan", benar: false }
+        ],
+        bahas: "Tanpa BELOK KANAN 90°, perintah MAJU 3 diulang 4 kali ke arah yang sama sehingga robot berjalan lurus sejauh 3 × 4 = 12 langkah."
+      },
+      {
+        nomor: 9,
+        tanya: "Perhatikan dua rancangan program untuk membersihkan papan tulis kotor:\nProgram A: ULANGI SELAMANYA: HAPUS PAPAN\nProgram B: ULANGI SAMPAI papan bersih: HAPUS PAPAN, SELESAI ULANG\n\nMengapa Program B jauh lebih baik daripada Program A?",
+        pilihan: [
+          { teks: "Program B memiliki kondisi berhenti yang pasti sehingga robot berhenti tepat saat papan sudah bersih", benar: true },
+          { teks: "Program A membuat papan tulis menjadi lebih kotor daripada sebelumnya", benar: false },
+          { teks: "Program B tidak memerlukan pemeriksaan kondisi sama sekali saat bekerja", benar: false },
+          { teks: "Program A hanya menghapus papan sebanyak satu kali saja", benar: false }
+        ],
+        bahas: "Program B memakai syarat berhenti ('papan bersih'), sedangkan Program A menjebak robot menghapus tanpa akhir."
+      },
+      {
+        nomor: 10,
+        tanya: "Seorang siswa menulis program untuk menaruh 1 buku ke setiap meja di barisan kelas yang berjumlah 6 meja:\nULANGI 6 KALI:\n  TARUH 1 buku\nSELESAI ULANG\nMAJU 1 meja\n\nSetelah dijalankan, seluruh 6 buku justru menumpuk di meja pertama! Perbaikan struktur perulangan yang paling tepat adalah…",
+        pilihan: [
+          { teks: "Memasukkan perintah MAJU 1 meja ke dalam blok ULANGI 6 KALI setelah TARUH 1 buku", benar: true },
+          { teks: "Mengubah ULANGI 6 KALI menjadi ULANGI 1 KALI agar buku tidak menumpuk", benar: false },
+          { teks: "Menghapus perintah TARUH 1 buku dan hanya menyisakan MAJU 1 meja", benar: false },
+          { teks: "Mengganti SELESAI ULANG menjadi ULANGI SELAMANYA", benar: false }
+        ],
+        bahas: "Karena MAJU 1 meja diletakkan di luar SELESAI ULANG, robot menaruh 6 buku di meja pertama lalu baru maju 1 kali. Keduanya harus berada di dalam blok perulangan."
+      }
+    ];
+
+    let soalAktif = [];
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function siapkanSoal() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalAktif = BANK_SOAL_B2P2.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+    }
+
+    function renderSoal() {
+      siapkanSoal();
+      const wadah = document.getElementById("wadah-soal-latihan");
+      wadah.innerHTML = soalAktif.map(item => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari 10</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="q${item.nomor}" value="${huruf}">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function periksaLatihanB2P2() {
+      const hasilBox = document.getElementById("hasil-latihan-b2p2");
+      let belumDijawab = [];
+
+      soalAktif.forEach(item => {
+        if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          belumDijawab.push(item.nomor);
+        }
+      });
+
+      if (belumDijawab.length > 0) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = `⚠️ Masih ada soal yang belum dijawab: <strong>Nomor ${belumDijawab.join(", ")}</strong>. Lengkapi semua 10 soal dulu ya!`;
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let jumlahBenar = 0;
+
+      soalAktif.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        const bahas = document.getElementById(`bahas-q${item.nomor}`);
+        const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
+
+        card.classList.remove("benar", "salah");
+        ["A", "B", "C", "D"].forEach(h => {
+          const lbl = document.getElementById(`lbl-q${item.nomor}-${h}`);
+          lbl.classList.remove("kunci-benar", "pilihan-salah");
+        });
+
+        const lblKunci = document.getElementById(`lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+          const lblSalah = document.getElementById(`lbl-q${item.nomor}-${terpilih}`);
+          lblSalah.classList.add("pilihan-salah");
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = jumlahBenar * 10;
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Bagus Sekali! Kamu menguasai Perulangan &amp; Kondisi Berhenti.</strong></div>
+          <div class="skor-angka">Skor Latihan P2: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal. Nilai otomatis tersimpan!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Baca pembahasan pada kartu merah di atas, lalu klik Ulangi Latihan!</strong></div>
+          <div class="skor-angka">Skor Latihan P2: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 2", "Pertemuan 2", "Latihan P2", skorAkhir);
+      }
+    }
+
+    function ulangLatihanB2P2() {
+      renderSoal();
+      const hasilBox = document.getElementById("hasil-latihan-b2p2");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderSoal();
+  </script>
+</body>
+</html>
