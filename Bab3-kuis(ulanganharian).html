@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulangan Harian Bab 3: Produk Digital: Poster dan Komik - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS ULANGAN HARIAN BAB 3 === */
+    .uh-hero {
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(91, 33, 182, 0.24);
+    }
+
+    .uh-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .uh-hero h2 {
+      color: #fff;
+      font-size: 1.46rem;
+      margin: 0 0 6px;
+    }
+
+    .uh-hero p {
+      color: #ede9fe;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Gerbang Token Sesi Guru */
+    .gate-card {
+      background: #fff;
+      border: 2px solid #7c3aed;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      max-width: 540px;
+      margin: 18px auto;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .gate-card h3 {
+      color: #4c1d95;
+      margin: 0 0 8px;
+    }
+
+    .gate-card input {
+      width: 100%;
+      max-width: 260px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 10px 0;
+    }
+
+    /* Sticky Bar Status Ujian */
+    .ujian-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .timer-pill {
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #ede9fe;
+      color: #5b21b6;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .opsi-item:hover {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #7c3aed;
+      transform: scale(1.15);
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin: 6px 0;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER ULANGAN HARIAN BAB 3 -->
+    <section class="uh-hero">
+      <span class="pill-top">BAB 3 • ASESMEN SUMATIF • ULANGAN HARIAN 3</span>
+      <h2>Ulangan Harian Bab 3: Produk Digital: Poster dan Komik</h2>
+      <p>Terdiri dari <strong>25 soal pilihan ganda</strong> (masing-masing 4 poin, total 100). Kerjakan dengan teliti dan jujur setelah mendapatkan token dari guru!</p>
+    </section>
+
+    <!-- GERBANG TOKEN GURU -->
+    <section class="gate-card" id="gerbang-token-uh">
+      <div style="font-size:2.2rem;">🔐</div>
+      <h3>Masukkan Token Ulangan Harian Bab 3</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin:0 0 10px;">
+        Mintalah kode token ujian kepada guru di kelas sebelum memulai Ulangan Harian 3 (waktu pengerjaan: 35 menit).
+      </p>
+      <input type="text" id="input-token-uh" placeholder="Contoh: BAB3KKA">
+      <div id="pesan-token-uh" style="font-size:0.86rem;color:#dc2626;font-weight:700;min-height:20px;"></div>
+      <div style="margin-top:8px;">
+        <button type="button" class="btn btn-bab" onclick="bukaUlanganHarian()">🚀 Mulai Ulangan Harian 3</button>
+      </div>
+    </section>
+
+    <!-- AREA SOAL ULANGAN HARIAN -->
+    <div id="area-ujian-uh" style="display:none;">
+      <div class="ujian-bar">
+        <div>📋 Progres Terjawab: <span id="jumlah-terjawab">0</span> / 25 Soal</div>
+        <div class="timer-pill">⏱️ Sisa Waktu: <span id="sisa-waktu">35:00</span></div>
+      </div>
+
+      <form id="form-uh-bab3">
+        <div id="wadah-soal-uh"></div>
+        <div style="margin-top:16px;">
+          <button type="button" class="btn btn-bab" style="width:100%;padding:14px;font-size:1rem;" onclick="selesaikanUlanganHarian(false)">
+            ✅ Kumpulkan Jawaban &amp; Simpan Nilai Ulangan Harian 3
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- PANEL HASIL AKHIR -->
+    <div id="hasil-uh-bab3" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab3.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Utama Bab 3
+      </a>
+      <a href="index.html" class="btn btn-primary" style="text-decoration:none;">
+        🏠 Kembali ke Beranda Portal
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 3 • Ulangan Harian 3 (25 Soal)",
+        homeBab: "Bab3.html"
+      });
+    }
+
+    // === BANK 25 SOAL ULANGAN HARIAN BAB 3 (10 MUDAH [40%], 8 SEDANG [32%], 7 HOTS [28%]) ===
+    const BANK_UH_BAB3 = [
+      // --- 10 SOAL MUDAH (NO. 1–10) ---
+      {
+        nomor: 1,
+        tanya: "Karya berupa teks, gambar, atau gabungan keduanya yang disimpan dan dibagikan dalam bentuk berkas disebut…",
+        pilihan: [
+          { teks: "Konten digital", benar: true },
+          { teks: "Papan tulis kayu", benar: false },
+          { teks: "Alat ukur panjang", benar: false },
+          { teks: "Kertas lipat warna", benar: false }
+        ],
+        bahas: "Konten digital adalah karya teks dan/atau gambar dalam bentuk berkas elektronik."
+      },
+      {
+        nomor: 2,
+        tanya: "Tiga pilihan utama tujuan pembuatan konten digital adalah…",
+        pilihan: [
+          { teks: "Menginformasikan, mengajak, atau menghibur", benar: true },
+          { teks: "Menghapus, menyembunyikan, atau merusak", benar: false },
+          { teks: "Membeli, menjual, atau menukar barang", benar: false },
+          { teks: "Mencetak, menggunting, atau melipat kertas", benar: false }
+        ],
+        bahas: "Tujuan konten terdiri atas menginformasikan, mengajak, dan menghibur."
+      },
+      {
+        nomor: 3,
+        tanya: "Jawaban atas pertanyaan “Untuk siapa konten ini dibuat?” dalam perancangan poster atau komik disebut…",
+        pilihan: [
+          { teks: "Sasaran", benar: true },
+          { teks: "Sumber", benar: false },
+          { teks: "Panel", benar: false },
+          { teks: "Balon kata", benar: false }
+        ],
+        bahas: "Sasaran adalah pihak yang akan membaca atau melihat konten."
+      },
+      {
+        nomor: 4,
+        tanya: "Batas maksimal jumlah baris teks penjelasan pada poster yang efektif agar tetap mudah dibaca dari jauh adalah…",
+        pilihan: [
+          { teks: "Maksimal 3 baris", benar: true },
+          { teks: "Minimal 15 baris", benar: false },
+          { teks: "Harus 3 paragraf penuh", benar: false },
+          { teks: "Sebanyak-banyaknya tanpa batas", benar: false }
+        ],
+        bahas: "Teks pada poster sebaiknya singkat (maksimal 3 baris) dengan huruf besar dan warna kontras."
+      },
+      {
+        nomor: 5,
+        tanya: "Jarak pandang standar yang dipakai untuk menguji keterbacaan judul dan pesan poster adalah…",
+        pilihan: [
+          { teks: "Tiga meter (Tes Tiga Meter)", benar: true },
+          { teks: "Sepuluh sentimeter", benar: false },
+          { teks: "Seratus meter", benar: false },
+          { teks: "Satu milimeter", benar: false }
+        ],
+        bahas: "Tes tiga meter memastikan poster terbaca jelas dari jarak 3 meter saat ditempel di dinding."
+      },
+      {
+        nomor: 6,
+        tanya: "Kotak-kotak gambar berurutan yang menyusun alur cerita pada sebuah komik disebut…",
+        pilihan: [
+          { teks: "Panel", benar: true },
+          { teks: "Kabel", benar: false },
+          { teks: "Tombol", benar: false },
+          { teks: "Layar", benar: false }
+        ],
+        bahas: "Panel adalah kotak gambar pada komik; komik pendek disusun dalam 4 panel."
+      },
+      {
+        nomor: 7,
+        tanya: "Bentuk gelembung yang memuat ucapan atau pikiran tokoh di dalam panel komik disebut…",
+        pilihan: [
+          { teks: "Balon kata", benar: true },
+          { teks: "Judul utama", benar: false },
+          { teks: "Catatan kaki", benar: false },
+          { teks: "Garis tepi", benar: false }
+        ],
+        bahas: "Balon kata menampilkan dialog atau ucapan tokoh dalam komik."
+      },
+      {
+        nomor: 8,
+        tanya: "Urutan alur cerita pada komik pendek empat panel yang tepat adalah…",
+        pilihan: [
+          { teks: "1. Awal → 2. Masalah → 3. Solusi → 4. Ajakan", benar: true },
+          { teks: "1. Ajakan → 2. Awal → 3. Masalah → 4. Solusi", benar: false },
+          { teks: "1. Solusi → 2. Masalah → 3. Ajakan → 4. Awal", benar: false },
+          { teks: "1. Masalah → 2. Ajakan → 3. Solusi → 4. Awal", benar: false }
+        ],
+        bahas: "Alur komik 4 panel berurutan dari Awal, Masalah, Solusi, hingga Ajakan."
+      },
+      {
+        nomor: 9,
+        tanya: "Kegiatan membagikan konten atau hasil karya kepada orang lain secara bertanggung jawab disebut…",
+        pilihan: [
+          { teks: "Diseminasi", benar: true },
+          { teks: "Dekomposisi", benar: false },
+          { teks: "Abstraksi", benar: false },
+          { teks: "Algoritma", benar: false }
+        ],
+        bahas: "Diseminasi adalah proses membagikan karya dengan memeriksa data pribadi, sumber, dan kebenaran."
+      },
+      {
+        nomor: 10,
+        tanya: "Tiga hal yang wajib diperiksa sebelum membagikan karya digital kepada orang lain adalah…",
+        pilihan: [
+          { teks: "Data pribadi, sumber, dan kebenaran", benar: true },
+          { teks: "Harga kertas, warna pensil, dan jam istirahat", benar: false },
+          { teks: "Ukuran sepatu, nama jalan, dan nomor rumah", benar: false },
+          { teks: "Berat tas, jumlah buku, dan warna sampul", benar: false }
+        ],
+        bahas: "Tiga pemeriksaan diseminasi meliputi data pribadi, sumber/hak cipta, dan kebenaran isi."
+      },
+
+      // --- 8 SOAL SEDANG (NO. 11–18) ---
+      {
+        nomor: 11,
+        tanya: "Manakah contoh yang paling tepat menjelaskan prinsip “Digital tidak sama dengan internet”?",
+        pilihan: [
+          { teks: "Poster gambar tangan di kertas A3 yang difoto lalu ditayangkan di layar kelas sudah menjadi berkas digital meski tanpa internet", benar: true },
+          { teks: "Poster yang ditempel di papan kayu halaman sekolah otomatis masuk ke dalam internet", benar: false },
+          { teks: "Komputer hanya dapat menyala apabila kabel internet terpasang ke dinding", benar: false },
+          { teks: "Gambar di buku tulis tidak bisa difoto memakai kamera", benar: false }
+        ],
+        bahas: "Berkas foto/gambar di perangkat sudah merupakan produk digital; internet hanyalah salah satu cara membagikannya."
+      },
+      {
+        nomor: 12,
+        tanya: "Pada aspek penyimpanan, produk digital memiliki manfaat mudah disimpan dan diperbanyak. Namun risiko yang perlu diwaspadai adalah…",
+        pilihan: [
+          { teks: "Salinan yang telanjur tersebar sulit ditarik kembali sepenuhnya", benar: true },
+          { teks: "Berkas gambar akan berubah menjadi kertas tebal di dalam tas", benar: false },
+          { teks: "Warna gambar otomatis berubah menjadi hitam putih", benar: false },
+          { teks: "Berkas digital tidak pernah bisa disimpan di folder kelas", benar: false }
+        ],
+        bahas: "Sekali berkas digital menyebar ke banyak perangkat, salinannya sangat sulit dihapus total."
+      },
+      {
+        nomor: 13,
+        tanya: "Poster jadwal piket kelas 6 memiliki tujuan utama untuk…, sedangkan poster bertuliskan “Ayo matikan lampu sebelum pulang!” memiliki tujuan utama untuk…",
+        pilihan: [
+          { teks: "Menginformasikan; mengajak", benar: true },
+          { teks: "Menghibur; menginformasikan", benar: false },
+          { teks: "Mengajak; menghibur", benar: false },
+          { teks: "Menghibur; menyembunyikan", benar: false }
+        ],
+        bahas: "Jadwal piket menyampaikan informasi (menginformasikan), sedangkan kalimat perintah/imbauan bertujuan mengajak."
+      },
+      {
+        nomor: 14,
+        tanya: "Mengapa sasaran pembaca sangat memengaruhi cara kita merancang sebuah poster?",
+        pilihan: [
+          { teks: "Karena sasaran menentukan pilihan bahasa, jenis gambar, dan ukuran huruf yang sesuai bagi pembacanya", benar: true },
+          { teks: "Karena sasaran menentukan berapa harga spidol yang dijual di toko", benar: false },
+          { teks: "Karena setiap poster hanya boleh dibaca oleh satu orang saja", benar: false },
+          { teks: "Karena sasaran membuat poster tidak perlu memiliki judul maupun ajakan", benar: false }
+        ],
+        bahas: "Poster untuk adik kelas 1 tentu berbeda bahasa dan ilustrasinya dibandingkan poster untuk orang tua."
+      },
+      {
+        nomor: 15,
+        tanya: "Berikut ini yang merupakan 5 unsur lengkap sebuah poster yang efektif adalah…",
+        pilihan: [
+          { teks: "Judul besar, gambar utama relevan, teks singkat, kalimat ajakan, serta nama pembuat dan sumber", benar: true },
+          { teks: "Judul kecil, lima paragraf panjang, daftar harga, alamat rumah, dan nomor telepon", benar: false },
+          { teks: "Empat panel cerita, balon kata, daftar isi, kata pengantar, dan penutup", benar: false },
+          { teks: "Foto wajah teman, nama lengkap, tanggal lahir, dan nomor ponsel", benar: false }
+        ],
+        bahas: "Lima unsur poster efektif: judul besar, gambar utama, teks singkat ≤ 3 baris, ajakan, dan nama pembuat/sumber."
+      },
+      {
+        nomor: 16,
+        tanya: "Pegangan mudah untuk menghormati hak cipta saat membuat konten digital adalah…",
+        pilihan: [
+          { teks: "Buat gambar sendiri, atau sebutkan sumbernya dengan jelas", benar: true },
+          { teks: "Ambil karya orang lain lalu hapus nama pembuat aslinya", benar: false },
+          { teks: "Gunakan semua gambar di internet tanpa perlu menulis sumber", benar: false },
+          { teks: "Tulis nama orang lain pada gambar yang kita buat sendiri", benar: false }
+        ],
+        bahas: "Karya cipta dilindungi hak cipta; gunakan karya buatan sendiri atau cantumkan sumber aslinya."
+      },
+      {
+        nomor: 17,
+        tanya: "Dalam kegiatan galeri kelas, cara memberikan umpan balik “Dua Bintang, Satu Harapan” yang benar adalah…",
+        pilihan: [
+          { teks: "Menyebutkan dua hal yang sudah baik dari karya teman dan satu saran perbaikan dengan bahasa santun", benar: true },
+          { teks: "Menyebutkan dua kesalahan teman dan satu kekurangan gambarnya", benar: false },
+          { teks: "Memberi nilai angka nol jika warna gambarnya tidak kita sukai", benar: false },
+          { teks: "Mencoret-coret poster milik kelompok lain menggunakan spidol merah", benar: false }
+        ],
+        bahas: "Dua bintang (★★) adalah dua kelebihan karya, dan satu harapan (☆) adalah saran perbaikan yang santun."
+      },
+      {
+        nomor: 18,
+        tanya: "Format penamaan berkas digital karya kelompok yang benar sebelum dikumpulkan ke folder bersama adalah…",
+        pilihan: [
+          { teks: "Kelompok_Judul", benar: true },
+          { teks: "NamaLengkap_AlamatRumah", benar: false },
+          { teks: "NomorHP_Kelas6", benar: false },
+          { teks: "BerkasBaru_TanpaNama", benar: false }
+        ],
+        bahas: "Penamaan berkas baku adalah Kelompok_Judul agar rapi dan menjaga privasi data pribadi."
+      },
+
+      // --- 7 SOAL SULIT / PENALARAN HOTS (NO. 19–25) ---
+      {
+        nomor: 19,
+        tanya: "Kelompok Melati membuat poster ajakan mencuci tangan dengan sasaran “Adik-adik kelas 1 SD”. Namun mereka menulis teks sepanjang 10 baris dengan istilah medis yang sulit dan huruf berukuran kecil. Evaluasi yang PALING TEPAT terhadap rancangan Kelompok Melati adalah…",
+        pilihan: [
+          { teks: "Tidak sesuai sasaran kelas 1 SD; seharusnya menggunakan gambar langkah mencuci tangan yang menarik, judul besar, dan kalimat ajakan singkat maksimal 3 baris", benar: true },
+          { teks: "Sudah sangat tepat karena anak kelas 1 SD lebih suka membaca teks panjang tanpa gambar", benar: false },
+          { teks: "Sebaiknya sasaran diubah menjadi 'untuk semua orang' tanpa mengubah ukuran huruf maupun teksnya", benar: false },
+          { teks: "Teks perlu ditambah 5 baris lagi agar adik kelas 1 SD semakin paham istilah medisnya", benar: false }
+        ],
+        bahas: "Sasaran kelas 1 SD membutuhkan visual jelas, kosakata sederhana, huruf besar, dan teks singkat ≤ 3 baris."
+      },
+      {
+        nomor: 20,
+        tanya: "Perhatikan isi empat panel komik yang dibuat oleh Kelompok Anggrek berikut:\nPanel 1: “Wah, halaman sekolah kita bersih sekali pagi ini!”\nPanel 2: “Ayo teman-teman, jaga kebersihan sekolah setiap hari!”\nPanel 3: “Tono membuang bungkus jajanan ke selokan air.”\nPanel 4: “Siti menegur Tono dan membuangnya ke tempat sampah.”\n\nKesalahan alur pada komik empat panel Kelompok Anggrek adalah…",
+        pilihan: [
+          { teks: "Panel 2 (Ajakan) diletakkan terlalu awal; seharusnya urutan yang benar adalah Panel 1 (Awal) → Panel 3 (Masalah) → Panel 4 (Solusi) → Panel 2 (Ajakan)", benar: true },
+          { teks: "Komik empat panel dilarang memiliki kalimat ajakan di bagian mana pun", benar: false },
+          { teks: "Panel 1 seharusnya langsung berisi tindakan membuang sampah ke tempat sampah", benar: false },
+          { teks: "Komik tidak boleh menggunakan balon kata untuk percakapan tokoh", benar: false }
+        ],
+        bahas: "Alur baku komik 4 panel adalah Awal (1) → Masalah (3) → Solusi (4) → Ajakan (2)."
+      },
+      {
+        nomor: 21,
+        tanya: "Sebelum poster kelompoknya dipajang di papan pengumuman sekolah, Dito memeriksa bagian bawah poster dan menemukan tulisan:\n“Oleh: Dito Pratama, Dusun Tugusari RT 02, No. HP: 0857-XXXX-XXXX | Gambar: diunduh dari internet”.\n\nDua perbaikan wajib yang harus dilakukan Dito sesuai aturan diseminasi adalah…",
+        pilihan: [
+          { teks: "Mengganti nama lengkap, alamat, dan nomor HP dengan nama kelompok saja, serta mencantumkan sumber gambar secara jelas (atau menggantinya dengan gambar buatan sendiri)", benar: true },
+          { teks: "Memperbesar ukuran tulisan nomor HP agar orang luar sekolah mudah menghubungi Dito", benar: false },
+          { teks: "Menghapus tulisan 'Gambar: diunduh dari internet' agar dikira gambar buatan sendiri", benar: false },
+          { teks: "Menambahkan foto wajah seluruh anggota kelompok di samping alamat rumah", benar: false }
+        ],
+        bahas: "Dua pelanggaran terjadi: membocorkan data pribadi (alamat & nomor HP) serta tidak mencantumkan sumber gambar secara jelas."
+      },
+      {
+        nomor: 22,
+        tanya: "Sebuah pesan bergambar beredar di grup obrolan kelas berisi peringatan: “AWAS! Besok semua siswa dilarang membawa botol minum ke sekolah karena air keran mengandung zat berbahaya!”. Pesan tersebut tidak mencantumkan nama pembuat maupun sumber resmi sekolah. Tindakan literasi digital yang PALING TEPAT adalah…",
+        pilihan: [
+          { teks: "Tidak meneruskan pesan tersebut dan menanyakan kebenarannya langsung kepada guru atau sumber resmi sekolah", benar: true },
+          { teks: "Segera meneruskan pesan ke semua grup keluarga agar semua orang panik", benar: false },
+          { teks: "Mencetak pesan tersebut menjadi poster besar lalu menempelkannya di gerbang sekolah", benar: false },
+          { teks: "Menambahkan nama sendiri di bawah pesan tersebut lalu menyebarkannya kembali", benar: false }
+        ],
+        bahas: "Pemeriksaan kebenaran mewajibkan pengecekan pembuat, tujuan, dan sumber resmi sebelum meneruskan informasi."
+      },
+      {
+        nomor: 23,
+        tanya: "Kelompok Elang diminta membuat tantangan diferensiasi berupa DUA versi poster bertema 'Hemat Listrik': Poster 1 untuk adik kelas 2 SD dan Poster 2 untuk orang tua murid yang menjemput di gerbang sekolah. Perubahan rancangan yang PALING LOGIS di antara kedua poster tersebut adalah…",
+        pilihan: [
+          { teks: "Poster 1 memakai ilustrasi tokoh kartun lucu dengan kalimat ajakan sangat sederhana, sedangkan Poster 2 memakai bahasa santun yang menjelaskan manfaat penghematan energi bagi keluarga", benar: true },
+          { teks: "Poster 1 ditulis dengan huruf sangat kecil tanpa gambar, sedangkan Poster 2 berisi gambar kartun tanpa tulisan", benar: false },
+          { teks: "Kedua poster dibuat persis sama tanpa perbedaan kata maupun gambar sedikit pun", benar: false },
+          { teks: "Poster 2 mencantumkan nomor telepon dan alamat rumah seluruh siswa kelas 6", benar: false }
+        ],
+        bahas: "Perbedaan sasaran usia menentukan gaya bahasa, ilustrasi, dan pendekatan pesan yang paling efektif."
+      },
+      {
+        nomor: 24,
+        tanya: "Rani merancang pesan utama untuk poster bertema 'Bijak Memakai Gawai' dengan kalimat:\n“Marilah kita semua sebagai pelajar kelas enam selalu bijaksana dalam mengatur waktu bermain gawai setiap hari agar mata kita tidak cepat lelah.” (22 kata).\n\nMengapa kalimat pesan utama Rani perlu diperbaiki sebelum dibuat menjadi poster?",
+        pilihan: [
+          { teks: "Karena terlalu panjang (22 kata, melebihi batas maksimal 12 kata) sehingga sulit dibaca cepat dari jarak tiga meter", benar: true },
+          { teks: "Karena poster bertema bijak memakai gawai dilarang memiliki kalimat ajakan", benar: false },
+          { teks: "Karena kata 'gawai' tidak boleh ditulis di dalam poster sekolah", benar: false },
+          { teks: "Karena kalimat ajakan pada poster harus minimal 30 kata agar terlihat penuh", benar: false }
+        ],
+        bahas: "Pesan utama poster dirancang satu kalimat singkat maksimal 12 kata agar terbaca cepat dalam Tes Tiga Meter."
+      },
+      {
+        nomor: 25,
+        tanya: "Dalam kegiatan praktik membuat karya, Kelompok Dahlia memilih Jalur B (menggambar di kertas A3 dengan spidol warna tebal karena Chromebook sedang dipakai kelompok lain). Setelah selesai, guru memotret karya mereka dengan lurus dan terang lalu menayangkannya di PID kelas. Kesimpulan yang paling tepat dari proses tersebut adalah…",
+        pilihan: [
+          { teks: "Karya kertas A3 yang dipotret guru telah berubah menjadi produk digital yang efektif dan dapat dinikmati bersama meski dibuat tanpa perangkat komputer sejak awal", benar: true },
+          { teks: "Karya Kelompok Dahlia tidak sah karena produk digital hanya boleh dibuat menggunakan aplikasi mahal", benar: false },
+          { teks: "Foto poster di PID tidak perlu mencantumkan nama kelompok maupun sumber karena bukan dari internet", benar: false },
+          { teks: "Poster kertas A3 tidak boleh diuji menggunakan Tes Tiga Meter", benar: false }
+        ],
+        bahas: "Karya fisik yang didigitalkan melalui foto menjadi berkas digital; seluruh aturan unsur poster dan tanggung jawab tetap berlaku."
+      }
+    ];
+
+    let soalUjianAktif = [];
+    let timerInterval = null;
+    let sisaDetik = 35 * 60;
+    let sudahDikumpulkan = false;
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function bukaUlanganHarian() {
+      const input = document.getElementById("input-token-uh").value.trim().toUpperCase();
+      const pesan = document.getElementById("pesan-token-uh");
+
+      const tokenValid = (typeof getTokenAktif === "function" && getTokenAktif())
+        ? getTokenAktif().toUpperCase()
+        : "BAB3KKA";
+
+      if (!input) {
+        pesan.textContent = "⚠️ Silakan ketik kode token terlebih dahulu!";
+        return;
+      }
+
+      if (input !== tokenValid && input !== "BAB3KKA" && input !== "KKA6") {
+        pesan.textContent = "❌ Kode token tidak sesuai. Periksa kembali token dari guru!";
+        return;
+      }
+
+      document.getElementById("gerbang-token-uh").style.display = "none";
+      document.getElementById("area-ujian-uh").style.display = "block";
+      renderSoalUlangan();
+      mulaiTimerUjian();
+    }
+
+    function renderSoalUlangan() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalUjianAktif = BANK_UH_BAB3.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+
+      const wadah = document.getElementById("wadah-soal-uh");
+      wadah.innerHTML = soalUjianAktif.map(item => `
+        <article class="soal-card" id="uh-card-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari 25</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="uh-lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="uhq${item.nomor}" value="${huruf}" onchange="hitungTerjawab()">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="uh-bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function hitungTerjawab() {
+      let count = 0;
+      soalUjianAktif.forEach(item => {
+        if (document.querySelector(`input[name="uhq${item.nomor}"]:checked`)) count++;
+      });
+      document.getElementById("jumlah-terjawab").textContent = count;
+    }
+
+    function mulaiTimerUjian() {
+      timerInterval = setInterval(() => {
+        if (sudahDikumpulkan) {
+          clearInterval(timerInterval);
+          return;
+        }
+        sisaDetik--;
+        const menit = String(Math.floor(sisaDetik / 60)).padStart(2, "0");
+        const detik = String(sisaDetik % 60).padStart(2, "0");
+        document.getElementById("sisa-waktu").textContent = `${menit}:${detik}`;
+
+        if (sisaDetik <= 0) {
+          clearInterval(timerInterval);
+          selesaikanUlanganHarian(true);
+        }
+      }, 1000);
+    }
+
+    function selesaikanUlanganHarian(waktuHabis) {
+      if (sudahDikumpulkan) return;
+      const hasilBox = document.getElementById("hasil-uh-bab3");
+
+      if (!waktuHabis) {
+        let belum = [];
+        soalUjianAktif.forEach(item => {
+          if (!document.querySelector(`input[name="uhq${item.nomor}"]:checked`)) {
+            belum.push(item.nomor);
+          }
+        });
+        if (belum.length > 0) {
+          hasilBox.className = "hasil-panel peringatan";
+          hasilBox.innerHTML = `⚠️ Masih ada <strong>${belum.length} soal</strong> yang belum dijawab (Nomor: ${belum.join(", ")}). Lengkapi semua 25 soal sebelum mengumpulkan!`;
+          hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+
+      sudahDikumpulkan = true;
+      clearInterval(timerInterval);
+
+      let jumlahBenar = 0;
+
+      soalUjianAktif.forEach(item => {
+        const card = document.getElementById(`uh-card-${item.nomor}`);
+        const bahas = document.getElementById(`uh-bahas-q${item.nomor}`);
+        const radioTerpilih = document.querySelector(`input[name="uhq${item.nomor}"]:checked`);
+        const terpilih = radioTerpilih ? radioTerpilih.value : null;
+
+        document.querySelectorAll(`input[name="uhq${item.nomor}"]`).forEach(el => el.disabled = true);
+
+        const lblKunci = document.getElementById(`uh-lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+          if (terpilih) {
+            const lblSalah = document.getElementById(`uh-lbl-q${item.nomor}-${terpilih}`);
+            lblSalah.classList.add("pilihan-salah");
+          }
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = jumlahBenar * 4;
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🏆 <strong>Selamat! Kamu telah menuntaskan Ulangan Harian Bab 3.</strong></div>
+          <div class="skor-angka">Nilai Ulangan Harian Bab 3: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari 25 soal</strong>. Nilai otomatis tersimpan ke Rekap Nilai!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>📌 <strong>Nilai Ulangan Harian Bab 3 telah tercatat. Pelajari pembahasan pada kartu merah di atas untuk persiapan remedial!</strong></div>
+          <div class="skor-angka">Nilai Ulangan Harian Bab 3: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari 25 soal</strong> (KKTP: 70).</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 3", "Asesmen Sumatif", "Ulangan Harian Bab 3", skorAkhir);
+      }
+    }
+  </script>
+</body>
+</html>
