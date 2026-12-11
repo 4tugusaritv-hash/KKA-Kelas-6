@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bab 2 Pertemuan 2: Perulangan - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MENU PERTEMUAN 2 BAB 2 === */
+    .p-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.22);
+    }
+
+    .p-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .p-hero h2 {
+      color: #fff;
+      font-size: 1.44rem;
+      margin: 0 0 6px;
+    }
+
+    .p-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .alur-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .alur-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      border-color: #0d9488;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #115e59;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .step-card h3 {
+      font-size: 1.12rem;
+      color: #134e4a;
+      margin: 0 0 6px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO PERTEMUAN 2 -->
+    <section class="p-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 2 (TP 2.2) • PERULANGAN</span>
+      <h2>Perulangan: ULANGI n KALI, ULANGI SAMPAI &amp; Kondisi Berhenti</h2>
+      <p><strong>Pertanyaan Pemantik:</strong> Mengapa menulis langkah yang sama berkali-kali itu boros, dan apa yang terjadi jika perulangan tidak pernah berhenti?</p>
+    </section>
+
+    <!-- 4 LANGKAH BELAJAR PERTEMUAN 2 -->
+    <section class="alur-grid">
+      <!-- LANGKAH 1: MATERI -->
+      <article class="step-card">
+        <div>
+          <span class="step-num">LANGKAH 1 • PEMAHAMAN KONSEP</span>
+          <h3>📖 Materi: ULANGI n KALI &amp; ULANGI SAMPAI</h3>
+          <p>Menyingkat 8 baris instruksi persegi menjadi 3 baris dengan <em>ULANGI n KALI</em>, memahami <em>ULANGI SAMPAI</em>, dan bahaya <em>ULANGI SELAMANYA</em>.</p>
+        </div>
+        <a href="Bab2-p2-Materi.html" class="btn btn-primary" style="text-decoration:none;text-align:center;">
+          Buka Materi P2 →
+        </a>
+      </article>
+
+      <!-- LANGKAH 2: LKPD -->
+      <article class="step-card">
+        <div>
+          <span class="step-num">LANGKAH 2 • LEMBAR KERJA INTERAKTIF</span>
+          <h3>📝 LKPD 2B: Menyingkat Langkah &amp; Kondisi Berhenti</h3>
+          <p>Menyingkat algoritma menyapu 4 sisi, melengkapi perulangan <em>ULANGI SAMPAI gelas penuh</em>, dan memperbaiki jebakan <em>ULANGI SELAMANYA</em>.</p>
+        </div>
+        <a href="Bab2-p2-LKPD.html" class="btn btn-bab" style="text-decoration:none;text-align:center;">
+          Kerjakan LKPD 2B →
+        </a>
+      </article>
+
+      <!-- LANGKAH 3: LATIHAN -->
+      <article class="step-card">
+        <div>
+          <span class="step-num">LANGKAH 3 • UJI PEMAHAMAN MANDIRI</span>
+          <h3>🎯 Latihan P2: 10 Soal Perulangan</h3>
+          <p>Menguji kemampuan menyingkat langkah berpola, membedakan perulangan jumlah tetap vs syarat berhenti, serta menemukan bug perulangan.</p>
+        </div>
+        <a href="Bab2-p2-Latihan.html" class="btn btn-warning" style="text-decoration:none;text-align:center;">
+          Mulai Latihan P2 →
+        </a>
+      </article>
+
+      <!-- LANGKAH 4: POJOK GAME -->
+      <article class="step-card">
+        <div>
+          <span class="step-num">LANGKAH 4 • SIMULASI BERMAIN</span>
+          <h3>🎮 Pojok Game P2: Tuang Gelas &amp; Tepuk Ulang</h3>
+          <p>Menguji perintah <em>ULANGI SAMPAI gelas penuh: TUANG air</em> dan menyederhanakan jalur persegi robot tanpa terjebak perulangan selamanya!</p>
+        </div>
+        <a href="Bab2-p2-Pojokgame.html" class="btn btn-success" style="text-decoration:none;text-align:center;">
+          Mainkan Game P2 →
+        </a>
+      </article>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Pertemuan 1
+      </a>
+      <a href="Bab2-p3.html" class="btn btn-bab" style="text-decoration:none;">
+        Lanjut ke Pertemuan 3 (Program Kertas) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 2: Perulangan",
+        homeBab: "Bab2.html"
+      });
+    }
+  </script>
+</body>
+</html>
