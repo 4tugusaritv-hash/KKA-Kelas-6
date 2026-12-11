@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan P1 Bab 3: Produk Digital, Poster &amp; Komik - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LATIHAN PERTEMUAN 1 BAB 3 === */
+    .latihan-hero {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
+    }
+
+    .latihan-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .latihan-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .latihan-hero p {
+      color: #ede9fe;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #ede9fe;
+      color: #5b21b6;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #7c3aed;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LATIHAN P1 BAB 3 -->
+    <section class="latihan-hero">
+      <span class="pill-top">BAB 3 • PERTEMUAN 1 • LANGKAH 3: LATIHAN MANDIRI</span>
+      <h2>Latihan Mandiri: Produk Digital, Tujuan &amp; Sasaran, Poster &amp; Komik</h2>
+      <p>Kerjakan 10 soal pilihan ganda berikut (masing-masing 10 poin, total 100) untuk menguji pemahamanmu tentang konten digital, poster efektif, dan alur komik empat panel.</p>
+    </section>
+
+    <!-- WADAH SOAL -->
+    <form id="form-latihan-b3p1">
+      <div id="wadah-soal-latihan"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-bab" onclick="periksaLatihanB3P1()">
+          ✅ Periksa Jawaban &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" onclick="ulangLatihanB3P1()">
+          ↺ Ulangi Latihan (Acak Ulang Pilihan)
+        </button>
+      </div>
+    </form>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-latihan-b3p1" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab3-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab3-p1-Pojokgame.html" class="btn btn-success" style="text-decoration:none;">
+        Lanjut ke Pojok Game P1 (Langkah 4) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 3 • Pertemuan 1 • Latihan Mandiri",
+        homeBab: "Bab3-p1.html"
+      });
+    }
+
+    // === BANK 10 SOAL PERTEMUAN 1 BAB 3 (4 MUDAH [40%], 3 SEDANG [30%], 3 HOTS [30%]) ===
+    const BANK_SOAL_B3P1 = [
+      // --- 4 SOAL MUDAH (40%) ---
+      {
+        nomor: 1,
+        tanya: "Karya berupa teks, gambar, atau gabungan keduanya yang disimpan dan dibagikan dalam bentuk berkas disebut…",
+        pilihan: [
+          { teks: "Konten digital", benar: true },
+          { teks: "Perangkat keras", benar: false },
+          { teks: "Alat tulis manual", benar: false },
+          { teks: "Papan pengumuman kayu", benar: false }
+        ],
+        bahas: "Konten digital adalah karya teks atau gambar yang disimpan dalam bentuk berkas digital."
+      },
+      {
+        nomor: 2,
+        tanya: "Tiga pilihan utama tujuan pembuatan sebuah konten digital adalah…",
+        pilihan: [
+          { teks: "Menginformasikan, mengajak, atau menghibur", benar: true },
+          { teks: "Menghapus, menyembunyikan, atau merusak", benar: false },
+          { teks: "Mencetak, melipat, atau menggunting", benar: false },
+          { teks: "Membeli, menjual, atau menukar", benar: false }
+        ],
+        bahas: "Tujuan menjawab 'untuk apa konten dibuat': menginformasikan, mengajak, atau menghibur."
+      },
+      {
+        nomor: 3,
+        tanya: "Dalam istilah pembuatan konten, jawaban atas pertanyaan “Untuk siapa konten ini dibuat?” disebut…",
+        pilihan: [
+          { teks: "Sasaran", benar: true },
+          { teks: "Sumber", benar: false },
+          { teks: "Balon kata", benar: false },
+          { teks: "Panel komik", benar: false }
+        ],
+        bahas: "Sasaran menentukan pilihan kata, ukuran huruf, dan ilustrasi yang sesuai bagi pembaca."
+      },
+      {
+        nomor: 4,
+        tanya: "Urutan alur cerita yang tepat pada komik pendek empat panel adalah…",
+        pilihan: [
+          { teks: "Awal → Masalah → Solusi → Ajakan", benar: true },
+          { teks: "Ajakan → Solusi → Masalah → Awal", benar: false },
+          { teks: "Masalah → Ajakan → Awal → Solusi", benar: false },
+          { teks: "Solusi → Awal → Ajakan → Masalah", benar: false }
+        ],
+        bahas: "Komik empat panel dimulai dari pengenalan tokoh (Awal), muncul Masalah, diatasi lewat Solusi, dan ditutup Ajakan."
+      },
+
+      // --- 3 SOAL SEDANG (30%) ---
+      {
+        nomor: 5,
+        tanya: "Pernyataan “Digital tidak sama dengan internet” memiliki arti bahwa…",
+        pilihan: [
+          { teks: "Poster gambar tangan yang difoto lalu ditayangkan di layar kelas sudah menjadi berkas digital meski tanpa internet", benar: true },
+          { teks: "Komputer dan Chromebook tidak pernah bisa dipakai menyimpan gambar", benar: false },
+          { teks: "Semua poster di dinding sekolah otomatis terhubung ke jaringan internet", benar: false },
+          { teks: "Karya digital hanya boleh dibuat jika sekolah memiliki sinyal telepon", benar: false }
+        ],
+        bahas: "Digital merujuk pada bentuk berkas elektronik; internet hanyalah salah satu saluran untuk membagikannya."
+      },
+      {
+        nomor: 6,
+        tanya: "Salah satu manfaat produk digital pada aspek kecepatan adalah pesan cepat sampai ke banyak orang. Risiko yang menyertai sifat cepat tersebut adalah…",
+        pilihan: [
+          { teks: "Pesan yang keliru atau belum tentu benar juga cepat tersebar luas", benar: true },
+          { teks: "Gambar pada poster akan luntur terkena air hujan", benar: false },
+          { teks: "Kertas gambar menjadi sulit dilipat ke dalam tas", benar: false },
+          { teks: "Ukuran huruf judul otomatis berubah menjadi sangat besar", benar: false }
+        ],
+        bahas: "Kecepatan distribusi digital membuat informasi keliru ikut tersebar luas jika tidak diperiksa."
+      },
+      {
+        nomor: 7,
+        tanya: "Cara menguji keterbacaan poster melalui “Tes Tiga Meter” dilakukan dengan cara…",
+        pilihan: [
+          { teks: "Menempel poster di dinding lalu meminta teman membaca judul dan pesannya dari jarak tiga meter", benar: true },
+          { teks: "Mengukur panjang kertas poster menggunakan penggaris sepanjang tiga meter", benar: false },
+          { teks: "Menulis kalimat ajakan sebanyak tiga halaman penuh", benar: false },
+          { teks: "Mencetak poster sebanyak tiga ratus lembar untuk dibagikan", benar: false }
+        ],
+        bahas: "Tes tiga meter memastikan judul dan pesan utama poster cukup besar dan kontras untuk dibaca dari jauh."
+      },
+
+      // --- 3 SOAL SULIT / PENALARAN HOTS (30%) ---
+      {
+        nomor: 8,
+        tanya: "Kelompok Melati membuat poster bertema 'Hemat Listrik' dan menulis pada kolom sasaran: “Untuk semua orang di dunia”. Mengapa sasaran seperti ini dinilai kurang efektif?",
+        pilihan: [
+          { teks: "Karena pembaca berbeda usia memiliki kebutuhan bahasa, gambar, dan ukuran huruf berbeda sehingga pesan umum sering tidak mengena", benar: true },
+          { teks: "Karena poster digital dilarang dibaca oleh lebih dari lima orang", benar: false },
+          { teks: "Karena tema hemat listrik hanya berlaku untuk petugas kebersihan saja", benar: false },
+          { teks: "Karena kata 'semua orang' membuat ukuran berkas gambar menjadi terlalu besar", benar: false }
+        ],
+        bahas: "Poster untuk anak kelas 1 tentu berbeda gaya bahasa dan visualnya dengan poster untuk orang tua; sasaran spesifik membuat pesan tepat guna."
+      },
+      {
+        nomor: 9,
+        tanya: "Sebuah poster ditempel di papan pengumuman sekolah berisi 2 paragraf panjang dengan huruf kecil, judul berukuran sama dengan isi, dan tanpa kalimat ajakan. Saat dilewati siswa, poster tersebut tidak ada yang membaca. Perbaikan utama yang harus dilakukan adalah…",
+        pilihan: [
+          { teks: "Memperbesar judul, meringkas teks menjadi maksimal 3 baris berkontras tinggi, menambah gambar relevan, dan menyertakan kalimat ajakan", benar: true },
+          { teks: "Menambah 3 paragraf penjelasan lagi agar informasi di dalamnya semakin lengkap", benar: false },
+          { teks: "Mengganti warna tulisan menjadi kuning muda di atas latar putih agar terlihat lembut", benar: false },
+          { teks: "Menghapus judul poster supaya ruang untuk menulis paragraf lebih luas", benar: false }
+        ],
+        bahas: "Poster efektif mengandalkan judul besar, teks singkat ≤ 3 baris, gambar relevan, kontras tinggi, serta kalimat ajakan jelas."
+      },
+      {
+        nomor: 10,
+        tanya: "Raka ingin membuat komik empat panel tentang 'Bijak Memakai Gawai', tetapi ia merasa tidak pandai menggambar wajah manusia secara rinci. Sikap dan langkah terbaik Raka adalah…",
+        pilihan: [
+          { teks: "Tetap berkarya menggunakan tokoh sederhana berbentuk lingkaran dan garis dengan alur 4 panel dan balon kata yang jelas", benar: true },
+          { teks: "Mengambil gambar komik milik orang lain dari internet lalu menghapus nama pembuat aslinya", benar: false },
+          { teks: "Mengosongkan kotak gambar pada keempat panel dan hanya menulis cerita panjang saja", benar: false },
+          { teks: "Menyerah dan tidak mengerjakan rancangan komik sama sekali", benar: false }
+        ],
+        bahas: "Dalam komik pembelajaran, tokoh lingkaran dan garis diperbolehkan selama alur awal–masalah–solusi–ajakan dan pesannya jelas."
+      }
+    ];
+
+    let soalAktif = [];
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function siapkanSoal() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalAktif = BANK_SOAL_B3P1.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+    }
+
+    function renderSoal() {
+      siapkanSoal();
+      const wadah = document.getElementById("wadah-soal-latihan");
+      wadah.innerHTML = soalAktif.map(item => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari 10</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="q${item.nomor}" value="${huruf}">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function periksaLatihanB3P1() {
+      const hasilBox = document.getElementById("hasil-latihan-b3p1");
+      let belumDijawab = [];
+
+      soalAktif.forEach(item => {
+        if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          belumDijawab.push(item.nomor);
+        }
+      });
+
+      if (belumDijawab.length > 0) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = `⚠️ Masih ada soal yang belum dijawab: <strong>Nomor ${belumDijawab.join(", ")}</strong>. Lengkapi semua 10 soal dulu ya!`;
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let jumlahBenar = 0;
+
+      soalAktif.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        const bahas = document.getElementById(`bahas-q${item.nomor}`);
+        const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
+
+        card.classList.remove("benar", "salah");
+        ["A", "B", "C", "D"].forEach(h => {
+          const lbl = document.getElementById(`lbl-q${item.nomor}-${h}`);
+          lbl.classList.remove("kunci-benar", "pilihan-salah");
+        });
+
+        const lblKunci = document.getElementById(`lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+          const lblSalah = document.getElementById(`lbl-q${item.nomor}-${terpilih}`);
+          lblSalah.classList.add("pilihan-salah");
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = jumlahBenar * 10;
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Bagus Sekali! Kamu menguasai materi Produk Digital, Tujuan &amp; Sasaran, Poster, dan Komik.</strong></div>
+          <div class="skor-angka">Skor Latihan P1: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal. Nilai otomatis tersimpan!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Baca pembahasan pada kartu merah di atas, lalu klik Ulangi Latihan!</strong></div>
+          <div class="skor-angka">Skor Latihan P1: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 3", "Pertemuan 1", "Latihan P1", skorAkhir);
+      }
+    }
+
+    function ulangLatihanB3P1() {
+      renderSoal();
+      const hasilBox = document.getElementById("hasil-latihan-b3p1");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderSoal();
+  </script>
+</body>
+</html>
