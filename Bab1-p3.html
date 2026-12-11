@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertemuan 3: Pengujian &amp; Perbaikan Algoritma (Debugging) - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA PAPAN ALUR BELAJAR PERTEMUAN 3 === */
+    .p-hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #6366f1 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.22);
+    }
+
+    .p-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .p-hero h2 {
+      color: #fff;
+      font-size: 1.48rem;
+      margin-bottom: 8px;
+    }
+
+    .p-hero p {
+      color: #e0e7ff;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Ringkasan Tujuan Belajar */
+    .tujuan-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid #4f46e5;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tujuan-card h3 {
+      font-size: 1.05rem;
+      color: #312e81;
+      margin: 0 0 8px;
+    }
+
+    .tujuan-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    /* Grid 4 Langkah Belajar Pertemuan 3 */
+    .alur-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 720px) {
+      .alur-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      border-color: #6366f1;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
+    }
+
+    .step-card.selesai {
+      border-color: #10b981;
+      background: linear-gradient(to bottom right, #ffffff, #f0fdf4);
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .status-pill.ok {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .step-body h4 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .step-btn {
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    /* Bar Progres Pertemuan 3 */
+    .rekap-bar {
+      background: #eef2ff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rekap-bar span {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #312e81;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER PERTEMUAN 3 -->
+    <section class="p-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 3 • BERPIKIR KOMPUTASIONAL</span>
+      <h2>Pengujian (Testing) &amp; Perbaikan Kesalahan (Debugging)</h2>
+      <p>Belajar menguji algoritma secara teliti, menemukan kesalahan urutan atau perintah yang kurang tepat (<em>bug</em>), serta memperbaikinya hingga berhasil dijalankan.</p>
+    </section>
+
+    <!-- TUJUAN PEMBELAJARAN PERTEMUAN 3 -->
+    <section class="tujuan-card">
+      <h3>🎯 Target Belajar Pertemuan 3</h3>
+      <ul class="tujuan-list">
+        <li>Memahami arti <strong>bug</strong> (kesalahan logika/urutan) dan proses <strong>debugging</strong> (menemukan lalu memperbaiki kesalahan algoritma).</li>
+        <li>Menguji jalannya bagan alur langkah demi langkah (<em>tracing</em>) untuk memastikan hasil sesuai tujuan.</li>
+        <li>Memperbaiki algoritma yang tertukar urutannya, kekurangan langkah penting, atau tidak memiliki kondisi berhenti.</li>
+      </ul>
+    </section>
+
+    <!-- REKAP PROGRES PERTEMUAN 3 -->
+    <div class="rekap-bar">
+      <span id="status-p3-teks">📌 Kerjakan 4 langkah belajar berikut secara berurutan dari Langkah 1 hingga Langkah 4.</span>
+      <span id="status-p3-skor">Progres: 0 / 4 Langkah</span>
+    </div>
+
+    <!-- 4 LANGKAH BELAJAR PERTEMUAN 3 -->
+    <section class="alur-grid">
+
+      <!-- LANGKAH 1: MATERI -->
+      <article class="step-card" id="card-materi-p3">
+        <div>
+          <div class="step-top">
+            <span class="step-badge">LANGKAH 1</span>
+            <span class="status-pill" id="badge-materi-p3">Belum Dibaca</span>
+          </div>
+          <div class="step-body" style="margin-top:12px;">
+            <h4>📘 Materi &amp; Simulasi Debugging</h4>
+            <p>Pelajari cara kerja penelusuran langkah (<em>tracing</em>), jenis-jenis kesalahan pada algoritma, dan simulasi memperbaiki bagan alur yang rusak.</p>
+          </div>
+        </div>
+        <a href="Bab1-p3-Materi.html" class="btn btn-bab step-btn" onclick="tandaiBacaMateriP3()">
+          Buka Materi P3 →
+        </a>
+      </article>
+
+      <!-- LANGKAH 2: LKPD -->
+      <article class="step-card" id="card-lkpd-p3">
+        <div>
+          <div class="step-top">
+            <span class="step-badge">LANGKAH 2</span>
+            <span class="status-pill" id="badge-lkpd-p3">Belum Selesai</span>
+          </div>
+          <div class="step-body" style="margin-top:12px;">
+            <h4>📝 LKPD 2: Detektif Bug Algoritma</h4>
+            <p>Temukan langkah yang salah pada bagan alur kegiatan sehari-hari, sisipkan langkah yang terlewat, dan uji hasilnya secara mandiri.</p>
+          </div>
+        </div>
+        <a href="Bab1-p3-LKPD.html" class="btn btn-primary step-btn">
+          Kerjakan LKPD P3 →
+        </a>
+      </article>
+
+      <!-- LANGKAH 3: LATIHAN -->
+      <article class="step-card" id="card-latihan-p3">
+        <div>
+          <div class="step-top">
+            <span class="step-badge">LANGKAH 3</span>
+            <span class="status-pill" id="badge-latihan-p3">Belum Selesai</span>
+          </div>
+          <div class="step-body" style="margin-top:12px;">
+            <h4>✍️ Latihan Penalaran &amp; HOTS P3</h4>
+            <p>Uji ketelitianmu dengan 10 soal pilihan ganda bertingkat (mudah, sedang, dan penalaran HOTS) tentang pengujian dan perbaikan algoritma.</p>
+          </div>
+        </div>
+        <a href="Bab1-p3-Latihan.html" class="btn btn-warning step-btn">
+          Mulai Latihan P3 →
+        </a>
+      </article>
+
+      <!-- LANGKAH 4: POJOK GAME -->
+      <article class="step-card" id="card-game-p3">
+        <div>
+          <div class="step-top">
+            <span class="step-badge">LANGKAH 4</span>
+            <span class="status-pill" id="badge-game-p3">Belum Selesai</span>
+          </div>
+          <div class="step-body" style="margin-top:12px;">
+            <h4>🎮 Pojok Game: Bengkel Robot Bota</h4>
+            <p>Bantu Bota memperbaiki jalur pipa energi, sirkuit mesin otomatis, dan program robot yang mengalami gangguan urutan!</p>
+          </div>
+        </div>
+        <a href="Bab1-p3-Pojokgame.html" class="btn btn-success step-btn">
+          Mainkan Game P3 →
+        </a>
+      </article>
+
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Dashboard Bab 1
+      </a>
+      <a href="Bab1-p3-Materi.html" class="btn btn-bab" style="text-decoration:none;">
+        Mulai dari Langkah 1 (Materi) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 1 • Pertemuan 3: Pengujian & Debugging",
+        homeBab: "Bab1.html"
+      });
+    }
+
+    function tandaiBacaMateriP3() {
+      try {
+        localStorage.setItem("kka_bab1_p3_materi", "1");
+      } catch (e) {}
+    }
+
+    function muatProgresP3() {
+      let selesaiCount = 0;
+
+      // 1. Cek status Materi P3
+      let materiDone = false;
+      try {
+        materiDone = localStorage.getItem("kka_bab1_p3_materi") === "1";
+      } catch (e) {}
+
+      if (materiDone) {
+        selesaiCount++;
+        document.getElementById("card-materi-p3").classList.add("selesai");
+        const bMat = document.getElementById("badge-materi-p3");
+        bMat.textContent = "✔ Sudah Dibaca";
+        bMat.classList.add("ok");
+      }
+
+      // 2. Cek nilai LKPD, Latihan, dan Pojok Game dari penyimpanan lokal app.js
+      let rekap = {};
+      try {
+        const raw = localStorage.getItem("kka_nilai_siswa") || localStorage.getItem("nilaiKKA") || "{}";
+        rekap = JSON.parse(raw);
+      } catch (e) {}
+
+      const cekNilaiTugas = (kataKunci) => {
+        const str = JSON.stringify(rekap);
+        return str.includes(kataKunci);
+      };
+
+      if (cekNilaiTugas("LKPD P3")) {
+        selesaiCount++;
+        document.getElementById("card-lkpd-p3").classList.add("selesai");
+        const bLkpd = document.getElementById("badge-lkpd-p3");
+        bLkpd.textContent = "✔ Tersimpan";
+        bLkpd.classList.add("ok");
+      }
+
+      if (cekNilaiTugas("Latihan P3")) {
+        selesaiCount++;
+        document.getElementById("card-latihan-p3").classList.add("selesai");
+        const bLat = document.getElementById("badge-latihan-p3");
+        bLat.textContent = "✔ Tersimpan";
+        bLat.classList.add("ok");
+      }
+
+      if (cekNilaiTugas("Pojok Game P3")) {
+        selesaiCount++;
+        document.getElementById("card-game-p3").classList.add("selesai");
+        const bGame = document.getElementById("badge-game-p3");
+        bGame.textContent = "✔ Tersimpan";
+        bGame.classList.add("ok");
+      }
+
+      document.getElementById("status-p3-skor").textContent = `Progres: ${selesaiCount} / 4 Langkah`;
+      if (selesaiCount === 4) {
+        document.getElementById("status-p3-teks").textContent = "🎉 Hebat! Semua langkah Pertemuan 3 telah selesai dikerjakan.";
+      }
+    }
+
+    muatProgresP3();
+  </script>
+</body>
+</html>
