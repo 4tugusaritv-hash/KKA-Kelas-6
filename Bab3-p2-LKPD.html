@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 3C &amp; 3D: Daftar Periksa Produk &amp; Diseminasi - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD 3 PERTEMUAN 2 BAB 3 === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #ede9fe;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .tugas-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tugas-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tugas-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .poin-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .tugas-card h3 {
+      font-size: 1.14rem;
+      color: #3b0764;
+      margin: 0 0 6px;
+    }
+
+    .tugas-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    .tabel-lkpd {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      margin-top: 8px;
+    }
+
+    .tabel-lkpd th,
+    .tabel-lkpd td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .tabel-lkpd th {
+      background: #5b21b6;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tabel-lkpd tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .tabel-lkpd select,
+    .tabel-lkpd input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #8b5cf6;
+      background: #fff;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #0f172a;
+      box-sizing: border-box;
+    }
+
+    .umpan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .umpan-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .umpan-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .umpan-box label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .umpan-box input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #f59e0b;
+      font-size: 0.87rem;
+      box-sizing: border-box;
+    }
+
+    .feedback-mini {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD 3C & 3D -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 3 • PERTEMUAN 2 • LANGKAH 2: LKPD DIGITAL 3C &amp; 3D</span>
+      <h2>LKPD 3 Kegiatan C &amp; D: Daftar Periksa Produk &amp; Diseminasi</h2>
+      <p>Periksa produk poster/komik kelompokmu dengan 8 kriteria kualitas, tulis umpan balik <em>“dua bintang, satu harapan”</em> untuk kelompok lain, dan lengkapi 3 pemeriksaan diseminasi!</p>
+    </section>
+
+    <!-- KEGIATAN C: DAFTAR PERIKSA 8 KRITERIA & UMPAN BALIK -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN C • DAFTAR PERIKSA &amp; UMPAN BALIK GALERI</span>
+        <span class="poin-badge">Bobot: 50 Poin</span>
+      </div>
+      <h3>1. Periksa 8 Kriteria Produk Kelompokmu &amp; Tulis Umpan Balik</h3>
+      <p class="tugas-desc">Pastikan seluruh 8 kriteria produkmu sudah memenuhi syarat (<strong>Ya, sudah terpenuhi</strong>) sebelum karya dipajang:</p>
+
+      <table class="tabel-lkpd">
+        <thead>
+          <tr>
+            <th style="width:8%;">No.</th>
+            <th style="width:52%;">Kriteria Produk Poster / Komik</th>
+            <th style="width:40%;">Status Pemeriksaan Kelompok</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>Judul jelas</strong> (besar, singkat, terbaca dari 3 meter)</td>
+            <td>
+              <select id="c-k1">
+                <option value="">-- Pilih status --</option>
+                <option value="ya">Ya, sudah terpenuhi</option>
+                <option value="belum">Belum (perlu diperbaiki dulu)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>Gambar sesuai pesan</strong> (relevan &amp; buatan sendiri)</td>
+            <td>
+              <select id="c-k2">
+                <option value="">-- Pilih status --</option>
+                <option value="ya">Ya, sudah terpenuhi</option>
+                <option value="belum">Belum (perlu diperbaiki dulu)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>Teks singkat dan terbaca</strong> (maksimal 3 baris)</td>
+            <td>
+              <select id="c-k3">
+                <option value="">-- Pilih status --</option>
+                <option value="ya">Ya, sudah terpenuhi</option>
+                <option value="belum">Belum (perlu diperbaiki dulu)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>Ada ajakan</strong> (kalimat perintah/imbauan jelas)</td>
+            <td>
+              <select id="c-k4">
+                <option value="">-- Pilih status --</option>
+                <option value="ya">Ya, sudah terpenuhi</option>
+                <option value="belum">Belum (perlu diperbaiki dulu)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>Huruf besar dan kontras warna cukup</strong></td>
+            <td>
+              <select id="c-k5">
+                <option value="">-- Pilih status --</option>
+                <option value="ya">Ya, sudah terpenuhi</option>
+                <option value="belum">Belum (perlu diperbaiki dulu)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><strong>Ada nama pembuat dan sumber</strong> di pojok bawah</td>
+            <td>
+              <select id="c-k6">
+                <option value="">-- Pilih status --</option>
+                <option value="ya">Ya, sudah terpenuhi</option>
+                <option value="belum">Belum (perlu diperbaiki dulu)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><strong>Tidak memuat data pribadi</strong> (alamat, no. HP, foto wajah)</td>
+            <td>
+              <select id="c-k7">
+                <option value="">-- Pilih status --</option>
+                <option value="ya">Ya, sudah aman tanpa data pribadi</option>
+                <option value="belum">Belum (masih ada data pribadi)</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><strong>Sasaran jelas</strong> (bahasa &amp; gambar sesuai pembaca)</td>
+            <td>
+              <select id="c-k8">
+                <option value="">-- Pilih status --</option>
+                <option value="ya">Ya, sudah terpenuhi</option>
+                <option value="belum">Belum (perlu diperbaiki dulu)</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="umpan-grid">
+        <div class="umpan-box">
+          <label for="c-bintang">★★ Dua Bintang (2 hal baik dari karya kelompok lain):</label>
+          <input type="text" id="c-bintang" placeholder="Contoh: Judulnya besar terbaca dari jauh dan gambarnya rapi">
+        </div>
+        <div class="umpan-box">
+          <label for="c-harapan">☆ Satu Harapan (1 saran perbaikan yang santun):</label>
+          <input type="text" id="c-harapan" placeholder="Contoh: Sumber gambar di pojok bawah sebaiknya diperjelas">
+        </div>
+      </div>
+      <div class="feedback-mini" id="fb-keg-c"></div>
+    </section>
+
+    <!-- KEGIATAN D: PRAKTIK MEMBUAT & TIGA PEMERIKSAAN DISEMINASI -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN D • PRAKTIK &amp; TIGA PEMERIKSAAN DISEMINASI</span>
+        <span class="poin-badge">Bobot: 50 Poin</span>
+      </div>
+      <h3>2. Catat Jalur Praktik, Nama Berkas, dan Tiga Pemeriksaan Sebelum Dibagikan</h3>
+      <p class="tugas-desc">Lengkapi informasi berkas karyamu (format <code>Kelompok_Judul</code>) dan hasil pemeriksaan keamanan sebelum dibagikan:</p>
+
+      <table class="tabel-lkpd" style="margin-bottom:14px;">
+        <tbody>
+          <tr>
+            <td style="width:35%;"><strong>Jalur Praktik yang Digunakan</strong></td>
+            <td>
+              <select id="d-jalur">
+                <option value="">-- Pilih jalur praktik --</option>
+                <option value="jalur_a">Jalur A: Membuat di aplikasi gambar/presentasi Chromebook</option>
+                <option value="jalur_b">Jalur B: Menggambar di kertas A3 lalu difoto guru</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Nama Berkas Karya (Format: <code>Kelompok_Judul</code>)</strong></td>
+            <td>
+              <input type="text" id="d-berkas" placeholder="Contoh: KelompokMelati_HematListrik">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="tabel-lkpd">
+        <thead>
+          <tr>
+            <th style="width:34%;">Pemeriksaan Sebelum Dibagikan</th>
+            <th style="width:32%;">Status Hasil</th>
+            <th style="width:34%;">Tindakan Pengamanan yang Dilakukan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Data pribadi</strong> (nama lengkap, alamat, no. HP, foto wajah)</td>
+            <td>
+              <select id="d-p1-st">
+                <option value="">-- Pilih hasil --</option>
+                <option value="aman">Aman (bebas dari data pribadi)</option>
+                <option value="bahaya">Dibiarkan saja meski ada nomor HP</option>
+              </select>
+            </td>
+            <td>
+              <select id="d-p1-act">
+                <option value="">-- Pilih tindakan --</option>
+                <option value="ok">Hanya mencantumkan nama kelompok tanpa alamat/no. HP/foto wajah</option>
+                <option value="no">Menulis alamat lengkap rumah di bawah judul</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. Sumber</strong> (gambar atau tulisan milik orang lain)</td>
+            <td>
+              <select id="d-p2-st">
+                <option value="">-- Pilih hasil --</option>
+                <option value="aman">Aman (gambar sendiri / sumber tertulis)</option>
+                <option value="bahaya">Mengambil karya orang lain tanpa sumber</option>
+              </select>
+            </td>
+            <td>
+              <select id="d-p2-act">
+                <option value="">-- Pilih tindakan --</option>
+                <option value="ok">Membuat ilustrasi sendiri dan menulis keterangan sumber di pojok</option>
+                <option value="no">Menghapus nama pembuat asli gambar dari internet</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3. Kebenaran</strong> (pembuat jelas, tujuan baik, fakta benar)</td>
+            <td>
+              <select id="d-p3-st">
+                <option value="">-- Pilih hasil --</option>
+                <option value="aman">Aman (isi benar dan bermanfaat)</option>
+                <option value="bahaya">Berisi kabar bohong untuk menakut-nakuti</option>
+              </select>
+            </td>
+            <td>
+              <select id="d-p3-act">
+                <option value="">-- Pilih tindakan --</option>
+                <option value="ok">Memeriksa ulang kebenaran pesan bersama anggota kelompok &amp; guru</option>
+                <option value="no">Langsung menyebarkan pesan tanpa mengecek kebenarannya</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback-mini" id="fb-keg-d"></div>
+    </section>
+
+    <!-- TOMBOL AKSI -->
+    <div class="action-row">
+      <button type="button" class="btn btn-bab" onclick="periksaLkpd3CD()">
+        ✅ Periksa LKPD 3C &amp; 3D &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" onclick="resetLkpd3CD()">
+        ↺ Reset Jawaban
+      </button>
+    </div>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-lkpd-3cd" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab3-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab3-p2-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P2 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 3 • Pertemuan 2 • LKPD 3C & 3D: Daftar Periksa & Diseminasi",
+        homeBab: "Bab3-p2.html"
+      });
+    }
+
+    function periksaLkpd3CD() {
+      const hasilBox = document.getElementById("hasil-lkpd-3cd");
+
+      const idsC = ["c-k1", "c-k2", "c-k3", "c-k4", "c-k5", "c-k6", "c-k7", "c-k8"];
+      const bintang = document.getElementById("c-bintang").value.trim();
+      const harapan = document.getElementById("c-harapan").value.trim();
+
+      const idsD = ["d-jalur", "d-p1-st", "d-p1-act", "d-p2-st", "d-p2-act", "d-p3-st", "d-p3-act"];
+      const berkas = document.getElementById("d-berkas").value.trim();
+
+      if (idsC.some(id => !document.getElementById(id).value) || !bintang || !harapan ||
+          idsD.some(id => !document.getElementById(id).value) || !berkas) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = "⚠️ Masih ada kolom pada <strong>Kegiatan C</strong> atau <strong>Kegiatan D</strong> yang belum dilengkapi. Periksa semua kolom dulu ya!";
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      // Hitung Skor Kegiatan C (50 poin: 8 kriteria x 4 poin = 32 + umpan balik 18 poin)
+      let poinC = 0;
+      idsC.forEach(id => {
+        if (document.getElementById(id).value === "ya") poinC += 4;
+      });
+      if (bintang.length >= 6) poinC += 9;
+      if (harapan.length >= 6) poinC += 9;
+
+      const fbC = document.getElementById("fb-keg-c");
+      fbC.style.display = "block";
+      fbC.innerHTML = poinC === 50
+        ? "✅ <strong>Kegiatan C Sempurna (50/50)!</strong> Seluruh 8 kriteria produk terpenuhi dan umpan balik santun telah ditulis."
+        : `🔍 <strong>Skor Kegiatan C: ${poinC}/50.</strong> Pastikan semua kriteria yang masih 'Belum' diperbaiki pada karyamu hingga menjadi 'Ya', lalu tulis umpan balik dengan jelas.`;
+
+      // Hitung Skor Kegiatan D (50 poin: jalur & format berkas 14 poin + 3 pemeriksaan x 12 poin = 36 poin)
+      let poinD = 6; // Jalur dipilih
+      if (berkas.includes("_") && berkas.length >= 5) {
+        poinD += 8;
+      }
+      if (document.getElementById("d-p1-st").value === "aman" && document.getElementById("d-p1-act").value === "ok") poinD += 12;
+      if (document.getElementById("d-p2-st").value === "aman" && document.getElementById("d-p2-act").value === "ok") poinD += 12;
+      if (document.getElementById("d-p3-st").value === "aman" && document.getElementById("d-p3-act").value === "ok") poinD += 12;
+
+      const fbD = document.getElementById("fb-keg-d");
+      fbD.style.display = "block";
+      fbD.innerHTML = poinD === 50
+        ? "✅ <strong>Kegiatan D Sempurna (50/50)!</strong> Format nama berkas (Kelompok_Judul) dan 3 pemeriksaan diseminasi aman."
+        : `🔍 <strong>Skor Kegiatan D: ${poinD}/50.</strong> Gunakan tanda garis bawah (_) pada nama berkas <code>Kelompok_Judul</code> dan pastikan ketiga pemeriksaan diseminasi berstatus Aman.`;
+
+      const skorTotal = poinC + poinD;
+
+      if (skorTotal >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Luar Biasa! LKPD 3C &amp; 3D Selesai dan Karyamu Siap Dibagikan dengan Bertanggung Jawab.</strong></div>
+          <div class="skor-angka">Skor LKPD 3C–3D: ${skorTotal} / 100</div>
+          <div>Nilai otomatis tersimpan. Silakan lanjut ke <strong>Latihan P2</strong>!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Perbaiki bagian yang diberi catatan di atas!</strong></div>
+          <div class="skor-angka">Skor LKPD 3C–3D: ${skorTotal} / 100</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 3", "Pertemuan 2", "LKPD P2", skorTotal);
+      }
+    }
+
+    function resetLkpd3CD() {
+      ["c-k1", "c-k2", "c-k3", "c-k4", "c-k5", "c-k6", "c-k7", "c-k8", "d-jalur", "d-p1-st", "d-p1-act", "d-p2-st", "d-p2-act", "d-p3-st", "d-p3-act"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      ["c-bintang", "c-harapan", "d-berkas"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      ["fb-keg-c", "fb-keg-d"].forEach(id => document.getElementById(id).style.display = "none");
+      const hasilBox = document.getElementById("hasil-lkpd-3cd");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
