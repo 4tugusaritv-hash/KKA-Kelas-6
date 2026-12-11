@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 2B: Perulangan &amp; Kondisi Berhenti - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD PERTEMUAN 2 BAB 2 === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .tugas-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tugas-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tugas-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    .poin-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .tugas-card h3 {
+      font-size: 1.14rem;
+      color: #134e4a;
+      margin: 0 0 6px;
+    }
+
+    .tugas-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    .soal-kotak {
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #991b1b;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .kode-builder {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.94rem;
+      line-height: 2.1;
+    }
+
+    .kode-builder .kw {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .kode-builder select {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #38bdf8;
+      background: #1e293b;
+      color: #facc15;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .feedback-mini {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD 2B -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 2 • LANGKAH 2: LKPD DIGITAL 2B</span>
+      <h2>LKPD 2 Kegiatan B: Perulangan &amp; Kondisi Berhenti</h2>
+      <p>Singkatkan langkah berpola memakai kata baku <strong>ULANGI</strong>, <strong>SAMPAI</strong>, dan <strong>SELESAI ULANG</strong>, serta bebaskan robot dari jebakan perulangan selamanya!</p>
+    </section>
+
+    <!-- TUGAS B1: MENYINGKAT ALGORITMA MENYAPU EMPAT SISI -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN B1 • PERULANGAN JUMLAH TETAP</span>
+        <span class="poin-badge">Bobot: 40 Poin</span>
+      </div>
+      <h3>1. Singkatkan Algoritma Menyapu Empat Sisi Lantai</h3>
+      <p class="tugas-desc">Perhatikan algoritma menyapu yang panjang di bawah ini, lalu susun bentuk ringkasnya menggunakan struktur perulangan:</p>
+
+      <div class="soal-kotak">
+        <strong>Algoritma Panjang (8 langkah):</strong><br>
+        MAJU 2, BELOK KANAN, MAJU 2, BELOK KANAN, MAJU 2, BELOK KANAN, MAJU 2, BELOK KANAN
+      </div>
+
+      <div class="kode-builder">
+        <span class="kw">ULANGI</span>
+        <select id="b1-kali">
+          <option value="">-- berapa kali? --</option>
+          <option value="2">2 KALI</option>
+          <option value="4">4 KALI</option>
+          <option value="8">8 KALI</option>
+        </select>
+        :<br>
+        &nbsp;&nbsp;
+        <select id="b1-isi">
+          <option value="">-- pilih pola langkah yang diulang --</option>
+          <option value="maju_belok">MAJU 2, BELOK KANAN</option>
+          <option value="maju_saja">MAJU 2 saja</option>
+          <option value="belok_saja">BELOK KANAN saja</option>
+        </select>
+        <br>
+        <span class="kw">SELESAI ULANG</span>
+      </div>
+      <div class="feedback-mini" id="fb-b1"></div>
+    </section>
+
+    <!-- TUGAS B2: PERULANGAN DENGAN KONDISI BERHENTI -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN B2 • PERULANGAN SYARAT BERHENTI</span>
+        <span class="poin-badge">Bobot: 30 Poin</span>
+      </div>
+      <h3>2. Lengkapi Perulangan dengan Kondisi Berhenti</h3>
+      <p class="tugas-desc">Robot diminta mengisi air ke dalam gelas hingga penuh. Langkah apa yang harus diulang di dalam blok perulangan?</p>
+
+      <div class="kode-builder">
+        <span class="kw">ULANGI SAMPAI</span> gelas penuh:<br>
+        &nbsp;&nbsp;
+        <select id="b2-aksi">
+          <option value="">-- pilih tindakan berulang --</option>
+          <option value="tuang">TUANG air</option>
+          <option value="buang">BUANG air ke lantai</option>
+          <option value="pecah">BALIKKAN gelas</option>
+        </select>
+        <br>
+        <span class="kw">SELESAI ULANG</span>
+      </div>
+      <div class="feedback-mini" id="fb-b2"></div>
+    </section>
+
+    <!-- TUGAS B3: MEMPERBAIKI ULANGI SELAMANYA: TEPUK -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN B3 • MEMPERBAIKI JEBAKAN PERULANGAN</span>
+        <span class="poin-badge">Bobot: 30 Poin</span>
+      </div>
+      <h3>3. Perbaiki Perintah “ULANGI SELAMANYA: TEPUK”</h3>
+      <p class="tugas-desc">
+        Perintah <code>ULANGI SELAMANYA: TEPUK</code> tidak pernah berhenti dan membuat robot terjebak! Pilih perbaikan yang memiliki <strong>kondisi berhenti</strong> yang jelas:
+      </p>
+
+      <div class="kode-builder">
+        <select id="b3-perbaikan" style="max-width:100%;">
+          <option value="">-- Pilih perbaikan perulangan yang berhenti --</option>
+          <option value="valid">ULANGI 5 KALI: TEPUK, SELESAI ULANG (atau ULANGI SAMPAI guru mengangkat tangan: TEPUK)</option>
+          <option value="kabur">ULANGI SAMPAI bosan: TEPUK, SELESAI ULANG</option>
+          <option value="tanpa_henti">ULANGI TERUS-MENERUS TANPA HENTI: TEPUK</option>
+        </select>
+      </div>
+      <div class="feedback-mini" id="fb-b3"></div>
+    </section>
+
+    <!-- TOMBOL AKSI -->
+    <div class="action-row">
+      <button type="button" class="btn btn-bab" onclick="periksaLkpd2B()">
+        ✅ Periksa LKPD 2B &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" onclick="resetLkpd2B()">
+        ↺ Reset Jawaban
+      </button>
+    </div>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-lkpd-2b" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab2-p2-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P2 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 2 • LKPD 2B: Perulangan",
+        homeBab: "Bab2-p2.html"
+      });
+    }
+
+    function periksaLkpd2B() {
+      const hasilBox = document.getElementById("hasil-lkpd-2b");
+
+      const b1Kali = document.getElementById("b1-kali").value;
+      const b1Isi = document.getElementById("b1-isi").value;
+      const b2Aksi = document.getElementById("b2-aksi").value;
+      const b3Perbaikan = document.getElementById("b3-perbaikan").value;
+
+      if (!b1Kali || !b1Isi || !b2Aksi || !b3Perbaikan) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = "⚠️ Masih ada bagian pada Kegiatan B1, B2, atau B3 yang belum dipilih. Lengkapi semuanya dulu ya!";
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let skorTotal = 0;
+
+      // B1 (40 poin: 20 + 20)
+      let poinB1 = 0;
+      if (b1Kali === "4") poinB1 += 20;
+      if (b1Isi === "maju_belok") poinB1 += 20;
+      skorTotal += poinB1;
+      const fbB1 = document.getElementById("fb-b1");
+      fbB1.style.display = "block";
+      fbB1.innerHTML = poinB1 === 40
+        ? "✅ <strong>Sempurna!</strong> Pola 'MAJU 2, BELOK KANAN' berulang sebanyak 4 kali: <code>ULANGI 4 KALI: MAJU 2, BELOK KANAN, SELESAI ULANG</code>."
+        : `🔍 <strong>Skor B1: ${poinB1}/40.</strong> Pola yang sama setiap putaran adalah 'MAJU 2, BELOK KANAN' dan diulang sebanyak 4 kali.`;
+
+      // B2 (30 poin)
+      const poinB2 = b2Aksi === "tuang" ? 30 : 0;
+      skorTotal += poinB2;
+      const fbB2 = document.getElementById("fb-b2");
+      fbB2.style.display = "block";
+      fbB2.innerHTML = poinB2 === 30
+        ? "✅ <strong>Tepat!</strong> <code>ULANGI SAMPAI gelas penuh: TUANG air, SELESAI ULANG</code>."
+        : "❌ <strong>Skor B2: 0/30.</strong> Untuk mengisi gelas hingga penuh, langkah yang diulang adalah <code>TUANG air</code>.";
+
+      // B3 (30 poin)
+      const poinB3 = b3Perbaikan === "valid" ? 30 : 0;
+      skorTotal += poinB3;
+      const fbB3 = document.getElementById("fb-b3");
+      fbB3.style.display = "block";
+      fbB3.innerHTML = poinB3 === 30
+        ? "✅ <strong>Bagus!</strong> Kondisi berhenti harus pasti, misalnya <code>ULANGI 5 KALI: TEPUK</code> atau <code>ULANGI SAMPAI guru mengangkat tangan: TEPUK</code>."
+        : "❌ <strong>Skor B3: 0/30.</strong> 'Bosan' adalah kondisi kabur, sedangkan tanpa henti tetap membuat robot terjebak.";
+
+      if (skorTotal >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Hebat! Kamu berhasil menyelesaikan LKPD 2B: Perulangan.</strong></div>
+          <div class="skor-angka">Skor LKPD 2B: ${skorTotal} / 100</div>
+          <div>Nilai otomatis tersimpan. Silakan lanjut ke <strong>Latihan P2</strong>!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Periksa catatan koreksi di atas dan coba lagi!</strong></div>
+          <div class="skor-angka">Skor LKPD 2B: ${skorTotal} / 100</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 2", "Pertemuan 2", "LKPD P2", skorTotal);
+      }
+    }
+
+    function resetLkpd2B() {
+      ["b1-kali", "b1-isi", "b2-aksi", "b3-perbaikan"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      ["fb-b1", "fb-b2", "fb-b3"].forEach(id => {
+        document.getElementById(id).style.display = "none";
+      });
+      const hasilBox = document.getElementById("hasil-lkpd-2b");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
