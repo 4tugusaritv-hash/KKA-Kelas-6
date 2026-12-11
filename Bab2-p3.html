@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bab 2 Pertemuan 3: Program Kertas Gabungan - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MENU PERTEMUAN 3 BAB 2 === */
+    .p-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.22);
+    }
+
+    .p-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .p-hero h2 {
+      color: #fff;
+      font-size: 1.44rem;
+      margin: 0 0 6px;
+    }
+
+    .p-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .alur-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .alur-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      border-color: #0d9488;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #115e59;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .step-card h3 {
+      font-size: 1.12rem;
+      color: #134e4a;
+      margin: 0 0 6px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO PERTEMUAN 3 -->
+    <section class="p-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 3 (TP 2.3) • PROGRAM KERTAS GABUNGAN</span>
+      <h2>Menggabungkan Urutan, Percabangan &amp; Perulangan (Robot Penyiram)</h2>
+      <p><strong>Pertanyaan Pemantik:</strong> Bagaimana kamu tahu programmu benar untuk semua susunan pot, termasuk saat semua pot kering atau semua pot basah?</p>
+    </section>
+
+    <!-- 4 LANGKAH BELAJAR PERTEMUAN 3 -->
+    <section class="alur-grid">
+      <!-- LANGKAH 1: MATERI -->
+      <article class="step-card">
+        <div>
+          <span class="step-num">LANGKAH 1 • PEMAHAMAN KONSEP</span>
+          <h3>📖 Materi: Robot Penyiram &amp; Uji 4 Susunan</h3>
+          <p>Membedah struktur gabungan urutan, percabangan, dan perulangan, menelusuri jejak program per putaran, serta menguji 4 susunan pot.</p>
+        </div>
+        <a href="Bab2-p3-Materi.html" class="btn btn-primary" style="text-decoration:none;text-align:center;">
+          Buka Materi P3 →
+        </a>
+      </article>
+
+      <!-- LANGKAH 2: LKPD -->
+      <article class="step-card">
+        <div>
+          <span class="step-num">LANGKAH 2 • LEMBAR KERJA INTERAKTIF</span>
+          <h3>📝 LKPD 2C: Rencana &amp; Lembar Uji Program Kertas</h3>
+          <p>Melengkapi tabel rencana program kertas (Masalah, Kondisi, Cabang YA/TIDAK, Perulangan) dan mencatat hasil uji pada 3 susunan pot.</p>
+        </div>
+        <a href="Bab2-p3-LKPD.html" class="btn btn-bab" style="text-decoration:none;text-align:center;">
+          Kerjakan LKPD 2C →
+        </a>
+      </article>
+
+      <!-- LANGKAH 3: LATIHAN -->
+      <article class="step-card">
+        <div>
+          <span class="step-num">LANGKAH 3 • UJI PEMAHAMAN MANDIRI</span>
+          <h3>🎯 Latihan P3: 10 Soal Program Gabungan</h3>
+          <p>Melatih penelusuran program kertas pada 3–4 pot, menemukan bug letak perintah <em>MAJU 1</em>, serta menguji kasus ekstrem.</p>
+        </div>
+        <a href="Bab2-p3-Latihan.html" class="btn btn-warning" style="text-decoration:none;text-align:center;">
+          Mulai Latihan P3 →
+        </a>
+      </article>
+
+      <!-- LANGKAH 4: POJOK GAME -->
+      <article class="step-card">
+        <div>
+          <span class="step-num">LANGKAH 4 • SIMULASI BERMAIN</span>
+          <h3>🎮 Pojok Game P3: Simulator Robot Penyiram 4 Pot</h3>
+          <p>Menjadi pemrogram sekaligus robot untuk merakit kode penyiram dan mengujinya pada berbagai susunan kartu KERING dan BASAH!</p>
+        </div>
+        <a href="Bab2-p3-Pojokgame.html" class="btn btn-success" style="text-decoration:none;text-align:center;">
+          Mainkan Game P3 →
+        </a>
+      </article>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Pertemuan 2
+      </a>
+      <a href="Bab2-kuis(ulanganharian).html" class="btn btn-danger" style="text-decoration:none;">
+        Lanjut ke Ulangan Harian Bab 2 →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 3: Program Kertas Gabungan",
+        homeBab: "Bab2.html"
+      });
+    }
+  </script>
+</body>
+</html>
