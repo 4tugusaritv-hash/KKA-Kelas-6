@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 2A: Robot Sinta dan Hujan - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD PERTEMUAN 1 BAB 2 === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .tugas-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tugas-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tugas-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    .poin-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .tugas-card h3 {
+      font-size: 1.14rem;
+      color: #134e4a;
+      margin: 0 0 6px;
+    }
+
+    .tugas-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    /* Baris Isian Dropdown Terstruktur */
+    .kalimat-baris {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 2;
+      color: #0f172a;
+    }
+
+    .kalimat-baris select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #0d9488;
+      background: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #134e4a;
+      cursor: pointer;
+    }
+
+    /* Templat Diagram Alur Interaktif (Gambar 2.12 Buku Murid) */
+    .diagram-builder {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .node-oval {
+      background: #1e293b;
+      color: #fff;
+      font-weight: 800;
+      padding: 8px 28px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .node-diamond {
+      background: #f59e0b;
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 14px;
+      border: 3px solid #b45309;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+    }
+
+    .node-diamond label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fffbeb;
+    }
+
+    .node-diamond select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #78350f;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #fff;
+      color: #0f172a;
+    }
+
+    .cabang-dua {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    @media (max-width: 600px) {
+      .cabang-dua {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cabang-kotak {
+      border-radius: 12px;
+      padding: 14px;
+      border: 2px dashed;
+      background: #fff;
+    }
+
+    .cabang-kotak.ya {
+      border-color: #0d9488;
+    }
+
+    .cabang-kotak.tidak {
+      border-color: #dc2626;
+    }
+
+    .tag-cabang {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .cabang-kotak.ya .tag-cabang {
+      background: #0d9488;
+    }
+
+    .cabang-kotak.tidak .tag-cabang {
+      background: #dc2626;
+    }
+
+    .cabang-kotak select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Kantin Builder */
+    .kantin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .kantin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kantin-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #134e4a;
+      margin-bottom: 5px;
+    }
+
+    .kantin-field select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .feedback-mini {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Hasil Akhir */
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD 2A -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 1 • LANGKAH 2: LKPD DIGITAL 2A</span>
+      <h2>LKPD 2 Kegiatan A: Robot Sinta dan Hujan</h2>
+      <p>Bantu Sinta menulis instruksi percabangan <strong>JIKA–MAKA–JIKA TIDAK</strong> dan menyusun diagram alur belah ketupat untuk Robot Beta!</p>
+    </section>
+
+    <!-- TUGAS 1: MELENGKAPI ATURAN HUJAN ROBOT BETA -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN A1 • ATURAN PERCABANGAN</span>
+        <span class="poin-badge">Bobot: 30 Poin</span>
+      </div>
+      <h3>1. Lengkapi Aturan Cuaca untuk Robot Beta</h3>
+      <p class="tugas-desc">Pilih langkah yang tepat agar Robot Beta membawa payung saat hujan dan memakai topi saat tidak hujan:</p>
+
+      <div class="kalimat-baris">
+        <span style="color:#0f766e;">JIKA</span> hujan
+        <span style="color:#0f766e;">MAKA</span>
+        <select id="a1-ya">
+          <option value="">-- pilih langkah saat YA --</option>
+          <option value="payung">bawa payung</option>
+          <option value="topi">pakai topi</option>
+          <option value="jemur">jemur kasur di halaman</option>
+        </select>
+        ;<br>
+        <span style="color:#dc2626;">JIKA TIDAK</span>
+        <select id="a1-tidak">
+          <option value="">-- pilih langkah saat TIDAK --</option>
+          <option value="payung">bawa payung</option>
+          <option value="topi">pakai topi</option>
+          <option value="jas">pakai jas hujan tebal</option>
+        </select>
+        .
+      </div>
+      <div class="feedback-mini" id="fb-a1"></div>
+    </section>
+
+    <!-- TUGAS 2: DIAGRAM ALUR BELAH KETUPAT (GAMBAR 2.12 BUKU MURID) -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN A2 • DIAGRAM ALUR BELAH KETUPAT</span>
+        <span class="poin-badge">Bobot: 40 Poin</span>
+      </div>
+      <h3>2. Lengkapi Diagram Alur “Apakah Hujan?”</h3>
+      <p class="tugas-desc">Pilih pertanyaan kondisi yang pasti (YA atau TIDAK) di dalam belah ketupat, lalu tentukan langkah untuk panah <strong>YA</strong> dan panah <strong>TIDAK</strong>:</p>
+
+      <div class="diagram-builder">
+        <div class="node-oval">MULAI</div>
+        <div>⬇</div>
+        <div class="node-diamond">
+          <label for="a2-kondisi">Pertanyaan Kondisi di Belah Ketupat:</label>
+          <select id="a2-kondisi">
+            <option value="">-- Pilih pertanyaan kondisi yang baik --</option>
+            <option value="hujan">Apakah hujan?</option>
+            <option value="bagus">Apakah cuaca hari ini bagus?</option>
+            <option value="suka">Apakah Beta suka warna biru?</option>
+          </select>
+        </div>
+
+        <div class="cabang-dua">
+          <div class="cabang-kotak ya">
+            <span class="tag-cabang">Panah YA (Kondisi Terpenuhi)</span>
+            <select id="a2-ya">
+              <option value="">-- Langkah A (YA) --</option>
+              <option value="payung">Bawa payung</option>
+              <option value="topi">Pakai topi</option>
+              <option value="kacamata">Pakai kacamata hitam</option>
+            </select>
+          </div>
+
+          <div class="cabang-kotak tidak">
+            <span class="tag-cabang">Panah TIDAK (Kondisi Tidak Terpenuhi)</span>
+            <select id="a2-tidak">
+              <option value="">-- Langkah B (TIDAK) --</option>
+              <option value="payung">Bawa payung</option>
+              <option value="topi">Pakai topi</option>
+              <option value="jas">Pakai jas hujan</option>
+            </select>
+          </div>
+        </div>
+        <div>⬇</div>
+        <div class="node-oval">SELESAI</div>
+      </div>
+      <div class="feedback-mini" id="fb-a2"></div>
+    </section>
+
+    <!-- TUGAS 3: PERCABANGAN KEHIDUPAN SEHARI-HARI (DI KANTIN) -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN A3 • CONTOH KEHIDUPAN SEHARI-HARI</span>
+        <span class="poin-badge">Bobot: 30 Poin</span>
+      </div>
+      <h3>3. Susun Percabangan Saat Jajan di Kantin Sekolah</h3>
+      <p class="tugas-desc">Lengkapi aturan di kantin menggunakan kondisi yang pasti serta dua cabang tindakan yang berbeda dan masuk akal:</p>
+
+      <div class="kantin-grid">
+        <div class="kantin-field" style="grid-column: 1 / -1;">
+          <label for="a3-kondisi">Pilih Kondisi yang Pasti (YA / TIDAK):</label>
+          <select id="a3-kondisi">
+            <option value="">-- Pilih kondisi yang pasti --</option>
+            <option value="cukup">JIKA uang saku lebih dari atau sama dengan Rp5.000</option>
+            <option value="enak">JIKA makanan di kantin rasanya paling enak</option>
+          </select>
+        </div>
+        <div class="kantin-field">
+          <label for="a3-ya">MAKA (Cabang YA):</label>
+          <select id="a3-ya">
+            <option value="">-- Pilih tindakan jika uang cukup --</option>
+            <option value="beli">Beli nasi uduk di kantin</option>
+            <option value="pulang">Pulang ke rumah tanpa membeli apa-apa</option>
+          </select>
+        </div>
+        <div class="kantin-field">
+          <label for="a3-tidak">JIKA TIDAK (Cabang TIDAK):</label>
+          <select id="a3-tidak">
+            <option value="">-- Pilih tindakan jika uang tidak cukup --</option>
+            <option value="bekal">Makan bekal yang dibawa dari rumah</option>
+            <option value="beli2">Beli dua porsi makanan mahal</option>
+          </select>
+        </div>
+      </div>
+      <div class="feedback-mini" id="fb-a3"></div>
+    </section>
+
+    <!-- TOMBOL AKSI -->
+    <div class="action-row">
+      <button type="button" class="btn btn-bab" onclick="periksaLkpd2A()">
+        ✅ Periksa LKPD 2A &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" onclick="resetLkpd2A()">
+        ↺ Reset Jawaban
+      </button>
+    </div>
+
+    <!-- PANEL HASIL AKHIR -->
+    <div id="hasil-lkpd-2a" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab2-p1-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P1 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 1 • LKPD 2A: Robot Sinta dan Hujan",
+        homeBab: "Bab2-p1.html"
+      });
+    }
+
+    function periksaLkpd2A() {
+      const hasilBox = document.getElementById("hasil-lkpd-2a");
+
+      const a1Ya = document.getElementById("a1-ya").value;
+      const a1Tidak = document.getElementById("a1-tidak").value;
+      const a2Kond = document.getElementById("a2-kondisi").value;
+      const a2Ya = document.getElementById("a2-ya").value;
+      const a2Tidak = document.getElementById("a2-tidak").value;
+      const a3Kond = document.getElementById("a3-kondisi").value;
+      const a3Ya = document.getElementById("a3-ya").value;
+      const a3Tidak = document.getElementById("a3-tidak").value;
+
+      if (!a1Ya || !a1Tidak || !a2Kond || !a2Ya || !a2Tidak || !a3Kond || !a3Ya || !a3Tidak) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = "⚠️ Masih ada bagian pada Kegiatan A1, A2, atau A3 yang belum dipilih. Lengkapi semuanya dulu ya!";
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let skorTotal = 0;
+
+      // 1. Cek A1 (30 poin: 15 + 15)
+      let poinA1 = 0;
+      if (a1Ya === "payung") poinA1 += 15;
+      if (a1Tidak === "topi") poinA1 += 15;
+      skorTotal += poinA1;
+      const fbA1 = document.getElementById("fb-a1");
+      fbA1.style.display = "block";
+      fbA1.innerHTML = poinA1 === 30
+        ? "✅ <strong>Tepat!</strong> JIKA hujan MAKA bawa payung; JIKA TIDAK pakai topi."
+        : `🔍 <strong>Skor A1: ${poinA1}/30.</strong> Saat hujan Robot Beta membawa payung, sedangkan jika tidak hujan memakai topi.`;
+
+      // 2. Cek A2 (40 poin: kondisi 20 + cabang YA 10 + cabang TIDAK 10)
+      let poinA2 = 0;
+      if (a2Kond === "hujan") poinA2 += 20;
+      if (a2Ya === "payung") poinA2 += 10;
+      if (a2Tidak === "topi") poinA2 += 10;
+      skorTotal += poinA2;
+      const fbA2 = document.getElementById("fb-a2");
+      fbA2.style.display = "block";
+      fbA2.innerHTML = poinA2 === 40
+        ? "✅ <strong>Sempurna!</strong> Belah ketupat berisi pertanyaan pasti 'Apakah hujan?', panah YA ke 'Bawa payung', dan panah TIDAK ke 'Pakai topi'."
+        : `🔍 <strong>Skor A2: ${poinA2}/40.</strong> Pastikan belah ketupat menggunakan pertanyaan YA/TIDAK ('Apakah hujan?'), panah YA membawa payung, dan panah TIDAK memakai topi.`;
+
+      // 3. Cek A3 (30 poin: 10 + 10 + 10)
+      let poinA3 = 0;
+      if (a3Kond === "cukup") poinA3 += 10;
+      if (a3Ya === "beli") poinA3 += 10;
+      if (a3Tidak === "bekal") poinA3 += 10;
+      skorTotal += poinA3;
+      const fbA3 = document.getElementById("fb-a3");
+      fbA3.style.display = "block";
+      fbA3.innerHTML = poinA3 === 30
+        ? "✅ <strong>Tepat!</strong> Kondisi jumlah uang bersifat pasti (YA/TIDAK) dan kedua cabangnya logis."
+        : `🔍 <strong>Skor A3: ${poinA3}/30.</strong> Pilih kondisi yang pasti tentang kecukupan uang, lalu tindakan membeli saat YA dan makan bekal saat TIDAK.`;
+
+      if (skorTotal >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Hebat! Kamu berhasil menyelesaikan LKPD 2A: Robot Sinta dan Hujan.</strong></div>
+          <div class="skor-angka">Skor LKPD 2A: ${skorTotal} / 100</div>
+          <div>Nilai otomatis tersimpan. Silakan lanjut ke <strong>Latihan P1</strong>!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Periksa catatan koreksi di atas dan coba lagi!</strong></div>
+          <div class="skor-angka">Skor LKPD 2A: ${skorTotal} / 100</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 2", "Pertemuan 1", "LKPD P1", skorTotal);
+      }
+    }
+
+    function resetLkpd2A() {
+      ["a1-ya", "a1-tidak", "a2-kondisi", "a2-ya", "a2-tidak", "a3-kondisi", "a3-ya", "a3-tidak"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      ["fb-a1", "fb-a2", "fb-a3"].forEach(id => {
+        document.getElementById(id).style.display = "none";
+      });
+      const hasilBox = document.getElementById("hasil-lkpd-2a");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
