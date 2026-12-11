@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pojok Game P2 Bab 3: Satgas Diseminasi Aman - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS POJOK GAME PERTEMUAN 2 BAB 3 === */
+    .game-hero {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
+    }
+
+    .game-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .game-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .game-hero p {
+      color: #ede9fe;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .satgas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .satgas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .karya-card {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .karya-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .karya-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .poster-sample {
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .karya-card select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #7c3aed;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    .mini-fb {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+    }
+
+    .skor-total-box {
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER POJOK GAME P2 -->
+    <section class="game-hero">
+      <span class="pill-top">BAB 3 • PERTEMUAN 2 • LANGKAH 4: POJOK GAME</span>
+      <h2>Pojok Game: Satgas Diseminasi Aman (4 Kasus Karya)</h2>
+      <p>Kamu bertugas sebagai <strong>Satgas Diseminasi Sekolah</strong>! Periksa 4 rancangan poster/komik berikut berdasarkan 3 aturan wajib (Data Pribadi, Sumber, Kebenaran), lalu tentukan keputusan yang tepat!</p>
+    </section>
+
+    <!-- 4 KASUS DISEMINASI -->
+    <section class="satgas-grid">
+      <!-- KASUS 1 -->
+      <article class="karya-card" id="card-s1">
+        <div>
+          <span style="font-size:0.75rem;font-weight:800;background:#ede9fe;color:#5b21b6;padding:3px 9px;border-radius:999px;">BERKAS 1: KelompokMawar_HematAir.png</span>
+          <div class="poster-sample" style="margin-top:10px;">
+            <strong>Judul:</strong> TUTUP KERAN SETELAH DIPAKAI!<br>
+            <strong>Gambar:</strong> Ilustrasi keran air (digambar sendiri)<br>
+            <strong>Ajakan:</strong> Hemat air bersih untuk masa depan kita!<br>
+            <strong>Pojok Bawah:</strong> Dibuat: Kelompok Mawar | Gambar: buatan sendiri
+          </div>
+        </div>
+        <div>
+          <select id="sel-s1">
+            <option value="">-- Pilih Keputusan Satgas --</option>
+            <option value="lolos">✅ LOLOSKAN (Aman: tanpa data pribadi, ada sumber, isi benar)</option>
+            <option value="tahan_privasi">🛑 TAHAN (Melanggar aturan Data Pribadi)</option>
+            <option value="tahan_sumber">🛑 TAHAN (Melanggar aturan Sumber / Hak Cipta)</option>
+            <option value="tahan_hoaks">🛑 TAHAN (Melanggar aturan Kebenaran Isi)</option>
+          </select>
+          <div class="mini-fb" id="fb-s1" style="margin-top:8px;"></div>
+        </div>
+      </article>
+
+      <!-- KASUS 2 -->
+      <article class="karya-card" id="card-s2">
+        <div>
+          <span style="font-size:0.75rem;font-weight:800;background:#ede9fe;color:#5b21b6;padding:3px 9px;border-radius:999px;">BERKAS 2: KelompokBintang_AntiSampah.png</span>
+          <div class="poster-sample" style="margin-top:10px;">
+            <strong>Judul:</strong> JANGAN BUANG SAMPAH SEMBARANGAN!<br>
+            <strong>Gambar:</strong> Foto wajah Rina &amp; Siti sedang memungut sampah<br>
+            <strong>Pojok Bawah:</strong> Rina Putri, Jl. Merdeka No. 8 (WA: 0813-XXXX-XXXX)
+          </div>
+        </div>
+        <div>
+          <select id="sel-s2">
+            <option value="">-- Pilih Keputusan Satgas --</option>
+            <option value="lolos">✅ LOLOSKAN (Sudah aman untuk dibagikan)</option>
+            <option value="tahan_privasi">🛑 TAHAN (Melanggar aturan Data Pribadi: ada foto wajah, alamat &amp; no. WA)</option>
+            <option value="tahan_sumber">🛑 TAHAN (Melanggar aturan Sumber / Hak Cipta)</option>
+            <option value="tahan_hoaks">🛑 TAHAN (Melanggar aturan Kebenaran Isi)</option>
+          </select>
+          <div class="mini-fb" id="fb-s2" style="margin-top:8px;"></div>
+        </div>
+      </article>
+
+      <!-- KASUS 3 -->
+      <article class="karya-card" id="card-s3">
+        <div>
+          <span style="font-size:0.75rem;font-weight:800;background:#ede9fe;color:#5b21b6;padding:3px 9px;border-radius:999px;">BERKAS 3: KelompokGaruda_KomikGawai.png</span>
+          <div class="poster-sample" style="margin-top:10px;">
+            <strong>Judul:</strong> KOMIK BIJAK MEMAKAI GAWAI<br>
+            <strong>Gambar:</strong> Karakter komik terkenal yang diunduh dari internet tanpa mencantumkan sumber atau nama pembuat aslinya.
+          </div>
+        </div>
+        <div>
+          <select id="sel-s3">
+            <option value="">-- Pilih Keputusan Satgas --</option>
+            <option value="lolos">✅ LOLOSKAN (Sudah aman untuk dibagikan)</option>
+            <option value="tahan_privasi">🛑 TAHAN (Melanggar aturan Data Pribadi)</option>
+            <option value="tahan_sumber">🛑 TAHAN (Melanggar aturan Sumber / Hak Cipta: memakai karya orang lain tanpa sumber)</option>
+            <option value="tahan_hoaks">🛑 TAHAN (Melanggar aturan Kebenaran Isi)</option>
+          </select>
+          <div class="mini-fb" id="fb-s3" style="margin-top:8px;"></div>
+        </div>
+      </article>
+
+      <!-- KASUS 4 -->
+      <article class="karya-card" id="card-s4">
+        <div>
+          <span style="font-size:0.75rem;font-weight:800;background:#ede9fe;color:#5b21b6;padding:3px 9px;border-radius:999px;">BERKAS 4: KelompokCendrawasih_Berita.png</span>
+          <div class="poster-sample" style="margin-top:10px;">
+            <strong>Judul:</strong> BESOK SEKOLAH LIBUR 1 BULAN PENUH!<br>
+            <strong>Isi:</strong> Katanya sih begitu, tidak tahu siapa yang membuat pengumuman ini dan tidak ada sumber resmi sekolah.
+          </div>
+        </div>
+        <div>
+          <select id="sel-s4">
+            <option value="">-- Pilih Keputusan Satgas --</option>
+            <option value="lolos">✅ LOLOSKAN (Sudah aman untuk dibagikan)</option>
+            <option value="tahan_privasi">🛑 TAHAN (Melanggar aturan Data Pribadi)</option>
+            <option value="tahan_sumber">🛑 TAHAN (Melanggar aturan Sumber / Hak Cipta)</option>
+            <option value="tahan_hoaks">🛑 TAHAN (Melanggar aturan Kebenaran Isi: informasi bohong/belum jelas sumbernya)</option>
+          </select>
+          <div class="mini-fb" id="fb-s4" style="margin-top:8px;"></div>
+        </div>
+      </article>
+    </section>
+
+    <div style="margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;">
+      <button type="button" class="btn btn-bab" style="flex:1 1 220px;" onclick="periksaSatgasDiseminasi()">
+        🛡️ Periksa Keputusan Satgas &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" style="flex:1 1 220px;" onclick="resetSatgasDiseminasi()">
+        ↺ Reset Pilihan
+      </button>
+    </div>
+
+    <!-- TOTAL SKOR POJOK GAME P2 -->
+    <div class="skor-total-box">
+      <div style="font-size:0.9rem;font-weight:700;color:#065f46;">SKOR SATGAS DISEMINASI AMAN (GAME P2)</div>
+      <div style="font-size:1.9rem;font-weight:900;color:#047857;" id="skor-game-p2">0 / 100</div>
+      <div style="font-size:0.85rem;color:#065f46;" id="ket-game-p2">Tentukan keputusan untuk keempat berkas karya di atas!</div>
+    </div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab3-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab3-kuis(ulanganharian).html" class="btn btn-danger" style="text-decoration:none;">
+        Lanjut ke Ulangan Harian Bab 3 →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 3 • Pertemuan 2 • Pojok Game: Satgas Diseminasi",
+        homeBab: "Bab3-p2.html"
+      });
+    }
+
+    function periksaSatgasDiseminasi() {
+      const kunci = {
+        s1: { ans: "lolos", ket: "Tepat! Karya ini bebas data pribadi, memakai gambar buatan sendiri, dan isinya bermanfaat." },
+        s2: { ans: "tahan_privasi", ket: "Tepat! Foto wajah teman, alamat lengkap rumah, dan nomor WA wajib dihapus demi keamanan data pribadi." },
+        s3: { ans: "tahan_sumber", ket: "Tepat! Gambar milik orang lain dari internet tidak boleh dipakai tanpa mencantumkan sumbernya." },
+        s4: { ans: "tahan_hoaks", ket: "Tepat! Kabar yang tidak jelas pembuat dan sumber resminya harus ditahan agar tidak menyebarkan hoaks." }
+      };
+
+      if (["s1", "s2", "s3", "s4"].some(k => !document.getElementById(`sel-${k}`).value)) {
+        document.getElementById("ket-game-p2").textContent = "⚠️ Pilih keputusan untuk semua 4 berkas karya terlebih dahulu!";
+        return;
+      }
+
+      let skor = 0;
+      ["s1", "s2", "s3", "s4"].forEach(k => {
+        const val = document.getElementById(`sel-${k}`).value;
+        const card = document.getElementById(`card-${k}`);
+        const fb = document.getElementById(`fb-${k}`);
+        card.classList.remove("benar", "salah");
+        fb.style.display = "block";
+
+        if (val === kunci[k].ans) {
+          skor += 25;
+          card.classList.add("benar");
+          fb.innerHTML = `✅ ${kunci[k].ket}`;
+        } else {
+          card.classList.add("salah");
+          fb.innerHTML = `❌ Belum tepat. ${kunci[k].ket}`;
+        }
+      });
+
+      document.getElementById("skor-game-p2").textContent = `${skor} / 100`;
+      document.getElementById("ket-game-p2").textContent = skor >= 75
+        ? "🎉 Hebat! Kamu lulus bertugas sebagai Satgas Diseminasi Aman. Nilai otomatis tersimpan!"
+        : "🔍 Periksa catatan pada kartu merah dan coba lagi sampai seluruh 4 berkas tepat!";
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 3", "Pertemuan 2", "Game P2", skor);
+      }
+    }
+
+    function resetSatgasDiseminasi() {
+      ["s1", "s2", "s3", "s4"].forEach(k => {
+        document.getElementById(`sel-${k}`).value = "";
+        document.getElementById(`card-${k}`).classList.remove("benar", "salah");
+        document.getElementById(`fb-${k}`).style.display = "none";
+      });
+      document.getElementById("skor-game-p2").textContent = "0 / 100";
+      document.getElementById("ket-game-p2").textContent = "Tentukan keputusan untuk keempat berkas karya di atas!";
+    }
+  </script>
+</body>
+</html>
