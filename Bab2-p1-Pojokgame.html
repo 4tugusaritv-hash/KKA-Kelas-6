@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pojok Game P1 Bab 2: Robot Lampu Lalu Lintas - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS POJOK GAME PERTEMUAN 1 BAB 2 === */
+    .game-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    .game-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .game-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .game-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .game-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .game-card h3 {
+      color: #134e4a;
+      font-size: 1.15rem;
+      margin: 0 0 8px;
+    }
+
+    .aturan-pill {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #78350f;
+      margin-bottom: 14px;
+    }
+
+    /* Arena Grid 5x5 + Kartu Lampu */
+    .arena-lalin {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .arena-lalin {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-5x5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 14px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .sel-grid {
+      aspect-ratio: 1 / 1;
+      background: #f1f5f9;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
+      position: relative;
+    }
+
+    .sel-grid.jalur-aktif {
+      background: #e0f2fe;
+    }
+
+    .sel-grid.finish {
+      background: #dcfce7;
+      border: 2px solid #10b981;
+      color: #065f46;
+    }
+
+    .robot-ikon {
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+
+    /* Kartu Lampu Lalu Lintas */
+    .lampu-panel {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .tiang-lampu {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #1e293b;
+      padding: 14px 18px;
+      border-radius: 18px;
+      margin: 8px 0 12px;
+    }
+
+    .bulat-lampu {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #475569;
+      transition: all 0.2s ease;
+    }
+
+    .bulat-lampu.merah-nyala {
+      background: #ef4444;
+      box-shadow: 0 0 18px #ef4444;
+    }
+
+    .bulat-lampu.hijau-nyala {
+      background: #10b981;
+      box-shadow: 0 0 18px #10b981;
+    }
+
+    .aksi-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .status-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+    }
+
+    /* Mini Game 2: Reaksi Cepat Kondisi Beta */
+    .reaksi-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .reaksi-soal {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 8px 0 14px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER POJOK GAME P1 -->
+    <section class="game-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 1 • LANGKAH 4: POJOK GAME</span>
+      <h2>Pojok Game: Robot Lampu Lalu Lintas &amp; Kondisi Beta</h2>
+      <p>Uji ketelitianmu menjadi Robot Beta! Jalankan percabangan secara harfiah dan raih skor penuh (100 poin).</p>
+    </section>
+
+    <!-- GAME 1: ROBOT LAMPU LALU LINTAS DI GRID 5x5 -->
+    <section class="game-card">
+      <h3>🚦 Permainan 1: Robot Lampu Lalu Lintas (Grid 5 × 5)</h3>
+      <div class="aturan-pill">
+        Aturan Robot: JIKA merah MAKA berhenti, JIKA TIDAK maju 1 petak ke kanan.
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px;">
+        Bantu Robot Beta berjalan dari petak <strong>C1</strong> sampai garis finis <strong>C5</strong> (butuh 4 kali langkah maju saat lampu hijau). Klik tombol <strong>Berhenti</strong> saat lampu Merah, dan <strong>Maju</strong> saat lampu Hijau!
+      </p>
+
+      <div class="arena-lalin">
+        <div>
+          <div class="grid-5x5" id="grid-lalin"></div>
+          <div style="text-align:center;font-size:0.82rem;color:var(--muted);margin-top:8px;">
+            Posisi Robot Beta sekarang: <strong id="pos-robot">C1</strong> | Target Finis: <strong>C5</strong>
+          </div>
+        </div>
+
+        <div class="lampu-panel">
+          <div style="font-size:0.86rem;font-weight:800;color:#1e293b;">Kartu Lampu diangkat Temanmu:</div>
+          <div class="tiang-lampu">
+            <div class="bulat-lampu" id="lampu-merah"></div>
+            <div class="bulat-lampu" id="lampu-hijau"></div>
+          </div>
+          <div id="label-lampu" style="font-size:1rem;font-weight:900;color:#0f172a;">MERAH</div>
+
+          <div class="aksi-btns">
+            <button type="button" class="btn btn-danger" id="btn-berhenti" onclick="aksiRobotLalin('berhenti')">🛑 Berhenti</button>
+            <button type="button" class="btn btn-success" id="btn-maju" onclick="aksiRobotLalin('maju')">➡️ Maju 1 Petak</button>
+            <button type="button" class="btn btn-outline" onclick="resetGameLalin()">↺ Ulangi</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-bar" id="status-lalin">
+        Putaran 1: Lampu berwarna MERAH. Cabang mana yang harus Robot Beta jalankan?
+      </div>
+    </section>
+
+    <!-- GAME 2: TANTANGAN CEPAT PERCABANGAN (BERDIRI-DUDUK & CUACA BETA) -->
+    <section class="game-card">
+      <h3>⚡ Permainan 2: Tantangan Cepat Percabangan (5 Ronde)</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">
+        Baca aturan percabangan dan situasi yang terjadi, lalu pilih tindakan yang tepat untuk Robot Beta!
+      </p>
+
+      <div class="reaksi-box" id="box-tantangan-beta">
+        <div style="font-size:0.82rem;font-weight:800;color:#0f766e;" id="ronde-label">Ronde 1 dari 5</div>
+        <div class="reaksi-soal" id="teks-tantangan"></div>
+        <div class="aksi-btns" id="opsi-tantangan"></div>
+        <div id="fb-tantangan" style="margin-top:12px;font-size:0.9rem;font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- SKOR GABUNGAN POJOK GAME P1 -->
+    <section class="game-card" style="text-align:center;background:#f0fdfa;border-color:#5eead4;">
+      <div style="font-size:0.9rem;font-weight:800;color:#115e59;">TOTAL SKOR POJOK GAME PERTEMUAN 1</div>
+      <div style="font-size:2rem;font-weight:900;color:#0f766e;margin:4px 0;" id="total-skor-game">0 / 100</div>
+      <div style="font-size:0.86rem;color:#134e4a;" id="ket-skor-game">Selesaikan Permainan 1 (50 poin) dan Permainan 2 (50 poin) untuk menyimpan nilai!</div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab2-p2.html" class="btn btn-bab" style="text-decoration:none;">
+        Lanjut ke Pertemuan 2: Perulangan →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 1 • Pojok Game: Robot Lampu Lalu Lintas",
+        homeBab: "Bab2-p1.html"
+      });
+    }
+
+    // === STATE SKOR GABUNGAN ===
+    let skorGame1 = 0;
+    let skorGame2 = 0;
+
+    function perbaruiSkorGabungan() {
+      const total = skorGame1 + skorGame2;
+      document.getElementById("total-skor-game").textContent = `${total} / 100`;
+      if (total >= 70 && typeof simpanNilai === "function") {
+        simpanNilai("Bab 2", "Pertemuan 1", "Game P1", total);
+        document.getElementById("ket-skor-game").textContent = "🎉 Hebat! Skor Pojok Game Pertemuan 1 otomatis tersimpan ke rekap nilai.";
+      }
+    }
+
+    // === GAME 1: ROBOT LAMPU LALU LINTAS GRID 5x5 ===
+    const HURUF_BARIS = ["A", "B", "C", "D", "E"];
+    let kolomRobot = 1; // Baris C (index 2), kolom 1..5
+    let warnaLampu = "MERAH";
+    let selesaiGame1 = false;
+    let salahGame1 = 0;
+
+    function gambarGrid() {
+      const wadah = document.getElementById("grid-lalin");
+      let html = "";
+      for (let r = 0; r < 5; r++) {
+        for (let c = 1; c <= 5; c++) {
+          const kode = `${HURUF_BARIS[r]}${c}`;
+          const isBarisC = r === 2;
+          const isRobot = isBarisC && c === kolomRobot;
+          const isFinish = isBarisC && c === 5;
+          let cls = "sel-grid";
+          if (isBarisC) cls += " jalur-aktif";
+          if (isFinish) cls += " finish";
+
+          html += `
+            <div class="${cls}">
+              ${isRobot ? `<div class="robot-ikon">🤖</div>` : (isFinish ? `<div>🏁</div>` : "")}
+              <div>${kode}</div>
+            </div>
+          `;
+        }
+      }
+      wadah.innerHTML = html;
+      document.getElementById("pos-robot").textContent = `C${kolomRobot}`;
+    }
+
+    function setLampuAcak() {
+      // Pastikan sesekali muncul MERAH dan HIJAU secara seimbang
+      warnaLampu = Math.random() < 0.45 ? "MERAH" : "HIJAU";
+      const elMerah = document.getElementById("lampu-merah");
+      const elHijau = document.getElementById("lampu-hijau");
+      const elLabel = document.getElementById("label-lampu");
+
+      elMerah.className = "bulat-lampu" + (warnaLampu === "MERAH" ? " merah-nyala" : "");
+      elHijau.className = "bulat-lampu" + (warnaLampu === "HIJAU" ? " hijau-nyala" : "");
+      elLabel.textContent = warnaLampu;
+      elLabel.style.color = warnaLampu === "MERAH" ? "#dc2626" : "#059669";
+    }
+
+    function aksiRobotLalin(pilihan) {
+      if (selesaiGame1) return;
+      const statusEl = document.getElementById("status-lalin");
+
+      if (warnaLampu === "MERAH") {
+        if (pilihan === "berhenti") {
+          statusEl.innerHTML = "✅ <strong>Tepat!</strong> Kondisi lampu merah = YA → Robot berhenti di tempat. Kartu lampu berikutnya diangkat!";
+          setLampuAcak();
+        } else {
+          salahGame1++;
+          statusEl.innerHTML = "❌ <strong>Ups, menerobos lampu merah!</strong> Aturannya: JIKA merah MAKA berhenti. Coba klik Berhenti!";
+        }
+      } else {
+        if (pilihan === "maju") {
+          kolomRobot++;
+          gambarGrid();
+          if (kolomRobot >= 5) {
+            selesaiGame1 = true;
+            skorGame1 = Math.max(30, 50 - salahGame1 * 5);
+            statusEl.innerHTML = `🎉 <strong>Finis di C5!</strong> Kamu meraih <strong>${skorGame1}/50 poin</strong> pada Permainan 1.`;
+            perbaruiSkorGabungan();
+          } else {
+            statusEl.innerHTML = `✅ <strong>Bagus!</strong> Kondisi lampu merah = TIDAK (Hijau) → Robot maju ke <strong>C${kolomRobot}</strong>.`;
+            setLampuAcak();
+          }
+        } else {
+          salahGame1++;
+          statusEl.innerHTML = "❌ <strong>Lampu sedang HIJAU!</strong> Kondisi merah = TIDAK, jadi cabang JIKA TIDAK (maju) yang dijalankan.";
+        }
+      }
+    }
+
+    function resetGameLalin() {
+      kolomRobot = 1;
+      selesaiGame1 = false;
+      salahGame1 = 0;
+      warnaLampu = "MERAH";
+      document.getElementById("lampu-merah").className = "bulat-lampu merah-nyala";
+      document.getElementById("lampu-hijau").className = "bulat-lampu";
+      document.getElementById("label-lampu").textContent = "MERAH";
+      document.getElementById("label-lampu").style.color = "#dc2626";
+      document.getElementById("status-lalin").textContent = "Putaran 1: Lampu berwarna MERAH. Cabang mana yang harus Robot Beta jalankan?";
+      gambarGrid();
+    }
+
+    // === GAME 2: 5 RONDE TANTANGAN CEPAT PERCABANGAN ===
+    const RONDE_BETA = [
+      {
+        soal: "Aturan: JIKA memakai kaos kaki MAKA berdiri, JIKA TIDAK duduk.\nSituasi: Andi memakai sepatu dan kaos kaki lengkap.",
+        opsi: ["Berdiri", "Duduk", "Berdiri lalu duduk"],
+        kunci: "Berdiri"
+      },
+      {
+        soal: "Aturan: JIKA hujan MAKA bawa payung, JIKA TIDAK pakai topi.\nSituasi: Matahari bersinar cerah tanpa hujan.",
+        opsi: ["Pakai topi", "Bawa payung", "Bawa payung dan topi"],
+        kunci: "Pakai topi"
+      },
+      {
+        soal: "Aturan: JIKA uang cukup MAKA beli nasi uduk, JIKA TIDAK makan bekal.\nSituasi: Uang saku Sinta kurang untuk membeli nasi uduk.",
+        opsi: ["Makan bekal", "Beli nasi uduk", "Tidak melakukan apa-apa"],
+        kunci: "Makan bekal"
+      },
+      {
+        soal: "Aturan: JIKA tanah kering MAKA siram, JIKA TIDAK lewati.\nSituasi: Tanah di Pot 2 terasa lembap dan basah.",
+        opsi: ["Lewati", "Siram", "Cabut tanaman"],
+        kunci: "Lewati"
+      },
+      {
+        soal: "Aturan bersarang: JIKA hujan MAKA (JIKA angin kencang MAKA tetap di rumah, JIKA TIDAK bawa payung), JIKA TIDAK pakai topi.\nSituasi: Hujan turun deras disertai angin kencang.",
+        opsi: ["Tetap di rumah", "Bawa payung", "Pakai topi"],
+        kunci: "Tetap di rumah"
+      }
+    ];
+
+    let idxRonde = 0;
+    let benarRonde = 0;
+
+    function muatRonde() {
+      if (idxRonde >= RONDE_BETA.length) {
+        skorGame2 = benarRonde * 10;
+        document.getElementById("ronde-label").textContent = "SELESAI 5 RONDE!";
+        document.getElementById("teks-tantangan").textContent = `Kamu menjawab tepat ${benarRonde} dari 5 tantangan percabangan (${skorGame2}/50 poin).`;
+        document.getElementById("opsi-tantangan").innerHTML = `<button type="button" class="btn btn-outline" onclick="ulangRonde()">↺ Mainkan Ulang 5 Ronde</button>`;
+        perbaruiSkorGabungan();
+        return;
+      }
+
+      const data = RONDE_BETA[idxRonde];
+      document.getElementById("ronde-label").textContent = `Ronde ${idxRonde + 1} dari 5`;
+      document.getElementById("teks-tantangan").style.whiteSpace = "pre-line";
+      document.getElementById("teks-tantangan").textContent = data.soal;
+      document.getElementById("fb-tantangan").textContent = "";
+      document.getElementById("opsi-tantangan").innerHTML = data.opsi.map(op => `
+        <button type="button" class="btn btn-primary" onclick="pilihRonde('${op}')">${op}</button>
+      `).join("");
+    }
+
+    function pilihRonde(pilihan) {
+      const data = RONDE_BETA[idxRonde];
+      const fb = document.getElementById("fb-tantangan");
+      if (pilihan === data.kunci) {
+        benarRonde++;
+        fb.style.color = "#059669";
+        fb.textContent = "✅ Tepat sekali!";
+      } else {
+        fb.style.color = "#dc2626";
+        fb.textContent = `❌ Kurang tepat. Jawaban yang sesuai aturan adalah: ${data.kunci}.`;
+      }
+      idxRonde++;
+      setTimeout(muatRonde, 900);
+    }
+
+    function ulangRonde() {
+      idxRonde = 0;
+      benarRonde = 0;
+      muatRonde();
+    }
+
+    resetGameLalin();
+    muatRonde();
+  </script>
+</body>
+</html>
