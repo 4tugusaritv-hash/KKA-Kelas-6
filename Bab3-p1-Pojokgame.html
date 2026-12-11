@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pojok Game P1 Bab 3: Detektif Poster &amp; Komik 4 Panel - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS POJOK GAME PERTEMUAN 1 BAB 3 === */
+    .game-hero {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
+    }
+
+    .game-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .game-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .game-hero p {
+      color: #ede9fe;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .game-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .game-card h3 {
+      color: #4c1d95;
+      font-size: 1.15rem;
+      margin: 0 0 8px;
+    }
+
+    /* Level 1: Detektif Tujuan & Sasaran */
+    .kasus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .kasus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kasus-box {
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kasus-box select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1.5px solid #7c3aed;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Level 2: Perakit Komik 4 Panel */
+    .komik-rakit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .komik-rakit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .komik-rakit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-slot {
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .panel-slot select {
+      width: 100%;
+      padding: 7px;
+      border-radius: 8px;
+      border: 1.5px solid #6d28d9;
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+
+    .status-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #f5f3ff;
+      border: 1px solid #c4b5fd;
+      color: #4c1d95;
+    }
+
+    .skor-total-box {
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER POJOK GAME P1 -->
+    <section class="game-hero">
+      <span class="pill-top">BAB 3 • PERTEMUAN 1 • LANGKAH 4: POJOK GAME</span>
+      <h2>Pojok Game: Detektif Konten &amp; Perakit Alur Komik 4 Panel</h2>
+      <p>Selesaikan dua tantangan desain konten digital di bawah ini untuk mengumpulkan 100 poin!</p>
+    </section>
+
+    <!-- LEVEL 1: DETEKTIF TUJUAN KONTEN -->
+    <section class="game-card">
+      <h3>🕵️ Level 1: Detektif Tujuan Konten (50 Poin)</h3>
+      <p style="font-size:0.9rem;color:var(--muted);">Amati ketiga contoh produk digital berikut, lalu tentukan tujuan utamanya (<strong>Menginformasikan</strong>, <strong>Mengajak</strong>, atau <strong>Menghibur</strong>):</p>
+
+      <div class="kasus-grid">
+        <div class="kasus-box">
+          <div style="font-size:1.8rem;">📋</div>
+          <strong>Poster Jadwal Piket Kelas 6</strong>
+          <p style="font-size:0.83rem;color:var(--muted);margin:4px 0 0;">Memuat daftar nama kelompok piket Senin sampai Sabtu.</p>
+          <select id="g1-k1">
+            <option value="">-- Pilih tujuan --</option>
+            <option value="info">Menginformasikan</option>
+            <option value="ajak">Mengajak</option>
+            <option value="hibur">Menghibur</option>
+          </select>
+        </div>
+
+        <div class="kasus-box">
+          <div style="font-size:1.8rem;">💡</div>
+          <strong>Poster “Matikan Lampu Saat Siang Hari!”</strong>
+          <p style="font-size:0.83rem;color:var(--muted);margin:4px 0 0;">Memuat gambar sakelar lampu dan kalimat perintah hemat energi.</p>
+          <select id="g1-k2">
+            <option value="">-- Pilih tujuan --</option>
+            <option value="info">Menginformasikan</option>
+            <option value="ajak">Mengajak</option>
+            <option value="hibur">Menghibur</option>
+          </select>
+        </div>
+
+        <div class="kasus-box">
+          <div style="font-size:1.8rem;">😄</div>
+          <strong>Komik Lucu Antrean Bakso di Kantin</strong>
+          <p style="font-size:0.83rem;color:var(--muted);margin:4px 0 0;">Cerita bergambar jenaka tentang dua sahabat saat jam istirahat.</p>
+          <select id="g1-k3">
+            <option value="">-- Pilih tujuan --</option>
+            <option value="info">Menginformasikan</option>
+            <option value="ajak">Mengajak</option>
+            <option value="hibur">Menghibur</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button type="button" class="btn btn-bab" onclick="cekLevel1GameB3P1()">✅ Periksa Level 1</button>
+      </div>
+      <div class="status-bar" id="status-g1">Tentukan tujuan ketiga konten di atas!</div>
+    </section>
+
+    <!-- LEVEL 2: PERAKIT ALUR KOMIK 4 PANEL -->
+    <section class="game-card">
+      <h3>🎨 Level 2: Perakit Alur Komik Empat Panel (50 Poin)</h3>
+      <p style="font-size:0.9rem;color:var(--muted);">Urutkan keempat adegan komik bertema <strong>“Bijak Memakai Gawai”</strong> ke dalam urutan alur: <strong>1. Awal → 2. Masalah → 3. Solusi → 4. Ajakan</strong>:</p>
+
+      <div class="komik-rakit-grid">
+        <div class="panel-slot">
+          <span style="font-weight:800;color:#0f766e;font-size:0.82rem;">PANEL 1 (AWAL)</span>
+          <div style="font-size:1.8rem;margin:6px 0;">📱👦</div>
+          <select id="g2-p1">
+            <option value="">-- Pilih adegan Panel 1 --</option>
+            <option value="awal">“Asyik, PR-ku sudah selesai. Aku mau main sebentar.”</option>
+            <option value="masalah">“Waduh! Sudah 2 jam main, mataku perih dan lupa makan.”</option>
+            <option value="solusi">“Aku pasang pengatur waktu 20 menit lalu istirahat mata.”</option>
+            <option value="ajakan">“Ayo bijak memakai gawai agar mata tetap sehat!”</option>
+          </select>
+        </div>
+
+        <div class="panel-slot">
+          <span style="font-weight:800;color:#dc2626;font-size:0.82rem;">PANEL 2 (MASALAH)</span>
+          <div style="font-size:1.8rem;margin:6px 0;">😵‍💫⏰</div>
+          <select id="g2-p2">
+            <option value="">-- Pilih adegan Panel 2 --</option>
+            <option value="awal">“Asyik, PR-ku sudah selesai. Aku mau main sebentar.”</option>
+            <option value="masalah">“Waduh! Sudah 2 jam main, mataku perih dan lupa makan.”</option>
+            <option value="solusi">“Aku pasang pengatur waktu 20 menit lalu istirahat mata.”</option>
+            <option value="ajakan">“Ayo bijak memakai gawai agar mata tetap sehat!”</option>
+          </select>
+        </div>
+
+        <div class="panel-slot">
+          <span style="font-weight:800;color:#2563eb;font-size:0.82rem;">PANEL 3 (SOLUSI)</span>
+          <div style="font-size:1.8rem;margin:6px 0;">⏲️👀</div>
+          <select id="g2-p3">
+            <option value="">-- Pilih adegan Panel 3 --</option>
+            <option value="awal">“Asyik, PR-ku sudah selesai. Aku mau main sebentar.”</option>
+            <option value="masalah">“Waduh! Sudah 2 jam main, mataku perih dan lupa makan.”</option>
+            <option value="solusi">“Aku pasang pengatur waktu 20 menit lalu istirahat mata.”</option>
+            <option value="ajakan">“Ayo bijak memakai gawai agar mata tetap sehat!”</option>
+          </select>
+        </div>
+
+        <div class="panel-slot">
+          <span style="font-weight:800;color:#16a34a;font-size:0.82rem;">PANEL 4 (AJAKAN)</span>
+          <div style="font-size:1.8rem;margin:6px 0;">🙌✨</div>
+          <select id="g2-p4">
+            <option value="">-- Pilih adegan Panel 4 --</option>
+            <option value="awal">“Asyik, PR-ku sudah selesai. Aku mau main sebentar.”</option>
+            <option value="masalah">“Waduh! Sudah 2 jam main, mataku perih dan lupa makan.”</option>
+            <option value="solusi">“Aku pasang pengatur waktu 20 menit lalu istirahat mata.”</option>
+            <option value="ajakan">“Ayo bijak memakai gawai agar mata tetap sehat!”</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button type="button" class="btn btn-bab" onclick="cekLevel2GameB3P1()">✅ Periksa Alur Komik</button>
+      </div>
+      <div class="status-bar" id="status-g2">Susun keempat balon kata komik sesuai urutan alur cerita!</div>
+    </section>
+
+    <!-- TOTAL SKOR POJOK GAME P1 -->
+    <div class="skor-total-box">
+      <div style="font-size:0.9rem;font-weight:700;color:#065f46;">TOTAL SKOR POJOK GAME P1</div>
+      <div style="font-size:1.9rem;font-weight:900;color:#047857;" id="total-skor-game">0 / 100</div>
+      <div style="font-size:0.85rem;color:#065f46;" id="ket-skor-game">Selesaikan Level 1 dan Level 2 untuk menyimpan nilai otomatis!</div>
+    </div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab3-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab3-p2.html" class="btn btn-bab" style="text-decoration:none;">
+        Lanjut ke Pertemuan 2 →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 3 • Pertemuan 1 • Pojok Game: Detektif Konten & Komik",
+        homeBab: "Bab3-p1.html"
+      });
+    }
+
+    let skorG1 = 0;
+    let skorG2 = 0;
+
+    function updateTotalSkorGame() {
+      const total = skorG1 + skorG2;
+      document.getElementById("total-skor-game").textContent = `${total} / 100`;
+      if (total === 100) {
+        document.getElementById("ket-skor-game").textContent = "🎉 Sempurna! Nilai Game P1 (100) telah tersimpan otomatis.";
+        if (typeof simpanNilai === "function") {
+          simpanNilai("Bab 3", "Pertemuan 1", "Game P1", 100);
+        }
+      } else if (total > 0) {
+        document.getElementById("ket-skor-game").textContent = "Selesaikan level yang tersisa untuk mendapatkan skor penuh 100!";
+        if (typeof simpanNilai === "function") {
+          simpanNilai("Bab 3", "Pertemuan 1", "Game P1", total);
+        }
+      }
+    }
+
+    function cekLevel1GameB3P1() {
+      const k1 = document.getElementById("g1-k1").value;
+      const k2 = document.getElementById("g1-k2").value;
+      const k3 = document.getElementById("g1-k3").value;
+      const st = document.getElementById("status-g1");
+
+      if (!k1 || !k2 || !k3) {
+        st.innerHTML = "⚠️ Pilih tujuan untuk ketiga kartu konten dulu ya!";
+        return;
+      }
+
+      if (k1 === "info" && k2 === "ajak" && k3 === "hibur") {
+        skorG1 = 50;
+        st.innerHTML = "🎉 <strong>Tepat sekali (+50 Poin)!</strong> Jadwal piket = Menginformasikan, Matikan lampu = Mengajak, Komik kantin = Menghibur.";
+      } else {
+        skorG1 = 0;
+        st.innerHTML = "❌ <strong>Masih ada yang tertukar.</strong> Ingat: jadwal memberi informasi, kalimat perintah mengajak bertindak, dan komik lucu menghibur.";
+      }
+      updateTotalSkorGame();
+    }
+
+    function cekLevel2GameB3P1() {
+      const p1 = document.getElementById("g2-p1").value;
+      const p2 = document.getElementById("g2-p2").value;
+      const p3 = document.getElementById("g2-p3").value;
+      const p4 = document.getElementById("g2-p4").value;
+      const st = document.getElementById("status-g2");
+
+      if (!p1 || !p2 || !p3 || !p4) {
+        st.innerHTML = "⚠️ Lengkapi pilihan balon kata pada keempat panel dulu ya!";
+        return;
+      }
+
+      if (p1 === "awal" && p2 === "masalah" && p3 === "solusi" && p4 === "ajakan") {
+        skorG2 = 50;
+        st.innerHTML = "🎉 <strong>Alur Komik Sempurna (+50 Poin)!</strong> Awal → Masalah → Solusi → Ajakan tersusun runtut.";
+      } else {
+        skorG2 = 0;
+        st.innerHTML = "❌ <strong>Urutan panel belum tepat.</strong> Pastikan urutannya: 1. Pengenalan awal → 2. Muncul masalah mata perih → 3. Solusi timer 20 menit → 4. Kalimat ajakan.";
+      }
+      updateTotalSkorGame();
+    }
+  </script>
+</body>
+</html>
