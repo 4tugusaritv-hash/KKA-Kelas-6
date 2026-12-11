@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pojok Game P3 Bab 2: Simulator Robot Penyiram 4 Pot - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS POJOK GAME PERTEMUAN 3 BAB 2 === */
+    .game-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    .game-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .game-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .game-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .game-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .game-card h3 {
+      color: #134e4a;
+      font-size: 1.15rem;
+      margin: 0 0 8px;
+    }
+
+    .arena-gabungan {
+      display: grid;
+      grid-template-columns: 1.15fr 1.25fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .arena-gabungan {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Rakit Program Kertas */
+    .kode-rakit {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 2.1;
+    }
+
+    .kode-rakit .kw-loop {
+      color: #fbbf24;
+      font-weight: 800;
+    }
+
+    .kode-rakit .kw-if {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .kode-rakit select {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1.5px solid #38bdf8;
+      background: #1e293b;
+      color: #facc15;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Lintasan 4 Pot */
+    .panggung-pot {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .susunan-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill-susunan {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #0d9488;
+      background: #fff;
+      color: #115e59;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pill-susunan.aktif {
+      background: #0f766e;
+      color: #fff;
+    }
+
+    .grid-4pot {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .grid-4pot {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pot-slot {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .pot-slot.kering {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .pot-slot.basah {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .pot-slot.robot-disini {
+      box-shadow: 0 0 0 3px #0d9488;
+      transform: translateY(-2px);
+    }
+
+    .robot-badge {
+      height: 26px;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .tag-kondisi {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .tag-kondisi.k {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag-kondisi.b {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .tag-hasil {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      min-height: 18px;
+    }
+
+    .status-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      font-weight: 700;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      line-height: 1.5;
+    }
+
+    .lencana-uji {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge-lulus-uji {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .badge-lulus-uji.ok {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #10b981;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER POJOK GAME P3 -->
+    <section class="game-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 3 • LANGKAH 4: POJOK GAME</span>
+      <h2>Pojok Game: Simulator Robot Penyiram 4 Pot</h2>
+      <p>Rakit program kertas gabungan (Urutan + Percabangan + Perulangan) lalu uji pada <strong>3 susunan pot berbeda</strong> (Campuran, Semua Kering, dan Semua Basah) untuk meraih skor penuh!</p>
+    </section>
+
+    <!-- SIMULATOR UTAMA -->
+    <section class="game-card">
+      <h3>🌱 Misi: Rakit &amp; Uji Program Robot Penyiram</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px;">
+        1) Lengkapi program kertas di sebelah kiri.<br>
+        2) Klik <strong>▶ Jalankan Simulasi</strong> pada masing-masing dari 3 susunan uji (Uji 1, Uji 2, dan Uji 3) hingga ketiga lencana pengujian menyala hijau!
+      </p>
+
+      <div class="arena-gabungan">
+        <!-- PANEL KIRI: KODE PROGRAM KERTAS -->
+        <div class="kode-rakit">
+          <span class="kw-loop">ULANGI</span>
+          <select id="sim-ulang">
+            <option value="">-- berapa kali? --</option>
+            <option value="3">3 KALI</option>
+            <option value="4">4 KALI</option>
+            <option value="5">5 KALI</option>
+          </select>
+          :<br>
+          &nbsp;&nbsp;<span class="kw-if">JIKA</span> tanah KERING <span class="kw-if">MAKA</span>
+          <select id="sim-ya">
+            <option value="">-- aksi YA --</option>
+            <option value="siram">SIRAM</option>
+            <option value="lewati">LEWATI</option>
+          </select>
+          <br>
+          &nbsp;&nbsp;<span class="kw-if">JIKA TIDAK</span>
+          <select id="sim-tidak">
+            <option value="">-- aksi TIDAK --</option>
+            <option value="lewati">LEWATI</option>
+            <option value="siram">SIRAM</option>
+          </select>
+          <br>
+          &nbsp;&nbsp;
+          <select id="sim-maju">
+            <option value="">-- langkah pindah --</option>
+            <option value="maju1">MAJU 1</option>
+            <option value="diam">DIAM</option>
+          </select>
+          <br>
+          <span class="kw-loop">SELESAI ULANG</span>
+
+          <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-warning" onclick="jalankanRobotPenyiram()">▶ Jalankan Simulasi</button>
+            <button type="button" class="btn btn-outline" style="background:#fff;" onclick="resetArenaPot()">↺ Reset Pot</button>
+          </div>
+        </div>
+
+        <!-- PANEL KANAN: PANGGUNG 4 POT -->
+        <div class="panggung-pot">
+          <div style="font-size:0.82rem;font-weight:800;color:#134e4a;margin-bottom:6px;">Pilih Susunan Kartu Pengujian:</div>
+          <div class="susunan-bar">
+            <button type="button" class="pill-susunan aktif" id="btn-sus-1" onclick="pilihSusunanGame(1)">Uji 1: K–B–K–B</button>
+            <button type="button" class="pill-susunan" id="btn-sus-2" onclick="pilihSusunanGame(2)">Uji 2: K–K–K–K (Ekstrem)</button>
+            <button type="button" class="pill-susunan" id="btn-sus-3" onclick="pilihSusunanGame(3)">Uji 3: B–B–B–B (Ekstrem)</button>
+          </div>
+
+          <div class="grid-4pot" id="wadah-4pot"></div>
+
+          <div class="status-bar" id="status-penyiram">
+            Susun program kertas di sebelah kiri, lalu tekan <strong>▶ Jalankan Simulasi</strong>!
+          </div>
+        </div>
+      </div>
+
+      <!-- STATUS LENCANA PENGUJIAN -->
+      <div style="margin-top:16px;padding:14px;border-radius:12px;background:#f0fdfa;border:1.5px solid #5eead4;text-align:center;">
+        <div style="font-size:0.86rem;font-weight:800;color:#115e59;">PROGRES PENGUJIAN MULTI-SUSUNAN (TESTING)</div>
+        <div class="lencana-uji">
+          <span class="badge-lulus-uji" id="lencana-1">⬜ Uji 1 (Campuran K–B–K–B)</span>
+          <span class="badge-lulus-uji" id="lencana-2">⬜ Uji 2 (Semua Kering)</span>
+          <span class="badge-lulus-uji" id="lencana-3">⬜ Uji 3 (Semua Basah)</span>
+        </div>
+        <div style="font-size:1.7rem;font-weight:900;color:#0f766e;margin-top:8px;" id="skor-game-p3">Skor Game P3: 0 / 100</div>
+      </div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p3.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 3
+      </a>
+      <a href="Bab2-kuis(ulanganharian).html" class="btn btn-danger" style="text-decoration:none;">
+        Lanjut ke Ulangan Harian Bab 2 →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 3 • Pojok Game: Robot Penyiram",
+        homeBab: "Bab2-p3.html"
+      });
+    }
+
+    const DATA_SUSUNAN = {
+      1: ["KERING", "BASAH", "KERING", "BASAH"],
+      2: ["KERING", "KERING", "KERING", "KERING"],
+      3: ["BASAH", "BASAH", "BASAH", "BASAH"]
+    };
+
+    let susunanAktif = 1;
+    let posRobot = 0; // index 0..3
+    let tindakanPot = ["", "", "", ""];
+    let sedangSimulasi = false;
+    const lulusUji = { 1: false, 2: false, 3: false };
+
+    function renderPotGame() {
+      const arr = DATA_SUSUNAN[susunanAktif];
+      const wadah = document.getElementById("wadah-4pot");
+      wadah.innerHTML = arr.map((kond, i) => {
+        const isKering = kond === "KERING";
+        const isRobot = i === posRobot;
+        return `
+          <div class="pot-slot ${isKering ? "kering" : "basah"} ${isRobot ? "robot-disini" : ""}">
+            <div class="robot-badge">${isRobot ? "🤖" : ""}</div>
+            <div style="font-size:0.78rem;font-weight:800;color:#334155;">Pot ${i + 1}</div>
+            <div style="font-size:1.5rem;margin:2px 0;">🪴</div>
+            <span class="tag-kondisi ${isKering ? "k" : "b"}">${kond}</span>
+            <span class="tag-hasil">${tindakanPot[i]}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pilihSusunanGame(no) {
+      if (sedangSimulasi) return;
+      susunanAktif = no;
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`btn-sus-${n}`).classList.toggle("aktif", n === no);
+      });
+      resetArenaPot();
+    }
+
+    function resetArenaPot() {
+      if (sedangSimulasi) return;
+      posRobot = 0;
+      tindakanPot = ["", "", "", ""];
+      renderPotGame();
+      document.getElementById("status-penyiram").innerHTML = "Siap diuji! Tekan <strong>▶ Jalankan Simulasi</strong> untuk melihat Robot Penyiram bekerja.";
+    }
+
+    async function jalankanRobotPenyiram() {
+      if (sedangSimulasi) return;
+      const ulang = parseInt(document.getElementById("sim-ulang").value, 10);
+      const aksiYa = document.getElementById("sim-ya").value;
+      const aksiTidak = document.getElementById("sim-tidak").value;
+      const aksiMaju = document.getElementById("sim-maju").value;
+      const statusEl = document.getElementById("status-penyiram");
+
+      if (!ulang || !aksiYa || !aksiTidak || !aksiMaju) {
+        statusEl.innerHTML = "⚠️ Lengkapi seluruh pilihan pada Program Kertas di sebelah kiri terlebih dahulu!";
+        return;
+      }
+
+      sedangSimulasi = true;
+      posRobot = 0;
+      tindakanPot = ["", "", "", ""];
+      renderPotGame();
+
+      const arrPot = DATA_SUSUNAN[susunanAktif];
+      let keluarJalur = false;
+
+      for (let putaran = 0; putaran < ulang; putaran++) {
+        if (posRobot >= 4) {
+          keluarJalur = true;
+          break;
+        }
+        const isKering = arrPot[posRobot] === "KERING";
+        const keputusan = isKering ? aksiYa : aksiTidak;
+
+        tindakanPot[posRobot] = keputusan === "siram" ? "💧 DISIRAM" : "⏭️ DILEWATI";
+        renderPotGame();
+        statusEl.innerHTML = `Putaran ${putaran + 1}: Pot ${posRobot + 1} (${arrPot[posRobot]}) → <strong>${keputusan.toUpperCase()}</strong>.`;
+        await new Promise(r => setTimeout(r, 500));
+
+        if (aksiMaju === "maju1") {
+          posRobot++;
+          if (posRobot < 4) {
+            renderPotGame();
+            await new Promise(r => setTimeout(r, 300));
+          }
+        }
+      }
+
+      sedangSimulasi = false;
+
+      // Evaluasi ketepatan program
+      const kodeBenar = (ulang === 4 && aksiYa === "siram" && aksiTidak === "lewati" && aksiMaju === "maju1");
+
+      if (keluarJalur || ulang > 4) {
+        statusEl.innerHTML = "❌ <strong>Perulangan kelebihan!</strong> Hanya ada 4 pot tanaman, tetapi perulangan dijalankan 5 kali sehingga robot melewati batas jalur.";
+      } else if (ulang < 4) {
+        statusEl.innerHTML = "❌ <strong>Pot terakhir terlewat!</strong> Perulangan hanya 3 kali sehingga Pot 4 tidak sempat diperiksa.";
+      } else if (aksiMaju === "diam") {
+        statusEl.innerHTML = "❌ <strong>Robot tidak berpindah!</strong> Karena memilih DIAM, robot terus memeriksa Pot 1 sebanyak 4 kali.";
+      } else if (!kodeBenar) {
+        statusEl.innerHTML = "❌ <strong>Keputusan penyiraman terbalik!</strong> JIKA tanah KERING harus SIRAM, dan JIKA TIDAK harus LEWATI.";
+      } else {
+        lulusUji[susunanAktif] = true;
+        document.getElementById(`lencana-${susunanAktif}`).classList.add("ok");
+        document.getElementById(`lencana-${susunanAktif}`).textContent = `✅ Uji ${susunanAktif} Lolos!`;
+
+        const jumlahLolos = Object.values(lulusUji).filter(Boolean).length;
+        const skor = jumlahLolos === 3 ? 100 : (jumlahLolos === 2 ? 70 : 40);
+        document.getElementById("skor-game-p3").textContent = `Skor Game P3: ${skor} / 100`;
+
+        if (jumlahLolos < 3) {
+          statusEl.innerHTML = `🎉 <strong>Uji ${susunanAktif} Berhasil!</strong> Sekarang klik tab susunan pengujian lainnya untuk menguji seluruh kasus!`;
+        } else {
+          statusEl.innerHTML = "🏆 <strong>Luar Biasa! Programmu lolos semua 3 susunan pengujian (termasuk 2 kasus ekstrem)!</strong>";
+          if (typeof simpanNilai === "function") {
+            simpanNilai("Bab 2", "Pertemuan 3", "Game P3", 100);
+          }
+        }
+      }
+    }
+
+    renderPotGame();
+  </script>
+</body>
+</html>
