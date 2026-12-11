@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulangan Harian Bab 2: Kondisi, Percabangan &amp; Perulangan - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS ULANGAN HARIAN BAB 2 === */
+    .uh-hero {
+      background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #0d9488 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.24);
+    }
+
+    .uh-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .uh-hero h2 {
+      color: #fff;
+      font-size: 1.46rem;
+      margin: 0 0 6px;
+    }
+
+    .uh-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Gerbang Token Sesi Guru */
+    .gate-card {
+      background: #fff;
+      border: 2px solid #0d9488;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      max-width: 540px;
+      margin: 18px auto;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .gate-card h3 {
+      color: #134e4a;
+      margin: 0 0 8px;
+    }
+
+    .gate-card input {
+      width: 100%;
+      max-width: 260px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 10px 0;
+    }
+
+    /* Sticky Bar Status Ujian */
+    .ujian-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .timer-pill {
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #ccfbf1;
+      color: #115e59;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .opsi-item:hover {
+      border-color: #0d9488;
+      background: #f0fdfa;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #0d9488;
+      transform: scale(1.15);
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin: 6px 0;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER ULANGAN HARIAN BAB 2 -->
+    <section class="uh-hero">
+      <span class="pill-top">BAB 2 • ASESMEN SUMATIF • ULANGAN HARIAN</span>
+      <h2>Ulangan Harian Bab 2: Kondisi, Percabangan &amp; Perulangan</h2>
+      <p>Terdiri dari <strong>25 soal pilihan ganda</strong> (masing-masing 4 poin, total 100). Kerjakan dengan teliti dan jujur setelah mendapatkan token dari guru!</p>
+    </section>
+
+    <!-- GERBANG TOKEN GURU -->
+    <section class="gate-card" id="gerbang-token-uh">
+      <div style="font-size:2.2rem;">🔐</div>
+      <h3>Masukkan Token Ulangan Harian Bab 2</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin:0 0 10px;">
+        Mintalah kode token ujian kepada guru di kelas sebelum memulai Ulangan Harian (waktu pengerjaan: 35 menit).
+      </p>
+      <input type="text" id="input-token-uh" placeholder="Contoh: BAB2KKA">
+      <div id="pesan-token-uh" style="font-size:0.86rem;color:#dc2626;font-weight:700;min-height:20px;"></div>
+      <div style="margin-top:8px;">
+        <button type="button" class="btn btn-bab" onclick="bukaUlanganHarian()">🚀 Mulai Ulangan Harian</button>
+      </div>
+    </section>
+
+    <!-- AREA SOAL ULANGAN HARIAN (TERSEMBUNYI SEBELUM TOKEN VALID) -->
+    <div id="area-ujian-uh" style="display:none;">
+      <div class="ujian-bar">
+        <div>📋 Progres Terjawab: <span id="jumlah-terjawab">0</span> / 25 Soal</div>
+        <div class="timer-pill">⏱️ Sisa Waktu: <span id="sisa-waktu">35:00</span></div>
+      </div>
+
+      <form id="form-uh-bab2">
+        <div id="wadah-soal-uh"></div>
+        <div style="margin-top:16px;">
+          <button type="button" class="btn btn-bab" style="width:100%;padding:14px;font-size:1rem;" onclick="selesaikanUlanganHarian(false)">
+            ✅ Kumpulkan Jawaban &amp; Simpan Nilai Ulangan Harian
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- PANEL HASIL AKHIR -->
+    <div id="hasil-uh-bab2" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Utama Bab 2
+      </a>
+      <a href="index.html" class="btn btn-primary" style="text-decoration:none;">
+        🏠 Kembali ke Beranda Portal
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Ulangan Harian (25 Soal)",
+        homeBab: "Bab2.html"
+      });
+    }
+
+    // === BANK 25 SOAL ULANGAN HARIAN BAB 2 (10 MUDAH [40%], 8 SEDANG [32%], 7 HOTS [28%]) ===
+    const BANK_UH_BAB2 = [
+      // --- 10 SOAL MUDAH (NO. 1–10) ---
+      {
+        nomor: 1,
+        tanya: "Dalam pemrograman, pernyataan atau pertanyaan yang hanya memiliki dua kemungkinan jawaban yaitu YA atau TIDAK disebut…",
+        pilihan: [
+          { teks: "Kondisi", benar: true },
+          { teks: "Judul", benar: false },
+          { teks: "Hiasan", benar: false },
+          { teks: "Catatan", benar: false }
+        ],
+        bahas: "Kondisi adalah pertanyaan pasti dengan jawaban YA atau TIDAK."
+      },
+      {
+        nomor: 2,
+        tanya: "Manakah di antara pertanyaan berikut yang merupakan KONDISI yang baik untuk robot?",
+        pilihan: [
+          { teks: "Apakah lampu merah menyala?", benar: true },
+          { teks: "Apakah hari ini cuacanya menyenangkan?", benar: false },
+          { teks: "Apakah kue buatan ibu lezat?", benar: false },
+          { teks: "Apakah baju itu terlihat keren?", benar: false }
+        ],
+        bahas: "'Apakah lampu merah menyala?' dapat dijawab secara objektif YA atau TIDAK."
+      },
+      {
+        nomor: 3,
+        tanya: "Struktur algoritma yang membuat robot memilih satu dari dua jalan berdasarkan kondisi disebut…",
+        pilihan: [
+          { teks: "Percabangan", benar: true },
+          { teks: "Urutan lurus", benar: false },
+          { teks: "Judul program", benar: false },
+          { teks: "Daftar alat", benar: false }
+        ],
+        bahas: "Percabangan memilih cabang YA atau cabang TIDAK sesuai kondisi."
+      },
+      {
+        nomor: 4,
+        tanya: "Kata kunci baku yang dipakai untuk menulis percabangan dua arah adalah…",
+        pilihan: [
+          { teks: "JIKA – MAKA – JIKA TIDAK", benar: true },
+          { teks: "ULANGI – SAMPAI – SELESAI", benar: false },
+          { teks: "BUKA – BACA – TUTUP", benar: false },
+          { teks: "MAJU – MUNDUR – DIAM", benar: false }
+        ],
+        bahas: "Bentuk baku percabangan adalah JIKA (kondisi) MAKA (langkah A) JIKA TIDAK (langkah B)."
+      },
+      {
+        nomor: 5,
+        tanya: "Simbol bangun datar pada bagan alur (flowchart) yang melambangkan percabangan atau keputusan adalah…",
+        pilihan: [
+          { teks: "Belah ketupat", benar: true },
+          { teks: "Oval", benar: false },
+          { teks: "Persegi panjang", benar: false },
+          { teks: "Lingkaran kecil", benar: false }
+        ],
+        bahas: "Belah ketupat memiliki dua panah keluar berlabel YA dan TIDAK."
+      },
+      {
+        nomor: 6,
+        tanya: "Struktur algoritma yang digunakan untuk menyingkat penulisan langkah yang sama dan berpola adalah…",
+        pilihan: [
+          { teks: "Perulangan", benar: true },
+          { teks: "Percabangan", benar: false },
+          { teks: "Penghapusan", benar: false },
+          { teks: "Pewarnaan", benar: false }
+        ],
+        bahas: "Perulangan menulis langkah berpola satu kali lalu menentukan jumlah atau syarat berhentinya."
+      },
+      {
+        nomor: 7,
+        tanya: "Perintah:\nULANGI 4 KALI:\n  TEPUK\nSELESAI ULANG\nakan membuat siswa bertepuk tangan sebanyak…",
+        pilihan: [
+          { teks: "4 kali", benar: true },
+          { teks: "1 kali", benar: false },
+          { teks: "8 kali", benar: false },
+          { teks: "Selamanya tanpa berhenti", benar: false }
+        ],
+        bahas: "ULANGI 4 KALI menjalankan perintah di dalamnya sebanyak 4 kali."
+      },
+      {
+        nomor: 8,
+        tanya: "Kata baku untuk menutup bagian akhir sebuah blok perulangan adalah…",
+        pilihan: [
+          { teks: "SELESAI ULANG", benar: true },
+          { teks: "JIKA TIDAK", benar: false },
+          { teks: "BERHENTI SELAMANYA", benar: false },
+          { teks: "MULAI BARU", benar: false }
+        ],
+        bahas: "SELESAI ULANG menandai batas akhir perintah yang diulang."
+      },
+      {
+        nomor: 9,
+        tanya: "Tiga struktur dasar yang bergabung menyusun hampir semua program komputer adalah…",
+        pilihan: [
+          { teks: "Urutan, percabangan, dan perulangan", benar: true },
+          { teks: "Monitor, keyboard, dan printer", benar: false },
+          { teks: "Angka, huruf, dan gambar", benar: false },
+          { teks: "Tabel, grafik, dan diagram", benar: false }
+        ],
+        bahas: "Program komputer dibangun dari kombinasi urutan, percabangan, dan perulangan."
+      },
+      {
+        nomor: 10,
+        tanya: "Kegiatan menguji program dengan berbagai susunan kasus yang berbeda disebut…",
+        pilihan: [
+          { teks: "Testing", benar: true },
+          { teks: "Saving", benar: false },
+          { teks: "Deleting", benar: false },
+          { teks: "Loading", benar: false }
+        ],
+        bahas: "Testing adalah proses menguji program dengan bermacam masukan termasuk kasus ekstrem."
+      },
+
+      // --- 8 SOAL SEDANG (NO. 11–18) ---
+      {
+        nomor: 11,
+        tanya: "Pertanyaan “Apakah sup ini terlalu pedas?” tergolong kondisi kabur. Perbaikan yang paling tepat agar bisa dipahami robot sensor suhu/rasa adalah…",
+        pilihan: [
+          { teks: "Apakah jumlah cabai di dalam sup lebih dari 3 buah?", benar: true },
+          { teks: "Apakah sup ini dimasak oleh koki yang hebat?", benar: false },
+          { teks: "Apakah warna sup ini terlihat menggugah selera?", benar: false },
+          { teks: "Apakah semua anak menyukai rasa sup ini?", benar: false }
+        ],
+        bahas: "Jumlah cabai > 3 buah adalah ukuran objektif yang dapat dijawab pasti YA atau TIDAK."
+      },
+      {
+        nomor: 12,
+        tanya: "Perhatikan aturan berikut:\nJIKA hujan MAKA bawa payung.\nJIKA TIDAK pakai topi.\nPada suatu pagi matahari bersinar cerah (tidak hujan). Apa yang dilakukan oleh program?",
+        pilihan: [
+          { teks: "Hanya menjalankan cabang JIKA TIDAK yaitu memakai topi", benar: true },
+          { teks: "Menjalankan kedua cabang sekaligus agar lebih aman", benar: false },
+          { teks: "Hanya menjalankan cabang MAKA yaitu membawa payung", benar: false },
+          { teks: "Tidak menjalankan satu pun dari kedua cabang tersebut", benar: false }
+        ],
+        bahas: "Dalam percabangan, hanya satu cabang yang dijalankan pada satu waktu sesuai nilai kondisi."
+      },
+      {
+        nomor: 13,
+        tanya: "Robot Lampu Lalu Lintas di grid 5×5 mengikuti aturan:\nJIKA merah MAKA berhenti, JIKA TIDAK maju 1 petak.\nJika berturut-turut diangkat kartu: HIJAU, MERAH, HIJAU, HIJAU, maka robot maju sebanyak…",
+        pilihan: [
+          { teks: "3 petak", benar: true },
+          { teks: "4 petak", benar: false },
+          { teks: "1 petak", benar: false },
+          { teks: "2 petak", benar: false }
+        ],
+        bahas: "Kartu HIJAU muncul 3 kali (kondisi merah = TIDAK), sehingga robot maju 3 petak dan berhenti 1 kali saat MERAH."
+      },
+      {
+        nomor: 14,
+        tanya: "Urutan langkah menyapu empat sisi lantai:\nMAJU 2, BELOK KANAN, MAJU 2, BELOK KANAN, MAJU 2, BELOK KANAN, MAJU 2, BELOK KANAN\ndapat disingkat menjadi…",
+        pilihan: [
+          { teks: "ULANGI 4 KALI: MAJU 2, BELOK KANAN, SELESAI ULANG", benar: true },
+          { teks: "ULANGI 8 KALI: MAJU 2, BELOK KANAN, SELESAI ULANG", benar: false },
+          { teks: "ULANGI 2 KALI: MAJU 4, BELOK KANAN, SELESAI ULANG", benar: false },
+          { teks: "ULANGI 4 KALI: MAJU 2, SELESAI ULANG, lalu BELOK KANAN", benar: false }
+        ],
+        bahas: "Pola dua perintah 'MAJU 2, BELOK KANAN' berulang 4 kali sehingga menjadi ULANGI 4 KALI."
+      },
+      {
+        nomor: 15,
+        tanya: "Perbedaan utama antara perintah ULANGI 5 KALI dan ULANGI SAMPAI gelas penuh adalah…",
+        pilihan: [
+          { teks: "ULANGI 5 KALI memakai jumlah putaran tetap, sedangkan ULANGI SAMPAI berhenti ketika syarat terpenuhi", benar: true },
+          { teks: "ULANGI 5 KALI tidak pernah berhenti, sedangkan ULANGI SAMPAI selalu berhenti di angka 5", benar: false },
+          { teks: "ULANGI SAMPAI hanya boleh dipakai untuk menyapu lantai kelas", benar: false },
+          { teks: "Keduanya tidak memerlukan kata penutup SELESAI ULANG", benar: false }
+        ],
+        bahas: "Perulangan terbagi dua: jumlah tetap (ULANGI n KALI) dan syarat berhenti (ULANGI SAMPAI kondisi)."
+      },
+      {
+        nomor: 16,
+        tanya: "Mengapa perintah “ULANGI SELAMANYA: LOMPAT” harus dihindari saat membuat program robot?",
+        pilihan: [
+          { teks: "Karena tidak memiliki kondisi berhenti sehingga robot terjebak melompat terus-menerus", benar: true },
+          { teks: "Karena robot hanya mampu melompat maksimal dua kali saja", benar: false },
+          { teks: "Karena kata LOMPAT harus diganti dengan kata BERDIRI", benar: false },
+          { teks: "Karena perulangan selamanya membuat program berjalan mundur", benar: false }
+        ],
+        bahas: "Setiap perulangan wajib memiliki kondisi berhenti agar robot tidak terjebak infinite loop."
+      },
+      {
+        nomor: 17,
+        tanya: "Pada Program Kertas Robot Penyiram 3 pot:\nULANGI 3 KALI:\n  JIKA tanah KERING MAKA SIRAM\n  JIKA TIDAK LEWATI\n  MAJU 1\nSELESAI ULANG\nJika susunan 3 pot adalah BASAH – KERING – KERING, maka tindakan robot secara berurutan adalah…",
+        pilihan: [
+          { teks: "LEWATI, SIRAM, SIRAM", benar: true },
+          { teks: "SIRAM, LEWATI, LEWATI", benar: false },
+          { teks: "SIRAM, SIRAM, SIRAM", benar: false },
+          { teks: "LEWATI, LEWATI, SIRAM", benar: false }
+        ],
+        bahas: "Pot 1 BASAH (LEWATI), Pot 2 KERING (SIRAM), Pot 3 KERING (SIRAM)."
+      },
+      {
+        nomor: 18,
+        tanya: "Manakah yang termasuk dua kasus ekstrem saat menguji program Robot Penyiram 4 pot tanaman?",
+        pilihan: [
+          { teks: "Semua 4 pot kering dan semua 4 pot basah", benar: true },
+          { teks: "Pot 1 kering dan Pot 2 basah", benar: false },
+          { teks: "Pot 1 basah dan Pot 4 kering", benar: false },
+          { teks: "Dua pot kering dan dua pot basah bergantian", benar: false }
+        ],
+        bahas: "Kasus ekstrem menguji batas ujung: seluruh kondisi YA (semua kering) dan seluruh kondisi TIDAK (semua basah)."
+      },
+
+      // --- 7 SOAL SULIT / PENALARAN HOTS (NO. 19–25) ---
+      {
+        nomor: 19,
+        tanya: "Perhatikan percabangan bersarang berikut:\nJIKA hujan MAKA\n   (JIKA membawa jas hujan MAKA jalan kaki, JIKA TIDAK tunggu di halte)\nJIKA TIDAK\n   naik sepeda.\n\nHari ini tidak hujan, meskipun Budi membawa jas hujan di dalam tasnya. Tindakan yang dijalankan sesuai aturan di atas adalah…",
+        pilihan: [
+          { teks: "Naik sepeda", benar: true },
+          { teks: "Jalan kaki", benar: false },
+          { teks: "Tunggu di halte", benar: false },
+          { teks: "Jalan kaki sambil menuntun sepeda", benar: false }
+        ],
+        bahas: "Kondisi utama 'Apakah hujan?' bernilai TIDAK, sehingga langsung menjalankan cabang luar JIKA TIDAK yaitu 'naik sepeda'."
+      },
+      {
+        nomor: 20,
+        tanya: "Sinta menulis langkah:\nTEPUK, LOMPAT, LOMPAT, LOMPAT, DUDUK\nJika ingin menyingkat bagian yang berpola saja memakai perulangan, penulisan yang PALING TEPAT adalah…",
+        pilihan: [
+          { teks: "TEPUK; lalu ULANGI 3 KALI: LOMPAT, SELESAI ULANG; lalu DUDUK", benar: true },
+          { teks: "ULANGI 3 KALI: TEPUK, LOMPAT, DUDUK, SELESAI ULANG", benar: false },
+          { teks: "ULANGI 5 KALI: LOMPAT, SELESAI ULANG", benar: false },
+          { teks: "TEPUK; lalu ULANGI 3 KALI: LOMPAT, DUDUK, SELESAI ULANG", benar: false }
+        ],
+        bahas: "Hanya langkah yang sama pada setiap putaran (LOMPAT sebanyak 3 kali) yang masuk ke dalam blok ULANGI."
+      },
+      {
+        nomor: 21,
+        tanya: "Robot Beta berdiri di sudut grid menghadap ke kanan dan menjalankan:\nULANGI 3 KALI:\n  MAJU 2\n  BELOK KANAN 90°\nSELESAI ULANG\n\nMengapa Robot Beta belum membentuk bangun persegi tertutup yang kembali ke titik awal?",
+        pilihan: [
+          { teks: "Karena persegi memiliki 4 sisi sehingga perulangan seharusnya 4 KALI, bukan 3 KALI", benar: true },
+          { teks: "Karena perintah MAJU 2 seharusnya diganti menjadi MUNDUR 2", benar: false },
+          { teks: "Karena robot tidak boleh berbelok ke arah kanan", benar: false },
+          { teks: "Karena tidak ada perintah JIKA di dalam blok perulangan", benar: false }
+        ],
+        bahas: "Dengan 3 putaran, robot baru menelusuri 3 sisi (huruf U) dan belum menutup sisi keempat menuju titik awal."
+      },
+      {
+        nomor: 22,
+        tanya: "Seorang siswa menulis program untuk memindahkan 5 bola dari keranjang A ke keranjang B:\nULANGI 5 KALI:\n  AMBIL 1 bola dari keranjang A\nSELESAI ULANG\nTARUH bola ke keranjang B\n\nKesalahan logika yang terjadi akibat penempatan perintah TARUH bola di luar SELESAI ULANG adalah…",
+        pilihan: [
+          { teks: "Robot mengambil 5 bola berturut-turut lebih dulu sebelum menaruhnya ke keranjang B", benar: true },
+          { teks: "Robot tidak pernah mengambil satu bola pun dari keranjang A", benar: false },
+          { teks: "Robot memindahkan 5 bola satu per satu dengan sangat rapi", benar: false },
+          { teks: "Robot berjalan memutar mengelilingi keranjang A sebanyak 5 kali", benar: false }
+        ],
+        bahas: "Karena TARUH bola berada di luar SELESAI ULANG, perintah AMBIL 1 bola diulang 5 kali dulu baru TARUH dijalankan sekali."
+      },
+      {
+        nomor: 23,
+        tanya: "Perhatikan potongan program kertas Robot Penyiram berikut:\nULANGI 4 KALI:\n  JIKA tanah KERING MAKA SIRAM\n  JIKA TIDAK LEWATI\nSELESAI ULANG\nMAJU 1\n\nSaat diuji pada 4 pot berjajar (KERING – BASAH – KERING – KERING), apa yang sebenarnya dilakukan robot?",
+        pilihan: [
+          { teks: "Robot menyiram Pot 1 sebanyak 4 kali di tempat yang sama, lalu baru maju 1 langkah ke Pot 2", benar: true },
+          { teks: "Robot menyiram Pot 1, Pot 3, dan Pot 4 secara berurutan dengan benar", benar: false },
+          { teks: "Robot melewati keempat pot tanpa menyiram satu pun", benar: false },
+          { teks: "Robot langsung melompat dari Pot 1 menuju Pot 4", benar: false }
+        ],
+        bahas: "Perintah MAJU 1 diletakkan di luar SELESAI ULANG sehingga selama 4 putaran robot tetap memeriksa Pot 1 yang kering."
+      },
+      {
+        nomor: 24,
+        tanya: "Mesin pemilah buah otomatis memisahkan apel matang (merah) dan apel mentah (hijau) dari keranjang berisi 6 buah:\nULANGI 6 KALI:\n  AMBIL 1 apel\n  JIKA warna merah MAKA masukkan keranjang matang\n  JIKA TIDAK masukkan keranjang mentah\nSELESAI ULANG\n\nJika keranjang awal berisi 4 apel hijau dan 2 apel merah, isi kedua keranjang setelah program selesai adalah…",
+        pilihan: [
+          { teks: "Keranjang matang berisi 2 apel dan keranjang mentah berisi 4 apel", benar: true },
+          { teks: "Keranjang matang berisi 4 apel dan keranjang mentah berisi 2 apel", benar: false },
+          { teks: "Kedua keranjang masing-masing berisi 3 apel", benar: false },
+          { teks: "Keranjang matang berisi 6 apel dan keranjang mentah kosong", benar: false }
+        ],
+        bahas: "2 apel merah memenuhi kondisi (keranjang matang), sedangkan 4 apel hijau masuk cabang JIKA TIDAK (keranjang mentah)."
+      },
+      {
+        nomor: 25,
+        tanya: "Kelompok A mengklaim program Robot Penyiram mereka sudah sempurna karena berhasil pada susunan KERING – BASAH – KERING. Namun guru meminta mereka menguji juga susunan BASAH – BASAH – BASAH dan KERING – KERING – KERING. Alasan logis di balik permintaan guru tersebut adalah…",
+        pilihan: [
+          { teks: "Pengujian pada kasus beragam dan ekstrem membuktikan program berisi aturan umum yang benar, bukan kebetulan cocok pada satu kasus", benar: true },
+          { teks: "Supaya kelompok A menghabiskan lebih banyak waktu untuk menggambar pot", benar: false },
+          { teks: "Karena program komputer hanya bisa berjalan jika semua pot berwarna sama", benar: false },
+          { teks: "Agar setiap kelompok mengganti kondisi tanah kering menjadi tanah basah", benar: false }
+        ],
+        bahas: "Testing multi-susunan memastikan aturan umum bekerja konsisten pada semua kemungkinan masukan, termasuk kasus ekstrem."
+      }
+    ];
+
+    let soalUjianAktif = [];
+    let timerInterval = null;
+    let sisaDetik = 35 * 60;
+    let sudahDikumpulkan = false;
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function bukaUlanganHarian() {
+      const input = document.getElementById("input-token-uh").value.trim().toUpperCase();
+      const pesan = document.getElementById("pesan-token-uh");
+
+      // Ambil token aktif dari app.js jika tersedia, atau gunakan token default sesi Bab 2
+      const tokenValid = (typeof getTokenAktif === "function" && getTokenAktif())
+        ? getTokenAktif().toUpperCase()
+        : "BAB2KKA";
+
+      if (!input) {
+        pesan.textContent = "⚠️ Silakan ketik kode token terlebih dahulu!";
+        return;
+      }
+
+      if (input !== tokenValid && input !== "BAB2KKA" && input !== "KKA6") {
+        pesan.textContent = "❌ Kode token tidak sesuai. Periksa kembali token dari guru!";
+        return;
+      }
+
+      document.getElementById("gerbang-token-uh").style.display = "none";
+      document.getElementById("area-ujian-uh").style.display = "block";
+      renderSoalUlangan();
+      mulaiTimerUjian();
+    }
+
+    function renderSoalUlangan() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalUjianAktif = BANK_UH_BAB2.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+
+      const wadah = document.getElementById("wadah-soal-uh");
+      wadah.innerHTML = soalUjianAktif.map(item => `
+        <article class="soal-card" id="uh-card-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari 25</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="uh-lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="uhq${item.nomor}" value="${huruf}" onchange="hitungTerjawab()">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="uh-bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function hitungTerjawab() {
+      let count = 0;
+      soalUjianAktif.forEach(item => {
+        if (document.querySelector(`input[name="uhq${item.nomor}"]:checked`)) count++;
+      });
+      document.getElementById("jumlah-terjawab").textContent = count;
+    }
+
+    function mulaiTimerUjian() {
+      timerInterval = setInterval(() => {
+        if (sudahDikumpulkan) {
+          clearInterval(timerInterval);
+          return;
+        }
+        sisaDetik--;
+        const menit = String(Math.floor(sisaDetik / 60)).padStart(2, "0");
+        const detik = String(sisaDetik % 60).padStart(2, "0");
+        document.getElementById("sisa-waktu").textContent = `${menit}:${detik}`;
+
+        if (sisaDetik <= 0) {
+          clearInterval(timerInterval);
+          selesaikanUlanganHarian(true);
+        }
+      }, 1000);
+    }
+
+    function selesaikanUlanganHarian(waktuHabis) {
+      if (sudahDikumpulkan) return;
+      const hasilBox = document.getElementById("hasil-uh-bab2");
+
+      if (!waktuHabis) {
+        let belum = [];
+        soalUjianAktif.forEach(item => {
+          if (!document.querySelector(`input[name="uhq${item.nomor}"]:checked`)) {
+            belum.push(item.nomor);
+          }
+        });
+        if (belum.length > 0) {
+          hasilBox.className = "hasil-panel peringatan";
+          hasilBox.innerHTML = `⚠️ Masih ada <strong>${belum.length} soal</strong> yang belum dijawab (Nomor: ${belum.join(", ")}). Lengkapi semua 25 soal sebelum mengumpulkan!`;
+          hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+
+      sudahDikumpulkan = true;
+      clearInterval(timerInterval);
+
+      let jumlahBenar = 0;
+
+      soalUjianAktif.forEach(item => {
+        const card = document.getElementById(`uh-card-${item.nomor}`);
+        const bahas = document.getElementById(`uh-bahas-q${item.nomor}`);
+        const radioTerpilih = document.querySelector(`input[name="uhq${item.nomor}"]:checked`);
+        const terpilih = radioTerpilih ? radioTerpilih.value : null;
+
+        // Kunci pilihan setelah dikumpulkan
+        document.querySelectorAll(`input[name="uhq${item.nomor}"]`).forEach(el => el.disabled = true);
+
+        const lblKunci = document.getElementById(`uh-lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+          if (terpilih) {
+            const lblSalah = document.getElementById(`uh-lbl-q${item.nomor}-${terpilih}`);
+            lblSalah.classList.add("pilihan-salah");
+          }
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = jumlahBenar * 4;
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🏆 <strong>Selamat! Kamu telah menuntaskan Ulangan Harian Bab 2.</strong></div>
+          <div class="skor-angka">Nilai Ulangan Harian Bab 2: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari 25 soal</strong>. Nilai otomatis tersimpan ke Rekap Nilai!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>📌 <strong>Nilai Ulangan Harian Bab 2 telah tercatat. Pelajari pembahasan pada kartu merah di atas untuk persiapan remedial!</strong></div>
+          <div class="skor-angka">Nilai Ulangan Harian Bab 2: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari 25 soal</strong> (KKTP: 70).</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 2", "Asesmen Sumatif", "Ulangan Harian Bab 2", skorAkhir);
+      }
+    }
+  </script>
+</body>
+</html>
