@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bab 3: Produk Digital: Poster dan Komik - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS DASHBOARD BAB 3 === */
+    .bab3-hero {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(109, 40, 217, 0.22);
+    }
+
+    .bab3-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bab3-hero h2 {
+      color: #fff;
+      font-size: 1.52rem;
+      margin: 0 0 8px;
+    }
+
+    .bab3-hero p {
+      color: #ede9fe;
+      font-size: 0.95rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .pemantik-box {
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      border-left: 5px solid #7c3aed;
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+      color: #3b0764;
+      line-height: 1.55;
+    }
+
+    /* Peta Konsep 4 Pilar Bab 3 */
+    .peta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .peta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .peta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .peta-card {
+      background: #fff;
+      border: 1.5px solid #ddd6fe;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .peta-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: #5b21b6;
+    }
+
+    .peta-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Kartu Pertemuan & Ulangan */
+    .pertemuan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .pertemuan-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .p-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .p-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+      margin-bottom: 6px;
+    }
+
+    .p-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      color: #3b0764;
+    }
+
+    .p-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .uh-banner-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .uh-banner-card h3 {
+      margin: 0 0 4px;
+      color: #92400e;
+      font-size: 1.16rem;
+    }
+
+    .uh-banner-card p {
+      margin: 0;
+      color: #78350f;
+      font-size: 0.9rem;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO BAB 3 -->
+    <section class="bab3-hero">
+      <span class="pill-top">KKA KELAS 6 • SEMESTER 1 • ELEMEN LITERASI DIGITAL</span>
+      <h2>Bab 3: Produk Digital: Poster dan Komik</h2>
+      <p>Belajar memahami manfaat dan risiko produk digital, menentukan tujuan serta sasaran konten, merancang poster dan komik empat panel, lalu membagikannya secara bertanggung jawab.</p>
+    </section>
+
+    <!-- PERTANYAAN PEMANTIK -->
+    <div class="pemantik-box">
+      <strong>💡 Pertanyaan Pemantik Bab 3:</strong><br>
+      <em>“Mengapa sebuah poster membuat kita berhenti membaca, sedangkan poster lain kita lewati begitu saja?”</em>
+    </div>
+
+    <!-- PETA KONSEP 4 BAGIAN -->
+    <section class="peta-grid">
+      <div class="peta-card">
+        <h4>1. Manfaat &amp; Risiko</h4>
+        <p>Cepat sampai dan mudah disimpan, tetapi pesan keliru juga cepat tersebar dan menyita waktu layar.</p>
+      </div>
+      <div class="peta-card">
+        <h4>2. Tujuan &amp; Sasaran</h4>
+        <p>Menjawab <em>untuk apa</em> (menginformasikan, mengajak, menghibur) dan <em>untuk siapa</em> konten dibuat.</p>
+      </div>
+      <div class="peta-card">
+        <h4>3. Poster &amp; Komik</h4>
+        <p>Poster terbaca dari jarak 3 meter; komik empat panel mengikuti alur awal–masalah–solusi–ajakan.</p>
+      </div>
+      <div class="peta-card">
+        <h4>4. Berbagi Bertanggung Jawab</h4>
+        <p>Selalu periksa <strong>data pribadi</strong>, <strong>sumber</strong>, dan <strong>kebenaran</strong> sebelum dibagikan.</p>
+      </div>
+    </section>
+
+    <!-- DAFTAR PERTEMUAN BAB 3 -->
+    <section class="pertemuan-grid">
+      <article class="p-card">
+        <div>
+          <span class="p-badge">PERTEMUAN 1 (P7) • 2 JP (70 MENIT)</span>
+          <h3>Tujuan, Sasaran, dan Unsur Konten Digital</h3>
+          <p>Memahami perbedaan digital vs internet, tabel manfaat &amp; risiko produk digital, tujuan &amp; sasaran, tes 3 meter poster, alur komik 4 panel, serta LKPD 3A &amp; 3B.</p>
+        </div>
+        <a href="Bab3-p1.html" class="btn btn-bab" style="text-decoration:none;text-align:center;">
+          Buka Pertemuan 1 →
+        </a>
+      </article>
+
+      <article class="p-card">
+        <div>
+          <span class="p-badge">PERTEMUAN 2 (P8) • 2 JP (70 MENIT)</span>
+          <h3>Praktik Membuat Produk &amp; Diseminasi Bertanggung Jawab</h3>
+          <p>Menggunakan daftar periksa 8 kriteria produk, menerapkan 3 pemeriksaan diseminasi (data pribadi, sumber, kebenaran), dan umpan balik “dua bintang, satu harapan”.</p>
+        </div>
+        <a href="Bab3-p2.html" class="btn btn-bab" style="text-decoration:none;text-align:center;">
+          Buka Pertemuan 2 →
+        </a>
+      </article>
+    </section>
+
+    <!-- ULANGAN HARIAN BAB 3 -->
+    <section class="uh-banner-card">
+      <div>
+        <h3>📝 Ulangan Harian Bab 3 (Asesmen Sumatif)</h3>
+        <p>25 soal pilihan ganda bertingkat tentang Produk Digital, Poster &amp; Komik, serta Diseminasi Aman (KKTP: 70).</p>
+      </div>
+      <a href="Bab3-kuis(ulanganharian).html" class="btn btn-warning" style="text-decoration:none;">
+        Mulai Ulangan Harian 3 →
+      </a>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="index.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Beranda Portal
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 3 • Produk Digital: Poster dan Komik",
+        homeBab: "Bab3.html"
+      });
+    }
+  </script>
+</body>
+</html>
