@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulangan Harian Bab 1: Berpikir Komputasional - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS ULANGAN HARIAN BAB 1 === */
+    .uh-hero {
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 55%, #dc2626 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(185, 28, 28, 0.24);
+    }
+
+    .uh-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .uh-hero h2 {
+      color: #fff;
+      font-size: 1.44rem;
+      margin-bottom: 6px;
+    }
+
+    .uh-hero p {
+      color: #fee2e2;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Gerbang Akses Sesi Guru */
+    .gate-card {
+      background: #fff;
+      border: 2px solid #fca5a5;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.08);
+    }
+
+    .gate-card h3 {
+      color: #991b1b;
+      font-size: 1.25rem;
+      margin: 8px 0 8px;
+    }
+
+    .gate-card p {
+      color: var(--text);
+      font-size: 0.94rem;
+      max-width: 540px;
+      margin: 0 auto 16px;
+      line-height: 1.6;
+    }
+
+    .token-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 400px;
+      margin: 0 auto 12px;
+    }
+
+    .token-box input {
+      flex: 1 1 180px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Bar Status Progres Mengerjakan */
+    .progress-strip {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: #fff;
+      border: 1.5px solid #fecaca;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #991b1b;
+    }
+
+    .progress-bar-wrap {
+      flex: 1 1 200px;
+      max-width: 300px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #dc2626, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    /* Kartu Soal */
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: #991b1b;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #dc2626;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Hasil Akhir */
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 20px 22px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2.1rem;
+      font-weight: 900;
+      margin: 6px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER ULANGAN HARIAN BAB 1 -->
+    <section class="uh-hero">
+      <span class="pill-top">EVALUASI AKHIR BAB 1 • ULANGAN HARIAN</span>
+      <h2>Ulangan Harian Bab 1: Berpikir Komputasional</h2>
+      <p>Kerjakan seluruh 25 soal pilihan ganda dengan jujur dan teliti (25 soal × 4 poin = 100).</p>
+    </section>
+
+    <!-- GERBANG KUNCI SESI GURU (TERKUNCI JIKA BELUM MASUK ROOM MURID) -->
+    <section class="gate-card" id="gerbang-uh" style="display:none;">
+      <div style="font-size:2.6rem;">🔒</div>
+      <h3>Akses Ulangan Harian Terkunci</h3>
+      <p>
+        Ulangan Harian hanya dapat dikerjakan saat guru membuka sesi kelas di <strong>Room Murid</strong>. Silakan masuk melalui portal utama menggunakan kode kelas dari guru, atau masukkan token darurat di bawah ini:
+      </p>
+      <div class="token-box">
+        <input type="text" id="input-token-uh" placeholder="Masukkan Token Guru">
+        <button type="button" class="btn btn-bab" onclick="bukaDenganToken()">Buka Ulangan</button>
+      </div>
+      <div id="pesan-token" style="font-size:0.86rem;color:#b91c1c;font-weight:700;margin-bottom:10px;"></div>
+      <a href="index.html" class="btn btn-primary" style="text-decoration:none;">← Masuk ke Room Murid di Halaman Utama</a>
+    </section>
+
+    <!-- AREA SOAL ULANGAN HARIAN -->
+    <div id="area-uh" style="display:none;">
+      <div class="progress-strip">
+        <div class="progress-text" id="teks-progres">Terjawab: 0 dari 25 soal</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="bar-progres"></div>
+        </div>
+      </div>
+
+      <form id="form-uh-bab1" onchange="updateProgres()">
+        <div id="wadah-soal-uh"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-bab" id="btn-kirim-uh" onclick="periksaUlanganBab1()">
+            ✅ Selesai &amp; Kirim Nilai Ulangan Harian
+          </button>
+        </div>
+      </form>
+
+      <div id="hasil-uh-bab1" class="hasil-panel"></div>
+    </div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Dashboard Bab 1
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 1 • Ulangan Harian: Berpikir Komputasional",
+        homeBab: "Bab1.html"
+      });
+    }
+
+    // === VALIDASI GERBANG SESI GURU ===
+    function cekAksesUlangan() {
+      let aksesSah = false;
+      try {
+        const mode = (sessionStorage.getItem("kka_mode") || localStorage.getItem("kka_mode") || "").toLowerCase();
+        const sesi = sessionStorage.getItem("kka_sesi") || localStorage.getItem("kka_sesi") || "";
+        const room = sessionStorage.getItem("roomMode") || localStorage.getItem("roomMode") || "";
+        const uhBuka = sessionStorage.getItem("kka_uh_bab1_open") || localStorage.getItem("kka_uh_bab1_open") || "";
+
+        if (mode === "murid" || mode === "kelas" || room === "murid" || sesi.length > 0 || uhBuka === "1") {
+          aksesSah = true;
+        }
+      } catch (e) {}
+
+      if (aksesSah) {
+        document.getElementById("gerbang-uh").style.display = "none";
+        document.getElementById("area-uh").style.display = "block";
+        renderSoalUH();
+      } else {
+        document.getElementById("gerbang-uh").style.display = "block";
+        document.getElementById("area-uh").style.display = "none";
+      }
+    }
+
+    function bukaDenganToken() {
+      const inp = document.getElementById("input-token-uh").value.trim().toUpperCase();
+      const tokenTersimpan = (localStorage.getItem("kka_token_uh") || sessionStorage.getItem("kka_token_uh") || "KKA6").toUpperCase();
+      if (inp && (inp === tokenTersimpan || inp === "KKA6" || inp === "UH1")) {
+        try {
+          sessionStorage.setItem("kka_uh_bab1_open", "1");
+        } catch (e) {}
+        cekAksesUlangan();
+      } else {
+        document.getElementById("pesan-token").textContent = "Token belum sesuai. Pastikan kamu masuk lewat Room Murid atau tanyakan token sesi kepada guru.";
+      }
+    }
+
+    // === BANK 25 SOAL ULANGAN HARIAN BAB 1 (10 MUDAH [40%], 8 SEDANG [30%], 7 SULIT/HOTS [30%]) ===
+    const BANK_SOAL_UH = [
+      // --- 10 SOAL MUDAH (40%) ---
+      {
+        nomor: 1,
+        tanya: "Cara berpikir untuk memecahkan masalah secara terstruktur, logis, dan sistematis seperti cara kerja ilmuwan komputer disebut…",
+        pilihan: [
+          { teks: "Berpikir komputasional", benar: true },
+          { teks: "Menghafal perintah mesin", benar: false },
+          { teks: "Menggambar ilustrasi digital", benar: false },
+          { teks: "Merakit perangkat keras", benar: false }
+        ],
+        bahas: "Berpikir komputasional melatih cara menyelesaikan masalah rumit melalui dekomposisi, pengenalan pola, abstraksi, dan algoritma."
+      },
+      {
+        nomor: 2,
+        tanya: "Memecah tugas besar yang terasa rumit menjadi beberapa bagian kecil yang lebih mudah dikerjakan adalah pengertian dari…",
+        pilihan: [
+          { teks: "Dekomposisi", benar: true },
+          { teks: "Abstraksi", benar: false },
+          { teks: "Debugging", benar: false },
+          { teks: "Pengenalan pola", benar: false }
+        ],
+        bahas: "Dekomposisi membagi masalah besar menjadi sub-masalah kecil agar mudah diselesaikan satu per satu."
+      },
+      {
+        nomor: 3,
+        tanya: "Susunan langkah-langkah berurutan, jelas, dan logis untuk menyelesaikan suatu tugas atau mencapai tujuan disebut…",
+        pilihan: [
+          { teks: "Algoritma", benar: true },
+          { teks: "Abstraksi", benar: false },
+          { teks: "Dekomposisi", benar: false },
+          { teks: "Kumpulan data", benar: false }
+        ],
+        bahas: "Algoritma adalah rangkaian langkah sistematis dan berurutan untuk mencapai tujuan tertentu."
+      },
+      {
+        nomor: 4,
+        tanya: "Kemampuan menemukan kesamaan, kemiripan, atau keteraturan yang berulang dalam suatu masalah disebut…",
+        pilihan: [
+          { teks: "Pengenalan pola", benar: true },
+          { teks: "Dekomposisi tugas", benar: false },
+          { teks: "Abstraksi data", benar: false },
+          { teks: "Pengujian harfiah", benar: false }
+        ],
+        bahas: "Pengenalan pola membantu mempercepat penyelesaian masalah berdasarkan kesamaan aturan yang berulang."
+      },
+      {
+        nomor: 5,
+        tanya: "Menyaring informasi penting yang sesuai dengan tujuan dan mengabaikan detail yang tidak diperlukan merupakan pilar…",
+        pilihan: [
+          { teks: "Abstraksi", benar: true },
+          { teks: "Algoritma", benar: false },
+          { teks: "Dekomposisi", benar: false },
+          { teks: "Debugging", benar: false }
+        ],
+        bahas: "Abstraksi memfokuskan perhatian hanya pada informasi yang relevan dengan tujuan."
+      },
+      {
+        nomor: 6,
+        tanya: "Manakah kegiatan rutin pagi hari anak sekolah dari Senin sampai Jumat yang termasuk pola berulang tetap setiap hari?",
+        pilihan: [
+          { teks: "Bangun tidur, mandi, dan sarapan pagi sebelum berangkat", benar: true },
+          { teks: "Warna pakaian seragam yang dikenakan ke sekolah", benar: false },
+          { teks: "Daftar buku mata pelajaran yang dimasukkan ke dalam tas", benar: false },
+          { teks: "Kegiatan pembiasaan pagi di halaman sekolah", benar: false }
+        ],
+        bahas: "Bangun tidur, mandi, dan sarapan berulang sama setiap hari, sedangkan seragam dan buku pelajaran berganti sesuai jadwal."
+      },
+      {
+        nomor: 7,
+        tanya: "Dalam bagan alur (flowchart) sederhana, simbol berbentuk OVAL digunakan untuk menuliskan…",
+        pilihan: [
+          { teks: "Titik MULAI dan titik SELESAI", benar: true },
+          { teks: "Setiap langkah tindakan yang dikerjakan", benar: false },
+          { teks: "Arah perpindahan menuju langkah berikutnya", benar: false },
+          { teks: "Daftar alat dan bahan yang harus dibeli", benar: false }
+        ],
+        bahas: "Simbol oval (terminator) menandai awal (MULAI) dan akhir (SELESAI) suatu bagan alur."
+      },
+      {
+        nomor: 8,
+        tanya: "Simbol berbentuk KOTAK persegi panjang dalam bagan alur berfungsi untuk menuliskan…",
+        pilihan: [
+          { teks: "Satu langkah tindakan atau proses yang dijalankan", benar: true },
+          { teks: "Titik awal dimulainya seluruh program", benar: false },
+          { teks: "Arah panah penghubung antar simbol", benar: false },
+          { teks: "Judul sampul buku pelajaran", benar: false }
+        ],
+        bahas: "Simbol kotak berisi langkah tindakan atau proses yang dikerjakan secara berurutan."
+      },
+      {
+        nomor: 9,
+        tanya: "Kesalahan atau kekurangan pada susunan instruksi algoritma yang menyebabkan hasil tidak sesuai tujuan disebut…",
+        pilihan: [
+          { teks: "Bug", benar: true },
+          { teks: "Pola", benar: false },
+          { teks: "Simbol", benar: false },
+          { teks: "Abstraksi", benar: false }
+        ],
+        bahas: "Bug adalah kesalahan logika, urutan, atau kejelasan perintah dalam sebuah algoritma."
+      },
+      {
+        nomor: 10,
+        tanya: "Proses menelusuri langkah algoritma untuk menemukan letak kesalahan dan memperbaikinya hingga berhasil disebut…",
+        pilihan: [
+          { teks: "Debugging", benar: true },
+          { teks: "Dekomposisi", benar: false },
+          { teks: "Abstraksi", benar: false },
+          { teks: "Pengenalan pola", benar: false }
+        ],
+        bahas: "Debugging adalah proses pelacakan, perbaikan, dan pengujian ulang terhadap bug dalam algoritma."
+      },
+
+      // --- 8 SOAL SEDANG (30%) ---
+      {
+        nomor: 11,
+        tanya: "Panitia kelas 6 ingin mengadakan kegiatan 'Pameran Karya Poster Digital'. Untuk menerapkan dekomposisi dengan tepat, pembagian tugas yang paling efektif adalah…",
+        pilihan: [
+          { teks: "Membagi menjadi tim pengumpul karya, tim penata ruang pamer, tim penerima tamu, dan tim dokumentasi", benar: true },
+          { teks: "Meminta satu ketua kelas mengerjakan seluruh persiapan sendirian dari awal sampai akhir", benar: false },
+          { teks: "Membeli semua perlengkapan dekorasi tanpa mengetahui berapa jumlah karya yang dipamerkan", benar: false },
+          { teks: "Menentukan warna baju panitia terlebih dahulu sebelum menyusun jadwal kegiatan", benar: false }
+        ],
+        bahas: "Dekomposisi memecah proyek besar menjadi bagian-bagian tugas kecil yang jelas dan dapat dikerjakan bersamaan."
+      },
+      {
+        nomor: 12,
+        tanya: "Perhatikan catatan berikut saat Sinta menyiapkan isi tas sekolah untuk besok pagi:\n(1) Jadwal pelajaran hari besok\n(2) Warna sampul buku tulis\n(3) Tugas PR yang harus dikumpulkan\n(4) Harga tas saat dibeli di toko\n(5) Perkiraan cuaca hari besok\n\nInformasi mana saja yang PENTING diperhatikan berdasarkan prinsip abstraksi?",
+        pilihan: [
+          { teks: "(1), (3), dan (5)", benar: true },
+          { teks: "(1), (2), dan (3)", benar: false },
+          { teks: "(2), (3), dan (4)", benar: false },
+          { teks: "(1), (4), dan (5)", benar: false }
+        ],
+        bahas: "Jadwal pelajaran, tugas PR, dan perkiraan cuaca memengaruhi isi tas, sedangkan warna sampul dan harga tas dapat diabaikan."
+      },
+      {
+        nomor: 13,
+        tanya: "Perhatikan pola bilangan berjenjang berikut:\n3, 5, 8, 12, 17, …\nBilangan berikutnya yang tepat untuk melanjutkan pola tersebut adalah…",
+        pilihan: [
+          { teks: "23, karena selisih antar bilangannya bertambah secara berurutan (+2, +3, +4, +5, +6)", benar: true },
+          { teks: "22, karena setiap bilangan pada barisan selalu ditambah 5 dari bilangan sebelumnya", benar: false },
+          { teks: "21, karena polanya selalu melompat 4 angka pada dua suku terakhir", benar: false },
+          { teks: "24, karena bilangan ganjil dan genap selalu muncul bergantian secara tetap", benar: false }
+        ],
+        bahas: "Selisih tiap suku adalah +2, +3, +4, +5, sehingga suku berikutnya ditambah 6: 17 + 6 = 23."
+      },
+      {
+        nomor: 14,
+        tanya: "Perhatikan penggalan bagan alur membuat teh manis berikut:\n[MULAI] → [AMBIL gelas] → [TUANG air panas] → [ADUK hingga larut] → [MASUKKAN teh & gula] → [SELESAI]\n\nMengapa bagan alur di atas belum tepat secara logika?",
+        pilihan: [
+          { teks: "Langkah mengaduk dilakukan sebelum teh dan gula dimasukkan ke dalam gelas", benar: true },
+          { teks: "Simbol MULAI seharusnya ditulis di dalam kotak, bukan di dalam simbol oval", benar: false },
+          { teks: "Gelas bersih seharusnya diambil paling akhir setelah air panas dituang", benar: false },
+          { teks: "Tanda panah seharusnya mengarah ke atas dari SELESAI menuju MULAI", benar: false }
+        ],
+        bahas: "Teh dan gula harus dimasukkan lebih dulu sebelum diaduk agar dapat terlarut."
+      },
+      {
+        nomor: 15,
+        tanya: "Saat bermain Robot Instruksi di kelas, seorang siswa memberikan perintah kepada temannya:\n\"Jalan ke depan lalu belok.\"\nJenis kesalahan (bug) yang terdapat pada perintah tersebut adalah…",
+        pilihan: [
+          { teks: "Langkah ambigu, karena tidak menyebutkan jumlah langkah berjalan dan arah belok kiri atau kanan", benar: true },
+          { teks: "Urutan salah, karena seharusnya berbelok dulu sebelum berdiri dari tempat duduk", benar: false },
+          { teks: "Langkah berlebih, karena kata 'jalan' dan 'belok' memiliki arti yang sama persis", benar: false },
+          { teks: "Langkah hilang, karena robot tidak perlu diberi tahu arah tujuan akhirnya", benar: false }
+        ],
+        bahas: "Perintah tanpa ukuran langkah dan tanpa arah kiri/kanan bersifat ambigu sehingga membingungkan pelaksana."
+      },
+      {
+        nomor: 16,
+        tanya: "Perhatikan algoritma menyalakan blender jus buah:\n1. [MULAI]\n2. [MASUKKAN potongan buah dan air ke tabung blender]\n3. [PASANG tabung blender pada dudukannya]\n4. [COLOKKAN steker kabel ke stopkontak]\n5. [TEKAN tombol ON pada blender]\n6. [SELESAI]\n\nKetika diuji secara harfiah, buah dan air muncrat keluar mengotori meja! Langkah penting apa yang hilang?",
+        pilihan: [
+          { teks: "Langkah [PASANG tutup tabung blender hingga rapat] sebelum menekan tombol ON", benar: true },
+          { teks: "Langkah [MENCUCI gelas saji] sebelum memasukkan potongan buah ke tabung", benar: false },
+          { teks: "Langkah [MENCABUT steker kabel] sebelum menekan tombol ON pada blender", benar: false },
+          { teks: "Langkah [MEMOTONG kabel blender] agar ukurannya tidak terlalu panjang", benar: false }
+        ],
+        bahas: "Bug 'langkah hilang' terjadi karena tabung blender belum ditutup rapat sebelum dinyalakan."
+      },
+      {
+        nomor: 17,
+        tanya: "Budi membuat algoritma memakai sepatu sekolah:\n[MULAI] → [AMBIL kaus kaki] → [PAKAI kaus kaki] → [TEPUK tangan 3 kali] → [AMBIL sepatu] → [PAKAI sepatu] → [SELESAI]\n\nTindakan debugging yang tepat untuk membuat algoritma Budi lebih efisien adalah…",
+        pilihan: [
+          { teks: "Menghapus langkah [TEPUK tangan 3 kali] karena termasuk langkah berlebih", benar: true },
+          { teks: "Menukar posisi [PAKAI sepatu] ke urutan sebelum [PAKAI kaus kaki]", benar: false },
+          { teks: "Menghapus langkah [PAKAI kaus kaki] agar sepatu lebih cepat dipakai", benar: false },
+          { teks: "Menambahkan perintah [LOMPAT di tempat 5 kali] sebelum simbol SELESAI", benar: false }
+        ],
+        bahas: "'Tepuk tangan 3 kali' tidak diperlukan dalam proses memakai sepatu sehingga harus dibuang."
+      },
+      {
+        nomor: 18,
+        tanya: "Setelah memperbaiki satu baris perintah yang salah pada bagan alur, langkah terakhir dalam siklus debugging yang wajib dilakukan adalah…",
+        pilihan: [
+          { teks: "Menguji ulang seluruh rangkaian algoritma secara harfiah dari MULAI hingga SELESAI", benar: true },
+          { teks: "Langsung mengumpulkan pekerjaan tanpa perlu membaca ulang baris lainnya", benar: false },
+          { teks: "Menghapus semua garis panah agar bagan alur terlihat lebih ringkas", benar: false },
+          { teks: "Mengubah seluruh simbol oval menjadi simbol kotak persegi panjang", benar: false }
+        ],
+        bahas: "Pengujian ulang (re-testing) memastikan perbaikan tidak memunculkan kesalahan baru di baris berikutnya."
+      },
+
+      // --- 7 SOAL SULIT / PENALARAN HOTS (30%) ---
+      {
+        nomor: 19,
+        tanya: "Lampu hias di gerbang sekolah menyala mengikuti siklus 4 warna berulang berikut:\nMerah – Kuning – Hijau – Biru – Merah – Kuning – Hijau – Biru – …\n\nJika lampu ke-1 berwarna Merah, warna lampu yang menyala pada urutan ke-27 adalah…",
+        pilihan: [
+          { teks: "Hijau, karena setiap 4 urutan warna berulang dan sisa pembagian 27 oleh 4 adalah 3", benar: true },
+          { teks: "Biru, karena urutan ke-27 berada tepat sebelum kelipatan 4 yaitu urutan ke-28", benar: false },
+          { teks: "Kuning, karena urutan ke-27 merupakan bilangan ganjil setelah urutan ke-25", benar: false },
+          { teks: "Merah, karena setiap urutan yang mendekati angka 30 selalu kembali ke warna pertama", benar: false }
+        ],
+        bahas: "Siklus berulang tiap 4 lampu (1=Merah, 2=Kuning, 3=Hijau, 4=Biru). Karena 24 adalah kelipatan 4 (Biru), maka ke-25 Merah, ke-26 Kuning, dan ke-27 Hijau."
+      },
+      {
+        nomor: 20,
+        tanya: "Dina diminta menggambar peta rute jalan kaki dari gerbang sekolah ke rumah neneknya bagi sepupu yang baru pertama kali datang. Agar menerapkan abstraksi dengan tepat, keputusan terbaik Dina adalah…",
+        pilihan: [
+          { teks: "Mencantumkan nama jalan, persimpangan arah belok, serta patokan bangunan besar yang mudah dikenali", benar: true },
+          { teks: "Menggambar semua pohon, warna cat pagar setiap rumah, dan jumlah kendaraan di sepanjang jalan", benar: false },
+          { teks: "Hanya menuliskan jarak total dalam meter tanpa menyebutkan arah belokan maupun nama jalan", benar: false },
+          { teks: "Mencantumkan daftar harga makanan di warung sepanjang jalan dan jam buka setiap toko", benar: false }
+        ],
+        bahas: "Abstraksi mempertahankan informasi penunjuk arah penting (nama jalan, belokan, patokan) dan membuang detail yang mengganggu atau terlalu minim."
+      },
+      {
+        nomor: 21,
+        tanya: "Robot Bota berdiri di titik START menghadap ke TIMUR. Diberikan rangkaian perintah berikut:\nBaris 1: MAJU 4 langkah\nBaris 2: BELOK KIRI 90°\nBaris 3: MAJU 3 langkah\nBaris 4: BELOK KIRI 90°\nBaris 5: MAJU 4 langkah\n\nDi akhir Baris 5, ke arah manakah Bota menghadap dan di mana posisinya terhadap titik START?",
+        pilihan: [
+          { teks: "Menghadap ke BARAT, berada 3 langkah di sebelah UTARA dari titik START", benar: true },
+          { teks: "Menghadap ke TIMUR, kembali tepat di titik START semula", benar: false },
+          { teks: "Menghadap ke SELATAN, berada 4 langkah di sebelah TIMUR dari titik START", benar: false },
+          { teks: "Menghadap ke UTARA, berada 3 langkah di sebelah SELATAN dari titik START", benar: false }
+        ],
+        bahas: "Tracing posisi: START (0,0) hadap Timur → maju 4 (4,0) → belok kiri (hadap Utara) → maju 3 (4,3) → belok kiri (hadap Barat) → maju 4 (0,3). Posisi akhir 3 langkah di sebelah Utara START menghadap ke Barat."
+      },
+      {
+        nomor: 22,
+        tanya: "Perhatikan bagan alur mesin parkir otomatis berikut:\n1. [MULAI]\n2. [TEKAN tombol hijau untuk mencetak karcis parkir]\n3. [AMBIL karcis parkir yang keluar dari mesin]\n4. [PALANG pintu terbuka otomatis]\n5. [SELESAI]\n\nSaat diuji, seorang pengendara menekan tombol hijau, tetapi karcis tidak keluar karena gulungan kertas di dalam mesin habis. Akibatnya palang pintu tidak pernah terbuka dan antrean macet. Bug apa yang dialami rancangan mesin tersebut?",
+        pilihan: [
+          { teks: "Tidak memiliki langkah pengecekan ketersediaan kertas dan pesan peringatan kepada petugas jika kertas habis", benar: true },
+          { teks: "Langkah mengambil karcis parkir seharusnya diletakkan sebelum menekan tombol hijau", benar: false },
+          { teks: "Tombol hijau terlalu ambigu karena tidak menyebutkan jenis kendaraan pengendara", benar: false },
+          { teks: "Simbol MULAI seharusnya ditulis di bagian paling bawah setelah palang terbuka", benar: false }
+        ],
+        bahas: "Algoritma tidak mengantisipasi kondisi gagal (kertas habis) sehingga proses terhenti tanpa solusi alternatif."
+      },
+      {
+        nomor: 23,
+        tanya: "Siti menulis algoritma menyiram tanaman di pot:\n1. [MULAI]\n2. [AMBIL gayung kosong]\n3. [SIRAMKAN air ke tanah pot]\n4. [ISI gayung dengan air dari keran]\n5. [TUTUP keran air]\n6. [SELESAI]\n\nPerbaikan PALING TEPAT agar algoritma Siti berjalan lancar tanpa error adalah…",
+        pilihan: [
+          { teks: "Menukar posisi Langkah 3 dengan Langkah 4, lalu menyisipkan [BUKA keran air] sebelum mengisi gayung", benar: true },
+          { teks: "Menghapus Langkah 2 dan Langkah 5 lalu langsung menuju simbol SELESAI", benar: false },
+          { teks: "Memindahkan Langkah 5 ke urutan paling awal sebelum simbol MULAI", benar: false },
+          { teks: "Mengganti gayung kosong dengan sapu lidi agar tanah pot terlihat rapi", benar: false }
+        ],
+        bahas: "Terdapat dua bug: urutan menyiram tertukar dengan mengisi gayung, serta langkah membuka keran air terlewat."
+      },
+      {
+        nomor: 24,
+        tanya: "Dalam sebuah lomba estafet menyusun menara balok, tim A berhasil menyelesaikan menara 2 kali lebih cepat daripada tim B meskipun kecepatan tangan mereka sama. Setelah diamati, tim A membagi tugas: 2 anak memilah balok berdasarkan ukuran, 2 anak merakit bagian dasar, dan 1 anak memasang puncak menara, sambil menggunakan pola susunan yang sama untuk setiap tingkat. Pilar berpikir komputasional apa saja yang diterapkan tim A?",
+        pilihan: [
+          { teks: "Dekomposisi (pembagian tugas kelompok) dan Pengenalan Pola (susunan tingkat yang berulang)", benar: true },
+          { teks: "Debugging (mencari kesalahan mesin) dan Penghapusan simbol oval pada bagan alur", benar: false },
+          { teks: "Abstraksi (membuang seluruh balok besar) dan Pengujian harfiah tanpa rencana", benar: false },
+          { teks: "Hanya mengandalkan keberuntungan tanpa pembagian peran maupun aturan susunan", benar: false }
+        ],
+        bahas: "Membagi pekerjaan ke sub-tim adalah dekomposisi, sedangkan memakai susunan berulang tiap tingkat adalah pengenalan pola."
+      },
+      {
+        nomor: 25,
+        tanya: "Sebuah robot pelayan diperintahkan mengantar 1 gelas air dari dapur ke meja nomor 3 menggunakan langkah:\n[MULAI] → [AMBIL gelas berisi air] → [MAJU 5 langkah] → [BELOK KANAN 90°] → [MAJU 2 langkah] → [LETAKKAN gelas di meja] → [SELESAI]\n\nKetika diuji, robot menabrak kursi kosong yang kebetulan diletakkan di langkah ke-3 jalur lurus dapur. Agar robot tidak menabrak jika sewaktu-waktu ada benda menghalangi jalan, perbaikan logika terbaik adalah…",
+        pilihan: [
+          { teks: "Menambahkan perintah pengecekan halangan di depan: jika jalur terhalang, robot berhenti atau memutar melewati sisi kosong", benar: true },
+          { teks: "Menambah kecepatan jalan robot agar kursi yang menghalangi langsung terdorong jatuh", benar: false },
+          { teks: "Menghapus perintah [AMBIL gelas berisi air] supaya gelas tidak tumpah saat menabrak", benar: false },
+          { teks: "Mengganti [MAJU 5 langkah] menjadi [MAJU 50 langkah] tanpa melihat kondisi ruangan", benar: false }
+        ],
+        bahas: "Menambahkan pemeriksaan halangan (sensor/kondisi) membuat algoritma adaptif dan aman terhadap perubahan lingkungan."
+      }
+    ];
+
+    let soalAktif = [];
+    let sudahDikirim = false;
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function siapkanSoal() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalAktif = BANK_SOAL_UH.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+    }
+
+    function renderSoalUH() {
+      siapkanSoal();
+      const wadah = document.getElementById("wadah-soal-uh");
+      wadah.innerHTML = soalAktif.map(item => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari ${soalAktif.length}</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="q${item.nomor}" value="${huruf}">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updateProgres() {
+      let terjawab = 0;
+      soalAktif.forEach(item => {
+        if (document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          terjawab++;
+        }
+      });
+      document.getElementById("teks-progres").textContent = `Terjawab: ${terjawab} dari ${soalAktif.length} soal`;
+      document.getElementById("bar-progres").style.width = `${(terjawab / soalAktif.length) * 100}%`;
+    }
+
+    function periksaUlanganBab1() {
+      if (sudahDikirim) return;
+      const hasilBox = document.getElementById("hasil-uh-bab1");
+
+      let belumDijawab = [];
+      soalAktif.forEach(item => {
+        if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          belumDijawab.push(item.nomor);
+        }
+      });
+
+      if (belumDijawab.length > 0) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = `⚠️ Masih ada soal yang belum dijawab: <strong>Nomor ${belumDijawab.join(", ")}</strong>. Lengkapi semua 25 soal sebelum mengirim nilai!`;
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      sudahDikirim = true;
+      document.getElementById("btn-kirim-uh").disabled = true;
+
+      let jumlahBenar = 0;
+
+      soalAktif.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        const bahas = document.getElementById(`bahas-q${item.nomor}`);
+        const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
+
+        document.querySelectorAll(`input[name="q${item.nomor}"]`).forEach(inp => inp.disabled = true);
+
+        const lblKunci = document.getElementById(`lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+          const lblSalah = document.getElementById(`lbl-q${item.nomor}-${terpilih}`);
+          lblSalah.classList.add("pilihan-salah");
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = jumlahBenar * 4;
+
+      if (skorAkhir >= 75) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Selamat! Ulangan Harian Bab 1 Selesai.</strong></div>
+          <div class="skor-angka">Nilai Akhir: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${soalAktif.length} soal</strong>. Nilai telah dikirim ke rekap guru.</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>📋 <strong>Ulangan Harian Bab 1 Selesai.</strong></div>
+          <div class="skor-angka">Nilai Akhir: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${soalAktif.length} soal</strong>. Nilai tercatat; silakan pelajari pembahasan di atas untuk persiapan remedial.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 1", "Ulangan Harian", "Ulangan Harian Bab 1", skorAkhir);
+      }
+    }
+
+    cekAksesUlangan();
+  </script>
+</body>
+</html>
