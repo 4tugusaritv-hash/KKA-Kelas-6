@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan P2 Bab 3: Diseminasi Bertanggung Jawab - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LATIHAN PERTEMUAN 2 BAB 3 === */
+    .latihan-hero {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
+    }
+
+    .latihan-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .latihan-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .latihan-hero p {
+      color: #ede9fe;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #ede9fe;
+      color: #5b21b6;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #7c3aed;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LATIHAN P2 BAB 3 -->
+    <section class="latihan-hero">
+      <span class="pill-top">BAB 3 • PERTEMUAN 2 • LANGKAH 3: LATIHAN MANDIRI</span>
+      <h2>Latihan Mandiri: Diseminasi Bertanggung Jawab &amp; Hak Cipta</h2>
+      <p>Jawablah 10 soal pilihan ganda berikut (masing-masing 10 poin, total 100) untuk menguji pemahamanmu tentang privasi data pribadi, pencantuman sumber, pengecekan kebenaran, dan etika umpan balik.</p>
+    </section>
+
+    <!-- WADAH SOAL -->
+    <form id="form-latihan-b3p2">
+      <div id="wadah-soal-latihan"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-bab" onclick="periksaLatihanB3P2()">
+          ✅ Periksa Jawaban &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" onclick="ulangLatihanB3P2()">
+          ↺ Ulangi Latihan (Acak Ulang Pilihan)
+        </button>
+      </div>
+    </form>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-latihan-b3p2" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab3-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab3-p2-Pojokgame.html" class="btn btn-success" style="text-decoration:none;">
+        Lanjut ke Pojok Game P2 (Langkah 4) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 3 • Pertemuan 2 • Latihan Mandiri",
+        homeBab: "Bab3-p2.html"
+      });
+    }
+
+    // === BANK 10 SOAL PERTEMUAN 2 BAB 3 (4 MUDAH [40%], 3 SEDANG [30%], 3 HOTS [30%]) ===
+    const BANK_SOAL_B3P2 = [
+      // --- 4 SOAL MUDAH (40%) ---
+      {
+        nomor: 1,
+        tanya: "Kegiatan membagikan karya atau konten digital kepada orang lain secara bertanggung jawab disebut…",
+        pilihan: [
+          { teks: "Diseminasi", benar: true },
+          { teks: "Dekomposisi", benar: false },
+          { teks: "Perulangan", benar: false },
+          { teks: "Penghapusan", benar: false }
+        ],
+        bahas: "Diseminasi adalah proses membagikan karya atau informasi kepada orang lain secara aman dan bertanggung jawab."
+      },
+      {
+        nomor: 2,
+        tanya: "Tiga hal utama yang wajib diperiksa sebelum membagikan karya digital kepada orang lain adalah…",
+        pilihan: [
+          { teks: "Data pribadi, sumber, dan kebenaran isi", benar: true },
+          { teks: "Harga kertas, warna tinta, dan berat tas", benar: false },
+          { teks: "Merek layar, nomor kursi, dan cuaca", benar: false },
+          { teks: "Jumlah halaman, berat buku, dan tebal pensil", benar: false }
+        ],
+        bahas: "Sebelum diseminasi wajib memeriksa: (1) bebas data pribadi, (2) ada sumber/hak cipta, dan (3) kebenaran isi."
+      },
+      {
+        nomor: 3,
+        tanya: "Manakah di bawah ini yang termasuk contoh DATA PRIBADI yang dilarang dicantumkan pada poster sekolah?",
+        pilihan: [
+          { teks: "Alamat rumah lengkap, nomor telepon, dan foto wajah teman", benar: true },
+          { teks: "Nama kelompok seperti 'Kelompok Melati'", benar: false },
+          { teks: "Kalimat ajakan 'Buang sampah pada tempatnya!'", benar: false },
+          { teks: "Keterangan 'Gambar: buatan sendiri'", benar: false }
+        ],
+        bahas: "Nama lengkap, alamat, nomor telepon, dan foto wajah adalah data pribadi yang harus dilindungi."
+      },
+      {
+        nomor: 4,
+        tanya: "Dalam aturan galeri karya kelas, cara memberi umpan balik santun “Dua Bintang, Satu Harapan” berarti menyebutkan…",
+        pilihan: [
+          { teks: "Dua hal yang sudah baik dan satu saran perbaikan yang membangun", benar: true },
+          { teks: "Dua kekurangan teman dan satu ejekan di depan kelas", benar: false },
+          { teks: "Dua gambar bintang di langit dan satu gambar bulan", benar: false },
+          { teks: "Dua hukuman bagi kelompok yang terlambat mengumpulkan", benar: false }
+        ],
+        bahas: "Dua bintang (★★) adalah apresiasi atas dua kelebihan karya, sedangkan satu harapan (☆) adalah saran perbaikan yang santun."
+      },
+
+      // --- 3 SOAL SEDANG (30%) ---
+      {
+        nomor: 5,
+        tanya: "Pegangan mudah untuk menghargai hak cipta saat membuat poster atau komik digital adalah…",
+        pilihan: [
+          { teks: "Buat gambar sendiri, atau sebutkan sumbernya dengan jelas", benar: true },
+          { teks: "Salin gambar siapa saja lalu tulis sebagai buatan sendiri", benar: false },
+          { teks: "Hapus semua nama pembuat agar poster terlihat bersih", benar: false },
+          { teks: "Gunakan foto wajah teman tanpa meminta izin terlebih dahulu", benar: false }
+        ],
+        bahas: "Setiap karya cipta dilindungi hak cipta; cara paling aman adalah membuat sendiri atau mencantumkan sumber aslinya."
+      },
+      {
+        nomor: 6,
+        tanya: "Format penamaan berkas karya poster atau komik kelompok sebelum dikumpulkan ke folder bersama adalah…",
+        pilihan: [
+          { teks: "Kelompok_Judul", benar: true },
+          { teks: "AlamatRumah_NomorHP", benar: false },
+          { teks: "TanpaNama_12345", benar: false },
+          { teks: "FotoWajah_NamaLengkap", benar: false }
+        ],
+        bahas: "Penamaan berkas baku adalah Kelompok_Judul agar mudah dikenali tanpa membocorkan data pribadi."
+      },
+      {
+        nomor: 7,
+        tanya: "Untuk memeriksa kebenaran sebuah informasi sebelum dibagikan ke grup kelas, tiga pertanyaan kritis yang perlu diajukan adalah…",
+        pilihan: [
+          { teks: "Siapa pembuatnya, apa tujuannya, dan adakah sumber yang bisa diperiksa?", benar: true },
+          { teks: "Berapa harga gawainya, apa warna bajunya, dan di mana rumahnya?", benar: false },
+          { teks: "Apakah hurufnya miring, apakah warnanya merah, dan apakah panjang?", benar: false },
+          { teks: "Berapa banyak teman yang sudah tidur dan siapa yang piket besok?", benar: false }
+        ],
+        bahas: "Mengecek pembuat, tujuan, dan sumber membantu mencegah penyebaran berita bohong (hoaks)."
+      },
+
+      // --- 3 SOAL SULIT / PENALARAN HOTS (30%) ---
+      {
+        nomor: 8,
+        tanya: "Kelompok Matahari membuat poster 'Jaga Kebersihan Sekolah' yang sangat menarik. Di pojok bawah poster mereka menulis: “Dibuat oleh: Budi Santoso, Jl. Melati No. 14, WA: 0812-XXXX-XXXX”. Apa risiko paling berbahaya jika poster ini dipajang di ruang publik atau dibagikan secara digital?",
+        pilihan: [
+          { teks: "Data pribadi sensitif (nama lengkap, alamat rumah, dan nomor WhatsApp) dapat disalahgunakan oleh orang yang tidak dikenal", benar: true },
+          { teks: "Judul poster otomatis berubah menjadi kecil dan sulit dibaca dari jarak tiga meter", benar: false },
+          { teks: "Gambar tempat sampah di tengah poster akan hilang dengan sendirinya", benar: false },
+          { teks: "Chromebook sekolah tidak bisa menyimpan berkas gambar tersebut", benar: false }
+        ],
+        bahas: "Mencantumkan nama lengkap, alamat rumah, dan nomor ponsel di karya publik membahayakan keamanan pribadi siswa."
+      },
+      {
+        nomor: 9,
+        tanya: "Nadia menemukan gambar poster ajakan mencuci tangan yang bagus dari sebuah situs internet tanpa nama pembuat, lalu ia ingin menempelkannya di poster kelompoknya. Langkah paling bertanggung jawab yang harus dilakukan Nadia adalah…",
+        pilihan: [
+          { teks: "Menggambar ulang ilustrasi mencuci tangan dengan karya sendiri atau mencantumkan sumber situs tempat gambar diambil secara jelas", benar: true },
+          { teks: "Mengaku di depan kelas bahwa gambar tersebut adalah lukisan tangannya sendiri", benar: false },
+          { teks: "Memotong bagian bawah gambar yang memuat tanda tangan pembuat aslinya", benar: false },
+          { teks: "Membagikan gambar tersebut tanpa keterangan apa pun ke seluruh grup sekolah", benar: false }
+        ],
+        bahas: "Menghargai hak cipta berarti tidak mengakui karya orang lain sebagai milik sendiri—buat sendiri atau cantumkan sumbernya."
+      },
+      {
+        nomor: 10,
+        tanya: "Saat sesi galeri karya, Andi melihat poster kelompok lain memiliki pesan ajakan yang bagus, tetapi ukuran huruf keterangannya terlalu kecil sehingga sulit dibaca dari jauh. Contoh kalimat umpan balik 'Dua Bintang, Satu Harapan' yang PALING SANTUN dan sesuai aturan adalah…",
+        pilihan: [
+          { teks: "“Warna posternya cerah dan kalimat ajakannya jelas (★★); semoga ukuran huruf keterangannya diperbesar agar terbaca dari 3 meter (☆).”", benar: true },
+          { teks: "“Posternya jelek sekali dan tulisannya seperti semut, tidak ada yang mau baca!”", benar: false },
+          { teks: "“Gambarnya bagus dan warnanya rapi, tidak ada yang perlu diperbaiki sama sekali meskipun sulit dibaca.”", benar: false },
+          { teks: "“Kalian salah membuat poster, lebih baik dirobek saja dan buat ulang dari awal.”", benar: false }
+        ],
+        bahas: "Umpan balik yang baik memuji dua kelebihan spesifik secara tulus lalu memberi satu saran perbaikan yang membangun tanpa merendahkan."
+      }
+    ];
+
+    let soalAktif = [];
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function siapkanSoal() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalAktif = BANK_SOAL_B3P2.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+    }
+
+    function renderSoal() {
+      siapkanSoal();
+      const wadah = document.getElementById("wadah-soal-latihan");
+      wadah.innerHTML = soalAktif.map(item => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari 10</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="q${item.nomor}" value="${huruf}">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function periksaLatihanB3P2() {
+      const hasilBox = document.getElementById("hasil-latihan-b3p2");
+      let belumDijawab = [];
+
+      soalAktif.forEach(item => {
+        if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          belumDijawab.push(item.nomor);
+        }
+      });
+
+      if (belumDijawab.length > 0) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = `⚠️ Masih ada soal yang belum dijawab: <strong>Nomor ${belumDijawab.join(", ")}</strong>. Lengkapi semua 10 soal dulu ya!`;
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let jumlahBenar = 0;
+
+      soalAktif.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        const bahas = document.getElementById(`bahas-q${item.nomor}`);
+        const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
+
+        card.classList.remove("benar", "salah");
+        ["A", "B", "C", "D"].forEach(h => {
+          const lbl = document.getElementById(`lbl-q${item.nomor}-${h}`);
+          lbl.classList.remove("kunci-benar", "pilihan-salah");
+        });
+
+        const lblKunci = document.getElementById(`lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+          const lblSalah = document.getElementById(`lbl-q${item.nomor}-${terpilih}`);
+          lblSalah.classList.add("pilihan-salah");
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = jumlahBenar * 10;
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Hebat! Kamu memahami aturan Diseminasi Bertanggung Jawab &amp; Hak Cipta.</strong></div>
+          <div class="skor-angka">Skor Latihan P2: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal. Nilai otomatis tersimpan!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Baca pembahasan pada kartu merah di atas, lalu klik Ulangi Latihan!</strong></div>
+          <div class="skor-angka">Skor Latihan P2: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 3", "Pertemuan 2", "Latihan P2", skorAkhir);
+      }
+    }
+
+    function ulangLatihanB3P2() {
+      renderSoal();
+      const hasilBox = document.getElementById("hasil-latihan-b3p2");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderSoal();
+  </script>
+</body>
+</html>
