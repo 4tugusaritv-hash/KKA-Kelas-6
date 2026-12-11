@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P1 Bab 3: Produk Digital, Poster &amp; Komik - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MATERI PERTEMUAN 1 BAB 3 === */
+    .materi-hero {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
+    }
+
+    .materi-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .materi-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .materi-hero p {
+      color: #ede9fe;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .materi-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .materi-card h3 {
+      color: #4c1d95;
+      font-size: 1.16rem;
+      margin: 0 0 10px;
+    }
+
+    .materi-card p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+
+    .ingat-box {
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      border-left: 5px solid #7c3aed;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.91rem;
+      color: #3b0764;
+      line-height: 1.55;
+    }
+
+    .tabel-materi {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .tabel-materi th,
+    .tabel-materi td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tabel-materi th {
+      background: #5b21b6;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tabel-materi tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Perbandingan Poster Efektif vs Kurang Efektif */
+    .poster-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .poster-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .poster-mock {
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+
+    .poster-mock.efektif {
+      background: #ecfdf5;
+      border: 2.5px solid #10b981;
+    }
+
+    .poster-mock.buruk {
+      background: #fef2f2;
+      border: 2.5px solid #ef4444;
+    }
+
+    .poster-mock.mode-3meter .teks-kecil-buruk {
+      filter: blur(2.4px);
+      opacity: 0.45;
+    }
+
+    .poster-mock.mode-3meter .judul-besar-baik {
+      transform: scale(1.03);
+    }
+
+    /* Komik 4 Panel */
+    .komik-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .komik-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .komik-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-komik {
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .panel-head {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .balon-kata {
+      background: #fff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER MATERI P1 -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 3 • PERTEMUAN 1 • LANGKAH 1: MEMAHAMI KONSEP</span>
+      <h2>Konten Digital, Tujuan &amp; Sasaran, Poster, dan Komik</h2>
+      <p>Pahami apa itu produk digital, manfaat dan risikonya, serta rahasia membuat poster dan komik yang mudah dibaca.</p>
+    </section>
+
+    <!-- SUBBAB A: PRODUK DAN KONTEN DIGITAL -->
+    <section class="materi-card">
+      <h3>A. Apa Itu Produk dan Konten Digital?</h3>
+      <p>
+        <strong>Konten digital</strong> adalah karya berupa teks, gambar, atau gabungan keduanya yang disimpan dan dibagikan dalam bentuk berkas. Hasil karya yang berupa konten digital disebut <strong>produk digital</strong>, misalnya poster digital dan komik.
+      </p>
+      <div class="ingat-box">
+        <strong>💡 Ingat! “Digital” Tidak Sama dengan “Internet”</strong><br>
+        Poster gambar tangan yang difoto lalu ditayangkan di layar kelas (PID) sudah menjadi <strong>berkas digital</strong>. Internet hanyalah salah satu cara untuk membagikannya.
+      </div>
+    </section>
+
+    <!-- SUBBAB B: MANFAAT DAN RISIKO PRODUK DIGITAL -->
+    <section class="materi-card">
+      <h3>B. Manfaat dan Risiko Produk Digital</h3>
+      <p>Produk digital memberikan banyak manfaat, tetapi juga membawa risiko. Kita mempelajarinya agar bijak, tidak takut berlebihan dan tidak pula abai:</p>
+      <table class="tabel-materi">
+        <thead>
+          <tr>
+            <th style="width:20%;">Aspek</th>
+            <th style="width:40%;">✅ Manfaat</th>
+            <th style="width:40%;">⚠️ Risiko</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kecepatan</strong></td>
+            <td>Pesan cepat sampai ke banyak orang.</td>
+            <td>Pesan yang keliru juga cepat tersebar.</td>
+          </tr>
+          <tr>
+            <td><strong>Penyimpanan</strong></td>
+            <td>Mudah disimpan dan diperbanyak.</td>
+            <td>Salinan yang telanjur tersebar sulit ditarik kembali.</td>
+          </tr>
+          <tr>
+            <td><strong>Kreativitas</strong></td>
+            <td>Banyak alat untuk mengekspresikan gagasan.</td>
+            <td>Mudah menjiplak karya orang lain tanpa sadar.</td>
+          </tr>
+          <tr>
+            <td><strong>Waktu</strong></td>
+            <td>Menghemat waktu dan biaya cetak.</td>
+            <td>Dapat menyita waktu layar dan mengurangi aktivitas fisik.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SUBBAB C: TUJUAN DAN SASARAN -->
+    <section class="materi-card">
+      <h3>C. Dua Pertanyaan Sebelum Membuat (Tujuan &amp; Sasaran)</h3>
+      <p>Sebelum mulai menggambar, jawablah dua pertanyaan kunci ini:</p>
+      <table class="tabel-materi">
+        <thead>
+          <tr>
+            <th>Pertanyaan</th>
+            <th>Konsep</th>
+            <th>Pilihan &amp; Contoh Sehari-hari</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Untuk apa konten ini dibuat?</strong></td>
+            <td><strong>Tujuan</strong></td>
+            <td>
+              • <strong>Menginformasikan:</strong> Poster jadwal piket kelas.<br>
+              • <strong>Mengajak:</strong> Poster <em>“Ayo hemat listrik!”</em><br>
+              • <strong>Menghibur:</strong> Komik lucu tentang kegiatan di kantin.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. Untuk siapa konten ini dibuat?</strong></td>
+            <td><strong>Sasaran</strong></td>
+            <td>
+              Sasaran menentukan bahasa, gambar, dan ukuran huruf. Poster untuk <strong>adik kelas 1</strong> tentu berbeda dengan poster untuk <strong>orang tua</strong>. Poster yang dibuat <em>“untuk semua orang”</em> biasanya tidak mengena kepada siapa pun.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SUBBAB D: UNSUR POSTER EFEKTIF & TES TIGA METER -->
+    <section class="materi-card">
+      <h3>D. Unsur Poster yang Efektif &amp; Simulasi Tes Tiga Meter</h3>
+      <p>Poster yang efektif memiliki 5 unsur: <strong>(1) Judul besar &amp; singkat</strong>, <strong>(2) Gambar utama relevan</strong>, <strong>(3) Teks singkat maksimal 3 baris &amp; warna kontras</strong>, <strong>(4) Kalimat ajakan</strong>, serta <strong>(5) Nama pembuat dan sumber</strong>.</p>
+
+      <div style="margin-bottom:10px;">
+        <button type="button" class="btn btn-bab" id="btn-tes-3m" onclick="toggleTes3Meter()">
+          👁️ Uji Simulasi Pandangan dari Jarak 3 Meter
+        </button>
+      </div>
+
+      <div class="poster-compare-grid">
+        <div class="poster-mock efektif" id="mock-poster-baik">
+          <div style="font-size:0.78rem;font-weight:800;color:#065f46;margin-bottom:6px;">✅ POSTER EFEKTIF</div>
+          <div class="judul-besar-baik" style="background:#0f766e;color:#fff;padding:10px;border-radius:10px;font-size:1.15rem;font-weight:900;">
+            JAGA KEBERSIHAN SEKOLAH
+          </div>
+          <div style="font-size:3rem;margin:12px 0;">🗑️✨</div>
+          <div style="background:#fef3c7;color:#1e293b;padding:8px 12px;border-radius:8px;font-weight:800;font-size:0.96rem;">
+            Buang sampah pada tempatnya!
+          </div>
+          <div style="font-size:0.75rem;color:#475569;margin-top:8px;">
+            Dibuat: Kelompok Bintang | Gambar: buatan sendiri
+          </div>
+        </div>
+
+        <div class="poster-mock buruk" id="mock-poster-buruk">
+          <div style="font-size:0.78rem;font-weight:800;color:#991b1b;margin-bottom:6px;">❌ POSTER KURANG EFEKTIF</div>
+          <div class="teks-kecil-buruk" style="font-size:0.82rem;color:#334155;font-weight:700;margin-bottom:8px;">
+            Poster tentang kebersihan lingkungan sekolah kita
+          </div>
+          <div class="teks-kecil-buruk" style="font-size:0.68rem;color:#475569;text-align:justify;line-height:1.4;background:#fff;padding:10px;border-radius:8px;">
+            Kebersihan adalah pangkal kesehatan yang harus selalu dijaga oleh seluruh warga sekolah setiap hari mulai dari pagi hari sampai pulang sekolah agar kelas terasa nyaman dan bebas dari nyamuk maupun sampah plastik yang berserakan di halaman depan maupun belakang kelas...
+          </div>
+          <div class="teks-kecil-buruk" style="font-size:0.65rem;color:#94a3b8;margin-top:10px;">
+            (tidak ada kalimat ajakan &amp; tidak ada nama pembuat)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBBAB E: UNSUR KOMIK DAN ALUR 4 PANEL -->
+    <section class="materi-card">
+      <h3>E. Unsur Komik dan Alur Empat Panel</h3>
+      <p>Komik pendek empat panel tersusun dari <strong>panel (kotak gambar)</strong>, <strong>tokoh</strong> (boleh tokoh lingkaran dan garis), <strong>balon kata</strong>, dan alur berurutan: <strong>1. Awal → 2. Masalah → 3. Solusi → 4. Ajakan</strong>.</p>
+
+      <div class="komik-grid">
+        <div class="panel-komik">
+          <span class="panel-head" style="background:#0f766e;">1. Awal</span>
+          <div class="balon-kata">“Hari ini sekolah kita bersih!”</div>
+          <div style="font-size:2.1rem;">🧍‍♂️🌳🧍‍♀️</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">Tokoh dikenalkan</div>
+        </div>
+
+        <div class="panel-komik">
+          <span class="panel-head" style="background:#dc2626;">2. Masalah</span>
+          <div class="balon-kata">“Ah, buang di sini saja.”</div>
+          <div style="font-size:2.1rem;">😟🗑️❌</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">Muncul masalah</div>
+        </div>
+
+        <div class="panel-komik">
+          <span class="panel-head" style="background:#2563eb;">3. Solusi</span>
+          <div class="balon-kata">“Ayo, buang ke tempat sampah!”</div>
+          <div style="font-size:2.1rem;">🙋‍♀️♻️✅</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">Masalah diatasi</div>
+        </div>
+
+        <div class="panel-komik">
+          <span class="panel-head" style="background:#16a34a;">4. Ajakan</span>
+          <div class="balon-kata">“Jaga kebersihan sekolah, yuk!”</div>
+          <div style="font-size:2.1rem;">🙌✨🏫</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">Pesan untuk pembaca</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab3-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab3-p1-LKPD.html" class="btn btn-primary" style="text-decoration:none;">
+        Lanjut ke LKPD 3A &amp; 3B (Langkah 2) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 3 • Pertemuan 1 • Materi: Produk Digital & Unsur Konten",
+        homeBab: "Bab3-p1.html"
+      });
+    }
+
+    let aktif3Meter = false;
+    function toggleTes3Meter() {
+      aktif3Meter = !aktif3Meter;
+      document.getElementById("mock-poster-baik").classList.toggle("mode-3meter", aktif3Meter);
+      document.getElementById("mock-poster-buruk").classList.toggle("mode-3meter", aktif3Meter);
+      document.getElementById("btn-tes-3m").textContent = aktif3Meter
+        ? "🔙 Kembalikan Jarak Baca Normal"
+        : "👁️ Uji Simulasi Pandangan dari Jarak 3 Meter";
+    }
+  </script>
+</body>
+</html>
