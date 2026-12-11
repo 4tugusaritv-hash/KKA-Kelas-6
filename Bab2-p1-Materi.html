@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P1 Bab 2: Kondisi &amp; Percabangan - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MATERI PERTEMUAN 1 BAB 2 === */
+    .materi-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.22);
+    }
+
+    .materi-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .materi-hero h2 {
+      color: #fff;
+      font-size: 1.44rem;
+      margin: 0 0 6px;
+    }
+
+    .materi-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .materi-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .materi-card h3 {
+      color: #134e4a;
+      font-size: 1.18rem;
+      margin: 0 0 10px;
+    }
+
+    .materi-card p {
+      color: var(--text);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin: 0 0 12px;
+    }
+
+    /* Kotak Cerita Robot Beta */
+    .cerita-box {
+      background: #f0fdfa;
+      border-left: 5px solid #0d9488;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .cerita-box h3 {
+      color: #0f766e;
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .cerita-box p {
+      margin: 0 0 8px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    /* Perbandingan Kondisi Baik vs Kabur */
+    .kondisi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0 16px;
+    }
+
+    @media (max-width: 680px) {
+      .kondisi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .k-box {
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px solid;
+    }
+
+    .k-box.baik {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .k-box.kabur {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .k-box h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .k-quote {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    /* Tabel Perbandingan Pernyataan */
+    .tabel-materi {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 10px 0 14px;
+    }
+
+    .tabel-materi th,
+    .tabel-materi td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tabel-materi th {
+      background: #0f766e;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tabel-materi tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Blok Sintaks Kode Kertas */
+    .kode-kertas {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.94rem;
+      line-height: 1.7;
+      margin: 10px 0 14px;
+    }
+
+    .kode-kertas .kw {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .kode-kertas .cond {
+      color: #facc15;
+      font-weight: 700;
+    }
+
+    /* Kotak Ingat & Tantangan */
+    .ingat-box {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      color: #78350f;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .tantangan-box {
+      background: #eef2ff;
+      border: 1.5px solid #6366f1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      color: #312e81;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    /* Simulasi Bagan Alur Interaktif */
+    .sim-hujan {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .sim-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Cek Cepat Interaktif */
+    .cek-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .cek-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .cek-row.benar {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+
+    .cek-row.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .cek-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cek-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #94a3b8;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .cek-btn.aktif {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #fff;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER MATERI P1 BAB 2 -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 2 • PERTEMUAN 1 • LANGKAH 1: MATERI INTI</span>
+      <h2>Kondisi (YA / TIDAK) &amp; Percabangan: JIKA–MAKA–JIKA TIDAK</h2>
+      <p>Belajar cara menyusun pertanyaan yang jawabannya pasti dan memberi robot kemampuan memilih satu dari dua jalan.</p>
+    </section>
+
+    <!-- CERITA PEMBUKA: ROBOT SINTA DAN HUJAN -->
+    <section class="cerita-box">
+      <h3>🤖 Cerita Pembuka: Robot Sinta dan Hujan</h3>
+      <p>
+        Sinta punya robot kecil bernama <strong>Beta</strong>. Beta sangat patuh, tetapi tidak bisa menebak. Pagi itu Sinta menulis satu perintah: <em>“Bawa payung.”</em>
+      </p>
+      <p>
+        Siang harinya matahari bersinar terik. Beta tetap membawa payung, dan Sinta kepanasan. Keesokan harinya hujan deras, tetapi Beta tidak membawa apa-apa karena Sinta lupa menulis perintah.
+      </p>
+      <p style="margin:0;">
+        Bagaimana cara menolong Sinta agar Robot Beta bisa memilih sendiri sesuai keadaan cuaca? Jawabannya adalah <strong>Kondisi</strong> dan <strong>Percabangan</strong>!
+      </p>
+    </section>
+
+    <!-- BAGIAN A: KONDISI YA ATAU TIDAK -->
+    <section class="materi-card">
+      <h3>A. Kondisi: Pertanyaan yang Jawabannya YA atau TIDAK</h3>
+      <p>
+        <strong>Kondisi</strong> adalah pernyataan atau pertanyaan yang hanya bisa dijawab <strong>YA</strong> atau <strong>TIDAK</strong>. Komputer dan robot tidak bisa menafsirkan kata yang kabur, sehingga kondisi harus pasti dan disepakati semua orang.
+      </p>
+
+      <div class="kondisi-grid">
+        <div class="k-box baik">
+          <h4>✅ Kondisi yang Baik (Pasti)</h4>
+          <div class="k-quote">“Apakah hujan?”</div>
+          <p style="margin:0;font-size:0.88rem;">Jawabannya hanya <strong>YA</strong> atau <strong>TIDAK</strong>. Semua orang sepakat melihat apakah turun air hujan.</p>
+        </div>
+        <div class="k-box kabur">
+          <h4>❌ Kondisi yang Kabur (Subjektif)</h4>
+          <div class="k-quote">“Apakah cuaca bagus?”</div>
+          <p style="margin:0;font-size:0.88rem;">“Bagus” menurut siapa? Tiap orang bisa menjawab berbeda. Perbaiki menjadi: <strong>“Apakah suhu lebih dari 30 °C?”</strong></p>
+        </div>
+      </div>
+
+      <table class="tabel-materi">
+        <thead>
+          <tr>
+            <th>Pernyataan</th>
+            <th>Kondisi yang baik?</th>
+            <th>Perbaikan jika perlu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Apakah uang cukup?</td>
+            <td><strong>Ya</strong></td>
+            <td>Lebih jelas: <em>“Apakah uang saya lebih dari Rp5.000?”</em></td>
+          </tr>
+          <tr>
+            <td>Apakah makanannya enak?</td>
+            <td><strong>Tidak (Kabur)</strong></td>
+            <td>Ganti dengan: <em>“Apakah makanannya habis?”</em></td>
+          </tr>
+          <tr>
+            <td>Apakah lampu merah menyala?</td>
+            <td><strong>Ya</strong></td>
+            <td>— (Sudah pasti YA atau TIDAK)</td>
+          </tr>
+          <tr>
+            <td>Apakah tanah kering?</td>
+            <td><strong>Ya, jika disepakati cirinya</strong></td>
+            <td>Sepakati: <em>“Apakah tanah terasa tidak lembap saat disentuh?”</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- CEK CEPAT INTERAKTIF -->
+      <div style="background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:12px;padding:14px 16px;">
+        <strong style="color:#0f766e;">⚡ Cek Cepat: Mana yang bisa dijadikan kondisi? Klik <em>Bisa</em> atau <em>Kabur</em>!</strong>
+        <div class="cek-list" id="wadah-cek-cepat"></div>
+        <div id="hasil-cek-cepat" style="margin-top:10px;font-size:0.9rem;font-weight:700;color:#0f766e;"></div>
+      </div>
+    </section>
+
+    <!-- BAGIAN B: PERCABANGAN JIKA-MAKA-JIKA TIDAK -->
+    <section class="materi-card">
+      <h3>B. Percabangan: Memilih Satu dari Dua Jalan</h3>
+      <p>
+        <strong>Percabangan</strong> membuat program memilih langkah berdasarkan kondisi. Bentuk dasarnya memakai kata baku:
+      </p>
+
+      <div class="kode-kertas">
+        <span class="kw">JIKA</span> (<span class="cond">kondisi</span>) <span class="kw">MAKA</span> (langkah A)<br>
+        <span class="kw">JIKA TIDAK</span> (langkah B)
+      </div>
+
+      <div class="ingat-box">
+        <strong>⚠️ INGAT!</strong> Hanya <strong>SATU cabang</strong> yang dijalankan pada satu waktu. Bayu melihat ke luar jendela: <em>JIKA hujan MAKA ia membawa payung. JIKA TIDAK ia memakai topi.</em> Hari itu ia hanya melakukan salah satunya, tidak keduanya.
+      </div>
+
+      <p>
+        Dalam <strong>bagan alur (flowchart)</strong>, percabangan digambar dengan simbol <strong>belah ketupat (diamond)</strong> yang mempunyai dua panah keluar berlabel <strong>YA</strong> dan <strong>TIDAK</strong>. Coba uji simulasi bagan alur di bawah ini:
+      </p>
+
+      <!-- SIMULATOR INTERAKTIF BAGAN BELAH KETUPAT -->
+      <div class="sim-hujan">
+        <div style="font-weight:800;color:#134e4a;margin-bottom:8px;">🧪 Simulasi Bagan Alur: Uji Kondisi Cuaca</div>
+        <div class="sim-btns">
+          <button type="button" class="btn btn-primary" onclick="ujiCabangHujan('YA')">🌧️ Kondisi: Hujan (YA)</button>
+          <button type="button" class="btn btn-warning" onclick="ujiCabangHujan('TIDAK')">☀️ Kondisi: Cerah (TIDAK)</button>
+        </div>
+        <svg id="svg-belah-ketupat" viewBox="0 0 640 290" style="max-width:600px;width:100%;height:auto;">
+          <!-- MULAI -->
+          <rect x="255" y="10" width="130" height="36" rx="18" fill="#1e293b"/>
+          <text x="320" y="33" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">MULAI</text>
+          <line x1="320" y1="46" x2="320" y2="72" stroke="#475569" stroke-width="3"/>
+
+          <!-- BELAH KETUPAT KONDISI -->
+          <polygon points="320,72 435,124 320,176 205,124" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+          <text x="320" y="121" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Apakah</text>
+          <text x="320" y="139" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">hujan?</text>
+
+          <!-- PANAH YA (KIRI) -->
+          <polyline id="jalur-ya" points="205,124 115,124 115,175" fill="none" stroke="#0d9488" stroke-width="3.5"/>
+          <rect x="130" y="96" width="44" height="22" rx="11" fill="#0d9488"/>
+          <text x="152" y="111" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">YA</text>
+          <rect id="box-ya" x="40" y="175" width="150" height="44" rx="10" fill="#0d9488"/>
+          <text x="115" y="202" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Bawa payung</text>
+
+          <!-- PANAH TIDAK (KANAN) -->
+          <polyline id="jalur-tidak" points="435,124 525,124 525,175" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+          <rect x="454" y="96" width="58" height="22" rx="11" fill="#dc2626"/>
+          <text x="483" y="111" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">TIDAK</text>
+          <rect id="box-tidak" x="450" y="175" width="150" height="44" rx="10" fill="#dc2626"/>
+          <text x="525" y="202" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Pakai topi</text>
+
+          <!-- PENGGABUNG KE BERANGKAT -->
+          <polyline points="115,219 115,242 525,242 525,219" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <line x1="320" y1="242" x2="320" y2="254" stroke="#64748b" stroke-width="2.5"/>
+          <rect x="225" y="254" width="190" height="32" rx="16" fill="#1e293b"/>
+          <text x="320" y="274" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">Berangkat ke sekolah</text>
+        </svg>
+        <div id="info-sim-hujan" style="font-size:0.92rem;font-weight:700;color:#0f766e;margin-top:6px;">
+          Klik salah satu tombol cuaca di atas untuk melihat cabang mana yang dilewati!
+        </div>
+      </div>
+
+      <!-- TANTANGAN PERCABANGAN BERSARANG -->
+      <div class="tantangan-box">
+        <strong>🚀 Tantangan (Percabangan Bersarang):</strong><br>
+        Setelah memilih satu cabang, kita boleh bertanya lagi di dalamnya. Contoh:<br>
+        <code>JIKA hujan MAKA (JIKA angin kencang MAKA tetap di rumah, JIKA TIDAK bawa payung), JIKA TIDAK pakai topi.</code><br>
+        Pertanyaan kedua (<em>“Apakah angin kencang?”</em>) hanya ditanyakan jika cabang pertama bernilai <strong>YA (hujan)</strong>.
+      </div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab2-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab2-p1-LKPD.html" class="btn btn-bab" style="text-decoration:none;">
+        Lanjut ke LKPD 2A (Langkah 2) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 2 • Pertemuan 1 • Materi: Kondisi & Percabangan",
+        homeBab: "Bab2-p1.html"
+      });
+    }
+
+    // === CEK CEPAT INTERAKTIF (SESUAI BUKU MURID HAL. 3) ===
+    const DATA_CEK = [
+      { id: "c1", teks: "1. Apakah lampu kelas menyala?", kunci: "bisa", alasan: "Bisa! Lampu kelas hanya dalam keadaan menyala (YA) atau padam (TIDAK)." },
+      { id: "c2", teks: "2. Apakah sup itu terlalu pedas?", kunci: "kabur", alasan: "Kabur! Rasa 'terlalu pedas' berbeda bagi setiap orang." },
+      { id: "c3", teks: "3. Apakah nilaimu lebih dari 80?", kunci: "bisa", alasan: "Bisa! Angka nilai dapat dibandingkan secara pasti dengan 80 (YA atau TIDAK)." }
+    ];
+
+    const jawabCek = {};
+
+    function renderCekCepat() {
+      const wadah = document.getElementById("wadah-cek-cepat");
+      wadah.innerHTML = DATA_CEK.map(item => {
+        const pil = jawabCek[item.id];
+        let cls = "cek-row";
+        if (pil) cls += (pil === item.kunci ? " benar" : " salah");
+        return `
+          <div class="${cls}">
+            <div style="font-weight:700;font-size:0.92rem;">
+              ${item.teks}
+              ${pil ? `<div style="font-size:0.82rem;font-weight:600;margin-top:3px;color:${pil === item.kunci ? "#065f46" : "#991b1b"};">${pil === item.kunci ? "✅ " : "❌ "}${item.alasan}</div>` : ""}
+            </div>
+            <div class="cek-btns">
+              <button type="button" class="cek-btn ${pil === "bisa" ? "aktif" : ""}" onclick="jawabCekCepat('${item.id}', 'bisa')">Bisa</button>
+              <button type="button" class="cek-btn ${pil === "kabur" ? "aktif" : ""}" onclick="jawabCekCepat('${item.id}', 'kabur')">Kabur</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function jawabCekCepat(id, val) {
+      jawabCek[id] = val;
+      renderCekCepat();
+      const benar = DATA_CEK.filter(d => jawabCek[d.id] === d.kunci).length;
+      document.getElementById("hasil-cek-cepat").textContent = `Skor Cek Cepat: ${benar} dari 3 pernyataan tepat.`;
+    }
+
+    function ujiCabangHujan(status) {
+      const boxYa = document.getElementById("box-ya");
+      const boxTidak = document.getElementById("box-tidak");
+      const info = document.getElementById("info-sim-hujan");
+
+      if (status === "YA") {
+        boxYa.setAttribute("opacity", "1");
+        boxYa.setAttribute("stroke", "#facc15");
+        boxYa.setAttribute("stroke-width", "4");
+        boxTidak.setAttribute("opacity", "0.3");
+        boxTidak.removeAttribute("stroke");
+        info.innerHTML = "🌧️ Kondisi <strong>Apakah hujan? = YA</strong> → Hanya cabang kiri (<strong>Bawa payung</strong>) yang dijalankan!";
+      } else {
+        boxTidak.setAttribute("opacity", "1");
+        boxTidak.setAttribute("stroke", "#facc15");
+        boxTidak.setAttribute("stroke-width", "4");
+        boxYa.setAttribute("opacity", "0.3");
+        boxYa.removeAttribute("stroke");
+        info.innerHTML = "☀️ Kondisi <strong>Apakah hujan? = TIDAK</strong> → Hanya cabang kanan (<strong>Pakai topi</strong>) yang dijalankan!";
+      }
+    }
+
+    renderCekCepat();
+  </script>
+</body>
+</html>
