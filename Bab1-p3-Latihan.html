@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Pertemuan 3: Pengujian &amp; Debugging Algoritma - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LATIHAN PERTEMUAN 3 === */
+    .latihan-hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #6366f1 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);
+    }
+
+    .latihan-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .latihan-hero h2 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .latihan-hero p {
+      color: #e0e7ff;
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    /* Bar Status Progres Mengerjakan */
+    .progress-strip {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #312e81;
+    }
+
+    .progress-bar-wrap {
+      flex: 1 1 200px;
+      max-width: 280px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    /* Kartu Soal */
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #3730a3;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      border-color: #4f46e5;
+      background: #eef2ff;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #4f46e5;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Kotak Pembahasan per Soal */
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Hasil Akhir */
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LATIHAN PERTEMUAN 3 -->
+    <section class="latihan-hero">
+      <span class="pill-top">BAB 1 • PERTEMUAN 3 • LANGKAH 3: LATIHAN MANDIRI</span>
+      <h2>Latihan Pertemuan 3: Pengujian &amp; Perbaikan Algoritma (Debugging)</h2>
+      <p>Telusuri setiap perintah secara harfiah dan pilih jawaban yang paling tepat (10 soal × 10 poin = 100).</p>
+    </section>
+
+    <!-- STRIP PROGRES -->
+    <div class="progress-strip">
+      <div class="progress-text" id="teks-progres">Terjawab: 0 dari 10 soal</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="bar-progres"></div>
+      </div>
+    </div>
+
+    <!-- DAFTAR 10 SOAL PILIHAN GANDA -->
+    <form id="form-latihan-p3" onchange="updateProgres()">
+      <div id="wadah-soal-p3"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-bab" onclick="periksaLatihanP3()">
+          ✅ Periksa Jawaban &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" onclick="ulangiLatihanP3()">
+          ↺ Ulangi Latihan
+        </button>
+      </div>
+    </form>
+
+    <!-- KOTAK SKOR AKHIR -->
+    <div id="hasil-latihan-p3" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab1-p3.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 3
+      </a>
+      <a href="Bab1-p3-Pojokgame.html" class="btn btn-success" style="text-decoration:none;">
+        Lanjut ke Pojok Game P3 (Langkah 4) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Pertemuan 3 • Latihan: Pengujian & Debugging Algoritma",
+        homeBab: "Bab1-p3.html"
+      });
+    }
+
+    // === BANK 10 SOAL PERTEMUAN 3 (40% MUDAH, 30% SEDANG, 30% SULIT/HOTS) ===
+    const BANK_SOAL_P3 = [
+      // --- 4 SOAL MUDAH (40%) ---
+      {
+        nomor: 1,
+        tanya: "Dalam penyusunan algoritma, proses menelusuri rangkaian langkah untuk menemukan kesalahan dan memperbaikinya sampai tujuan tercapai disebut…",
+        pilihan: [
+          { teks: "Debugging", benar: true },
+          { teks: "Dekomposisi", benar: false },
+          { teks: "Abstraksi", benar: false },
+          { teks: "Pengenalan pola", benar: false }
+        ],
+        bahas: "Debugging adalah proses melacak letak kesalahan (bug) pada algoritma, memperbaikinya, lalu mengujinya ulang hingga berhasil."
+      },
+      {
+        nomor: 2,
+        tanya: "Saat berperan menjadi Robot Instruksi di kelas, sikap yang paling tepat ketika membaca perintah pada bagan alur adalah…",
+        pilihan: [
+          { teks: "Menjalankan setiap perintah persis seperti yang tertulis tanpa menebak maksud pembuatnya", benar: true },
+          { teks: "Menambahkan sendiri langkah yang dianggap kurang agar tugas cepat selesai", benar: false },
+          { teks: "Melompati perintah yang membingungkan dan langsung menuju simbol SELESAI", benar: false },
+          { teks: "Mengubah urutan langkah secara diam-diam supaya tidak memalukan di depan kelas", benar: false }
+        ],
+        bahas: "Pengujian harfiah (testing) menuntut robot menjalankan perintah apa adanya agar setiap kesalahan instruksi terlihat jelas."
+      },
+      {
+        nomor: 3,
+        tanya: "Perhatikan instruksi berikut:\n[MULAI] → [AMBIL botol minum] → [MINUM air dari botol] → [BUKA tutup botol] → [SELESAI]\nJenis kesalahan (bug) yang terjadi pada algoritma tersebut adalah…",
+        pilihan: [
+          { teks: "Urutan yang salah, karena tutup botol seharusnya dibuka sebelum air diminum", benar: true },
+          { teks: "Langkah yang ambigu, karena tidak disebutkan warna botol minum yang digunakan", benar: false },
+          { teks: "Langkah yang berlebih, karena simbol MULAI dan SELESAI tidak diperlukan", benar: false },
+          { teks: "Langkah yang hilang, karena tidak ada perintah membeli botol baru di toko", benar: false }
+        ],
+        bahas: "Semua langkah sudah tertulis, tetapi urutan 'Membuka tutup botol' tertukar dengan 'Meminum air'."
+      },
+      {
+        nomor: 4,
+        tanya: "Manakah contoh kalimat instruksi yang termasuk jenis kesalahan 'langkah ambigu' bagi sebuah robot?",
+        pilihan: [
+          { teks: "\"Berjalanlah ke depan lalu belok\"", benar: true },
+          { teks: "\"Maju 4 langkah ke depan lalu belok kanan 90 derajat\"", benar: false },
+          { teks: "\"Ambil penghapus di atas meja guru menggunakan tangan kanan\"", benar: false },
+          { teks: "\"Tekan tombol hijau satu kali untuk menyalakan lampu\"", benar: false }
+        ],
+        bahas: "Perintah 'ke depan lalu belok' tidak menjelaskan berapa langkah harus berjalan dan ke arah mana harus berbelok (kiri atau kanan)."
+      },
+
+      // --- 3 SOAL SEDANG (30%) ---
+      {
+        nomor: 5,
+        tanya: "Perhatikan algoritma menyalakan kipas angin listrik berikut:\n1. [MULAI]\n2. [COLOKKAN steker kipas angin ke stopkontak]\n3. [ARAHKAN kipas ke tempat duduk]\n4. [SELESAI]\n\nKetika diuji secara harfiah, baling-baling kipas angin tidak berputar sama sekali. Perbaikan yang paling tepat adalah…",
+        pilihan: [
+          { teks: "Menyisipkan langkah [TEKAN tombol kecepatan kipas angin] sebelum simbol SELESAI", benar: true },
+          { teks: "Menghapus langkah nomor 2 agar kipas angin tidak menggunakan aliran listrik", benar: false },
+          { teks: "Menukar posisi simbol MULAI dengan langkah mengarahkan kipas angin", benar: false },
+          { teks: "Menambahkan perintah [TEPUK tangan 3 kali] setelah steker dicolokkan", benar: false }
+        ],
+        bahas: "Bug pada algoritma ini adalah 'langkah hilang', yaitu lupa menekan tombol sakelar/kecepatan kipas angin setelah listrik tersambung."
+      },
+      {
+        nomor: 6,
+        tanya: "Raka membuat bagan alur mengirim pesan singkat melalui ponsel:\n[MULAI] → [BUKA aplikasi pesan] → [PILIH nama kontak tujuan] → [BERDIRI di depan jendela] → [KETIK isi pesan] → [TEKAN tombol kirim] → [SELESAI]\n\nJika ingin melakukan debugging agar algoritma lebih efisien, tindakan yang harus dilakukan adalah…",
+        pilihan: [
+          { teks: "Menghapus langkah [BERDIRI di depan jendela] karena termasuk langkah berlebih", benar: true },
+          { teks: "Memindahkan [TEKAN tombol kirim] ke posisi sebelum [KETIK isi pesan]", benar: false },
+          { teks: "Menghapus [PILIH nama kontak tujuan] supaya pesan langsung terkirim", benar: false },
+          { teks: "Mengganti simbol SELESAI menjadi simbol MULAI kedua", benar: false }
+        ],
+        bahas: "'Berdiri di depan jendela' tidak berpengaruh pada proses pengiriman pesan sehingga merupakan langkah berlebih yang perlu dibuang."
+      },
+      {
+        nomor: 7,
+        tanya: "Setelah mengubah sebuah langkah yang salah pada bagan alur, langkah terakhir dalam proses debugging yang wajib dilakukan adalah…",
+        pilihan: [
+          { teks: "Menguji ulang seluruh rangkaian algoritma dari awal hingga SELESAI", benar: true },
+          { teks: "Langsung menutup buku karena setiap perbaikan pasti sudah benar", benar: false },
+          { teks: "Menghapus semua garis panah penghubung antar simbol", benar: false },
+          { teks: "Mengganti judul bagan alur dengan nama yang lebih panjang", benar: false }
+        ],
+        bahas: "Setiap perbaikan bisa memengaruhi langkah berikutnya, sehingga pengujian ulang (re-testing) dari awal wajib dilakukan."
+      },
+
+      // --- 3 SOAL SULIT / PENALARAN HOTS (30%) ---
+      {
+        nomor: 8,
+        tanya: "Robot Bota berdiri di titik START menghadap ke UTARA. Diberikan rangkaian perintah berikut:\nBaris 1: MAJU 3 langkah\nBaris 2: BELOK KANAN 90°\nBaris 3: MAJU 2 langkah\nBaris 4: BELOK KANAN 90°\nBaris 5: MAJU 3 langkah\n\nDi akhir Baris 5, ke arah manakah Bota menghadap dan bagaimana posisinya terhadap titik START?",
+        pilihan: [
+          { teks: "Menghadap ke SELATAN, berada 2 langkah di sebelah TIMUR dari titik START", benar: true },
+          { teks: "Menghadap ke UTARA, kembali tepat di titik START semula", benar: false },
+          { teks: "Menghadap ke BARAT, berada 3 langkah di sebelah UTARA dari titik START", benar: false },
+          { teks: "Menghadap ke TIMUR, berada 5 langkah di sebelah SELATAN dari titik START", benar: false }
+        ],
+        bahas: "Tracing posisi: Dari START (0,0) hadap Utara → maju 3 (0,3) → belok kanan (hadap Timur) → maju 2 (2,3) → belok kanan (hadap Selatan) → maju 3 (2,0). Jadi Bota menghadap Selatan di posisi 2 langkah sebelah Timur dari START."
+      },
+      {
+        nomor: 9,
+        tanya: "Perhatikan bagan alur mesin penjual minuman otomatis berikut:\n1. [MULAI]\n2. [MASUKKAN uang koin ke celah mesin]\n3. [TEKAN tombol minuman pilihan]\n4. [TUNGGU kaleng minuman jatuh ke kotak ambil]\n5. [AMBIL kaleng minuman dari kotak]\n6. [SELESAI]\n\nSaat diuji, seorang pembeli memasukkan uang yang jumlahnya KURANG dari harga minuman, sehingga mesin tidak mengeluarkan kaleng dan pembeli terus menunggu di langkah ke-4 tanpa pernah selesai. Mengapa bug tersebut terjadi?",
+        pilihan: [
+          { teks: "Algoritma tidak memiliki langkah pengecekan kecukupan uang dan jalur berhenti jika uang kurang", benar: true },
+          { teks: "Langkah memasukkan uang koin seharusnya diletakkan setelah mengambil kaleng minuman", benar: false },
+          { teks: "Tombol minuman pilihan terlalu ambigu karena tidak menyebutkan warna kaleng", benar: false },
+          { teks: "Simbol MULAI seharusnya ditulis sebanyak dua kali di bagian atas dan bawah", benar: false }
+        ],
+        bahas: "Algoritma di atas hanya memikirkan kondisi ideal (uang pas), tetapi melupakan langkah pemeriksaan apakah uang sudah cukup atau belum sehingga terjebak menunggu di langkah 4."
+      },
+      {
+        nomor: 10,
+        tanya: "Siti menulis algoritma menyiram tanaman di pot:\n1. [MULAI]\n2. [AMBIL gayung kosong]\n3. [SIRAMKAN air ke tanah pot]\n4. [ISI gayung dengan air dari keran]\n5. [TUTUP keran air]\n6. [SELESAI]\n\nJika kamu diminta memperbaiki algoritma Siti dengan perubahan PALING SEDIKIT agar berhasil, tindakan debugging yang paling tepat adalah…",
+        pilihan: [
+          { teks: "Menukar posisi Langkah 3 dengan Langkah 4, lalu menyisipkan [BUKA keran air] sebelum mengisi gayung", benar: true },
+          { teks: "Menghapus Langkah 2 dan Langkah 5 lalu langsung menuju simbol SELESAI", benar: false },
+          { teks: "Memindahkan Langkah 5 ke urutan paling awal sebelum simbol MULAI", benar: false },
+          { teks: "Mengganti gayung kosong dengan sapu lidi agar tanaman cepat bersih", benar: false }
+        ],
+        bahas: "Ada dua bug sekaligus: urutan menyiram tertukar dengan mengisi gayung, serta langkah 'Membuka keran air' hilang sebelum mengisi gayung."
+      }
+    ];
+
+    let soalAktif = [];
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function siapkanSoal() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalAktif = BANK_SOAL_P3.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+    }
+
+    function renderSoalP3() {
+      siapkanSoal();
+      const wadah = document.getElementById("wadah-soal-p3");
+      wadah.innerHTML = soalAktif.map(item => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari ${soalAktif.length}</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="q${item.nomor}" value="${huruf}">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updateProgres() {
+      let terjawab = 0;
+      soalAktif.forEach(item => {
+        if (document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          terjawab++;
+        }
+      });
+      document.getElementById("teks-progres").textContent = `Terjawab: ${terjawab} dari ${soalAktif.length} soal`;
+      document.getElementById("bar-progres").style.width = `${(terjawab / soalAktif.length) * 100}%`;
+    }
+
+    function periksaLatihanP3() {
+      const hasilBox = document.getElementById("hasil-latihan-p3");
+
+      let belumDijawab = [];
+      soalAktif.forEach(item => {
+        if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          belumDijawab.push(item.nomor);
+        }
+      });
+
+      if (belumDijawab.length > 0) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = `⚠️ Masih ada soal yang belum dijawab: <strong>Nomor ${belumDijawab.join(", ")}</strong>. Lengkapi dulu semua jawabanmu ya!`;
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let jumlahBenar = 0;
+
+      soalAktif.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        const bahas = document.getElementById(`bahas-q${item.nomor}`);
+        const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
+
+        ["A", "B", "C", "D"].forEach(h => {
+          const lbl = document.getElementById(`lbl-q${item.nomor}-${h}`);
+          lbl.classList.remove("kunci-benar", "pilihan-salah");
+        });
+
+        const lblKunci = document.getElementById(`lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.remove("salah");
+          card.classList.add("benar");
+        } else {
+          card.classList.remove("benar");
+          card.classList.add("salah");
+          const lblSalah = document.getElementById(`lbl-q${item.nomor}-${terpilih}`);
+          lblSalah.classList.add("pilihan-salah");
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = Math.round((jumlahBenar / soalAktif.length) * 100);
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Selamat! Kamu telah menguasai materi Pertemuan 3.</strong></div>
+          <div class="skor-angka">Skor: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${soalAktif.length} soal</strong>. Nilai otomatis dicatat.</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor kamu belum mencapai KKTP (70). Yuk baca pembahasan di atas dan coba lagi!</strong></div>
+          <div class="skor-angka">Skor: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari ${soalAktif.length} soal</strong>.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 1", "Pertemuan 3", "Latihan P3", skorAkhir);
+      }
+    }
+
+    function ulangiLatihanP3() {
+      renderSoalP3();
+      updateProgres();
+      const hasilBox = document.getElementById("hasil-latihan-p3");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderSoalP3();
+  </script>
+</body>
+</html>
