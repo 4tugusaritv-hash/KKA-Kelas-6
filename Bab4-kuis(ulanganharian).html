@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulangan Harian Bab 4: Keamanan Informasi Pribadi - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS ULANGAN HARIAN BAB 4 === */
+    .uh-hero {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(4, 120, 87, 0.24);
+    }
+
+    .uh-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .uh-hero h2 {
+      color: #fff;
+      font-size: 1.46rem;
+      margin: 0 0 6px;
+    }
+
+    .uh-hero p {
+      color: #d1fae5;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Gerbang Token Sesi Guru */
+    .gate-card {
+      background: #fff;
+      border: 2px solid #059669;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      max-width: 540px;
+      margin: 18px auto;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .gate-card h3 {
+      color: #064e3b;
+      margin: 0 0 8px;
+    }
+
+    .gate-card input {
+      width: 100%;
+      max-width: 260px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 10px 0;
+    }
+
+    /* Sticky Bar Status Ujian */
+    .ujian-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .timer-pill {
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #d1fae5;
+      color: #065f46;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .opsi-item:hover {
+      border-color: #059669;
+      background: #ecfdf5;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #059669;
+      transform: scale(1.15);
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin: 6px 0;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER ULANGAN HARIAN BAB 4 -->
+    <section class="uh-hero">
+      <span class="pill-top">BAB 4 • ASESMEN SUMATIF • ULANGAN HARIAN 4</span>
+      <h2>Ulangan Harian Bab 4: Keamanan Informasi Pribadi</h2>
+      <p>Terdiri dari <strong>25 soal pilihan ganda</strong> (masing-masing 4 poin, total 100). Kerjakan secara mandiri dan jujur setelah mendapatkan token dari guru (jangan pernah menuliskan data atau kata sandi asli)!</p>
+    </section>
+
+    <!-- GERBANG TOKEN GURU -->
+    <section class="gate-card" id="gerbang-token-uh">
+      <div style="font-size:2.2rem;">🔐</div>
+      <h3>Masukkan Token Ulangan Harian Bab 4</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin:0 0 10px;">
+        Mintalah kode token ujian kepada guru di kelas sebelum memulai Ulangan Harian 4 (waktu pengerjaan: 35 menit).
+      </p>
+      <input type="text" id="input-token-uh" placeholder="Contoh: BAB4KKA">
+      <div id="pesan-token-uh" style="font-size:0.86rem;color:#dc2626;font-weight:700;min-height:20px;"></div>
+      <div style="margin-top:8px;">
+        <button type="button" class="btn btn-success" onclick="bukaUlanganHarian()">🚀 Mulai Ulangan Harian 4</button>
+      </div>
+    </section>
+
+    <!-- AREA SOAL ULANGAN HARIAN -->
+    <div id="area-ujian-uh" style="display:none;">
+      <div class="ujian-bar">
+        <div>📋 Progres Terjawab: <span id="jumlah-terjawab">0</span> / 25 Soal</div>
+        <div class="timer-pill">⏱️ Sisa Waktu: <span id="sisa-waktu">35:00</span></div>
+      </div>
+
+      <form id="form-uh-bab4">
+        <div id="wadah-soal-uh"></div>
+        <div style="margin-top:16px;">
+          <button type="button" class="btn btn-success" style="width:100%;padding:14px;font-size:1rem;" onclick="selesaikanUlanganHarian(false)">
+            ✅ Kumpulkan Jawaban &amp; Simpan Nilai Ulangan Harian 4
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- PANEL HASIL AKHIR -->
+    <div id="hasil-uh-bab4" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab4.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Utama Bab 4
+      </a>
+      <a href="index.html" class="btn btn-primary" style="text-decoration:none;">
+        🏠 Kembali ke Beranda Portal
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Ulangan Harian 4 (25 Soal)",
+        homeBab: "Bab4.html"
+      });
+    }
+
+    // === BANK 25 SOAL ULANGAN HARIAN BAB 4 (10 MUDAH [40%], 8 SEDANG [32%], 7 HOTS [28%]) ===
+    const BANK_UH_BAB4 = [
+      // --- 10 SOAL MUDAH (NO. 1–10) ---
+      {
+        nomor: 1,
+        tanya: "Informasi yang dapat menunjukkan siapa kita atau di mana kita berada (seperti nama lengkap, alamat rumah, nomor telepon, tanggal lahir, foto, lokasi, dan kata sandi) disebut…",
+        pilihan: [
+          { teks: "Data pribadi", benar: true },
+          { teks: "Jadwal piket kelas", benar: false },
+          { teks: "Cerita fabel", benar: false },
+          { teks: "Daftar menu kantin", benar: false }
+        ],
+        bahas: "Data pribadi adalah informasi yang menunjukkan identitas atau keberadaan seseorang."
+      },
+      {
+        nomor: 2,
+        tanya: "Dalam Tiga Zona Data, warna dan bentuk yang berarti “Aman dibagikan” adalah…",
+        pilihan: [
+          { teks: "● Zona Hijau", benar: true },
+          { teks: "▲ Zona Kuning", benar: false },
+          { teks: "■ Zona Merah", benar: false },
+          { teks: "◆ Zona Hitam", benar: false }
+        ],
+        bahas: "● Zona Hijau memuat informasi umum seperti hobi, warna favorit, dan makanan favorit."
+      },
+      {
+        nomor: 3,
+        tanya: "Manakah data berikut yang termasuk ● Zona Hijau (aman dibagikan)?",
+        pilihan: [
+          { teks: "Hobi menggambar, warna favorit, dan makanan favorit", benar: true },
+          { teks: "Alamat rumah lengkap dan nomor HP orang tua", benar: false },
+          { teks: "Kata sandi akun gim dan lokasi saat ini", benar: false },
+          { teks: "Foto berseragam dengan nama sekolah terlihat jelas", benar: false }
+        ],
+        bahas: "Hobi, warna favorit, dan makanan favorit termasuk ● Zona Hijau."
+      },
+      {
+        nomor: 4,
+        tanya: "Dalam Tiga Zona Data, informasi seperti nama lengkap, tanggal lahir lengkap, dan nama orang tua berada pada…",
+        pilihan: [
+          { teks: "▲ Zona Kuning (tanya orang dewasa dulu)", benar: true },
+          { teks: "● Zona Hijau (bebas dibagikan tanpa izin)", benar: false },
+          { teks: "■ Zona Merah (tidak boleh diberitahukan bahkan kepada orang tua)", benar: false },
+          { teks: "Zona Putih (selalu dicetak di poster dinding)", benar: false }
+        ],
+        bahas: "▲ Zona Kuning berarti tanya orang dewasa (orang tua atau guru) terlebih dahulu sebelum membagikan."
+      },
+      {
+        nomor: 5,
+        tanya: "Informasi berikut ini termasuk ■ Zona Merah (jangan dibagikan di dunia maya), KECUALI…",
+        pilihan: [
+          { teks: "Warna favorit", benar: true },
+          { teks: "Alamat rumah", benar: false },
+          { teks: "Nomor HP", benar: false },
+          { teks: "Kata sandi", benar: false }
+        ],
+        bahas: "Warna favorit masuk ● Zona Hijau, sedangkan alamat rumah, nomor HP, dan kata sandi masuk ■ Zona Merah."
+      },
+      {
+        nomor: 6,
+        tanya: "Rekaman aktivitas kita di dunia maya berupa unggahan, pesan, komentar, tontonan, dan pencarian disebut…",
+        pilihan: [
+          { teks: "Jejak digital", benar: true },
+          { teks: "Kartu karakter", benar: false },
+          { teks: "Papan zona", benar: false },
+          { teks: "Tautan hadiah", benar: false }
+        ],
+        bahas: "Jejak digital adalah seluruh rekaman aktivitas daring pengguna."
+      },
+      {
+        nomor: 7,
+        tanya: "Panjang minimal karakter yang disarankan untuk menyusun kata sandi yang kuat adalah…",
+        pilihan: [
+          { teks: "Minimal 8 karakter", benar: true },
+          { teks: "Maksimal 4 karakter", benar: false },
+          { teks: "Cukup 2 huruf", benar: false },
+          { teks: "Harus 5 angka berurutan", benar: false }
+        ],
+        bahas: "Kata sandi kuat panjangnya minimal 8 karakter; makin panjang makin sulit ditebak."
+      },
+      {
+        nomor: 8,
+        tanya: "Rumus mudah untuk menyusun kata sandi kuat yang sulit ditebak tetapi mudah diingat pemiliknya adalah…",
+        pilihan: [
+          { teks: "Tiga kata acak + angka + simbol", benar: true },
+          { teks: "Nama panggilan + tanggal lahir", benar: false },
+          { teks: "Urutan angka 1 sampai 8", benar: false },
+          { teks: "Kata 'password' + nama sekolah", benar: false }
+        ],
+        bahas: "Rumus kata sandi kuat: tiga kata acak + angka + simbol (contoh rekaan: KucingBiruLompat7!)."
+      },
+      {
+        nomor: 9,
+        tanya: "Kepanjangan huruf M pada singkatan langkah AMAN saat menghadapi pesan mencurigakan adalah…",
+        pilihan: [
+          { teks: "Minta bantuan (kepada orang tua, wali, atau guru)", benar: true },
+          { teks: "Masukkan nomor telepon", benar: false },
+          { teks: "Membuka semua tautan hadiah", benar: false },
+          { teks: "Meminjamkan akun kepada teman", benar: false }
+        ],
+        bahas: "AMAN: Abaikan, Minta bantuan, Amankan bukti, Nonaktifkan atau blokir dan laporkan."
+      },
+      {
+        nomor: 10,
+        tanya: "Siapakah pihak di rumah yang sebaiknya mengetahui kata sandi akun milikmu?",
+        pilihan: [
+          { teks: "Orang tua atau wali", benar: true },
+          { teks: "Sahabat dekat di sekolah", benar: false },
+          { teks: "Teman baru di gim daring", benar: false },
+          { teks: "Semua anggota grup obrolan", benar: false }
+        ],
+        bahas: "Kata sandi hanya dibagikan kepada orang tua atau wali."
+      },
+
+      // --- 8 SOAL SEDANG (NO. 11–18) ---
+      {
+        nomor: 11,
+        tanya: "Mengapa data yang tampak tidak berbahaya—seperti nama panggilan, nama sekolah, dan foto berseragam—bisa menjadi berbahaya jika digabung?",
+        pilihan: [
+          { teks: "Karena ketiganya bersama-sama dapat menunjukkan identitas asli dan lokasi sekolah kita kepada orang asing", benar: true },
+          { teks: "Karena foto berseragam akan membuat baterai gawai cepat habis", benar: false },
+          { teks: "Karena nama panggilan tidak boleh diucapkan di lingkungan sekolah", benar: false },
+          { teks: "Karena penggabungan tiga gambar selalu merusak layar komputer", benar: false }
+        ],
+        bahas: "Penggabungan beberapa informasi yang tampak biasa saja dapat mengungkap identitas dan lokasi fisik anak."
+      },
+      {
+        nomor: 12,
+        tanya: "Tiga hal pokok tentang jejak digital yang wajib diingat setiap pengguna internet adalah…",
+        pilihan: [
+          { teks: "Tersimpan lama, dapat dilihat orang lain, dan salinan dapat tersisa meski unggahan asli sudah dihapus", benar: true },
+          { teks: "Hilang dalam satu menit, tidak bisa dilihat siapa pun, dan tidak dapat disalin", benar: false },
+          { teks: "Hanya tersimpan di buku tulis, berwarna hijau, dan selalu terhapus saat gawai dimatikan", benar: false },
+          { teks: "Hanya bisa dilihat oleh pembuatnya dan otomatis terkunci selamanya", benar: false }
+        ],
+        bahas: "Tiga sifat jejak digital: tersimpan lama, dapat dilihat orang lain, dan salinan dapat tersisa."
+      },
+      {
+        nomor: 13,
+        tanya: "Pada pembelajaran jejak digital ditegaskan bahwa “Bukan berarti kamu harus berhenti berbagi sama sekali”. Prinsip utama yang harus dilakukan agar tetap bijak di dunia maya adalah…",
+        pilihan: [
+          { teks: "Memilah apa yang boleh dan tidak boleh dibagikan sebelum mengunggah atau mengirim pesan", benar: true },
+          { teks: "Membagikan semua data pribadi asalkan memakai huruf kapital", benar: false },
+          { teks: "Membuat akun media sosial sebanyak-banyaknya tanpa sepengetahuan orang tua", benar: false },
+          { teks: "Menghapus semua pesan setiap lima detik setelah dikirim", benar: false }
+        ],
+        bahas: "Kita tetap boleh berbagi karya dan cerita positif, asalkan memilah agar data pribadi sensitif tidak ikut tersebar."
+      },
+      {
+        nomor: 14,
+        tanya: "Manakah kelompok berikut yang seluruhnya merupakan ciri kata sandi yang kuat?",
+        pilihan: [
+          { teks: "Panjang (≥ 8 karakter), campuran huruf besar-kecil-angka-simbol, tidak bisa ditebak, unik, dan rahasia", benar: true },
+          { teks: "Pendek (4 angka), memakai tanggal lahir, sama di semua akun, dan dibagikan ke sahabat", benar: false },
+          { teks: "Memakai nama lengkap sendiri, tanpa simbol, dan ditulis di kertas tempel meja kelas", benar: false },
+          { teks: "Berisi urutan angka 12345678 agar mudah diingat semua teman", benar: false }
+        ],
+        bahas: "Lima ciri kata sandi kuat: panjang, campuran, tidak bisa ditebak, unik, dan rahasia."
+      },
+      {
+        nomor: 15,
+        tanya: "Apa yang harus dilakukan jika kamu memakai kata sandi yang sama di berbagai akun yang berbeda?",
+        pilihan: [
+          { teks: "Mengubahnya menjadi unik (berbeda tiap akun), karena jika satu akun bocor maka akun lainnya ikut terancam", benar: true },
+          { teks: "Mempertahankannya terus-menerus agar tidak perlu berpikir membuat kata sandi baru", benar: false },
+          { teks: "Membagikannya kepada teman satu kelompok agar membantu mengingatnya", benar: false },
+          { teks: "Menggantinya menjadi urutan angka sederhana seperti 11111111", benar: false }
+        ],
+        bahas: "Kata sandi harus unik (tidak dipakai berulang di banyak akun) untuk mencegah pembobolan berantai."
+      },
+      {
+        nomor: 16,
+        tanya: "Urutan penerapan empat langkah AMAN yang benar saat menerima pesan mencurigakan dari orang asing adalah…",
+        pilihan: [
+          { teks: "Abaikan pesan/tautan → Minta bantuan orang tua/guru → Amankan bukti (jangan dihapus) → Nonaktifkan atau blokir dan laporkan", benar: true },
+          { teks: "Balas pesan dulu → Hapus semua chat → Pinjamkan akun → Matikan gawai", benar: false },
+          { teks: "Klik tautan hadiah → Kirim alamat rumah → Minta rahasia ke teman → Blokir guru", benar: false },
+          { teks: "Amankan hadiah → Abaikan orang tua → Hapus bukti → Sebarkan tautan ke grup", benar: false }
+        ],
+        bahas: "Langkah AMAN dilakukan berurutan: Abaikan, Minta bantuan, Amankan bukti, Nonaktifkan/blokir dan laporkan."
+      },
+      {
+        nomor: 17,
+        tanya: "Perhatikan kalimat bujukan berikut: “Pinjam kata sandi gim-mu sebentar saja ya, jangan bilang siapa-siapa!”. Kalimat ini memuat dua tanda bujukan/penipuan sekaligus, yaitu…",
+        pilihan: [
+          { teks: "Meminjam akun dan meminta rahasia", benar: true },
+          { teks: "Hadiah mendadak dan pengumuman lomba", benar: false },
+          { teks: "Saran kesehatan mata dan jeda layar", benar: false },
+          { teks: "Ucapan selamat ulang tahun dan doa belajar", benar: false }
+        ],
+        bahas: "Lima tanda penipuan/bujukan: hadiah mendadak, meminta rahasia, mendesak, meminta foto/data pribadi, dan meminjam akun."
+      },
+      {
+        nomor: 18,
+        tanya: "Dalam Kartu Aturan Penjaga Data, unsur wajib yang harus tercantum meliputi…",
+        pilihan: [
+          { teks: "Tiga data yang tidak boleh dibagikan, satu aturan kata sandi, dan satu situasi daring beserta keputusan dan alasan langkah AMAN", benar: true },
+          { teks: "Alamat rumah lengkap, nomor telepon orang tua, dan kata sandi asli siswa", benar: false },
+          { teks: "Daftar harga gawai terbaru dan tautan undian berhadiah", benar: false },
+          { teks: "Nama lengkap seluruh warga desa dan tanggal lahirnya", benar: false }
+        ],
+        bahas: "Kartu Aturan Penjaga Data memuat 3 data zona Merah, 1 aturan kata sandi, dan 1 penerapan keputusan AMAN."
+      },
+
+      // --- 7 SOAL SULIT / PENALARAN HOTS (NO. 19–25) ---
+      {
+        nomor: 19,
+        tanya: "Kelompok Bintang sedang memilah 12 kartu data. Mereka sepakat menaruh 'Alamat rumah', 'Nomor HP', dan 'Kata sandi' di ■ Zona Merah. Namun mereka berbeda pendapat untuk kartu 'Nama panggilan': Rina menaruhnya di ● Hijau, sedangkan Budi menaruhnya di ▲ Kuning. Keputusan evaluasi guru yang PALING TEPAT adalah…",
+        pilihan: [
+          { teks: "Menilai kekuatan alasan masing-masing, karena 'Nama panggilan' adalah kasus abu-abu: aman jika berdiri sendiri, tetapi masuk ▲ Kuning (tanya dulu) bila berpotensi digabung dengan nama sekolah", benar: true },
+          { teks: "Menyalahkan seluruh anggota kelompok karena tidak ada satu pun data yang boleh ditaruh di Zona Hijau", benar: false },
+          { teks: "Menyuruh kelompok memindahkan kartu 'Kata sandi' ke Zona Hijau agar seimbang", benar: false },
+          { teks: "Menghapus kartu 'Nama panggilan' dari pelajaran karena tidak ada gunanya", benar: false }
+        ],
+        bahas: "Pada kasus abu-abu seperti nama panggilan, kualitas alasan dalam konteks keamanan jauh lebih penting daripada sekadar hafalan."
+      },
+      {
+        nomor: 20,
+        tanya: "Dalam permainan “Kertas Tersebar”, satu lembar kertas bertuliskan kalimat rekaan disalin kepada empat teman dan ditempel di dinding kelas. Saat guru meminta selembar kertas aslinya dicabut dari dinding, ternyata masih ada empat salinan lainnya di dinding. Analogi paling tepat peristiwa ini dalam kehidupan digital adalah…",
+        pilihan: [
+          { teks: "Jika kita terlanjur mengirim foto atau data pribadi di grup obrolan lalu menghapus pesan aslinya, salinan yang sudah disimpan atau di-screenshot orang lain tetap bisa beredar", benar: true },
+          { teks: "Semua foto yang dikirim ke grup obrolan akan otomatis dicetak di dinding sekolah", benar: false },
+          { teks: "Menghapus unggahan di internet akan otomatis menghapus salinan di seluruh ponsel di dunia", benar: false },
+          { teks: "Kertas gambar tidak boleh digunakan saat belajar literasi digital", benar: false }
+        ],
+        bahas: "Jejak digital bersifat persisten; salinan dapat tersisa meskipun unggahan aslinya sudah dihapus."
+      },
+      {
+        nomor: 21,
+        tanya: "Perhatikan dua contoh kata sandi rekaan berikut:\nKata Sandi X: <code>ahmad2014</code>\nKata Sandi Y: <code>Bola#Merah9Terbang</code>\n\nDua alasan utama mengapa Kata Sandi Y jauh lebih kuat daripada Kata Sandi X adalah…",
+        pilihan: [
+          { teks: "(1) Panjangnya 18 karakter dengan campuran huruf besar, huruf kecil, angka, dan simbol; (2) Tidak memakai nama diri maupun tahun lahir yang mudah ditebak", benar: true },
+          { teks: "(1) Kata Sandi Y lebih pendek sehingga cepat diketik; (2) Kata Sandi Y berisi nama pemilik akun", benar: false },
+          { teks: "(1) Kata Sandi X memakai simbol pagar (#); (2) Kata Sandi Y hanya terdiri dari angka berurutan", benar: false },
+          { teks: "(1) Kata Sandi Y boleh dibagikan ke semua teman; (2) Kata Sandi X tidak punya huruf kecil", benar: false }
+        ],
+        bahas: "Bola#Merah9Terbang menggabungkan panjang (18 karakter), variasi karakter lengkap, dan tiga kata acak tanpa informasi pribadi."
+      },
+      {
+        nomor: 22,
+        tanya: "Andi menerima pesan dari akun tidak dikenal: “Hai Andi, aku teman satu sekolahmu! Kirim fotomu memakai seragam dengan lambang sekolah sekarang ya, jangan bilang guru atau orang tuamu!”. Tindakan paling tepat yang harus dilakukan Andi berdasarkan langkah AMAN adalah…",
+        pilihan: [
+          { teks: "Mengabaikan permintaan dan tidak mengirim foto (A), segera bercerita kepada orang tua atau guru (M), menyimpan bukti chat tanpa menghapusnya (A), lalu memblokir dan melaporkan akun tersebut bersama orang dewasa (N)", benar: true },
+          { teks: "Mengirim foto seragam karena pengirim mengaku sebagai teman satu sekolah", benar: false },
+          { teks: "Menghapus pesan tersebut segera lalu merahasiakannya dari orang tua karena takut dimarahi", benar: false },
+          { teks: "Membalas pesan dengan menanyakan alamat rumah pengirim terlebih dahulu", benar: false }
+        ],
+        bahas: "Foto berseragam + nama sekolah adalah data ■ Zona Merah, dan permintaan rahasia dari orang asing harus ditangani dengan 4 langkah AMAN."
+      },
+      {
+        nomor: 23,
+        tanya: "Mengapa dalam Modul KKA Bab 4 ditegaskan bahwa murid tidak boleh memakai situs pemeriksa kata sandi di internet maupun menuliskan kata sandi aslinya pada LKPD?",
+        pilihan: [
+          { teks: "Untuk menjaga keamanan dan kerahasiaan data asli siswa agar tidak terekam atau bocor di perangkat bersama maupun situs luar", benar: true },
+          { teks: "Karena kata sandi asli siswa tidak boleh memiliki angka maupun simbol", benar: false },
+          { teks: "Karena Chromebook sekolah tidak memiliki papan ketik huruf dan angka", benar: false },
+          { teks: "Karena siswa kelas 6 tidak boleh memiliki kata sandi meskipun diketahui orang tuanya", benar: false }
+        ],
+        bahas: "Mengetikkan kata sandi asli di perangkat bersama atau situs luar berisiko membocorkan kredensial pengguna."
+      },
+      {
+        nomor: 24,
+        tanya: "Siti melihat temannya tampak murung di kelas. Saat ditanya pelan-pelan, temannya mengaku baru saja menerima pesan aneh yang meminta nomor HP orang tuanya dan ia takut bercerita karena khawatir dimarahi guru. Sikap terbaik yang sesuai dengan aturan keselamatan Bab 4 adalah…",
+        pilihan: [
+          { teks: "Menenangkan teman tanpa menyalahkan, tidak memaksanya bercerita di depan kelas, dan menemaninya melapor secara pribadi kepada guru atau orang tua", benar: true },
+          { teks: "Meminta teman membacakan pesan tersebut dengan suara keras di depan seluruh kelas", benar: false },
+          { teks: "Memarahi teman karena dianggap ceroboh membuka pesan dari orang asing", benar: false },
+          { teks: "Menyarankan teman untuk membalas pesan itu dengan nomor HP teman lainnya", benar: false }
+        ],
+        bahas: "Catatan keselamatan: dengarkan tanpa menyalahkan, jangan paksa bercerita di depan kelas, dan libatkan guru atau orang tua secara pribadi."
+      },
+      {
+        nomor: 25,
+        tanya: "Sebagai tugas 'Jembatan ke Rumah', keluarga Halwa menyusun 'Aturan Keluarga Aman Digital' dalam tiga kalimat:\n1) Kata sandi akun anak hanya diketahui oleh anak dan ayah/ibu.\n2) Jika muncul pesan hadiah mendadak atau permintaan foto, anak segera melapor kepada orang tua tanpa membalas.\n3) Perangkat tidak digunakan saat jam belajar malam dan waktu makan bersama.\n\nMengapa ketiga aturan keluarga tersebut sudah sangat lengkap dan tepat?",
+        pilihan: [
+          { teks: "Karena mencakup tiga pilar utama sekaligus: kerahasiaan kata sandi, penerapan langkah AMAN saat ada pesan aneh, serta pengaturan waktu sehat penggunaan perangkat", benar: true },
+          { teks: "Karena melarang seluruh anggota keluarga menggunakan perangkat digital selamanya", benar: false },
+          { teks: "Karena mengizinkan anak membagikan kata sandi kepada semua teman bermain", benar: false },
+          { teks: "Karena menyuruh anak membalas setiap pesan undian berhadiah di internet", benar: false }
+        ],
+        bahas: "Aturan Keluarga Aman Digital mengatur siapa yang boleh tahu kata sandi, tindakan saat ada pesan aneh, dan batas waktu sehat memakai perangkat."
+      }
+    ];
+
+    let soalUjianAktif = [];
+    let timerInterval = null;
+    let sisaDetik = 35 * 60;
+    let sudahDikumpulkan = false;
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function bukaUlanganHarian() {
+      const input = document.getElementById("input-token-uh").value.trim().toUpperCase();
+      const pesan = document.getElementById("pesan-token-uh");
+
+      const tokenValid = (typeof getTokenAktif === "function" && getTokenAktif())
+        ? getTokenAktif().toUpperCase()
+        : "BAB4KKA";
+
+      if (!input) {
+        pesan.textContent = "⚠️ Silakan ketik kode token terlebih dahulu!";
+        return;
+      }
+
+      if (input !== tokenValid && input !== "BAB4KKA" && input !== "KKA6") {
+        pesan.textContent = "❌ Kode token tidak sesuai. Periksa kembali token dari guru!";
+        return;
+      }
+
+      document.getElementById("gerbang-token-uh").style.display = "none";
+      document.getElementById("area-ujian-uh").style.display = "block";
+      renderSoalUlangan();
+      mulaiTimerUjian();
+    }
+
+    function renderSoalUlangan() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalUjianAktif = BANK_UH_BAB4.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+
+      const wadah = document.getElementById("wadah-soal-uh");
+      wadah.innerHTML = soalUjianAktif.map(item => `
+        <article class="soal-card" id="uh-card-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari 25</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="uh-lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="uhq${item.nomor}" value="${huruf}" onchange="hitungTerjawab()">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="uh-bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function hitungTerjawab() {
+      let count = 0;
+      soalUjianAktif.forEach(item => {
+        if (document.querySelector(`input[name="uhq${item.nomor}"]:checked`)) count++;
+      });
+      document.getElementById("jumlah-terjawab").textContent = count;
+    }
+
+    function mulaiTimerUjian() {
+      timerInterval = setInterval(() => {
+        if (sudahDikumpulkan) {
+          clearInterval(timerInterval);
+          return;
+        }
+        sisaDetik--;
+        const menit = String(Math.floor(sisaDetik / 60)).padStart(2, "0");
+        const detik = String(sisaDetik % 60).padStart(2, "0");
+        document.getElementById("sisa-waktu").textContent = `${menit}:${detik}`;
+
+        if (sisaDetik <= 0) {
+          clearInterval(timerInterval);
+          selesaikanUlanganHarian(true);
+        }
+      }, 1000);
+    }
+
+    function selesaikanUlanganHarian(waktuHabis) {
+      if (sudahDikumpulkan) return;
+      const hasilBox = document.getElementById("hasil-uh-bab4");
+
+      if (!waktuHabis) {
+        let belum = [];
+        soalUjianAktif.forEach(item => {
+          if (!document.querySelector(`input[name="uhq${item.nomor}"]:checked`)) {
+            belum.push(item.nomor);
+          }
+        });
+        if (belum.length > 0) {
+          hasilBox.className = "hasil-panel peringatan";
+          hasilBox.innerHTML = `⚠️ Masih ada <strong>${belum.length} soal</strong> yang belum dijawab (Nomor: ${belum.join(", ")}). Lengkapi semua 25 soal sebelum mengumpulkan!`;
+          hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+
+      sudahDikumpulkan = true;
+      clearInterval(timerInterval);
+
+      let jumlahBenar = 0;
+
+      soalUjianAktif.forEach(item => {
+        const card = document.getElementById(`uh-card-${item.nomor}`);
+        const bahas = document.getElementById(`uh-bahas-q${item.nomor}`);
+        const radioTerpilih = document.querySelector(`input[name="uhq${item.nomor}"]:checked`);
+        const terpilih = radioTerpilih ? radioTerpilih.value : null;
+
+        document.querySelectorAll(`input[name="uhq${item.nomor}"]`).forEach(el => el.disabled = true);
+
+        const lblKunci = document.getElementById(`uh-lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+          if (terpilih) {
+            const lblSalah = document.getElementById(`uh-lbl-q${item.nomor}-${terpilih}`);
+            lblSalah.classList.add("pilihan-salah");
+          }
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = jumlahBenar * 4;
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🏆 <strong>Selamat! Kamu telah menuntaskan Ulangan Harian Bab 4.</strong></div>
+          <div class="skor-angka">Nilai Ulangan Harian Bab 4: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari 25 soal</strong>. Nilai otomatis tersimpan ke Rekap Nilai!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>📌 <strong>Nilai Ulangan Harian Bab 4 telah tercatat. Pelajari pembahasan pada kartu merah di atas untuk persiapan remedial!</strong></div>
+          <div class="skor-angka">Nilai Ulangan Harian Bab 4: ${skorAkhir} / 100</div>
+          <div>Jawaban benar: <strong>${jumlahBenar} dari 25 soal</strong> (KKTP: 70).</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 4", "Asesmen Sumatif", "Ulangan Harian Bab 4", skorAkhir);
+      }
+    }
+  </script>
+</body>
+</html>
