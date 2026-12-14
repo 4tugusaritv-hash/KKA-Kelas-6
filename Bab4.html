@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bab 4: Keamanan Informasi Pribadi - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS DASHBOARD BAB 4 === */
+    .bab4-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.22);
+    }
+
+    .bab4-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bab4-hero h2 {
+      color: #fff;
+      font-size: 1.52rem;
+      margin: 0 0 8px;
+    }
+
+    .bab4-hero p {
+      color: #d1fae5;
+      font-size: 0.95rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .pemantik-box {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-left: 5px solid #059669;
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+      color: #064e3b;
+      line-height: 1.55;
+    }
+
+    .keselamatan-box {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-left: 5px solid #dc2626;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 0.89rem;
+      color: #7f1d1d;
+      line-height: 1.55;
+    }
+
+    /* Peta Konsep 4 Pilar Bab 4 */
+    .peta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .peta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .peta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .peta-card {
+      background: #fff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .peta-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: #047857;
+    }
+
+    .peta-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Kartu Pertemuan & Ulangan */
+    .pertemuan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .pertemuan-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .p-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .p-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .p-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      color: #064e3b;
+    }
+
+    .p-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .uh-banner-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .uh-banner-card h3 {
+      margin: 0 0 4px;
+      color: #92400e;
+      font-size: 1.16rem;
+    }
+
+    .uh-banner-card p {
+      margin: 0;
+      color: #78350f;
+      font-size: 0.9rem;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO BAB 4 -->
+    <section class="bab4-hero">
+      <span class="pill-top">KKA KELAS 6 • SEMESTER 1 • ELEMEN LITERASI DIGITAL</span>
+      <h2>Bab 4: Keamanan Informasi Pribadi</h2>
+      <p>Belajar memilah data pribadi dengan tiga zona data, memahami jejak digital, menyusun kata sandi yang kuat, serta menghadapi pesan mencurigakan menggunakan langkah AMAN.</p>
+    </section>
+
+    <!-- PERTANYAAN PEMANTIK -->
+    <div class="pemantik-box">
+      <strong>💡 Pertanyaan Pemantik Bab 4:</strong><br>
+      <em>“Apa yang membuat sebuah informasi tentang kita aman atau berbahaya jika diketahui orang lain?”</em>
+    </div>
+
+    <!-- ATURAN KESELAMATAN BAB 4 -->
+    <div class="keselamatan-box">
+      <strong>🛡️ Aturan Keselamatan Belajar Bab 4:</strong> Semua contoh data dan kata sandi di bab ini hanya <strong>rekaan</strong>. Jangan pernah menuliskan atau menyebutkan kata sandi, PIN, alamat rumah, maupun nomor teleponmu yang sebenarnya!
+    </div>
+
+    <!-- PETA KONSEP 4 BAGIAN -->
+    <section class="peta-grid">
+      <div class="peta-card">
+        <h4>1. Data Pribadi</h4>
+        <p>Pilah data ke <strong>Tiga Zona</strong>: ● Hijau (aman), ▲ Kuning (tanya dulu), dan ■ Merah (jangan dibagikan).</p>
+      </div>
+      <div class="peta-card">
+        <h4>2. Jejak Digital</h4>
+        <p>Tersimpan lama, dapat dilihat orang lain, dan salinan dapat tersisa meski unggahan asli dihapus.</p>
+      </div>
+      <div class="peta-card">
+        <h4>3. Kata Sandi Kuat</h4>
+        <p>Panjang (≥ 8 karakter), campuran huruf–angka–simbol, unik, dan rahasia (hanya diketahui orang tua/wali).</p>
+      </div>
+      <div class="peta-card">
+        <h4>4. Langkah AMAN</h4>
+        <p><strong>A</strong>baikan, <strong>M</strong>inta bantuan, <strong>A</strong>mankan bukti, dan <strong>N</strong>onaktifkan/blokir serta laporkan.</p>
+      </div>
+    </section>
+
+    <!-- DAFTAR PERTEMUAN BAB 4 -->
+    <section class="pertemuan-grid">
+      <article class="p-card">
+        <div>
+          <span class="p-badge">PERTEMUAN 1 (P9) • 2 JP (70 MENIT)</span>
+          <h3>Data Pribadi dan Jejak Digital</h3>
+          <p>Memahami risiko penggabungan data, memilah 12 kartu data ke zona Hijau, Kuning, dan Merah, simulasi jejak digital “Kertas Tersebar”, serta LKPD 4A &amp; 4B.</p>
+        </div>
+        <a href="Bab4-p1.html" class="btn btn-success" style="text-decoration:none;text-align:center;">
+          Buka Pertemuan 1 →
+        </a>
+      </article>
+
+      <article class="p-card">
+        <div>
+          <span class="p-badge">PERTEMUAN 2 (P10) • 2 JP (70 MENIT)</span>
+          <h3>Kata Sandi Kuat dan Tindakan Aman (Langkah AMAN)</h3>
+          <p>Merakit kata sandi rekaan (tiga kata acak + angka + simbol), mengenali 5 tanda penipuan, menerapkan 4 langkah AMAN pada pesan orang asing, serta LKPD 4C &amp; 4D.</p>
+        </div>
+        <a href="Bab4-p2.html" class="btn btn-success" style="text-decoration:none;text-align:center;">
+          Buka Pertemuan 2 →
+        </a>
+      </article>
+    </section>
+
+    <!-- ULANGAN HARIAN BAB 4 -->
+    <section class="uh-banner-card">
+      <div>
+        <h3>📝 Ulangan Harian Bab 4 (Asesmen Sumatif)</h3>
+        <p>25 soal pilihan ganda bertingkat tentang Tiga Zona Data, Jejak Digital, Kata Sandi Kuat, dan Langkah AMAN (KKTP: 70).</p>
+      </div>
+      <a href="Bab4-kuis(ulanganharian).html" class="btn btn-warning" style="text-decoration:none;">
+        Mulai Ulangan Harian 4 →
+      </a>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="index.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Beranda Portal
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Keamanan Informasi Pribadi",
+        homeBab: "Bab4.html"
+      });
+    }
+  </script>
+</body>
+</html>
