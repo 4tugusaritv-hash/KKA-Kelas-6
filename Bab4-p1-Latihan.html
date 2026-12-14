@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan P1 Bab 4: Data Pribadi &amp; Jejak Digital - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LATIHAN PERTEMUAN 1 BAB 4 === */
+    .latihan-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .latihan-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .latihan-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .latihan-hero p {
+      color: #d1fae5;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #d1fae5;
+      color: #065f46;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      border-color: #059669;
+      background: #ecfdf5;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #059669;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LATIHAN P1 BAB 4 -->
+    <section class="latihan-hero">
+      <span class="pill-top">BAB 4 • PERTEMUAN 1 • LANGKAH 3: LATIHAN MANDIRI</span>
+      <h2>Latihan Mandiri: Tiga Zona Data &amp; Jejak Digital</h2>
+      <p>Jawablah 10 soal pilihan ganda berikut (masing-masing 10 poin, total 100) untuk menguji pemahamanmu tentang data pribadi, penggabungan data, zona Hijau–Kuning–Merah, dan jejak digital.</p>
+    </section>
+
+    <!-- WADAH SOAL -->
+    <form id="form-latihan-b4p1">
+      <div id="wadah-soal-latihan"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-success" onclick="periksaLatihanB4P1()">
+          ✅ Periksa Jawaban &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" onclick="ulangLatihanB4P1()">
+          ↺ Ulangi Latihan (Acak Ulang Pilihan)
+        </button>
+      </div>
+    </form>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-latihan-b4p1" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab4-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab4-p1-Pojokgame.html" class="btn btn-bab" style="text-decoration:none;">
+        Lanjut ke Pojok Game P1 (Langkah 4) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Pertemuan 1 • Latihan Mandiri",
+        homeBab: "Bab4-p1.html"
+      });
+    }
+
+    // === BANK 10 SOAL PERTEMUAN 1 BAB 4 (4 MUDAH [40%], 3 SEDANG [30%], 3 HOTS [30%]) ===
+    const BANK_SOAL_B4P1 = [
+      // --- 4 SOAL MUDAH (40%) ---
+      {
+        nomor: 1,
+        tanya: "Informasi yang dapat menunjukkan siapa kita atau di mana kita berada (seperti nama lengkap, alamat rumah, nomor telepon, foto, dan lokasi) disebut…",
+        pilihan: [
+          { teks: "Data pribadi", benar: true },
+          { teks: "Jadwal pelajaran", benar: false },
+          { teks: "Dongeng rakyat", benar: false },
+          { teks: "Daftar harga buku", benar: false }
+        ],
+        bahas: "Data pribadi adalah informasi yang dapat menunjukkan identitas atau keberadaan seseorang."
+      },
+      {
+        nomor: 2,
+        tanya: "Dalam pemilahan Tiga Zona Data, warna dan bentuk yang berarti “Jangan dibagikan di dunia maya” adalah…",
+        pilihan: [
+          { teks: "■ Zona Merah", benar: true },
+          { teks: "● Zona Hijau", benar: false },
+          { teks: "▲ Zona Kuning", benar: false },
+          { teks: "★ Zona Biru", benar: false }
+        ],
+        bahas: "■ Zona Merah berisi data sensitif (alamat rumah, nomor HP, kata sandi, lokasi saat ini, foto berseragam + nama sekolah) yang tidak boleh dibagikan di dunia maya."
+      },
+      {
+        nomor: 3,
+        tanya: "Manakah kelompok informasi berikut yang termasuk ke dalam ● Zona Hijau (aman dibagikan)?",
+        pilihan: [
+          { teks: "Hobi membaca, warna favorit, dan makanan favorit", benar: true },
+          { teks: "Alamat rumah lengkap, nomor HP, dan kata sandi gim", benar: false },
+          { teks: "Foto berseragam dengan nama sekolah dan lokasi saat ini", benar: false },
+          { teks: "Nama lengkap orang tua dan tanggal lahir lengkap", benar: false }
+        ],
+        bahas: "Hobi, warna favorit, dan makanan favorit adalah informasi umum yang aman dibagikan (● Zona Hijau)."
+      },
+      {
+        nomor: 4,
+        tanya: "Rekaman aktivitas kita di dunia maya berupa unggahan, pesan, komentar, tontonan, dan pencarian disebut…",
+        pilihan: [
+          { teks: "Jejak digital", benar: true },
+          { teks: "Papan pengumuman", benar: false },
+          { teks: "Kartu karakter", benar: false },
+          { teks: "Kata sandi kuat", benar: false }
+        ],
+        bahas: "Jejak digital adalah rekaman semua aktivitas yang kita lakukan saat menggunakan perangkat daring."
+      },
+
+      // --- 3 SOAL SEDANG (30%) ---
+      {
+        nomor: 5,
+        tanya: "Tiga hal pokok tentang jejak digital yang wajib diingat agar kita selalu berhati-hati sebelum mengirim atau mengunggah sesuatu adalah…",
+        pilihan: [
+          { teks: "Tersimpan lama, dapat dilihat orang lain, dan salinan dapat tersisa meski unggahan asli dihapus", benar: true },
+          { teks: "Hilang otomatis dalam 5 detik, tidak bisa dilihat siapa pun, dan tidak bisa disalin", benar: false },
+          { teks: "Hanya tersimpan di kertas tulis, berwarna merah, dan bisa dihapus dengan penghapus karet", benar: false },
+          { teks: "Hanya muncul saat hujan, hanya bisa dibaca guru, dan berubah menjadi gambar kartun", benar: false }
+        ],
+        bahas: "Tiga sifat jejak digital: tersimpan lama, dapat dilihat orang lain, dan salinannya bisa tetap tersisa."
+      },
+      {
+        nomor: 6,
+        tanya: "Data seperti nama lengkap, tanggal lahir lengkap, nama orang tua, dan nama panggilan termasuk ke dalam ▲ Zona Kuning yang artinya…",
+        pilihan: [
+          { teks: "Tanya orang dewasa (orang tua atau guru) terlebih dahulu sebelum membagikannya", benar: true },
+          { teks: "Bebas dikirim ke semua orang asing di kolom komentar video", benar: false },
+          { teks: "Sama sekali tidak boleh diucapkan bahkan kepada orang tua sendiri", benar: false },
+          { teks: "Wajib ditempel di pagar depan rumah setiap pagi", benar: false }
+        ],
+        bahas: "▲ Zona Kuning berarti perlu bertanya kepada orang tua atau guru dulu untuk memastikan keperluannya aman."
+      },
+      {
+        nomor: 7,
+        tanya: "Dalam permainan “Kertas Tersebar” di kelas, saat satu lembar kertas diambil kembali dari dinding, salinan yang telah diteruskan kepada teman-teman lain tetap tertempel. Peristiwa ini menggambarkan bahwa…",
+        pilihan: [
+          { teks: "Menghapus unggahan asli di internet tidak menjamin salinan yang sudah disebarkan orang lain ikut hilang", benar: true },
+          { teks: "Kertas gambar tidak boleh ditempel menggunakan selotip kertas", benar: false },
+          { teks: "Semua pesan di internet selalu terhapus otomatis setiap malam", benar: false },
+          { teks: "Kita harus berhenti berbagi karya selamanya agar tidak punya jejak digital", benar: false }
+        ],
+        bahas: "Seperti salinan kertas yang sudah menyebar, tangkapan layar atau salinan unggahan digital dapat tetap tersisa meski aslinya dihapus."
+      },
+
+      // --- 3 SOAL SULIT / PENALARAN HOTS (30%) ---
+      {
+        nomor: 8,
+        tanya: "Dino merasa aman menulis nama panggilannya di kolom komentar video publik. Namun di profil akunnya ia juga menulis nama sekolahnya dan memasang foto memakai seragam sekolah. Mengapa gabungan tiga data tersebut menjadi berbahaya?",
+        pilihan: [
+          { teks: "Meskipun masing-masing tampak biasa saja, gabungan nama panggilan + nama sekolah + foto berseragam membuat orang asing dapat menebak identitas dan lokasi sekolah Dino", benar: true },
+          { teks: "Karena foto berseragam akan membuat layar ponsel menjadi rusak dan mati total", benar: false },
+          { teks: "Karena nama panggilan 'Dino' termasuk kata sandi yang harus diganti setiap minggu", benar: false },
+          { teks: "Karena warna seragam sekolah tidak cocok dengan warna latar komentar video", benar: false }
+        ],
+        bahas: "Penggabungan data yang tampak aman dapat mengungkap identitas dan keberadaan fisik anak kepada orang asing."
+      },
+      {
+        nomor: 9,
+        tanya: "Saat diskusi kelompok menyusun 12 kartu data, Rina menempatkan kartu 'Nama Panggilan' di ● Zona Hijau, sedangkan Budi menempatkannya di ▲ Zona Kuning. Mengapa alasan keduanya perlu didiskusikan sebagai 'kasus abu-abu'?",
+        pilihan: [
+          { teks: "Karena nama panggilan aman bila berdiri sendiri di lingkaran pertemanan, tetapi perlu izin orang dewasa bila digabung dengan info lain di ruang publik—sehingga alasan penempatan sama pentingnya dengan zonanya", benar: true },
+          { teks: "Karena kartu 'Nama Panggilan' salah cetak dan harus dibuang ke tempat sampah", benar: false },
+          { teks: "Karena semua data di dunia ini tidak ada yang boleh dimasukkan ke Zona Hijau maupun Zona Kuning", benar: false },
+          { teks: "Karena hanya ketua kelompok yang berhak menentukan zona tanpa perlu alasan", benar: false }
+        ],
+        bahas: "Pada kasus abu-abu, konteks dan alasan pemilihan zona menentukan apakah data tersebut aman atau berisiko."
+      },
+      {
+        nomor: 10,
+        tanya: "Perhatikan rumusan aturan kelas berikut yang dibuat oleh dua kelompok:\nKelompok A: “Jangan sembarangan ya pokoknya kalau main internet.”\nKelompok B: “Pilah data pribadi berdasarkan tiga zona sebelum membagikan karya.”\n\nMengapa rumusan aturan Kelompok B jauh lebih baik sebagai aturan “Penjaga Data” kelas?",
+        pilihan: [
+          { teks: "Karena ditulis dengan kalimat singkat, diawali kata kerja ('Pilah'), jelas ukurannya, dan dapat dilakukan setiap hari oleh seluruh siswa", benar: true },
+          { teks: "Karena aturan Kelompok B melarang siswa menyentuh komputer selama satu semester penuh", benar: false },
+          { teks: "Karena aturan Kelompok B lebih panjang dari satu paragraf penuh", benar: false },
+          { teks: "Karena aturan Kelompok A memakai kata kerja perintah yang terlalu tegas", benar: false }
+        ],
+        bahas: "Aturan Penjaga Data yang efektif harus singkat, diawali kata kerja, jelas, dan dapat dipraktikkan setiap hari."
+      }
+    ];
+
+    let soalAktif = [];
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function siapkanSoal() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalAktif = BANK_SOAL_B4P1.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+    }
+
+    function renderSoal() {
+      siapkanSoal();
+      const wadah = document.getElementById("wadah-soal-latihan");
+      wadah.innerHTML = soalAktif.map(item => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari 10</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="q${item.nomor}" value="${huruf}">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function periksaLatihanB4P1() {
+      const hasilBox = document.getElementById("hasil-latihan-b4p1");
+      let belumDijawab = [];
+
+      soalAktif.forEach(item => {
+        if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          belumDijawab.push(item.nomor);
+        }
+      });
+
+      if (belumDijawab.length > 0) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = `⚠️ Masih ada soal yang belum dijawab: <strong>Nomor ${belumDijawab.join(", ")}</strong>. Lengkapi semua 10 soal dulu ya!`;
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let jumlahBenar = 0;
+
+      soalAktif.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        const bahas = document.getElementById(`bahas-q${item.nomor}`);
+        const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
+
+        card.classList.remove("benar", "salah");
+        ["A", "B", "C", "D"].forEach(h => {
+          const lbl = document.getElementById(`lbl-q${item.nomor}-${h}`);
+          lbl.classList.remove("kunci-benar", "pilihan-salah");
+        });
+
+        const lblKunci = document.getElementById(`lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+          const lblSalah = document.getElementById(`lbl-q${item.nomor}-${terpilih}`);
+          lblSalah.classList.add("pilihan-salah");
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = jumlahBenar * 10;
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Hebat! Kamu menguasai Tiga Zona Data &amp; Jejak Digital.</strong></div>
+          <div class="skor-angka">Skor Latihan P1: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal. Nilai otomatis tersimpan!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Baca pembahasan pada kartu merah di atas, lalu klik Ulangi Latihan!</strong></div>
+          <div class="skor-angka">Skor Latihan P1: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 4", "Pertemuan 1", "Latihan P1", skorAkhir);
+      }
+    }
+
+    function ulangLatihanB4P1() {
+      renderSoal();
+      const hasilBox = document.getElementById("hasil-latihan-b4p1");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderSoal();
+  </script>
+</body>
+</html>
