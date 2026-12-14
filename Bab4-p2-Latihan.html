@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan P2 Bab 4: Kata Sandi Kuat &amp; Langkah AMAN - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LATIHAN PERTEMUAN 2 BAB 4 === */
+    .latihan-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .latihan-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .latihan-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .latihan-hero p {
+      color: #d1fae5;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .soal-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .soal-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #d1fae5;
+      color: #065f46;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.91rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      border-color: #059669;
+      background: #ecfdf5;
+    }
+
+    .opsi-item input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #059669;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .opsi-item.kunci-benar {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opsi-item.pilihan-salah {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pembahasan-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LATIHAN P2 BAB 4 -->
+    <section class="latihan-hero">
+      <span class="pill-top">BAB 4 • PERTEMUAN 2 • LANGKAH 3: LATIHAN MANDIRI</span>
+      <h2>Latihan Mandiri: Kata Sandi Kuat &amp; Langkah AMAN</h2>
+      <p>Jawablah 10 soal pilihan ganda berikut (masing-masing 10 poin, total 100) untuk menguji pemahamanmu tentang ciri kata sandi kuat, tanda penipuan, dan penerapan langkah AMAN.</p>
+    </section>
+
+    <!-- WADAH SOAL -->
+    <form id="form-latihan-b4p2">
+      <div id="wadah-soal-latihan"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-success" onclick="periksaLatihanB4P2()">
+          ✅ Periksa Jawaban &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" onclick="ulangLatihanB4P2()">
+          ↺ Ulangi Latihan (Acak Ulang Pilihan)
+        </button>
+      </div>
+    </form>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-latihan-b4p2" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab4-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab4-p2-Pojokgame.html" class="btn btn-bab" style="text-decoration:none;">
+        Lanjut ke Pojok Game P2 (Langkah 4) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Pertemuan 2 • Latihan Mandiri",
+        homeBab: "Bab4-p2.html"
+      });
+    }
+
+    // === BANK 10 SOAL PERTEMUAN 2 BAB 4 (4 MUDAH [40%], 3 SEDANG [30%], 3 HOTS [30%]) ===
+    const BANK_SOAL_B4P2 = [
+      // --- 4 SOAL MUDAH (40%) ---
+      {
+        nomor: 1,
+        tanya: "Batas panjang minimal karakter yang disarankan agar kata sandi tergolong kuat adalah…",
+        pilihan: [
+          { teks: "Minimal 8 karakter", benar: true },
+          { teks: "Cukup 3 karakter saja", benar: false },
+          { teks: "Maksimal 4 angka", benar: false },
+          { teks: "Harus 2 huruf kecil", benar: false }
+        ],
+        bahas: "Kata sandi kuat memiliki panjang minimal 8 karakter; makin panjang makin sulit ditebak."
+      },
+      {
+        nomor: 2,
+        tanya: "Manakah contoh kata sandi rekaan berikut yang paling kuat karena memakai rumus tiga kata acak + angka + simbol?",
+        pilihan: [
+          { teks: "KucingBiruLompat7!", benar: true },
+          { teks: "12345678", benar: false },
+          { teks: "ahmad2014", benar: false },
+          { teks: "password", benar: false }
+        ],
+        bahas: "KucingBiruLompat7! terdiri dari 18 karakter campuran huruf besar, huruf kecil, angka, dan simbol tanpa data pribadi."
+      },
+      {
+        nomor: 3,
+        tanya: "Siapakah satu-satunya pihak di rumah yang sebaiknya mengetahui kata sandi akun milik siswa kelas 6?",
+        pilihan: [
+          { teks: "Orang tua atau wali", benar: true },
+          { teks: "Semua teman satu kelas", benar: false },
+          { teks: "Teman baru di gim online", benar: false },
+          { teks: "Penjaga warung depan sekolah", benar: false }
+        ],
+        bahas: "Kata sandi bersifat rahasia dan hanya dibagikan kepada orang tua atau wali."
+      },
+      {
+        nomor: 4,
+        tanya: "Kepanjangan dari singkatan langkah AMAN saat menghadapi pesan yang mencurigakan adalah…",
+        pilihan: [
+          { teks: "Abaikan, Minta bantuan, Amankan bukti, Nonaktifkan atau blokir dan laporkan", benar: true },
+          { teks: "Ambil hadiah, Masuk tautan, Ajak teman, Nyalakan lokasi", benar: false },
+          { teks: "Atur warna, Masukkan nama, Arsipkan foto, Nyanyikan lagu", benar: false },
+          { teks: "Amati layar, Matikan lampu, Ambil kertas, Naikkan suara", benar: false }
+        ],
+        bahas: "AMAN: Abaikan, Minta bantuan, Amankan bukti, Nonaktifkan atau blokir dan laporkan."
+      },
+
+      // --- 3 SOAL SEDANG (30%) ---
+      {
+        nomor: 5,
+        tanya: "Apa yang wajib segera kamu lakukan apabila secara tidak sengaja ada teman atau orang lain yang mengetahui kata sandimu?",
+        pilihan: [
+          { teks: "Segera mengganti kata sandi dengan kombinasi baru yang kuat bersama orang tua atau wali", benar: true },
+          { teks: "Membiarkannya saja karena teman berjanji tidak akan membukanya", benar: false },
+          { teks: "Menulis kata sandi tersebut di papan tulis kelas agar adil", benar: false },
+          { teks: "Memakai kata sandi yang sama di semua akun lainnya", benar: false }
+        ],
+        bahas: "Salah satu aturan kata sandi adalah segera menggantinya jika ada orang lain selain orang tua/wali yang mengetahuinya."
+      },
+      {
+        nomor: 6,
+        tanya: "Pesan berbunyi: “Selamat! Kamu memenangkan ponsel baru! Kirim alamat rumah dan nomor HP orang tuamu sekarang juga, kalau tidak hadiah hangus!” memuat tanda-tanda penipuan berupa…",
+        pilihan: [
+          { teks: "Hadiah mendadak, mendesak, dan meminta data pribadi", benar: true },
+          { teks: "Ucapan terima kasih yang sopan dari guru kelas", benar: false },
+          { teks: "Pengumuman jadwal kerja bakti hari Jumat", benar: false },
+          { teks: "Saran memilih warna sampul buku tulis", benar: false }
+        ],
+        bahas: "Penipu sering memancing korban dengan hadiah mendadak, rasa terburu-buru (mendesak), dan permintaan data pribadi."
+      },
+      {
+        nomor: 7,
+        tanya: "Pada langkah AMAN, mengapa huruf A yang kedua (“Amankan bukti”) melarang kita langsung menghapus pesan mencurigakan sebelum ditunjukkan kepada orang dewasa?",
+        pilihan: [
+          { teks: "Agar bukti pesan atau akun pengirim tetap tersimpan untuk dilaporkan oleh orang tua atau guru", benar: true },
+          { teks: "Agar kita bisa membalas pesan tersebut berkali-kali", benar: false },
+          { teks: "Agar pesan itu bisa diteruskan ke seluruh grup teman sekelas", benar: false },
+          { teks: "Karena pesan di layar tidak pernah bisa dihapus", benar: false }
+        ],
+        bahas: "Menyimpan bukti pesan/tangkapan layar membantu orang tua, wali, atau guru menindaklanjuti dan melaporkannya."
+      },
+
+      // --- 3 SOAL SULIT / PENALARAN HOTS (30%) ---
+      {
+        nomor: 8,
+        tanya: "Dalam permainan “Menara Kata Sandi”, Kelompok Garuda menyusun kata sandi rekaan <code>Rina15082014</code> menggunakan petunjuk fiktif nama 'Rina' dan tanggal lahir '15 Agustus 2014'. Kata sandi tersebut langsung tertebak pada percobaan pertama! Mengapa kata sandi itu lemah dan bagaimana cara memperbaikinya?",
+        pilihan: [
+          { teks: "Lemah karena memakai nama dan tanggal lahir serta tanpa simbol; perbaiki memakai rumus tiga kata acak + angka + simbol (misalnya <code>ManggaHijauTerbang9#</code>)", benar: true },
+          { teks: "Lemah karena huruf R di depan ditulis kapital; perbaiki menjadi <code>rina15082014</code>", benar: false },
+          { teks: "Lemah karena terlalu panjang; perbaiki menjadi <code>Rina14</code> saja", benar: false },
+          { teks: "Sudah sangat kuat karena memiliki 12 karakter sehingga tidak perlu diperbaiki", benar: false }
+        ],
+        bahas: "Nama dan tanggal lahir sangat mudah ditebak; ganti memakai tiga kata acak + angka + simbol."
+      },
+      {
+        nomor: 9,
+        tanya: "Saat bermain gim daring bersama, seorang teman satu tim berkata di obrolan: “Pinjam kata sandi akun gim-mu sebentar saja ya, nanti aku bantu naikkan levelmu, jangan bilang siapa-siapa!”. Keputusan yang PALING AMAN beserta alasannya adalah…",
+        pilihan: [
+          { teks: "Menolak dengan santun dan tidak memberikan kata sandi, karena kata sandi bersifat rahasia dan 'meminjam akun' serta 'meminta rahasia' adalah tanda bujukan berbahaya", benar: true },
+          { teks: "Meminjamkan kata sandi selama 10 menit lalu meminta teman berjanji tidak mengubahnya", benar: false },
+          { teks: "Memberikan kata sandi lama yang juga dipakai di akun lain agar tidak rugi", benar: false },
+          { teks: "Mengirimkan nomor HP orang tua sebagai pengganti kata sandi gim", benar: false }
+        ],
+        bahas: "Kata sandi tidak boleh dipinjamkan kepada siapa pun termasuk teman; ajakan 'jangan bilang siapa-siapa' adalah tanda bujukan tidak aman."
+      },
+      {
+        nomor: 10,
+        tanya: "Nadia menerima pesan dari akun tidak dikenal yang meminta fotonya memakai seragam sekolah. Nadia merasa takut dimarahi jika bercerita kepada orang tuanya. Prinsip keselamatan paling penting yang harus diingat Nadia adalah…",
+        pilihan: [
+          { teks: "Meminta bantuan orang tua, wali, atau guru adalah langkah yang benar—bukan tanda lemah—dan anak tidak akan disalahkan karena bercerita", benar: true },
+          { teks: "Lebih baik mengirim foto seragam tersebut agar orang asing itu berhenti mengirim pesan", benar: false },
+          { teks: "Menghapus semua bukti pesan dan menyimpannya sebagai rahasia sendiri selamanya", benar: false },
+          { teks: "Membalas pesan dengan memarahi pengirim menggunakan kata-kata kasar", benar: false }
+        ],
+        bahas: "Meminta bantuan orang dewasa adalah langkah tepat dalam langkah AMAN dan anak tidak akan disalahkan."
+      }
+    ];
+
+    let soalAktif = [];
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function siapkanSoal() {
+      const hurufOpsi = ["A", "B", "C", "D"];
+      soalAktif = BANK_SOAL_B4P2.map(item => {
+        const opsiTeracak = acakArray(item.pilihan);
+        const petaOpsi = {};
+        let hurufKunci = "A";
+        opsiTeracak.forEach((op, idx) => {
+          const h = hurufOpsi[idx];
+          petaOpsi[h] = op.teks;
+          if (op.benar) hurufKunci = h;
+        });
+        return {
+          nomor: item.nomor,
+          tanya: item.tanya,
+          opsi: petaOpsi,
+          kunci: hurufKunci,
+          bahas: item.bahas
+        };
+      });
+    }
+
+    function renderSoal() {
+      siapkanSoal();
+      const wadah = document.getElementById("wadah-soal-latihan");
+      wadah.innerHTML = soalAktif.map(item => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari 10</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([huruf, teks]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${huruf}">
+                <input type="radio" name="q${item.nomor}" value="${huruf}">
+                <span><strong>${huruf}.</strong> ${teks}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}">
+            <strong>💡 Pembahasan:</strong> ${item.bahas}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function periksaLatihanB4P2() {
+      const hasilBox = document.getElementById("hasil-latihan-b4p2");
+      let belumDijawab = [];
+
+      soalAktif.forEach(item => {
+        if (!document.querySelector(`input[name="q${item.nomor}"]:checked`)) {
+          belumDijawab.push(item.nomor);
+        }
+      });
+
+      if (belumDijawab.length > 0) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = `⚠️ Masih ada soal yang belum dijawab: <strong>Nomor ${belumDijawab.join(", ")}</strong>. Lengkapi semua 10 soal dulu ya!`;
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let jumlahBenar = 0;
+
+      soalAktif.forEach(item => {
+        const card = document.getElementById(`card-soal-${item.nomor}`);
+        const bahas = document.getElementById(`bahas-q${item.nomor}`);
+        const terpilih = document.querySelector(`input[name="q${item.nomor}"]:checked`).value;
+
+        card.classList.remove("benar", "salah");
+        ["A", "B", "C", "D"].forEach(h => {
+          const lbl = document.getElementById(`lbl-q${item.nomor}-${h}`);
+          lbl.classList.remove("kunci-benar", "pilihan-salah");
+        });
+
+        const lblKunci = document.getElementById(`lbl-q${item.nomor}-${item.kunci}`);
+        lblKunci.classList.add("kunci-benar");
+
+        if (terpilih === item.kunci) {
+          jumlahBenar++;
+          card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+          const lblSalah = document.getElementById(`lbl-q${item.nomor}-${terpilih}`);
+          lblSalah.classList.add("pilihan-salah");
+        }
+
+        bahas.style.display = "block";
+      });
+
+      const skorAkhir = jumlahBenar * 10;
+
+      if (skorAkhir >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Hebat! Kamu menguasai Kata Sandi Kuat &amp; Langkah AMAN.</strong></div>
+          <div class="skor-angka">Skor Latihan P2: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal. Nilai otomatis tersimpan!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Baca pembahasan pada kartu merah di atas, lalu klik Ulangi Latihan!</strong></div>
+          <div class="skor-angka">Skor Latihan P2: ${skorAkhir} / 100</div>
+          <div>Benar ${jumlahBenar} dari 10 soal.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 4", "Pertemuan 2", "Latihan P2", skorAkhir);
+      }
+    }
+
+    function ulangLatihanB4P2() {
+      renderSoal();
+      const hasilBox = document.getElementById("hasil-latihan-b4p2");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderSoal();
+  </script>
+</body>
+</html>
