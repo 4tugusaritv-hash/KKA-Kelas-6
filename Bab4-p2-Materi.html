@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P2 Bab 4: Kata Sandi Kuat &amp; Langkah AMAN - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MATERI PERTEMUAN 2 BAB 4 === */
+    .materi-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .materi-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .materi-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .materi-hero p {
+      color: #d1fae5;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .materi-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .materi-card h3 {
+      color: #065f46;
+      font-size: 1.16rem;
+      margin: 0 0 10px;
+    }
+
+    .materi-card p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+
+    .tabel-materi {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 10px 0;
+    }
+
+    .tabel-materi th,
+    .tabel-materi td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .tabel-materi th {
+      background: #047857;
+      color: #fff;
+    }
+
+    .tabel-materi tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Rumus Kata Sandi Visual */
+    .rumus-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .rumus-blok {
+      background: #fff;
+      border: 2px solid #059669;
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .rumus-blok span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #047857;
+      text-transform: uppercase;
+    }
+
+    .rumus-blok strong {
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    /* 4 Langkah AMAN Cards */
+    .aman-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 820px) {
+      .aman-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .aman-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .aman-card {
+      border-radius: 14px;
+      padding: 15px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .aman-huruf {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #047857;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .aman-card h4 {
+      margin: 0 0 5px;
+      color: #064e3b;
+      font-size: 1rem;
+    }
+
+    .aman-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .info-aman-note {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-left: 5px solid #059669;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.91rem;
+      color: #064e3b;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER MATERI P2 -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 4 • PERTEMUAN 2 • LANGKAH 1: MEMAHAMI KONSEP</span>
+      <h2>Kata Sandi yang Kuat, Tanda Penipuan, dan Langkah AMAN</h2>
+      <p>Pelajari cara merakit kata sandi rekaan yang sulit ditebak tetapi mudah diingat, kenali lima tanda bujukan penipuan, dan kuasai empat langkah AMAN.</p>
+    </section>
+
+    <!-- SUBBAB E: KATA SANDI YANG KUAT -->
+    <section class="materi-card">
+      <h3>A. Lima Ciri Kata Sandi yang Kuat &amp; Rumusnya</h3>
+      <p>
+        <strong>Kata sandi yang kuat</strong> sulit ditebak orang lain, tetapi mudah diingat pemiliknya. Ingat aturan keselamatan: <strong>jangan pernah menuliskan kata sandi aslimu di sini</strong>—semua contoh bersifat rekaan!
+      </p>
+
+      <table class="tabel-materi">
+        <thead>
+          <tr>
+            <th style="width:28%;">Ciri Kata Sandi Kuat</th>
+            <th>Penjelasan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Panjang</strong></td>
+            <td>Minimal <strong>8 karakter</strong>; makin panjang makin sulit ditebak.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Campuran</strong></td>
+            <td>Gabungan huruf besar, huruf kecil, angka, dan simbol (<code>! # ? @</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>3. Tidak bisa ditebak</strong></td>
+            <td>Tanpa nama sendiri, tanggal lahir, kata <code>password</code>, atau urutan angka seperti <code>12345678</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Unik</strong></td>
+            <td>Tidak dipakai berulang-ulang di banyak akun yang berbeda.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Rahasia</strong></td>
+            <td><strong>Hanya dibagikan kepada orang tua atau wali</strong> (tidak dipinjamkan ke teman). Ganti segera jika ada orang lain yang mengetahuinya.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rumus-row">
+        <div class="rumus-blok">
+          <span>Tiga Kata Acak</span>
+          <strong>KucingBiruLompat</strong>
+        </div>
+        <div style="font-size:1.3rem;font-weight:900;color:#059669;">+</div>
+        <div class="rumus-blok">
+          <span>Angka</span>
+          <strong>7</strong>
+        </div>
+        <div style="font-size:1.3rem;font-weight:900;color:#059669;">+</div>
+        <div class="rumus-blok">
+          <span>Simbol</span>
+          <strong>!</strong>
+        </div>
+        <div style="font-size:1.3rem;font-weight:900;color:#059669;">=</div>
+        <div class="rumus-blok" style="background:#d1fae5;">
+          <span>Contoh Rekaan Kuat</span>
+          <strong>KucingBiruLompat7!</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBBAB F: EMPAT LANGKAH AMAN -->
+    <section class="materi-card">
+      <h3>B. Empat Langkah AMAN Saat Menerima Pesan Mencurigakan</h3>
+      <p>Saat ada pesan atau permintaan yang aneh dari orang asing maupun teman daring, ingat singkatan <strong>AMAN</strong>:</p>
+
+      <div class="aman-grid">
+        <div class="aman-card">
+          <div class="aman-huruf">A</div>
+          <h4>Abaikan</h4>
+          <p>Jangan membalas pesan, jangan klik tautan mencurigakan, dan jangan kirim data apa pun.</p>
+        </div>
+
+        <div class="aman-card">
+          <div class="aman-huruf" style="background:#1d4ed8;">M</div>
+          <h4>Minta Bantuan</h4>
+          <p>Segera ceritakan kepada orang tua, wali, atau guru di sekolah.</p>
+        </div>
+
+        <div class="aman-card">
+          <div class="aman-huruf" style="background:#b45309;">A</div>
+          <h4>Amankan Bukti</h4>
+          <p>Jangan dihapus; simpan atau tunjukkan pesan/tangkapan layar kepada orang dewasa.</p>
+        </div>
+
+        <div class="aman-card">
+          <div class="aman-huruf" style="background:#b91c1c;">N</div>
+          <h4>Nonaktifkan / Blokir &amp; Laporkan</h4>
+          <p>Blokir akun pengirim agar tidak menghubungi lagi, lalu laporkan lewat orang dewasa.</p>
+        </div>
+      </div>
+
+      <div class="info-aman-note">
+        🛡️ Ingat: Meminta bantuan orang dewasa adalah langkah yang benar, bukan tanda lemah. Kamu tidak akan disalahkan karena bercerita!
+      </div>
+    </section>
+
+    <!-- SUBBAB G: LIMA TANDA PENIPUAN & BUJUKAN -->
+    <section class="materi-card">
+      <h3>C. Kenali Lima Tanda Penipuan dan Bujukan Daring</h3>
+      <table class="tabel-materi">
+        <thead>
+          <tr>
+            <th style="width:32%;">Tanda Penipuan / Bujukan</th>
+            <th>Contoh Kalimat Pancingan (Rekaan)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Hadiah mendadak</strong></td>
+            <td><em>“Selamat, kamu menang HP! Kirim alamat dan nomor HP orang tuamu.”</em></td>
+          </tr>
+          <tr>
+            <td><strong>2. Meminta rahasia</strong></td>
+            <td><em>“Jangan bilang siapa-siapa ya, ini rahasia kita berdua.”</em></td>
+          </tr>
+          <tr>
+            <td><strong>3. Mendesak</strong></td>
+            <td><em>“Harus dikirim sekarang juga, kalau tidak hadiahmu hangus!”</em></td>
+          </tr>
+          <tr>
+            <td><strong>4. Meminta foto atau data pribadi</strong></td>
+            <td><em>“Kirim fotomu memakai seragam sekolah dong!”</em></td>
+          </tr>
+          <tr>
+            <td><strong>5. Meminjam akun</strong></td>
+            <td><em>“Pinjam kata sandi gim-mu sebentar saja ya.”</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab4-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab4-p2-LKPD.html" class="btn btn-primary" style="text-decoration:none;">
+        Lanjut ke LKPD 4C &amp; 4D (Langkah 2) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Pertemuan 2 • Materi: Kata Sandi Kuat & Langkah AMAN",
+        homeBab: "Bab4-p2.html"
+      });
+    }
+  </script>
+</body>
+</html>
