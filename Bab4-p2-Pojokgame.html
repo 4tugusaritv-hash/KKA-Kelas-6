@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pojok Game P2 Bab 4: Menara Kata Sandi &amp; Langkah AMAN - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS POJOK GAME PERTEMUAN 2 BAB 4 === */
+    .game-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .game-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .game-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .game-hero p {
+      color: #d1fae5;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .game-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .game-box h3 {
+      margin: 0 0 8px;
+      color: #064e3b;
+      font-size: 1.14rem;
+    }
+
+    /* Level 1: Menara Kata Sandi (Pilih Blok Kartu Karakter) */
+    .menara-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 680px) {
+      .menara-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .menara-slot select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #059669;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    .preview-menara {
+      background: #ecfdf5;
+      border: 1.5px dashed #10b981;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #064e3b;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Level 2: Simulasi 3 Pesan Orang Asing */
+    .kasus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .kasus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kasus-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kasus-card select {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #059669;
+      font-weight: 700;
+      font-size: 0.84rem;
+      background: #fff;
+    }
+
+    .skor-total-box {
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER POJOK GAME P2 -->
+    <section class="game-hero">
+      <span class="pill-top">BAB 4 • PERTEMUAN 2 • LANGKAH 4: POJOK GAME</span>
+      <h2>Pojok Game: Menara Kata Sandi &amp; Perisai AMAN</h2>
+      <p>Selesaikan dua tantangan keamanan daring: (1) bangun <strong>Menara Kata Sandi Rekaan</strong> yang tahan tebakan, dan (2) tangkis <strong>3 pesan mencurigakan</strong> menggunakan langkah AMAN!</p>
+    </section>
+
+    <!-- LEVEL 1: MENARA KATA SANDI (50 POIN) -->
+    <section class="game-box">
+      <h3>🏰 Level 1: Bangun Menara Kata Sandi Rekaan (50 Poin)</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin:0;">
+        Petunjuk penebak fiktif: Nama = <em>“Budi”</em>, Tahun lahir = <em>“2014”</em>. Pilih 3 blok kartu karakter agar menara kata sandi rekaanmu <strong>tidak bisa ditebak</strong> (minimal 8 karakter, campuran huruf besar-kecil, angka, dan simbol):
+      </p>
+
+      <div class="menara-grid">
+        <div class="menara-slot">
+          <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:4px;">Blok 1 (Awal)</label>
+          <select id="blok-1" onchange="updatePreviewMenara()">
+            <option value="">-- Pilih Blok 1 --</option>
+            <option value="Budi">Budi (Nama sendiri)</option>
+            <option value="GajahPutih">GajahPutih (Dua kata acak)</option>
+          </select>
+        </div>
+
+        <div class="menara-slot">
+          <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:4px;">Blok 2 (Tengah)</label>
+          <select id="blok-2" onchange="updatePreviewMenara()">
+            <option value="">-- Pilih Blok 2 --</option>
+            <option value="2014">2014 (Tahun lahir)</option>
+            <option value="Terbang">Terbang (Kata acak ke-3)</option>
+          </select>
+        </div>
+
+        <div class="menara-slot">
+          <label style="font-size:0.8rem;font-weight:800;display:block;margin-bottom:4px;">Blok 3 (Penutup)</label>
+          <select id="blok-3" onchange="updatePreviewMenara()">
+            <option value="">-- Pilih Blok 3 --</option>
+            <option value="123">123 (Urutan angka)</option>
+            <option value="9#">9# (Angka acak + simbol)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="preview-menara" id="preview-menara-teks">
+        Pratinjau Menara Kata Sandi Rekaan: (belum dirakit)
+      </div>
+
+      <div style="margin-top:12px;">
+        <button type="button" class="btn btn-success" onclick="cekLevel1Menara()">🛡️ Uji Kekuatan Menara Kata Sandi</button>
+      </div>
+      <div id="fb-level1" style="margin-top:10px;font-size:0.88rem;font-weight:700;"></div>
+    </section>
+
+    <!-- LEVEL 2: PERISAI LANGKAH AMAN (50 POIN) -->
+    <section class="game-box">
+      <h3>🛡️ Level 2: Perisai Langkah AMAN (50 Poin)</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin:0;">
+        Tentukan urutan tindakan <strong>AMAN</strong> yang paling tepat untuk ketiga pesan mencurigakan berikut:
+      </p>
+
+      <div class="kasus-grid">
+        <div class="kasus-card">
+          <div style="font-size:0.88rem;">
+            <strong>Pesan 1 (Hadiah Mendadak):</strong><br>
+            <em>“Selamat! Klik tautan ini dan isi alamat rumah untuk klaim hadiah sepeda!”</em>
+          </div>
+          <select id="sel-am1">
+            <option value="">-- Pilih Tindakan --</option>
+            <option value="ok">Abaikan tautan, Minta bantuan orang tua/guru, Amankan bukti, Blokir &amp; laporkan</option>
+            <option value="no">Klik tautan dan isi alamat rumah secepatnya</option>
+          </select>
+        </div>
+
+        <div class="kasus-card">
+          <div style="font-size:0.88rem;">
+            <strong>Pesan 2 (Meminta Foto &amp; Rahasia):</strong><br>
+            <em>“Kirim fotomu berseragam sekarang, jangan bilang orang tuamu ya!”</em>
+          </div>
+          <select id="sel-am2">
+            <option value="">-- Pilih Tindakan --</option>
+            <option value="ok">Tolak &amp; abaikan, ceritakan ke orang tua/guru, simpan bukti chat, blokir pengirim</option>
+            <option value="no">Kirim foto berseragam diam-diam tanpa memberi tahu siapa pun</option>
+          </select>
+        </div>
+
+        <div class="kasus-card">
+          <div style="font-size:0.88rem;">
+            <strong>Pesan 3 (Meminjam Akun):</strong><br>
+            <em>“Pinjam kata sandi akun gim-mu sebentar dong!”</em>
+          </div>
+          <select id="sel-am3">
+            <option value="">-- Pilih Tindakan --</option>
+            <option value="ok">Tolak dengan santun (kata sandi rahasia), minta bantuan orang dewasa bila memaksa</option>
+            <option value="no">Berikan kata sandi karena hanya dipinjam sebentar</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button type="button" class="btn btn-primary" onclick="cekLevel2Aman()">✅ Periksa Perisai AMAN &amp; Simpan Total Nilai</button>
+      </div>
+      <div id="fb-level2" style="margin-top:10px;font-size:0.88rem;font-weight:700;"></div>
+    </section>
+
+    <!-- TOTAL SKOR POJOK GAME P2 -->
+    <div class="skor-total-box">
+      <div style="font-size:0.9rem;font-weight:700;color:#065f46;">TOTAL SKOR POJOK GAME P2 BAB 4</div>
+      <div style="font-size:1.9rem;font-weight:900;color:#047857;" id="skor-game-p2">0 / 100</div>
+      <div style="font-size:0.85rem;color:#065f46;" id="ket-game-p2">Selesaikan Level 1 dan Level 2 untuk menyimpan nilai otomatis!</div>
+    </div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab4-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab4-kuis(ulanganharian).html" class="btn btn-danger" style="text-decoration:none;">
+        Lanjut ke Ulangan Harian Bab 4 →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Pertemuan 2 • Pojok Game: Menara Kata Sandi & Perisai AMAN",
+        homeBab: "Bab4-p2.html"
+      });
+    }
+
+    let skorL1 = 0;
+    let skorL2 = 0;
+
+    function updatePreviewMenara() {
+      const b1 = document.getElementById("blok-1").value;
+      const b2 = document.getElementById("blok-2").value;
+      const b3 = document.getElementById("blok-3").value;
+      const gabung = `${b1}${b2}${b3}`;
+      document.getElementById("preview-menara-teks").innerHTML = gabung
+        ? `Pratinjau Menara Kata Sandi Rekaan: <code>${gabung}</code> (${gabung.length} karakter)`
+        : "Pratinjau Menara Kata Sandi Rekaan: (belum dirakit)";
+    }
+
+    function cekLevel1Menara() {
+      const b1 = document.getElementById("blok-1").value;
+      const b2 = document.getElementById("blok-2").value;
+      const b3 = document.getElementById("blok-3").value;
+      const fb = document.getElementById("fb-level1");
+
+      if (!b1 || !b2 || !b3) {
+        fb.style.color = "#dc2626";
+        fb.textContent = "⚠️ Pilih ketiga blok menara kata sandi terlebih dahulu!";
+        return;
+      }
+
+      if (b1 === "GajahPutih" && b2 === "Terbang" && b3 === "9#") {
+        skorL1 = 50;
+        fb.style.color = "#059669";
+        fb.innerHTML = "✅ <strong>Menara Kuat (50/50)!</strong> <code>GajahPutihTerbang9#</code> (19 karakter) memakai 3 kata acak + angka + simbol sehingga gagal ditebak penebak!";
+      } else {
+        skorL1 = 15;
+        fb.style.color = "#d97706";
+        fb.textContent = "❌ Menara Tertebak! Jangan memakai nama ('Budi'), tahun lahir ('2014'), atau urutan ('123'). Ganti ketiga blok dengan kata acak + angka + simbol!";
+      }
+      perbaruiTotalGameP2();
+    }
+
+    function cekLevel2Aman() {
+      const a1 = document.getElementById("sel-am1").value;
+      const a2 = document.getElementById("sel-am2").value;
+      const a3 = document.getElementById("sel-am3").value;
+      const fb = document.getElementById("fb-level2");
+
+      if (!a1 || !a2 || !a3) {
+        fb.style.color = "#dc2626";
+        fb.textContent = "⚠️ Pilih tindakan untuk semua 3 pesan terlebih dahulu!";
+        return;
+      }
+
+      let benar = 0;
+      if (a1 === "ok") benar++;
+      if (a2 === "ok") benar++;
+      if (a3 === "ok") benar++;
+
+      skorL2 = benar === 3 ? 50 : benar * 15;
+      fb.style.color = benar === 3 ? "#059669" : "#d97706";
+      fb.textContent = benar === 3
+        ? `✅ Perisai AMAN Sempurna (${skorL2}/50)! Semua pesan mencurigakan berhasil ditangani dengan aman.`
+        : `🔍 Skor Perisai AMAN: ${skorL2}/50 (${benar}/3 kasus tepat). Pastikan semua memakai langkah AMAN!`;
+
+      perbaruiTotalGameP2();
+    }
+
+    function perbaruiTotalGameP2() {
+      const total = skorL1 + skorL2;
+      document.getElementById("skor-game-p2").textContent = `${total} / 100`;
+      document.getElementById("ket-game-p2").textContent = total >= 70
+        ? "🎉 Luar biasa! Nilai Pojok Game P2 otomatis tersimpan."
+        : "Lanjutkan hingga mencapai skor minimal 70!";
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 4", "Pertemuan 2", "Game P2", total);
+      }
+    }
+  </script>
+</body>
+</html>
