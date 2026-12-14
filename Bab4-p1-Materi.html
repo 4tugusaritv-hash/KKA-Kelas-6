@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P1 Bab 4: Data Pribadi, Tiga Zona &amp; Jejak Digital - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MATERI PERTEMUAN 1 BAB 4 === */
+    .materi-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .materi-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .materi-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .materi-hero p {
+      color: #d1fae5;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .materi-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .materi-card h3 {
+      color: #065f46;
+      font-size: 1.16rem;
+      margin: 0 0 10px;
+    }
+
+    .materi-card p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+
+    /* Simulasi Penggabungan Data */
+    .gabung-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .gabung-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chip-toggle {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 2px solid #94a3b8;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-toggle.aktif {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .gabung-status {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .gabung-status.bahaya {
+      background: #fef2f2;
+      border-color: #f87171;
+      color: #991b1b;
+    }
+
+    /* Tiga Zona Data (Hijau, Kuning, Merah) */
+    .zona-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 760px) {
+      .zona-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .zona-box {
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .zona-hijau {
+      background: #ecfdf5;
+      border: 2.5px solid #10b981;
+      color: #064e3b;
+    }
+
+    .zona-kuning {
+      background: #fffbeb;
+      border: 2.5px dashed #f59e0b;
+      color: #78350f;
+    }
+
+    .zona-merah {
+      background: #fef2f2;
+      border: 2.5px solid #dc2626;
+      color: #7f1d1d;
+    }
+
+    .zona-box h4 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+    }
+
+    .zona-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.89rem;
+      line-height: 1.55;
+    }
+
+    .abu-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-left: 5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      color: #78350f;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+
+    /* 3 Hal Pokok Jejak Digital */
+    .jejak-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 720px) {
+      .jejak-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .jejak-card {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .jejak-card h4 {
+      margin: 6px 0 4px;
+      color: #166534;
+      font-size: 0.98rem;
+    }
+
+    .jejak-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER MATERI P1 -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 4 • PERTEMUAN 1 • LANGKAH 1: MEMAHAMI KONSEP</span>
+      <h2>Data Pribadi, Tiga Zona Data, dan Jejak Digital</h2>
+      <p>Kenali informasi apa saja yang menunjukkan identitas atau keberadaanmu, mengapa data yang tampak aman bisa berbahaya jika digabung, dan bagaimana jempol kita meninggalkan jejak.</p>
+    </section>
+
+    <!-- SUBBAB A & B: DATA PRIBADI & SIMULASI PENGGABUNGAN DATA -->
+    <section class="materi-card">
+      <h3>A. Apa Itu Data Pribadi dan Risiko Penggabungan Data?</h3>
+      <p>
+        <strong>Data pribadi</strong> adalah informasi yang bisa menunjukkan siapa kita atau di mana kita berada, seperti nama lengkap, alamat rumah, nomor telepon, tanggal lahir, foto wajah, lokasi saat ini, dan kata sandi.
+      </p>
+      <p>
+        Hati-hati! Beberapa data yang tampak tidak berbahaya jika berdiri sendiri dapat menjadi berbahaya apabila <strong>digabung</strong>. Coba klik tombol di bawah untuk melihat simulasinya (contoh rekaan):
+      </p>
+
+      <div class="gabung-box">
+        <div class="gabung-chips">
+          <button type="button" class="chip-toggle" id="chip-1" onclick="toggleChipData(1)">1. Nama panggilan “Dino”</button>
+          <button type="button" class="chip-toggle" id="chip-2" onclick="toggleChipData(2)">2. Nama sekolah “SD Harapan”</button>
+          <button type="button" class="chip-toggle" id="chip-3" onclick="toggleChipData(3)">3. Foto berseragam sekolah</button>
+        </div>
+        <div class="gabung-status" id="status-gabung-data">
+          Klik potongan data di atas untuk menguji dampak penggabungan informasi!
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBBAB C: TIGA ZONA DATA -->
+    <section class="materi-card">
+      <h3>B. Tiga Zona Data: ● Hijau, ▲ Kuning, dan ■ Merah</h3>
+      <p>Agar mudah memutuskan sebelum berbagi, kita pilah data menjadi tiga zona yang dibedakan dengan warna, bentuk, dan label teks:</p>
+
+      <div class="zona-grid">
+        <div class="zona-box zona-hijau">
+          <h4>● HIJAU — Aman Dibagikan</h4>
+          <p style="font-size:0.85rem;margin:0;">Informasi umum tentang kesukaan yang tidak menunjukkan lokasi atau identitas rahasia:</p>
+          <ul>
+            <li>Hobi</li>
+            <li>Warna favorit</li>
+            <li>Makanan favorit</li>
+          </ul>
+        </div>
+
+        <div class="zona-box zona-kuning">
+          <h4>▲ KUNING — Tanya Orang Dewasa Dulu</h4>
+          <p style="font-size:0.85rem;margin:0;">Perlu izin orang tua/guru tergantung keperluan dan siapa penerimanya:</p>
+          <ul>
+            <li>Nama lengkap</li>
+            <li>Tanggal lahir lengkap</li>
+            <li>Nama orang tua</li>
+            <li>Nama panggilan</li>
+          </ul>
+        </div>
+
+        <div class="zona-box zona-merah">
+          <h4>■ MERAH — Jangan Dibagikan di Dunia Maya</h4>
+          <p style="font-size:0.85rem;margin:0;">Data rahasia dan penunjuk lokasi fisik yang berbahaya jika diketahui orang asing:</p>
+          <ul>
+            <li>Alamat rumah</li>
+            <li>Nomor HP</li>
+            <li>Kata sandi</li>
+            <li>Lokasi saat ini</li>
+            <li>Foto berseragam + nama sekolah terlihat</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="abu-box">
+        <strong>🔍 Mengenal Kasus Abu-Abu:</strong><br>
+        Nama panggilan ada di <strong>▲ Zona Kuning</strong>: sendirian tampak aman, tetapi jika digabung dengan nama sekolah bisa menunjukkan identitasmu. Karena itu, <strong>alasanmu sama pentingnya dengan zonanya</strong>.
+      </div>
+    </section>
+
+    <!-- SUBBAB D: JEJAK DIGITAL -->
+    <section class="materi-card">
+      <h3>C. Jejak Digital: “Jempol Kita Meninggalkan Jejak”</h3>
+      <p>
+        <strong>Jejak digital</strong> adalah rekaman aktivitasmu di dunia maya, seperti unggahan, pesan, komentar, tontonan video, dan pencarian. Seperti permainan <em>“Kertas Tersebar”</em>, kalimat yang sudah disalin dan diteruskan kepada beberapa teman tidak dapat ditarik kembali dengan satu gerakan.
+      </p>
+
+      <div class="jejak-grid">
+        <div class="jejak-card">
+          <div style="font-size:1.8rem;">⏳</div>
+          <h4>1. Tersimpan Lama</h4>
+          <p>Rekaman unggahan dan pesan dapat tersimpan di server dalam waktu lama.</p>
+        </div>
+
+        <div class="jejak-card">
+          <div style="font-size:1.8rem;">👀</div>
+          <h4>2. Dapat Dilihat Orang Lain</h4>
+          <p>Termasuk orang yang tidak kita kenal jika pengaturan privasinya terbuka.</p>
+        </div>
+
+        <div class="jejak-card">
+          <div style="font-size:1.8rem;">📄</div>
+          <h4>3. Salinan Dapat Tersisa</h4>
+          <p>Meskipun unggahan aslinya sudah dihapus, tangkapan layar atau salinannya bisa tetap ada.</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.9rem;color:#065f46;font-weight:700;margin:8px 0 0;">
+        💡 Ingat: Bukan berarti kamu harus berhenti berbagi sama sekali. Yang terpenting adalah <strong>memilah apa yang dibagikan</strong>!
+      </p>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab4-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab4-p1-LKPD.html" class="btn btn-primary" style="text-decoration:none;">
+        Lanjut ke LKPD 4A &amp; 4B (Langkah 2) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Pertemuan 1 • Materi: Tiga Zona Data & Jejak Digital",
+        homeBab: "Bab4-p1.html"
+      });
+    }
+
+    const chipAktif = { 1: false, 2: false, 3: false };
+    function toggleChipData(no) {
+      chipAktif[no] = !chipAktif[no];
+      document.getElementById(`chip-${no}`).classList.toggle("aktif", chipAktif[no]);
+      const jumlah = Object.values(chipAktif).filter(Boolean).length;
+      const box = document.getElementById("status-gabung-data");
+
+      if (jumlah === 0) {
+        box.className = "gabung-status";
+        box.textContent = "Klik potongan data di atas untuk menguji dampak penggabungan informasi!";
+      } else if (jumlah === 1) {
+        box.className = "gabung-status";
+        box.textContent = "🟡 Baru 1 potongan dipilih: Tampak aman jika berdiri sendiri, tetapi hati-hati jika digabung dengan informasi lain.";
+      } else if (jumlah === 2) {
+        box.className = "gabung-status bahaya";
+        box.textContent = "⚠️ 2 potongan data tergabung: Orang asing sudah mulai bisa mempersempit identitas dan lokasi sekolahmu!";
+      } else {
+        box.className = "gabung-status bahaya";
+        box.textContent = "🚨 BAHAYA (3 Data Tergabung): Nama panggilan + nama sekolah + foto berseragam membuat identitas dan lokasimu mudah dikenali orang asing!";
+      }
+    }
+  </script>
+</body>
+</html>
