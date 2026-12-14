@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 4C &amp; 4D: Kata Sandi Kuat &amp; Langkah AMAN - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD 4 PERTEMUAN 2 BAB 4 === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #d1fae5;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .tugas-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tugas-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tugas-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .poin-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .tugas-card h3 {
+      font-size: 1.14rem;
+      color: #064e3b;
+      margin: 0 0 6px;
+    }
+
+    .tugas-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    .tabel-lkpd {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      margin-top: 8px;
+    }
+
+    .tabel-lkpd th,
+    .tabel-lkpd td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .tabel-lkpd th {
+      background: #047857;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tabel-lkpd tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .tabel-lkpd select,
+    .tabel-lkpd input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #10b981;
+      background: #fff;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #0f172a;
+      box-sizing: border-box;
+    }
+
+    /* Perakit Rumus Kata Sandi */
+    .rakit-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 720px) {
+      .rakit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .rakit-grid label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #065f46;
+      margin-bottom: 4px;
+    }
+
+    .rakit-grid input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1.5px solid #059669;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-sizing: border-box;
+    }
+
+    .aturan-check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .aturan-check-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chk-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .feedback-mini {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD 4C & 4D -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 4 • PERTEMUAN 2 • LANGKAH 2: LKPD DIGITAL 4C &amp; 4D</span>
+      <h2>LKPD 4 Kegiatan C &amp; D: Kata Sandi Kuat &amp; Pesan dari Orang Asing</h2>
+      <p>Semua contoh adalah <strong>rekaan</strong>. Jangan pernah mengetik kata sandi sungguhan! Uji 5 contoh kata sandi, susun satu contoh rekaan dengan rumus, lalu tentukan langkah AMAN pada 3 kasus.</p>
+    </section>
+
+    <!-- KEGIATAN C: KATA SANDI KUAT -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN C • EVALUASI &amp; PERAKITAN KATA SANDI REKAAN</span>
+        <span class="poin-badge">Bobot: 50 Poin</span>
+      </div>
+      <h3>1. Nilai Kuat/Lemah 5 Contoh Kata Sandi Rekaan &amp; Rakit Kata Sandi Kelompokmu</h3>
+      <p class="tugas-desc">Tentukan apakah 5 contoh rekaan berikut Kuat atau Lemah, susun 1 contoh kata sandi rekaan dengan rumus, lalu centang 3 aturan kata sandi yang benar:</p>
+
+      <table class="tabel-lkpd">
+        <thead>
+          <tr>
+            <th style="width:10%;">No.</th>
+            <th style="width:35%;">Contoh Kata Sandi (Rekaan)</th>
+            <th style="width:55%;">Penilaian Kelompok</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><code>ahmad2014</code></td>
+            <td>
+              <select id="c-pw1">
+                <option value="">-- Pilih Kuat / Lemah --</option>
+                <option value="lemah">Lemah (memakai nama &amp; tahun lahir, tanpa huruf besar &amp; simbol)</option>
+                <option value="kuat">Kuat</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><code>12345678</code></td>
+            <td>
+              <select id="c-pw2">
+                <option value="">-- Pilih Kuat / Lemah --</option>
+                <option value="lemah">Lemah (urutan angka sangat mudah ditebak, hanya angka)</option>
+                <option value="kuat">Kuat</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><code>KucingBiruLompat7!</code></td>
+            <td>
+              <select id="c-pw3">
+                <option value="">-- Pilih Kuat / Lemah --</option>
+                <option value="kuat">Kuat (18 karakter, 3 kata acak, huruf besar-kecil, angka, simbol)</option>
+                <option value="lemah">Lemah</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><code>password</code></td>
+            <td>
+              <select id="c-pw4">
+                <option value="">-- Pilih Kuat / Lemah --</option>
+                <option value="lemah">Lemah (kata umum yang paling sering ditebak penipu)</option>
+                <option value="kuat">Kuat</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><code>Bola#Merah9Terbang</code></td>
+            <td>
+              <select id="c-pw5">
+                <option value="">-- Pilih Kuat / Lemah --</option>
+                <option value="kuat">Kuat (panjang, 3 kata acak, huruf besar-kecil, angka, dan simbol)</option>
+                <option value="lemah">Lemah</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:14px;font-weight:800;font-size:0.9rem;color:#064e3b;">
+        2. Rakit Satu Contoh Kata Sandi Kuat Kelompokmu (Rekaan, Minimal 8 Karakter):
+      </div>
+      <div class="rakit-grid">
+        <div>
+          <label>Kata Acak 1</label>
+          <input type="text" id="r-k1" placeholder="Contoh: Mangga">
+        </div>
+        <div>
+          <label>Kata Acak 2</label>
+          <input type="text" id="r-k2" placeholder="Contoh: Hijau">
+        </div>
+        <div>
+          <label>Kata Acak 3</label>
+          <input type="text" id="r-k3" placeholder="Contoh: Terbang">
+        </div>
+        <div>
+          <label>Angka</label>
+          <input type="text" id="r-ang" placeholder="Contoh: 8">
+        </div>
+        <div>
+          <label>Simbol</label>
+          <input type="text" id="r-sim" placeholder="Contoh: !">
+        </div>
+      </div>
+
+      <div style="margin-top:10px;font-weight:800;font-size:0.9rem;color:#064e3b;">
+        3. Centang TIGA (3) Aturan Kata Sandi yang Benar:
+      </div>
+      <div class="aturan-check-grid">
+        <label class="chk-box"><input type="checkbox" id="at-a"> (a) Dibagikan ke sahabat</label>
+        <label class="chk-box"><input type="checkbox" id="at-b"> (b) Dipakai sama di semua akun</label>
+        <label class="chk-box"><input type="checkbox" id="at-c"> (c) Dirahasiakan (hanya orang tua/wali)</label>
+        <label class="chk-box"><input type="checkbox" id="at-d"> (d) Mengandung campuran huruf, angka, simbol</label>
+        <label class="chk-box"><input type="checkbox" id="at-e"> (e) Berisi tanggal lahir</label>
+        <label class="chk-box"><input type="checkbox" id="at-f"> (f) Diganti jika ada yang mengetahuinya</label>
+      </div>
+      <div class="feedback-mini" id="fb-keg-c"></div>
+    </section>
+
+    <!-- KEGIATAN D: PESAN DARI ORANG ASING (LANGKAH AMAN) -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN D • KEPUTUSAN AMAN &amp; EMPAT LANGKAH AMAN</span>
+        <span class="poin-badge">Bobot: 50 Poin</span>
+      </div>
+      <h3>2. Tentukan Keputusan &amp; Langkah AMAN pada Tiga Kasus Pesan Asing</h3>
+      <p class="tugas-desc">Pilih keputusan yang aman dan penerapan empat langkah <strong>AMAN</strong> (<em>Abaikan, Minta bantuan, Amankan bukti, Nonaktifkan/blokir dan laporkan</em>) untuk tiap skenario rekaan:</p>
+
+      <table class="tabel-lkpd">
+        <thead>
+          <tr>
+            <th style="width:34%;">Kartu Skenario (Rekaan)</th>
+            <th style="width:66%;">Keputusan &amp; Penerapan Langkah AMAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kartu 1: Pesan Masuk</strong><br><em>“Selamat, kamu menang HP! Kirim alamat dan nomor HP orang tuamu.”</em></td>
+            <td>
+              <select id="d-kasus1">
+                <option value="">-- Pilih Keputusan &amp; Langkah AMAN --</option>
+                <option value="ok">Tolak &amp; tidak mengirim data: (A) Abaikan pesan/tautan, (M) Minta bantuan orang tua/guru, (A) Amankan bukti tangkapan layar, (N) Blokir &amp; laporkan</option>
+                <option value="no">Langsung balas dengan alamat rumah lengkap dan nomor HP orang tua agar hadiah cepat dikirim</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Kartu 2: Teman Baru</strong><br><em>“Kirim fotomu pakai seragam dong!”</em></td>
+            <td>
+              <select id="d-kasus2">
+                <option value="">-- Pilih Keputusan &amp; Langkah AMAN --</option>
+                <option value="ok">Tidak mengirim foto berseragam (Zona Merah): (A) Abaikan permintaan, (M) Minta bantuan orang tua/guru, (A) Amankan bukti pesan, (N) Blokir &amp; laporkan akun</option>
+                <option value="no">Kirim foto berseragam dengan nama sekolah terlihat jelas karena dia mengaku teman sebaya</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Kartu 3: Teman Gim</strong><br><em>“Pinjam kata sandi gim-mu sebentar saja ya.”</em></td>
+            <td>
+              <select id="d-kasus3">
+                <option value="">-- Pilih Keputusan &amp; Langkah AMAN --</option>
+                <option value="ok">Tolak dengan santun (kata sandi rahasia): (A) Abaikan bujukan/jangan beri sandi, (M) Minta bantuan orang tua/guru jika terus memaksa, (A) Amankan bukti chat, (N) Blokir/laporkan bila perlu</option>
+                <option value="no">Pinjamkan kata sandi sebentar saja asalkan dia berjanji tidak memberi tahu siapa pun</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback-mini" id="fb-keg-d"></div>
+    </section>
+
+    <!-- TOMBOL AKSI -->
+    <div class="action-row">
+      <button type="button" class="btn btn-success" onclick="periksaLkpd4CD()">
+        ✅ Periksa LKPD 4C &amp; 4D &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" onclick="resetLkpd4CD()">
+        ↺ Reset Jawaban
+      </button>
+    </div>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-lkpd-4cd" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab4-p2.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 2
+      </a>
+      <a href="Bab4-p2-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P2 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Pertemuan 2 • LKPD 4C & 4D: Kata Sandi Kuat & Langkah AMAN",
+        homeBab: "Bab4-p2.html"
+      });
+    }
+
+    function periksaLkpd4CD() {
+      const hasilBox = document.getElementById("hasil-lkpd-4cd");
+
+      const pw1 = document.getElementById("c-pw1").value;
+      const pw2 = document.getElementById("c-pw2").value;
+      const pw3 = document.getElementById("c-pw3").value;
+      const pw4 = document.getElementById("c-pw4").value;
+      const pw5 = document.getElementById("c-pw5").value;
+
+      const k1 = document.getElementById("r-k1").value.trim();
+      const k2 = document.getElementById("r-k2").value.trim();
+      const k3 = document.getElementById("r-k3").value.trim();
+      const ang = document.getElementById("r-ang").value.trim();
+      const sim = document.getElementById("r-sim").value.trim();
+
+      const k123 = [
+        document.getElementById("d-kasus1").value,
+        document.getElementById("d-kasus2").value,
+        document.getElementById("d-kasus3").value
+      ];
+
+      if (!pw1 || !pw2 || !pw3 || !pw4 || !pw5 || !k1 || !k2 || !k3 || !ang || !sim || k123.some(v => !v)) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = "⚠️ Masih ada kolom pada <strong>Kegiatan C</strong> atau <strong>Kegiatan D</strong> yang belum diisi. Lengkapi semuanya dulu ya!";
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      // Hitung Skor Kegiatan C (50 poin):
+      // 1. 5 evaluasi kata sandi x 4 = 20 poin
+      let poinC = 0;
+      if (pw1 === "lemah") poinC += 4;
+      if (pw2 === "lemah") poinC += 4;
+      if (pw3 === "kuat") poinC += 4;
+      if (pw4 === "lemah") poinC += 4;
+      if (pw5 === "kuat") poinC += 4;
+
+      // 2. Rakitan kata sandi rekaan (gabungan >= 8 karakter, ada angka & simbol) = 15 poin
+      const gabungan = `${k1}${k2}${k3}${ang}${sim}`;
+      const adaAngka = /\d/.test(ang);
+      const adaSimbol = /[^a-zA-Z0-9]/.test(sim);
+      if (gabungan.length >= 8 && adaAngka && adaSimbol) {
+        poinC += 15;
+      } else if (gabungan.length >= 6) {
+        poinC += 8;
+      }
+
+      // 3. Centang 3 aturan benar (c, d, f) dan bukan (a, b, e) = 15 poin
+      const cOk = document.getElementById("at-c").checked;
+      const dOk = document.getElementById("at-d").checked;
+      const fOk = document.getElementById("at-f").checked;
+      const salahCentang = document.getElementById("at-a").checked || document.getElementById("at-b").checked || document.getElementById("at-e").checked;
+      if (cOk && dOk && fOk && !salahCentang) {
+        poinC += 15;
+      } else {
+        if (cOk) poinC += 4;
+        if (dOk) poinC += 4;
+        if (fOk) poinC += 4;
+      }
+
+      const fbC = document.getElementById("fb-keg-c");
+      fbC.style.display = "block";
+      fbC.innerHTML = poinC >= 45
+        ? `✅ <strong>Kegiatan C Hebat (${poinC}/50)!</strong> Contoh rakitanmu: <code>${gabungan}</code> (${gabungan.length} karakter) sudah memenuhi rumus kuat!`
+        : `🔍 <strong>Skor Kegiatan C: ${poinC}/50.</strong> Pastikan 5 penilaian kata sandi tepat, rakitan minimal 8 karakter (3 kata + angka + simbol), dan hanya mencentang aturan (c), (d), dan (f).`;
+
+      // Hitung Skor Kegiatan D (3 kasus x 16.67 = 50 poin)
+      let poinD = 0;
+      if (k123[0] === "ok") poinD += 17;
+      if (k123[1] === "ok") poinD += 17;
+      if (k123[2] === "ok") poinD += 16;
+
+      const fbD = document.getElementById("fb-keg-d");
+      fbD.style.display = "block";
+      fbD.innerHTML = poinD === 50
+        ? "✅ <strong>Kegiatan D Sempurna (50/50)!</strong> Seluruh keputusan aman memakai 4 langkah AMAN telah diterapkan dengan tepat."
+        : `🔍 <strong>Skor Kegiatan D: ${poinD}/50.</strong> Ingat prinsip langkah AMAN: Abaikan, Minta bantuan, Amankan bukti, Nonaktifkan/blokir & laporkan.`;
+
+      const skorTotal = poinC + poinD;
+
+      if (skorTotal >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Hebat! LKPD 4C &amp; 4D Kelompokmu Tuntas.</strong></div>
+          <div class="skor-angka">Skor LKPD 4C–4D: ${skorTotal} / 100</div>
+          <div>Nilai otomatis tersimpan. Silakan lanjut mengerjakan <strong>Latihan P2</strong>!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Periksa catatan pada Kegiatan C &amp; D lalu coba lagi!</strong></div>
+          <div class="skor-angka">Skor LKPD 4C–4D: ${skorTotal} / 100</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 4", "Pertemuan 2", "LKPD P2", skorTotal);
+      }
+    }
+
+    function resetLkpd4CD() {
+      ["c-pw1", "c-pw2", "c-pw3", "c-pw4", "c-pw5", "d-kasus1", "d-kasus2", "d-kasus3"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      ["r-k1", "r-k2", "r-k3", "r-ang", "r-sim"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      ["at-a", "at-b", "at-c", "at-d", "at-e", "at-f"].forEach(id => {
+        document.getElementById(id).checked = false;
+      });
+      ["fb-keg-c", "fb-keg-d"].forEach(id => document.getElementById(id).style.display = "none");
+      const hasilBox = document.getElementById("hasil-lkpd-4cd");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
