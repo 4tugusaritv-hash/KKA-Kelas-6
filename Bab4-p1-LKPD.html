@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 4A &amp; 4B: Tiga Zona Data &amp; Jejak Digital - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD 4 PERTEMUAN 1 BAB 4 === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #d1fae5;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .tugas-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tugas-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tugas-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .poin-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .tugas-card h3 {
+      font-size: 1.14rem;
+      color: #064e3b;
+      margin: 0 0 6px;
+    }
+
+    .tugas-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    /* Grid 12 Kartu Data */
+    .kartu-12-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .kartu-12-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .kartu-12-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kartu-item {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .kartu-item label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .kartu-item select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #059669;
+      font-weight: 700;
+      font-size: 0.83rem;
+      background: #fff;
+    }
+
+    .tabel-lkpd {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      margin-top: 8px;
+    }
+
+    .tabel-lkpd th,
+    .tabel-lkpd td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .tabel-lkpd th {
+      background: #047857;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tabel-lkpd tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .tabel-lkpd select,
+    .tabel-lkpd input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #10b981;
+      background: #fff;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #0f172a;
+      box-sizing: border-box;
+    }
+
+    .aturan-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feedback-mini {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD 4A & 4B -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 4 • PERTEMUAN 1 • LANGKAH 2: LKPD DIGITAL 4A &amp; 4B</span>
+      <h2>LKPD 4 Kegiatan A &amp; B: Tiga Zona Data &amp; Aturan Penjaga Data</h2>
+      <p>Diskusikan bersama kelompokmu: pilah 12 kartu data rekaan ke ● Hijau, ▲ Kuning, atau ■ Merah, jelaskan alasan kasus abu-abu, lalu rumuskan 3 aturan “Penjaga Data” kelas!</p>
+    </section>
+
+    <!-- KEGIATAN A: TIGA ZONA DATA (12 KARTU) -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN A • PILAH 12 KARTU DATA KE TIGA ZONA</span>
+        <span class="poin-badge">Bobot: 50 Poin</span>
+      </div>
+      <h3>1. Tempatkan 12 Kartu Data ke Zona ● Hijau, ▲ Kuning, atau ■ Merah</h3>
+      <p class="tugas-desc">Semua kartu di bawah ini adalah contoh rekaan. Pilih zona yang tepat untuk setiap kartu:</p>
+
+      <div class="kartu-12-grid" id="wadah-12-kartu"></div>
+
+      <div style="margin-top:10px;">
+        <label style="font-size:0.88rem;font-weight:800;color:#064e3b;display:block;margin-bottom:6px;">
+          🔍 Alasan Kelompok pada Kasus Abu-abu (Kartu No. 5: Nama panggilan):
+        </label>
+        <select id="a-alasan-abu" style="width:100%;padding:9px 12px;border-radius:8px;border:1.5px solid #10b981;font-weight:700;">
+          <option value="">-- Pilih alasan kelompokmu --</option>
+          <option value="ok">Nama panggilan masuk Zona ▲ Kuning (tanya dulu): tampak aman sendirian, tetapi berbahaya jika digabung dengan nama sekolah dan foto berseragam</option>
+          <option value="no">Nama panggilan sama saja dengan alamat rumah lengkap dan nomor PIN bank</option>
+        </select>
+      </div>
+      <div class="feedback-mini" id="fb-keg-a"></div>
+    </section>
+
+    <!-- KEGIATAN B: JEJAK DIGITAL & ATURAN PENJAGA DATA -->
+    <section class="tugas-card">
+      <div class="tugas-header">
+        <span class="tugas-badge">KEGIATAN B • JEJAK DIGITAL &amp; ATURAN PENJAGA DATA KELAS</span>
+        <span class="poin-badge">Bobot: 50 Poin</span>
+      </div>
+      <h3>2. Analisis Jejak Digital &amp; Rumuskan Tiga Aturan “Penjaga Data” Kelas</h3>
+      <p class="tugas-desc">Ingat permainan <em>“Kertas Tersebar”</em>: jawab tabel jejak digital, lalu tulis 3 aturan Penjaga Data kelas dengan kalimat singkat yang diawali kata kerja:</p>
+
+      <table class="tabel-lkpd">
+        <tbody>
+          <tr>
+            <td style="width:36%;"><strong>1. Tiga aktivitas digital yang meninggalkan jejak</strong></td>
+            <td>
+              <select id="b-akt">
+                <option value="">-- Pilih jawaban kelompok --</option>
+                <option value="ok">Mengunggah foto/poster, mengirim pesan/komentar di grup, dan mencari atau menonton video online</option>
+                <option value="no">Menyapu lantai kelas, meraut pensil kayu, dan minum air putih dari botol</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. Siapa yang mungkin melihat jejak itu?</strong></td>
+            <td>
+              <select id="b-siapa">
+                <option value="">-- Pilih jawaban kelompok --</option>
+                <option value="ok">Teman, guru, dan bahkan orang asing yang tidak kita kenal jika unggahan tersebar atau terbuka</option>
+                <option value="no">Hanya diri sendiri dan tidak pernah bisa dilihat oleh orang lain sama sekali</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3. Apa akibatnya jika jejak memuat data pribadi?</strong></td>
+            <td>
+              <select id="b-akibat">
+                <option value="">-- Pilih jawaban kelompok --</option>
+                <option value="ok">Identitas dan lokasi kita dapat diketahui orang asing, dan salinan data sulit ditarik kembali meski unggahan asli dihapus</option>
+                <option value="no">Layar Chromebook otomatis berubah menjadi papan tulis kapur</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4. Tiga Aturan “Penjaga Data” Kelas Kami</strong><br><span style="font-size:0.78rem;color:var(--muted);">(Kalimat singkat, diawali kata kerja, dapat dilakukan setiap hari)</span></td>
+            <td>
+              <div class="aturan-inputs">
+                <input type="text" id="b-at1" placeholder="Aturan 1: Contoh: Pilah data pribadi sebelum membagikan karya">
+                <input type="text" id="b-at2" placeholder="Aturan 2: Contoh: Tanya orang tua atau guru sebelum mengirim data zona Kuning">
+                <input type="text" id="b-at3" placeholder="Aturan 3: Contoh: Jaga kerahasiaan kata sandi dan jangan menyebar data teman">
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback-mini" id="fb-keg-b"></div>
+    </section>
+
+    <!-- TOMBOL AKSI -->
+    <div class="action-row">
+      <button type="button" class="btn btn-success" onclick="periksaLkpd4AB()">
+        ✅ Periksa LKPD 4A &amp; 4B &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" onclick="resetLkpd4AB()">
+        ↺ Reset Jawaban
+      </button>
+    </div>
+
+    <!-- PANEL HASIL -->
+    <div id="hasil-lkpd-4ab" class="hasil-panel"></div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab4-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab4-p1-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P1 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Pertemuan 1 • LKPD 4A & 4B: Tiga Zona Data & Jejak Digital",
+        homeBab: "Bab4-p1.html"
+      });
+    }
+
+    const DATA_12_KARTU = [
+      { no: 1, nama: "Alamat rumah", kunci: "merah" },
+      { no: 2, nama: "Hobi", kunci: "hijau" },
+      { no: 3, nama: "Tanggal lahir lengkap", kunci: "kuning" },
+      { no: 4, nama: "Kata sandi", kunci: "merah" },
+      { no: 5, nama: "Nama panggilan", kunci: "kuning" },
+      { no: 6, nama: "Makanan favorit", kunci: "hijau" },
+      { no: 7, nama: "Lokasi saat ini", kunci: "merah" },
+      { no: 8, nama: "Nama lengkap", kunci: "kuning" },
+      { no: 9, nama: "Foto berseragam + nama sekolah terlihat", kunci: "merah" },
+      { no: 10, nama: "Warna favorit", kunci: "hijau" },
+      { no: 11, nama: "Nomor HP", kunci: "merah" },
+      { no: 12, nama: "Nama orang tua", kunci: "kuning" }
+    ];
+
+    function render12Kartu() {
+      const wadah = document.getElementById("wadah-12-kartu");
+      wadah.innerHTML = DATA_12_KARTU.map(item => `
+        <div class="kartu-item" id="box-k-${item.no}">
+          <label for="sel-k-${item.no}">Kartu ${item.no}: ${item.nama}</label>
+          <select id="sel-k-${item.no}">
+            <option value="">-- Pilih Zona --</option>
+            <option value="hijau">● Hijau (Aman dibagikan)</option>
+            <option value="kuning">▲ Kuning (Tanya orang dewasa dulu)</option>
+            <option value="merah">■ Merah (Jangan dibagikan)</option>
+          </select>
+        </div>
+      `).join("");
+    }
+
+    function periksaLkpd4AB() {
+      const hasilBox = document.getElementById("hasil-lkpd-4ab");
+
+      const belumKartu = DATA_12_KARTU.some(k => !document.getElementById(`sel-k-${k.no}`).value);
+      const alasanAbu = document.getElementById("a-alasan-abu").value;
+      const akt = document.getElementById("b-akt").value;
+      const siapa = document.getElementById("b-siapa").value;
+      const akibat = document.getElementById("b-akibat").value;
+      const at1 = document.getElementById("b-at1").value.trim();
+      const at2 = document.getElementById("b-at2").value.trim();
+      const at3 = document.getElementById("b-at3").value.trim();
+
+      if (belumKartu || !alasanAbu || !akt || !siapa || !akibat || !at1 || !at2 || !at3) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = "⚠️ Masih ada kartu data atau kolom pada <strong>Kegiatan A</strong> dan <strong>Kegiatan B</strong> yang belum diisi. Lengkapi semuanya dulu ya!";
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      // Hitung Skor Kegiatan A (12 kartu x 3.5 = 42 poin + alasan abu-abu 8 poin = 50 poin)
+      let benarKartu = 0;
+      DATA_12_KARTU.forEach(item => {
+        const sel = document.getElementById(`sel-k-${item.no}`);
+        const box = document.getElementById(`box-k-${item.no}`);
+        if (sel.value === item.kunci) {
+          benarKartu++;
+          box.style.borderColor = "#10b981";
+          box.style.background = "#ecfdf5";
+        } else {
+          box.style.borderColor = "#ef4444";
+          box.style.background = "#fef2f2";
+        }
+      });
+
+      let poinA = Math.round((benarKartu / 12) * 42);
+      if (alasanAbu === "ok") poinA += 8;
+
+      const fbA = document.getElementById("fb-keg-a");
+      fbA.style.display = "block";
+      fbA.innerHTML = poinA === 50
+        ? "✅ <strong>Kegiatan A Sempurna (50/50)!</strong> Semua 12 kartu data berada di zona yang tepat dan alasan kasus abu-abu jelas."
+        : `🔍 <strong>Skor Kegiatan A: ${poinA}/50 (${benarKartu}/12 kartu tepat).</strong> Periksa kartu yang berkotak merah di atas!`;
+
+      // Hitung Skor Kegiatan B (3 pilihan x 10 = 30 poin + 3 aturan x 6.67 = 20 poin)
+      let poinB = 0;
+      if (akt === "ok") poinB += 10;
+      if (siapa === "ok") poinB += 10;
+      if (akibat === "ok") poinB += 10;
+      if (at1.length >= 6) poinB += 7;
+      if (at2.length >= 6) poinB += 7;
+      if (at3.length >= 6) poinB += 6;
+
+      const fbB = document.getElementById("fb-keg-b");
+      fbB.style.display = "block";
+      fbB.innerHTML = poinB === 50
+        ? "✅ <strong>Kegiatan B Sempurna (50/50)!</strong> Pemahaman jejak digital dan tiga aturan Penjaga Data kelas sudah lengkap."
+        : `🔍 <strong>Skor Kegiatan B: ${poinB}/50.</strong> Pastikan pilihan analisis jejak digital tepat dan ketiga aturan ditulis dengan kalimat yang jelas.`;
+
+      const skorTotal = poinA + poinB;
+
+      if (skorTotal >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Hebat! LKPD 4A &amp; 4B Kelompokmu Tuntas.</strong></div>
+          <div class="skor-angka">Skor LKPD 4A–4B: ${skorTotal} / 100</div>
+          <div>Nilai otomatis tersimpan. Silakan lanjut mengerjakan <strong>Latihan P1</strong>!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Perbaiki kartu yang berkotak merah di atas lalu periksa ulang!</strong></div>
+          <div class="skor-angka">Skor LKPD 4A–4B: ${skorTotal} / 100</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 4", "Pertemuan 1", "LKPD P1", skorTotal);
+      }
+    }
+
+    function resetLkpd4AB() {
+      DATA_12_KARTU.forEach(item => {
+        document.getElementById(`sel-k-${item.no}`).value = "";
+        const box = document.getElementById(`box-k-${item.no}`);
+        box.style.borderColor = "#cbd5e1";
+        box.style.background = "#f8fafc";
+      });
+      ["a-alasan-abu", "b-akt", "b-siapa", "b-akibat"].forEach(id => document.getElementById(id).value = "");
+      ["b-at1", "b-at2", "b-at3"].forEach(id => document.getElementById(id).value = "");
+      ["fb-keg-a", "fb-keg-b"].forEach(id => document.getElementById(id).style.display = "none");
+      const hasilBox = document.getElementById("hasil-lkpd-4ab");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    render12Kartu();
+  </script>
+</body>
+</html>
