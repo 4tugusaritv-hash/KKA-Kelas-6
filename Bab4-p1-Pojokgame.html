@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pojok Game P1 Bab 4: Detektif Zona Data - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS POJOK GAME PERTEMUAN 1 BAB 4 === */
+    .game-hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #059669 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+    }
+
+    .game-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .game-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .game-hero p {
+      color: #d1fae5;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .game-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .game-box h3 {
+      margin: 0 0 8px;
+      color: #064e3b;
+      font-size: 1.14rem;
+    }
+
+    .misi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .misi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .misi-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .misi-card.benar {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+
+    .misi-card.salah {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .misi-card select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #059669;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    .mini-fb {
+      display: none;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+    }
+
+    .skor-total-box {
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER POJOK GAME P1 -->
+    <section class="game-hero">
+      <span class="pill-top">BAB 4 • PERTEMUAN 1 • LANGKAH 4: POJOK GAME</span>
+      <h2>Pojok Game: Detektif Zona Data &amp; Jejak Digital</h2>
+      <p>Uji ketajaman analisismu dalam <strong>5 misi lapangan</strong>: tentukan zona yang tepat untuk setiap informasi rekaan maupun kombinasi data berikut!</p>
+    </section>
+
+    <section class="game-box">
+      <h3>🕵️‍♂️ 5 Misi Detektif Penjaga Data</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin:0;">Pilih keputusan zona yang paling aman untuk setiap situasi di bawah ini:</p>
+
+      <div class="misi-grid">
+        <!-- MISI 1 -->
+        <article class="misi-card" id="m-card-1">
+          <div>
+            <span style="font-size:0.75rem;font-weight:800;background:#d1fae5;color:#065f46;padding:3px 9px;border-radius:999px;">MISI 1 • PROFIL GIM</span>
+            <p style="margin:8px 0 0;font-size:0.9rem;font-weight:700;">
+              Teman bermain gim bertanya: <em>“Apa warna dan makanan favoritmu?”</em>
+            </p>
+          </div>
+          <div>
+            <select id="sel-m1">
+              <option value="">-- Pilih Zona --</option>
+              <option value="hijau">● Zona Hijau (Aman dibagikan)</option>
+              <option value="kuning">▲ Zona Kuning (Tanya orang dewasa dulu)</option>
+              <option value="merah">■ Zona Merah (Jangan dibagikan)</option>
+            </select>
+            <div class="mini-fb" id="fb-m1" style="margin-top:8px;"></div>
+          </div>
+        </article>
+
+        <!-- MISI 2 -->
+        <article class="misi-card" id="m-card-2">
+          <div>
+            <span style="font-size:0.75rem;font-weight:800;background:#d1fae5;color:#065f46;padding:3px 9px;border-radius:999px;">MISI 2 • PENDAFTARAN LOMBA</span>
+            <p style="margin:8px 0 0;font-size:0.9rem;font-weight:700;">
+              Formulir lomba menggambar daring meminta: <em>“Nama lengkap peserta dan tanggal lahir lengkap”</em>.
+            </p>
+          </div>
+          <div>
+            <select id="sel-m2">
+              <option value="">-- Pilih Zona --</option>
+              <option value="hijau">● Zona Hijau (Aman dibagikan)</option>
+              <option value="kuning">▲ Zona Kuning (Tanya orang dewasa dulu)</option>
+              <option value="merah">■ Zona Merah (Jangan dibagikan)</option>
+            </select>
+            <div class="mini-fb" id="fb-m2" style="margin-top:8px;"></div>
+          </div>
+        </article>
+
+        <!-- MISI 3 -->
+        <article class="misi-card" id="m-card-3">
+          <div>
+            <span style="font-size:0.75rem;font-weight:800;background:#d1fae5;color:#065f46;padding:3px 9px;border-radius:999px;">MISI 3 • LOKASI &amp; ALAMAT</span>
+            <p style="margin:8px 0 0;font-size:0.9rem;font-weight:700;">
+              Seseorang di grup obrolan meminta: <em>“Kirim titik lokasi saat ini dan alamat rumahmu!”</em>
+            </p>
+          </div>
+          <div>
+            <select id="sel-m3">
+              <option value="">-- Pilih Zona --</option>
+              <option value="hijau">● Zona Hijau (Aman dibagikan)</option>
+              <option value="kuning">▲ Zona Kuning (Tanya orang dewasa dulu)</option>
+              <option value="merah">■ Zona Merah (Jangan dibagikan)</option>
+            </select>
+            <div class="mini-fb" id="fb-m3" style="margin-top:8px;"></div>
+          </div>
+        </article>
+
+        <!-- MISI 4 -->
+        <article class="misi-card" id="m-card-4">
+          <div>
+            <span style="font-size:0.75rem;font-weight:800;background:#d1fae5;color:#065f46;padding:3px 9px;border-radius:999px;">MISI 4 • PENGGABUNGAN DATA</span>
+            <p style="margin:8px 0 0;font-size:0.9rem;font-weight:700;">
+              Mengunggah foto memakai seragam dengan nama sekolah terlihat jelas sambil menulis nama panggilan.
+            </p>
+          </div>
+          <div>
+            <select id="sel-m4">
+              <option value="">-- Pilih Zona --</option>
+              <option value="hijau">● Zona Hijau (Aman dibagikan)</option>
+              <option value="kuning">▲ Zona Kuning (Tanya orang dewasa dulu)</option>
+              <option value="merah">■ Zona Merah (Jangan dibagikan)</option>
+            </select>
+            <div class="mini-fb" id="fb-m4" style="margin-top:8px;"></div>
+          </div>
+        </article>
+
+        <!-- MISI 5 -->
+        <article class="misi-card" id="m-card-5" style="grid-column:1 / -1;">
+          <div>
+            <span style="font-size:0.75rem;font-weight:800;background:#d1fae5;color:#065f46;padding:3px 9px;border-radius:999px;">MISI 5 • JEJAK DIGITAL</span>
+            <p style="margin:8px 0 0;font-size:0.9rem;font-weight:700;">
+              Rani tidak sengaja mengunggah nomor HP keluarganya ke komentar publik, lalu segera menghapus komentar itu 2 menit kemudian. Apakah jejak digitalnya pasti sudah hilang 100%?
+            </p>
+          </div>
+          <div>
+            <select id="sel-m5">
+              <option value="">-- Pilih Analisis Detektif --</option>
+              <option value="belum">Belum tentu hilang: salinan atau tangkapan layar bisa tetap tersisa meskipun unggahan asli sudah dihapus</option>
+              <option value="hilang">Pasti hilang 100% dan tidak ada seorang pun yang sempat melihatnya</option>
+            </select>
+            <div class="mini-fb" id="fb-m5" style="margin-top:8px;"></div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="button" class="btn btn-success" style="flex:1 1 220px;" onclick="periksaDetektifZona()">
+          🕵️‍♂️ Periksa Analisis Detektif &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" style="flex:1 1 220px;" onclick="resetDetektifZona()">
+          ↺ Reset Pilihan
+        </button>
+      </div>
+    </section>
+
+    <!-- TOTAL SKOR POJOK GAME P1 -->
+    <div class="skor-total-box">
+      <div style="font-size:0.9rem;font-weight:700;color:#065f46;">SKOR DETEKTIF ZONA DATA (GAME P1)</div>
+      <div style="font-size:1.9rem;font-weight:900;color:#047857;" id="skor-game-p1">0 / 100</div>
+      <div style="font-size:0.85rem;color:#065f46;" id="ket-game-p1">Selesaikan kelima misi detektif di atas!</div>
+    </div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab4-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab4-p2.html" class="btn btn-success" style="text-decoration:none;">
+        Lanjut ke Pertemuan 2 →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 4 • Pertemuan 1 • Pojok Game: Detektif Zona Data",
+        homeBab: "Bab4-p1.html"
+      });
+    }
+
+    function periksaDetektifZona() {
+      const kunci = {
+        m1: { ans: "hijau", ket: "Tepat! Warna dan makanan favorit adalah informasi umum di ● Zona Hijau." },
+        m2: { ans: "kuning", ket: "Tepat! Nama lengkap dan tanggal lahir lengkap masuk ▲ Zona Kuning—tanya orang tua atau guru dulu." },
+        m3: { ans: "merah", ket: "Tepat! Lokasi saat ini dan alamat rumah adalah data ■ Zona Merah yang dilarang dibagikan." },
+        m4: { ans: "merah", ket: "Tepat! Foto berseragam + nama sekolah terlihat termasuk ■ Zona Merah karena mengungkap identitas & lokasi sekolah." },
+        m5: { ans: "belum", ket: "Tepat! Salah satu sifat jejak digital adalah salinan dapat tersisa meski unggahan asli dihapus." }
+      };
+
+      if (["m1", "m2", "m3", "m4", "m5"].some(k => !document.getElementById(`sel-${k}`).value)) {
+        document.getElementById("ket-game-p1").textContent = "⚠️ Pilih jawaban untuk semua 5 misi terlebih dahulu!";
+        return;
+      }
+
+      let skor = 0;
+      ["m1", "m2", "m3", "m4", "m5"].forEach(k => {
+        const val = document.getElementById(`sel-${k}`).value;
+        const card = document.getElementById(`m-card-${k.replace("m", "")}`);
+        const fb = document.getElementById(`fb-${k}`);
+        card.classList.remove("benar", "salah");
+        fb.style.display = "block";
+
+        if (val === kunci[k].ans) {
+          skor += 20;
+          card.classList.add("benar");
+          fb.innerHTML = `✅ ${kunci[k].ket}`;
+        } else {
+          card.classList.add("salah");
+          fb.innerHTML = `❌ Belum tepat. ${kunci[k].ket}`;
+        }
+      });
+
+      document.getElementById("skor-game-p1").textContent = `${skor} / 100`;
+      document.getElementById("ket-game-p1").textContent = skor >= 80
+        ? "🎉 Luar biasa! Kamu berhasil menuntaskan misi Detektif Zona Data. Nilai otomatis tersimpan!"
+        : "🔍 Periksa catatan pada kartu merah dan coba lagi sampai seluruh misi tepat!";
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 4", "Pertemuan 1", "Game P1", skor);
+      }
+    }
+
+    function resetDetektifZona() {
+      ["m1", "m2", "m3", "m4", "m5"].forEach(k => {
+        document.getElementById(`sel-${k}`).value = "";
+        document.getElementById(`m-card-${k.replace("m", "")}`).classList.remove("benar", "salah");
+        document.getElementById(`fb-${k}`).style.display = "none";
+      });
+      document.getElementById("skor-game-p1").textContent = "0 / 100";
+      document.getElementById("ket-game-p1").textContent = "Selesaikan kelima misi detektif di atas!";
+    }
+  </script>
+</body>
+</html>
