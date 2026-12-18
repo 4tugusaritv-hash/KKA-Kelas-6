@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P1 Bab 6: Robot Pemilah Sampah - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .materi-hero {
+      background: linear-gradient(135deg, #047857 0%, #0d9488 60%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.22);
+    }
+    .materi-hero .pill-top {
+      display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .materi-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .materi-hero p { color: #ecfdf5; font-size: 0.94rem; margin: 0; line-height: 1.55; }
+
+    .materi-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .materi-card h3 { color: #047857; font-size: 1.16rem; margin: 0 0 10px; }
+    .materi-card p { font-size: 0.94rem; line-height: 1.65; margin: 0 0 12px; }
+
+    .peran-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0; }
+    @media (max-width: 780px) { .peran-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .peran-grid { grid-template-columns: 1fr; } }
+    .peran-card {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .peran-card .ikon { font-size: 1.9rem; margin-bottom: 6px; }
+    .peran-card h4 { margin: 0 0 4px; color: #0f172a; font-size: 0.95rem; }
+    .peran-card p { margin: 0; font-size: 0.83rem; color: var(--muted); }
+
+    .banding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+    @media (max-width: 640px) { .banding-grid { grid-template-columns: 1fr; } }
+    .banding-box { border-radius: 12px; padding: 14px 16px; border: 2px solid; font-size: 0.9rem; }
+    .banding-box.salah { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
+    .banding-box.benar { background: #ecfdf5; border-color: #6ee7b7; color: #064e3b; }
+    .banding-box pre {
+      margin: 8px 0; padding: 10px; border-radius: 8px; background: rgba(255,255,255,0.8);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; overflow-x: auto;
+    }
+
+    .info-abu {
+      background: #fffbeb; border: 1.5px solid #fcd34d; border-left: 5px solid #d97706;
+      border-radius: 12px; padding: 14px 16px; font-size: 0.9rem; color: #78350f; margin-top: 12px;
+    }
+
+    .alur-mini {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 18px; margin-top: 12px;
+    }
+    .sym-oval {
+      background: #fef3c7; border: 2px solid #d97706; border-radius: 999px;
+      padding: 6px 24px; font-weight: 800; font-size: 0.86rem; color: #78350f;
+    }
+    .sym-box {
+      background: #dbeafe; border: 2px solid #2563eb; border-radius: 8px;
+      padding: 8px 18px; font-weight: 700; font-size: 0.86rem; color: #1e3a8a;
+    }
+    .sym-diamond {
+      background: #fde68a; border: 2px solid #b45309; border-radius: 8px;
+      padding: 8px 18px; font-weight: 800; font-size: 0.86rem; color: #78350f;
+    }
+
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="materi-hero">
+      <span class="pill-top">BAB 6 • PERTEMUAN 1 • LANGKAH 1: MEMAHAMI KONSEP</span>
+      <h2>Masalah, 4 Peran, Sensor Ciri, &amp; Bagan Alur</h2>
+      <p>Pahami mengapa robot hanya menerima ciri dari sensor, bagaimana membagi peran kelompok, dan cara menyusun program kertas serta bagan alurnya.</p>
+    </section>
+
+    <section class="materi-card">
+      <h3>A. Masalah Proyek &amp; 4 Peran Bergilir</h3>
+      <p>Sekolah punya dua tempat sampah: <strong>HIJAU</strong> (organik / mudah terurai) dan <strong>BIRU</strong> (anorganik / sulit terurai). Kelompokmu merancang <strong>Robot Pemilah Sampah</strong> dengan 4 peran yang <strong>bergilir setiap uji</strong>:</p>
+      <div class="peran-grid">
+        <div class="peran-card"><div class="ikon">✏️</div><h4>Pemrogram</h4><p>Menulis program kertas dan bagan alur.</p></div>
+        <div class="peran-card"><div class="ikon">👁️</div><h4>Sensor</h4><p>Melaporkan <strong>ciri benda</strong>, bukan namanya.</p></div>
+        <div class="peran-card"><div class="ikon">🤖</div><h4>Robot</h4><p>Menjalankan program <strong>secara harfiah</strong>.</p></div>
+        <div class="peran-card"><div class="ikon">📋</div><h4>Pencatat &amp; Jubir</h4><p>Mencatat bug dan menjadi penyaji.</p></div>
+      </div>
+    </section>
+
+    <section class="materi-card">
+      <h3>B. Menjaga agar Sensor Tetap “Sensor”</h3>
+      <p>Kesalahan paling sering adalah menulis <strong>nama benda</strong> di program. Komputer hanya menerima <strong>data ciri</strong> dari sensor (seperti bahan, ukuran, mudah terurai atau tidak).</p>
+
+      <div class="banding-grid">
+        <div class="banding-box salah">
+          <strong>✗ Salah: Memakai nama benda</strong>
+          <pre>JIKA benda = kulit jeruk
+   MAKA letakkan di HIJAU</pre>
+          <p style="margin:0;font-size:0.84rem;">Kalau bendanya diganti daun kering, program ini tidak berlaku lagi.</p>
+        </div>
+        <div class="banding-box benar">
+          <strong>✓ Benar: Memakai ciri dari sensor</strong>
+          <pre>JIKA mudah terurai
+   MAKA letakkan di HIJAU</pre>
+          <p style="margin:0;font-size:0.84rem;">Bekerja untuk benda apa pun yang cirinya mudah terurai, bahkan benda baru!</p>
+        </div>
+      </div>
+
+      <div class="info-abu">
+        <strong>ℹ️ Kasus Abu-abu (Kertas &amp; Kain):</strong> Kertas dan kain berasal dari bahan alami, tetapi biasanya dikumpulkan untuk didaur ulang. Kelompokmu boleh menambah cabang ketiga atau memutuskannya dengan alasan yang konsisten.
+      </div>
+    </section>
+
+    <section class="materi-card">
+      <h3>C. Contoh Program Kertas &amp; Bagan Alur</h3>
+      <p>Program wajib memuat minimal satu <code>ULANGI</code> dan satu <code>JIKA–MAKA–JIKA TIDAK</code>. Bagan alur memakai <strong>oval</strong> (MULAI/SELESAI), <strong>kotak</strong> (langkah), <strong>belah ketupat</strong> (pertanyaan), dan <strong>panah</strong> (arah):</p>
+      <div class="alur-mini">
+        <div class="sym-oval">MULAI</div>
+        <div>↓</div>
+        <div class="sym-box">Ambil satu benda → Sensor baca ciri</div>
+        <div>↓</div>
+        <div class="sym-diamond">◇ Mudah terurai?</div>
+        <div style="font-size:0.84rem;font-weight:700;color:#065f46;">YA → Taruh di HIJAU &nbsp;|&nbsp; TIDAK → Taruh di BIRU</div>
+        <div>↓</div>
+        <div class="sym-diamond">◇ Masih ada benda? (YA = ULANGI ke atas)</div>
+        <div>↓ TIDAK</div>
+        <div class="sym-oval">SELESAI</div>
+      </div>
+    </section>
+
+    <div class="nav-footer">
+      <a href="Bab6-p1.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Menu Pertemuan 1</a>
+      <a href="Bab6-p1-LKPD.html" class="btn btn-primary" style="text-decoration:none;">Lanjut ke LKPD 6A–6E (Langkah 2) →</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 6 • Pertemuan 1 • Materi", homeBab: "Bab6-p1.html" });
+    }
+  </script>
+</body>
+</html>
