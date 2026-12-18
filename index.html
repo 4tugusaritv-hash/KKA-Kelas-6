@@ -5,6 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal Belajar KKA Kelas 6 - SD Negeri 4 Tugusari</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .akses-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .akses-banner.bebas {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .fitur-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .fitur-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .fitur-chip.off {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .bab-card.locked {
+      opacity: 0.62;
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .bab-card.locked .bab-tag {
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .btn-locked {
+      width: 100%;
+      background: #cbd5e1;
+      color: #475569;
+      cursor: not-allowed;
+      border: none;
+      text-align: center;
+    }
+    .tab-btn.locked-tab {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .info-akses-mini {
+      font-size: 0.8rem;
+      color: #334155;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -28,15 +90,19 @@
                 <span style="font-size:0.8rem; color:var(--muted);">Khusus Jam Pelajaran Kelas</span>
               </div>
             </div>
-            <p>Masuk saat jam pelajaran berlangsung setelah kelas dibuka oleh guru.</p>
+            <p>Masuk saat jam pelajaran berlangsung sesuai bab dan fitur yang dibuka guru.</p>
             <ul class="room-features">
               <li>Pilih nama panggilan dari daftar kelas</li>
-              <li>Skor LKPD, Latihan &amp; Kuis masuk rekap</li>
+              <li>Akses bab, pertemuan &amp; fitur sesuai arahan guru</li>
+              <li>Skor tugas masuk rekap nilai kelas</li>
             </ul>
             <div class="status-kelas-bar">
-              <span id="status-kelas-box" style="font-weight:600; font-size:0.84rem; color:#b45309;">
-                Memeriksa status kelas...
-              </span>
+              <div>
+                <span id="status-kelas-box" style="font-weight:600; font-size:0.84rem; color:#b45309;">
+                  Memeriksa status kelas...
+                </span>
+                <div id="info-buka-room" class="info-akses-mini" style="display:none;"></div>
+              </div>
               <button type="button" class="btn btn-outline" style="min-height:32px; padding:4px 10px; font-size:0.78rem;" onclick="cekStatusKelas()">
                 Segarkan
               </button>
@@ -61,10 +127,10 @@
                 <span style="font-size:0.8rem; color:var(--muted);">Belajar Mandiri Kapan Saja</span>
               </div>
             </div>
-            <p>Terbuka 24 jam untuk belajar ulang di rumah atau latihan mandiri tanpa menunggu guru.</p>
+            <p>Terbuka 24 jam untuk belajar ulang materi dan bermain game edukasi di rumah.</p>
             <ul class="room-features">
-              <li>Akses penuh 12 Bab (Semester 1 &amp; 2)</li>
-              <li>Materi, LKPD, Latihan &amp; Pojok Game</li>
+              <li>Hanya akses <strong>Materi</strong> &amp; <strong>Pojok Game</strong></li>
+              <li>LKPD, Latihan &amp; Ulangan khusus Room Murid</li>
               <li>Tanpa login &amp; tidak memengaruhi nilai</li>
             </ul>
           </div>
@@ -83,9 +149,9 @@
             </div>
             <p>Khusus guru pengampu KKA Kelas 6 menggunakan akun Google terdaftar.</p>
             <ul class="room-features">
-              <li>Buka / tutup akses Room Murid</li>
-              <li>Rekap nilai otomatis &amp; input UTS/UAS</li>
-              <li>Panduan mengajar &amp; kunci jawaban</li>
+              <li>Atur &amp; buka akses bab/pertemuan/fitur</li>
+              <li>Token Ulangan Harian &amp; nilai tambahan</li>
+              <li>Rekap nilai otomatis &amp; panduan mengajar</li>
             </ul>
           </div>
           <a href="Admin.html" class="btn btn-warning" style="width:100%; text-align:center;">Login Ruang Guru</a>
@@ -96,13 +162,18 @@
 
     <!-- TAMPILAN 2: DAFTAR MATERI SEMESTER 1 & 2 (12 BAB) -->
     <section id="view-materi" style="display:none;">
-      <div class="card" style="margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+      <div class="card" style="margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <div>
           <h2 id="sapaan-belajar" style="margin-bottom:2px;">Daftar Materi KKA Kelas 6</h2>
           <span id="sub-sapaan" style="font-size:0.88rem; color:var(--muted);">Pilih semester dan bab yang akan dipelajari</span>
         </div>
-        <button type="button" class="btn btn-home" onclick="kembaliKeRoom()">← Ganti Room</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btn-refresh-akses" class="btn btn-outline" style="display:none;" onclick="segarkanAksesMurid(true)">Segarkan Akses</button>
+          <button type="button" class="btn btn-home" onclick="kembaliKeRoom()">← Ganti Room</button>
+        </div>
       </div>
+
+      <div id="banner-akses" class="akses-banner" style="display:none;"></div>
 
       <div class="semester-tabs">
         <button type="button" class="tab-btn active" id="tab-s1" onclick="pilihSemester(1)">Semester 1 (Bab 1 – 6)</button>
@@ -117,6 +188,20 @@
   <script src="app.js"></script>
   <script>
     initHalaman({ isIndex: true, judul: "Portal Belajar KKA Kelas 6" });
+
+    const DEFAULT_KELAS_CONFIG = {
+      sem: 1,
+      bab: "all",
+      pertemuan: "all",
+      fitur: ["Materi", "LKPD", "Latihan", "Game"],
+      mode_kerja: "kelompok",
+      catatan: ""
+    };
+    const FITUR_BEBAS = ["Materi", "Game"];
+    const SEMUA_FITUR = ["Materi", "LKPD", "Latihan", "Game", "Ulangan"];
+
+    let kelasConfigAktif = bacaCacheConfig();
+    let uhAktifMap = bacaCacheUH();
 
     const DAFTAR_BAB = [
       // === SEMESTER 1 (SESUAI MODUL AJAR BAB 1–6) ===
@@ -157,64 +242,134 @@
         meta: "🤖 2 Pertemuan (P14–P15, 4 JP) • Proyek & Presentasi (Tanpa UH)"
       },
 
-      // === SEMESTER 2 (SESUAI DRAF AWAL) ===
+      // === SEMESTER 2 ===
       {
         bab: 7, sem: 2,
         judul: "Cara Kerja Data & Pola pada AI",
         deskripsi: "Data sebagai bahan belajar AI dan pengenalan pola.",
-        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+        meta: "📚 3 Pertemuan • Ulangan Harian"
       },
       {
         bab: 8, sem: 2,
         judul: "Melatih Model AI Sederhana",
         deskripsi: "Mengumpulkan sampel data, melatih, dan menguji akurasi.",
-        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+        meta: "📚 3 Pertemuan • Ulangan Harian"
       },
       {
         bab: 9, sem: 2,
         judul: "Etika & Tanggung Jawab Penggunaan AI",
         deskripsi: "Kejujuran belajar, hak cipta, dan memeriksa jawaban AI.",
-        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+        meta: "📚 3 Pertemuan • Ulangan Harian"
       },
       {
         bab: 10, sem: 2,
         judul: "Pemecahan Masalah dengan Simulasi",
         deskripsi: "Membuat model masalah nyata dan menguji variabel.",
-        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+        meta: "📚 3 Pertemuan • Ulangan Harian"
       },
       {
         bab: 11, sem: 2,
         judul: "Kolaborasi Proyek Digital",
         deskripsi: "Pembagian peran tim, prototipe solusi, dan perbaikan karya.",
-        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+        meta: "📚 3 Pertemuan • Ulangan Harian"
       },
       {
         bab: 12, sem: 2,
         judul: "Pameran Karya & Proyek Akhir",
         deskripsi: "Finalisasi karya KKA Kelas 6 dan gelar karya kelas.",
-        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+        meta: "📚 3 Pertemuan • Proyek Akhir"
       }
     ];
 
+    function escHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function bacaCacheConfig() {
+      try {
+        const raw = sessionStorage.getItem("kka_kelas_config");
+        if (raw) return Object.assign({}, DEFAULT_KELAS_CONFIG, JSON.parse(raw));
+      } catch (e) {}
+      return Object.assign({}, DEFAULT_KELAS_CONFIG);
+    }
+
+    function bacaCacheUH() {
+      try {
+        const raw = sessionStorage.getItem("kka_uh_aktif");
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {};
+    }
+
+    function simpanCacheStatus(data) {
+      if (data.kelas_config && typeof data.kelas_config === "object") {
+        kelasConfigAktif = Object.assign({}, DEFAULT_KELAS_CONFIG, data.kelas_config);
+        sessionStorage.setItem("kka_kelas_config", JSON.stringify(kelasConfigAktif));
+      }
+      if (data.uh_aktif && typeof data.uh_aktif === "object") {
+        uhAktifMap = data.uh_aktif;
+        sessionStorage.setItem("kka_uh_aktif", JSON.stringify(uhAktifMap));
+      }
+    }
+
+    function labelFitur(f) {
+      if (f === "Game") return "Pojok Game";
+      if (f === "Ulangan") return "Ulangan Harian";
+      return f;
+    }
+
+    function getSemDiizinkanMurid() {
+      if (kelasConfigAktif.bab && kelasConfigAktif.bab !== "all") {
+        const found = DAFTAR_BAB.find(b => String(b.bab) === String(kelasConfigAktif.bab));
+        if (found) return found.sem;
+      }
+      return Number(kelasConfigAktif.sem) === 2 ? 2 : 1;
+    }
+
+    function ringkasanConfigTeks() {
+      const sem = getSemDiizinkanMurid();
+      const babTeks = kelasConfigAktif.bab === "all"
+        ? `Semua Bab Semester ${sem}`
+        : `Bab ${kelasConfigAktif.bab}`;
+      const pTeks = kelasConfigAktif.pertemuan === "all"
+        ? "Semua Pertemuan"
+        : `Pertemuan ${kelasConfigAktif.pertemuan}`;
+      const fiturArr = Array.isArray(kelasConfigAktif.fitur) ? kelasConfigAktif.fitur : [];
+      const fTeks = fiturArr.length ? fiturArr.map(labelFitur).join(", ") : "Tidak ada";
+      return { babTeks, pTeks, fTeks, fiturArr };
+    }
+
     async function cekStatusKelas() {
       const box = document.getElementById("status-kelas-box");
+      const infoMini = document.getElementById("info-buka-room");
       const form = document.getElementById("form-murid");
       const selectNama = document.getElementById("input-nama-murid");
 
       box.textContent = "Memeriksa status kelas...";
       box.style.color = "#b45309";
+      infoMini.style.display = "none";
 
       try {
         const res = await fetch(`${CONFIG.SCRIPT_URL}?action=status_kelas`);
         const data = await res.json();
+        simpanCacheStatus(data);
 
         if (data.dibuka) {
           box.textContent = "🟢 Kelas Dibuka";
           box.style.color = "#059669";
 
+          const r = ringkasanConfigTeks();
+          infoMini.innerHTML = `Dibuka: <strong>${escHtml(r.babTeks)}</strong> • ${escHtml(r.pTeks)}<br>Fitur: ${escHtml(r.fTeks)}`;
+          infoMini.style.display = "block";
+
           if (Array.isArray(data.murid) && data.murid.length > 0) {
             selectNama.innerHTML = `<option value="">-- Pilih Nama Panggilanmu --</option>` +
-              data.murid.map(nama => `<option value="${nama}">${nama}</option>`).join("");
+              data.murid.map(nama => `<option value="${escHtml(nama)}">${escHtml(nama)}</option>`).join("");
             form.style.display = "block";
           } else {
             box.textContent = "Daftar murid kosong";
@@ -233,6 +388,26 @@
       }
     }
 
+    async function segarkanAksesMurid(tampilPesan = false) {
+      try {
+        const res = await fetch(`${CONFIG.SCRIPT_URL}?action=status_kelas`);
+        const data = await res.json();
+        simpanCacheStatus(data);
+
+        if (!data.dibuka) {
+          alert("Kelas telah ditutup oleh guru. Kamu akan kembali ke halaman utama.");
+          kembaliKeRoom();
+          return;
+        }
+        sessionStorage.setItem("kka_fitur_izin", JSON.stringify(kelasConfigAktif.fitur || []));
+        renderBannerAkses();
+        pilihSemester(getSemDiizinkanMurid());
+        if (tampilPesan) alert("Akses kelas berhasil diperbarui.");
+      } catch (e) {
+        if (tampilPesan) alert("Gagal menyegarkan akses kelas. Cek koneksi internet.");
+      }
+    }
+
     function masukMurid() {
       const nama = document.getElementById("input-nama-murid").value;
       if (!nama) {
@@ -241,21 +416,50 @@
       }
       sessionStorage.setItem("kka_mode", "murid");
       sessionStorage.setItem("kka_nama", nama);
+      sessionStorage.setItem("kka_kelas_config", JSON.stringify(kelasConfigAktif));
+      sessionStorage.setItem("kka_uh_aktif", JSON.stringify(uhAktifMap));
+      sessionStorage.setItem("kka_fitur_izin", JSON.stringify(kelasConfigAktif.fitur || []));
+      sessionStorage.setItem("kka_semester", String(getSemDiizinkanMurid()));
       tampilkanDaftarBab();
     }
 
     function masukBebas() {
       sessionStorage.setItem("kka_mode", "bebas");
       sessionStorage.removeItem("kka_nama");
+      sessionStorage.setItem("kka_fitur_izin", JSON.stringify(FITUR_BEBAS));
       tampilkanDaftarBab();
     }
 
     function kembaliKeRoom() {
       sessionStorage.removeItem("kka_mode");
       sessionStorage.removeItem("kka_nama");
+      sessionStorage.removeItem("kka_fitur_izin");
       document.getElementById("view-materi").style.display = "none";
       document.getElementById("view-rooms").style.display = "block";
       cekStatusKelas();
+    }
+
+    function renderBannerAkses() {
+      const mode = sessionStorage.getItem("kka_mode");
+      const banner = document.getElementById("banner-akses");
+      const btnRefresh = document.getElementById("btn-refresh-akses");
+
+      if (mode === "murid") {
+        const r = ringkasanConfigTeks();
+        const modeKerja = kelasConfigAktif.mode_kerja === "individu" ? "Individu" : "Kelompok";
+        const catatanHtml = kelasConfigAktif.catatan
+          ? `<br><strong>Pesan guru:</strong> ${escHtml(kelasConfigAktif.catatan)}`
+          : "";
+        banner.className = "akses-banner";
+        banner.innerHTML = `<strong>Akses Kelas Saat Ini:</strong> ${escHtml(r.babTeks)} • ${escHtml(r.pTeks)} • Mode ${modeKerja}<br><strong>Fitur dibuka:</strong> ${escHtml(r.fTeks)}${catatanHtml}`;
+        banner.style.display = "block";
+        btnRefresh.style.display = "inline-flex";
+      } else {
+        banner.className = "akses-banner bebas";
+        banner.innerHTML = `<strong>Mode Belajar Bebas:</strong> Kamu hanya dapat mengakses <strong>Materi</strong> dan <strong>Pojok Game</strong>. LKPD, Latihan, dan Ulangan Harian hanya dibuka di Room Murid.`;
+        banner.style.display = "block";
+        btnRefresh.style.display = "none";
+      }
     }
 
     function tampilkanDaftarBab() {
@@ -269,43 +473,107 @@
 
       if (mode === "murid" && nama) {
         sapaan.textContent = `Halo ${nama}, Selamat Belajar!`;
-        subSapaan.textContent = "Mode Kelas Aktif — Skor LKPD, Latihan, dan Ulangan otomatis tercatat.";
+        subSapaan.textContent = "Mode Kelas Aktif — Bab dan fitur mengikuti pengaturan guru.";
+        renderBannerAkses();
+        pilihSemester(getSemDiizinkanMurid());
       } else {
+        sessionStorage.setItem("kka_fitur_izin", JSON.stringify(FITUR_BEBAS));
         sapaan.textContent = "Mode Belajar Bebas";
-        subSapaan.textContent = "Belajar mandiri — Nilai hanya tampil di layar dan tidak masuk ke rekap kelas.";
+        subSapaan.textContent = "Belajar mandiri — Hanya Materi & Pojok Game yang tersedia.";
+        renderBannerAkses();
+        const semTersimpan = Number(sessionStorage.getItem("kka_semester")) || 1;
+        pilihSemester(semTersimpan);
       }
+    }
 
-      const semTersimpan = Number(sessionStorage.getItem("kka_semester")) || 1;
-      pilihSemester(semTersimpan);
+    function buatChipsFitur(fiturDiizinkan, isBebas) {
+      if (isBebas) {
+        return `
+          <div class="fitur-chips">
+            <span class="fitur-chip">✓ Materi</span>
+            <span class="fitur-chip">✓ Pojok Game</span>
+            <span class="fitur-chip off">🔒 LKPD</span>
+            <span class="fitur-chip off">🔒 Latihan</span>
+            <span class="fitur-chip off">🔒 Ulangan</span>
+          </div>
+        `;
+      }
+      return `<div class="fitur-chips">` +
+        SEMUA_FITUR.map(f => {
+          const aktif = fiturDiizinkan.includes(f);
+          return `<span class="fitur-chip ${aktif ? "" : "off"}">${aktif ? "✓" : "🔒"} ${escHtml(labelFitur(f))}</span>`;
+        }).join("") +
+        `</div>`;
     }
 
     function pilihSemester(sem) {
-      sessionStorage.setItem("kka_semester", sem);
-      document.getElementById("tab-s1").classList.toggle("active", sem === 1);
-      document.getElementById("tab-s2").classList.toggle("active", sem === 2);
+      const mode = sessionStorage.getItem("kka_mode");
+      const tab1 = document.getElementById("tab-s1");
+      const tab2 = document.getElementById("tab-s2");
 
+      if (mode === "murid") {
+        const semIzin = getSemDiizinkanMurid();
+        sem = semIzin;
+        tab1.disabled = semIzin !== 1;
+        tab2.disabled = semIzin !== 2;
+        tab1.classList.toggle("locked-tab", semIzin !== 1);
+        tab2.classList.toggle("locked-tab", semIzin !== 2);
+        tab1.textContent = semIzin === 1 ? "Semester 1 (Bab 1 – 6)" : "🔒 Semester 1 (Terkunci)";
+        tab2.textContent = semIzin === 2 ? "Semester 2 (Bab 7 – 12)" : "🔒 Semester 2 (Terkunci)";
+      } else {
+        tab1.disabled = false;
+        tab2.disabled = false;
+        tab1.classList.remove("locked-tab");
+        tab2.classList.remove("locked-tab");
+        tab1.textContent = "Semester 1 (Bab 1 – 6)";
+        tab2.textContent = "Semester 2 (Bab 7 – 12)";
+      }
+
+      sessionStorage.setItem("kka_semester", String(sem));
+      tab1.classList.toggle("active", sem === 1);
+      tab2.classList.toggle("active", sem === 2);
+
+      const fiturMurid = Array.isArray(kelasConfigAktif.fitur) ? kelasConfigAktif.fitur : [];
       const wadah = document.getElementById("daftar-bab");
-      wadah.innerHTML = DAFTAR_BAB.filter(b => b.sem === sem).map(b => `
-        <div class="card bab-card">
-          <div>
-            <span class="bab-tag">Bab ${b.bab} • Semester ${b.sem}</span>
-            <h3>${b.judul}</h3>
-            <p>${b.deskripsi}</p>
-          </div>
-          <div>
-            <div class="bab-meta">
-              ${b.meta}
+
+      wadah.innerHTML = DAFTAR_BAB.filter(b => b.sem === sem).map(b => {
+        const isBebas = mode !== "murid";
+        const babDiizinkan = isBebas
+          ? true
+          : (kelasConfigAktif.bab === "all" || String(kelasConfigAktif.bab) === String(b.bab));
+
+        const infoP = (!isBebas && babDiizinkan && kelasConfigAktif.pertemuan !== "all")
+          ? ` • Aktif: Pertemuan ${escHtml(kelasConfigAktif.pertemuan)}`
+          : "";
+
+        return `
+          <div class="card bab-card ${babDiizinkan ? "" : "locked"}">
+            <div>
+              <span class="bab-tag">${babDiizinkan ? "" : "🔒 "}Bab ${b.bab} • Semester ${b.sem}</span>
+              <h3>${escHtml(b.judul)}</h3>
+              <p>${escHtml(b.deskripsi)}</p>
+              ${babDiizinkan ? buatChipsFitur(fiturMurid, isBebas) : ""}
             </div>
-            <a href="Bab${b.bab}.html" class="btn btn-bab" style="width:100%; text-align:center;">
-              Buka Bab ${b.bab} →
-            </a>
+            <div>
+              <div class="bab-meta">
+                ${escHtml(b.meta)}${infoP}
+              </div>
+              ${babDiizinkan
+                ? `<a href="Bab${b.bab}.html" class="btn btn-bab" style="width:100%; text-align:center;">
+                    ${isBebas ? `Buka Materi &amp; Game Bab ${b.bab} →` : `Buka Bab ${b.bab} →`}
+                   </a>`
+                : `<button type="button" class="btn btn-locked" disabled>Belum Dibuka Guru</button>`
+              }
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
-    if (sessionStorage.getItem("kka_mode")) {
+    const modeAwal = sessionStorage.getItem("kka_mode");
+    if (modeAwal === "murid" || modeAwal === "bebas") {
       tampilkanDaftarBab();
+      if (modeAwal === "murid") segarkanAksesMurid(false);
     } else {
       cekStatusKelas();
     }
