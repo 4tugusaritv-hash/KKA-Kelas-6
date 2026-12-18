@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bab 6 Pertemuan 2: Presentasi, Umpan Balik, &amp; Refleksi - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS PERTEMUAN 2 BAB 6 (TEMA BIRU-TEAL PRESENTASI) === */
+    .p2-hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 55%, #0d9488 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(29, 78, 216, 0.24);
+    }
+
+    .p2-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .p2-hero h2 { color: #fff; font-size: 1.44rem; margin: 0 0 6px; }
+    .p2-hero p { color: #dbeafe; font-size: 0.94rem; margin: 0; line-height: 1.55; }
+
+    .section-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      overflow-x: auto;
+    }
+
+    .section-card h3 {
+      color: #1e40af;
+      font-size: 1.15rem;
+      margin: 0 0 8px;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+
+    /* 5 Unsur Presentasi */
+    .unsur-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 780px) { .unsur-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .unsur-grid { grid-template-columns: 1fr; } }
+
+    .unsur-box {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+    .unsur-box .no {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #1d4ed8; color: #fff; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 6px;
+    }
+    .unsur-box strong { display: block; color: #1e3a8a; margin-bottom: 2px; }
+
+    /* Pewaktu Presentasi */
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .timer-angka {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #0369a1;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Ceklis Sebelum Presentasi */
+    .ceklis-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .ceklis-item input[type="checkbox"] {
+      margin-top: 3px;
+      transform: scale(1.15);
+      accent-color: #1d4ed8;
+    }
+
+    /* Input & Textarea */
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 10px 0 4px;
+    }
+    .section-card input[type="text"],
+    .section-card textarea,
+    .section-card select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.89rem;
+      font-family: inherit;
+      box-sizing: border-box;
+      background: #fff;
+    }
+    .section-card textarea { min-height: 68px; resize: vertical; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Tabel Penilaian Diri & Teman */
+    .tabel-nilai {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin-top: 8px;
+    }
+    .tabel-nilai th, .tabel-nilai td {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: center;
+    }
+    .tabel-nilai td:first-child { text-align: left; font-weight: 600; }
+    .tabel-nilai th { background: #1d4ed8; color: #fff; }
+    .tabel-nilai select {
+      padding: 6px;
+      font-weight: 700;
+      border-color: #93c5fd;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .hasil-panel.lulus { display: block; background: #ecfdf5; border: 2px solid #34d399; color: #065f46; }
+    .hasil-panel.peringatan { display: block; background: #fef2f2; border: 2px solid #f87171; color: #991b1b; }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER PERTEMUAN 2 -->
+    <section class="p2-hero">
+      <span class="pill-top">BAB 6 • PERTEMUAN 2 (P15) • TP 6.2 • 70 MENIT</span>
+      <h2>Presentasi, Umpan Balik, &amp; Refleksi Proyek</h2>
+      <p>Saatnya memperagakan Robot Pemilah Sampah di depan kelas (± 5 menit per kelompok: <strong>3 menit peragaan</strong> &amp; <strong>2 menit tanya jawab</strong>), memberi umpan balik santun, menulis kalimat etika, dan merefleksikan proses belajarmu.</p>
+    </section>
+
+    <!-- 1. PANDUAN & PEWAKTU PRESENTASI -->
+    <section class="section-card">
+      <h3>🎤 1. Lima Unsur Presentasi Kelompok (± 5 Menit)</h3>
+      <p class="section-desc">Pastikan juru bicara dan anggota kelompok menjelaskan kelima hal berikut secara runtut:</p>
+      <div class="unsur-grid">
+        <div class="unsur-box"><div class="no">1</div><strong>Masalah &amp; Tujuan</strong>Apa masalah sampah &amp; tujuan robotmu</div>
+        <div class="unsur-box"><div class="no">2</div><strong>Program &amp; Bagan</strong>Urutan, <code>ULANGI</code>, &amp; <code>JIKA</code></div>
+        <div class="unsur-box"><div class="no">3</div><strong>Peragaan Benda</strong>Sensor baca ciri, robot bekerja</div>
+        <div class="unsur-box"><div class="no">4</div><strong>1 Bug &amp; Perbaikan</strong>Bug yang ditemukan &amp; solusinya</div>
+        <div class="unsur-box"><div class="no">5</div><strong>Kalimat Etika</strong>Tanggung jawab manusia</div>
+      </div>
+
+      <div class="timer-bar">
+        <div>
+          <div style="font-size:0.78rem;font-weight:800;color:#0369a1;text-transform:uppercase;">Pewaktu Presentasi (PID / Chromebook)</div>
+          <div class="timer-angka" id="timer-display">05:00</div>
+        </div>
+        <div class="timer-btns">
+          <button type="button" class="btn btn-primary" style="background:#0284c7;border-color:#0284c7;" onclick="mulaiTimer(300)">▶ 5 Menit (Total)</button>
+          <button type="button" class="btn btn-outline" onclick="mulaiTimer(180)">3 Menit (Peragaan)</button>
+          <button type="button" class="btn btn-outline" onclick="mulaiTimer(120)">2 Menit (Tanya Jawab)</button>
+          <button type="button" class="btn btn-outline" onclick="hentikanTimer()">⏸ Jeda</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CEK PROGRAM SEBELUM PRESENTASI -->
+    <section class="section-card">
+      <h3>✅ 2. Cek Programmu Sebelum Presentasi</h3>
+      <p class="section-desc">Centang bersama kelompokmu sebelum maju ke depan kelas:</p>
+      <label class="ceklis-item"><input type="checkbox"> <span>Sensor hanya melaporkan <strong>ciri</strong>, tidak menyebut nama benda.</span></label>
+      <label class="ceklis-item"><input type="checkbox"> <span>Programku memuat paling sedikit satu <code>ULANGI</code> dan satu <code>JIKA–MAKA–JIKA TIDAK</code>.</span></label>
+      <label class="ceklis-item"><input type="checkbox"> <span>Bagan alur di kertas A3 sesuai dengan programku.</span></label>
+      <label class="ceklis-item"><input type="checkbox"> <span>Programku sudah diuji pada keenam benda dan bug-nya dicatat.</span></label>
+      <label class="ceklis-item"><input type="checkbox"> <span>Semua anggota kelompok siap menjelaskan bagiannya.</span></label>
+      <label class="ceklis-item"><input type="checkbox"> <span>Tidak ada nama lengkap atau foto wajah pada produk kami.</span></label>
+    </section>
+
+    <!-- 3. UMPAN BALIK: DUA BINTANG, SATU HARAPAN -->
+    <section class="section-card">
+      <h3>🌟 3. Umpan Balik Teman: “Dua Bintang, Satu Harapan”</h3>
+      <p class="section-desc">Isi dua hal baik dan satu saran yang santun untuk kelompok yang kalian amati:</p>
+      <label class="field-label">Kelompok yang dinilai (nama kelompok):</label>
+      <input type="text" id="ub-kelompok" placeholder="Contoh: Kelompok 2">
+      <div class="grid-3">
+        <div>
+          <label class="field-label">★ Bintang 1 (Hal baik):</label>
+          <textarea id="ub-b1" placeholder="Contoh: Programnya jelas memakai ciri sensor..."></textarea>
+        </div>
+        <div>
+          <label class="field-label">★ Bintang 2 (Hal baik):</label>
+          <textarea id="ub-b2" placeholder="Contoh: Peragaan robot sangat kompak..."></textarea>
+        </div>
+        <div>
+          <label class="field-label">❓ Satu Harapan (Saran santun):</label>
+          <textarea id="ub-h1" placeholder="Contoh: Akan lebih jelas jika ditambah cabang kertas..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LKPD 6 KEGIATAN F (ETIKA) & REFLEKSI INDIVIDU -->
+    <section class="section-card">
+      <h3>⚖️ 4. Kegiatan F: Kalimat Etika &amp; Refleksi Individu</h3>
+      <p class="section-desc">Tulis satu kalimat etika memakai mesin pemilah, lalu jawab pertanyaan refleksi secara jujur:</p>
+
+      <label class="field-label">Kalimat Etika (Kegiatan F):</label>
+      <textarea id="etika-kalimat" placeholder="Contoh: Manusia tetap memeriksa hasil mesin pemilah supaya tidak ada yang salah tempat."></textarea>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div>
+          <label class="field-label">1. Peranku dalam kelompok:</label>
+          <input type="text" id="ref-peran" placeholder="Pemrogram / Sensor / Robot / Pencatat">
+        </div>
+        <div>
+          <label class="field-label">2. Kesulitan terbesar yang kualami:</label>
+          <input type="text" id="ref-sulit" placeholder="Ceritakan singkat...">
+        </div>
+        <div>
+          <label class="field-label">3. Cara kelompok kami memperbaiki bug:</label>
+          <input type="text" id="ref-bug" placeholder="Ceritakan singkat...">
+        </div>
+        <div>
+          <label class="field-label">4. Satu hal yang kupelajari tentang AI dan pola:</label>
+          <input type="text" id="ref-ai" placeholder="Ceritakan singkat...">
+        </div>
+      </div>
+      <label class="field-label">5. Di rumah, aturan JIKA–MAKA apa yang bisa dipakai keluargaku untuk memilah sampah?</label>
+      <input type="text" id="ref-rumah" placeholder="Contoh: JIKA sisa makanan/daun MAKA masukkan ke tempat organik...">
+    </section>
+
+    <!-- 5. PENILAIAN DIRI DAN TEMAN -->
+    <section class="section-card">
+      <h3>🤝 5. Penilaian Diri dan Teman (Skala 1–4)</h3>
+      <p class="section-desc">Skala: <strong>1</strong> = belum, <strong>2</strong> = kadang-kadang, <strong>3</strong> = sering, <strong>4</strong> = selalu.</p>
+      <table class="tabel-nilai">
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th style="width:14%;">Aku</th>
+            <th style="width:14%;">Teman 1</th>
+            <th style="width:14%;">Teman 2</th>
+            <th style="width:14%;">Teman 3</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-pdt"></tbody>
+      </table>
+      <label class="field-label">Kontribusi terbesar saya pada kelompok adalah…</label>
+      <input type="text" id="ref-kontribusi" placeholder="Tulis satu kalimat...">
+    </section>
+
+    <button type="button" class="btn btn-primary" style="width:100%;background:#1d4ed8;border-color:#1d4ed8;" onclick="simpanP2Bab6()">
+      ✅ Simpan Umpan Balik, Etika, &amp; Refleksi Pertemuan 2
+    </button>
+
+    <div id="hasil-p2-bab6" class="hasil-panel"></div>
+
+    <div class="nav-footer">
+      <a href="Bab6-p1.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Pertemuan 1</a>
+      <a href="Bab6.html" class="btn btn-success" style="text-decoration:none;">Selesai • Kembali ke Menu Bab 6</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 6 • Pertemuan 2: Presentasi & Refleksi", homeBab: "Bab6.html" });
+    }
+
+    // === PEWAKTU PRESENTASI ===
+    let timerId = null;
+    let sisaDetik = 300;
+    function updateTimerUI() {
+      const m = String(Math.floor(sisaDetik / 60)).padStart(2, "0");
+      const d = String(sisaDetik % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${d}`;
+    }
+    function mulaiTimer(detik) {
+      hentikanTimer();
+      sisaDetik = detik;
+      updateTimerUI();
+      timerId = setInterval(() => {
+        if (sisaDetik > 0) {
+          sisaDetik--;
+          updateTimerUI();
+        } else {
+          hentikanTimer();
+          document.getElementById("timer-display").textContent = "00:00";
+        }
+      }, 1000);
+    }
+    function hentikanTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    // === TABEL PENILAIAN DIRI & TEMAN ===
+    const ASPEK_PDT = [
+      "Menjalankan peran dengan baik",
+      "Mendengarkan pendapat teman",
+      "Ikut menguji dan memperbaiki bug",
+      "Menyelesaikan tugas tepat waktu",
+      "Menjaga data pribadi dan sumber"
+    ];
+    document.getElementById("tbody-pdt").innerHTML = ASPEK_PDT.map((aspek, i) => `
+      <tr>
+        <td>${aspek}</td>
+        ${["aku", "t1", "t2", "t3"].map(k => `
+          <td>
+            <select id="pdt-${i}-${k}">
+              <option value="4">4</option>
+              <option value="3" selected>3</option>
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
+          </td>
+        `).join("")}
+      </tr>
+    `).join("");
+
+    // === SIMPAN DATA PERTEMUAN 2 ===
+    function simpanP2Bab6() {
+      const box = document.getElementById("hasil-p2-bab6");
+      const wajib = ["etika-kalimat", "ref-peran", "ref-sulit", "ref-bug", "ref-ai"];
+      if (wajib.some(id => !document.getElementById(id).value.trim())) {
+        box.className = "hasil-panel peringatan";
+        box.innerHTML = "⚠️ Pastikan <strong>Kalimat Etika (Kegiatan F)</strong> dan <strong>Refleksi Individu (1–4)</strong> sudah diisi terlebih dahulu!";
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      // Hitung rata-rata penilaian diri (skala 1-4 -> 0-100 sebagai indikator kelengkapan)
+      let totalAku = 0;
+      ASPEK_PDT.forEach((_, i) => totalAku += Number(document.getElementById(`pdt-${i}-aku`).value));
+      const skorRefleksi = Math.round((totalAku / (ASPEK_PDT.length * 4)) * 100);
+
+      box.className = "hasil-panel lulus";
+      box.innerHTML = `
+        🎉 <strong>Hebat! Seluruh Kegiatan Pertemuan 2 Bab 6 Telah Disimpan.</strong><br>
+        <small>Umpan balik, kalimat etika, refleksi individu, dan penilaian diri tercatat. Tetap ingat: <em>mesin pemilah bisa salah, manusia tetap memeriksa hasilnya dan bertanggung jawab!</em></small>
+      `;
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 6", "Pertemuan 2", "Refleksi & Etika P2", skorRefleksi);
+      }
+    }
+  </script>
+</body>
+</html>
