@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 6A–6E: Rancang, Program, &amp; Uji Robot - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lkpd-hero {
+      background: linear-gradient(135deg, #047857 0%, #0d9488 60%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.22);
+    }
+    .lkpd-hero .pill-top {
+      display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .lkpd-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .lkpd-hero p { color: #ecfdf5; font-size: 0.94rem; margin: 0; }
+
+    .tugas-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+      overflow-x: auto;
+    }
+    .tugas-card h3 { font-size: 1.12rem; color: #047857; margin: 0 0 8px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .tugas-card label { display: block; font-size: 0.85rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .tugas-card input[type="text"], .tugas-card textarea, .tugas-card select {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+      font-size: 0.88rem; font-family: inherit; box-sizing: border-box;
+    }
+    .tugas-card textarea { min-height: 70px; resize: vertical; }
+
+    .tabel-lkpd { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+    .tabel-lkpd th, .tabel-lkpd td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    .tabel-lkpd th { background: #047857; color: #fff; }
+
+    .hasil-panel { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px; text-align: center; }
+    .hasil-panel.lulus { display: block; background: #ecfdf5; border: 2px solid #34d399; color: #065f46; }
+    .hasil-panel.peringatan { display: block; background: #fef2f2; border: 2px solid #f87171; color: #991b1b; }
+
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 6 • PERTEMUAN 1 • LANGKAH 2: LKPD 6 KEGIATAN A–E</span>
+      <h2>LKPD 6 Digital: Rencana Proyek Robot Pemilah Sampah</h2>
+      <p>Gunakan <strong>nama panggilan</strong> saja (tanpa nama lengkap / foto wajah). Lengkapi Kegiatan A sampai E bersama kelompokmu!</p>
+    </section>
+
+    <section class="tugas-card">
+      <h3>A. Masalah &amp; Tujuan Robot</h3>
+      <div class="form-grid">
+        <div><label>Masalah yang kami temukan:</label><textarea id="lk-masalah" placeholder="Contoh: Sampah organik dan anorganik masih bercampur..."></textarea></div>
+        <div><label>Tujuan robot kami:</label><textarea id="lk-tujuan" placeholder="Contoh: Memilah sampah ke HIJAU atau BIRU berdasarkan ciri..."></textarea></div>
+      </div>
+    </section>
+
+    <section class="tugas-card">
+      <h3>B. Masukan, Proses, Luaran (IPO)</h3>
+      <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div><label>Masukan (Input):</label><input type="text" id="lk-in" placeholder="Benda yang diperiksa"></div>
+        <div><label>Proses:</label><input type="text" id="lk-pr" placeholder="Sensor baca ciri & pilih tempat"></div>
+        <div><label>Luaran (Output):</label><input type="text" id="lk-out" placeholder="Tempat HIJAU atau BIRU"></div>
+      </div>
+    </section>
+
+    <section class="tugas-card">
+      <h3>C. Ciri untuk Sensor (6 Benda — Ciri, Bukan Nama!)</h3>
+      <table class="tabel-lkpd">
+        <thead><tr><th style="width:24%;">Benda</th><th>Ciri yang dibaca sensor (bahan, ukuran)</th><th style="width:20%;">Mudah terurai?</th></tr></thead>
+        <tbody id="tbody-ciri"></tbody>
+      </table>
+    </section>
+
+    <section class="tugas-card">
+      <h3>D. Program Kertas</h3>
+      <label>Tulis program yang memuat minimal satu <code>ULANGI</code> dan satu <code>JIKA–MAKA–JIKA TIDAK</code>:</label>
+      <textarea id="lk-program" style="min-height:110px;font-family:ui-monospace,monospace;">ULANGI 6 KALI:
+  SENSOR baca ciri
+  JIKA ...
+    MAKA letakkan di HIJAU
+  JIKA TIDAK
+    letakkan di BIRU
+SELESAI ULANG</textarea>
+    </section>
+
+    <section class="tugas-card">
+      <h3>E. Uji &amp; Debugging (Catat Minimal 1 Bug &amp; Perbaikannya)</h3>
+      <label>Catat hasil uji pada 6 benda dan bug yang ditemukan + cara memperbaikinya:</label>
+      <textarea id="lk-bug" placeholder="Contoh: Pada benda kertas bekas, robot bingung karena ciri belum jelas. Perbaikan: ..."></textarea>
+    </section>
+
+    <button type="button" class="btn btn-success" style="width:100%;" onclick="simpanLkpd6P1()">
+      ✅ Cek Kelengkapan &amp; Simpan LKPD 6A–6E
+    </button>
+
+    <div id="hasil-lkpd6p1" class="hasil-panel"></div>
+
+    <div class="nav-footer">
+      <a href="Bab6-p1.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Menu Pertemuan 1</a>
+      <a href="Bab6-p1-Latihan.html" class="btn btn-warning" style="text-decoration:none;">Lanjut ke Latihan P1 (Langkah 3) →</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 6 • Pertemuan 1 • LKPD 6A–6E", homeBab: "Bab6-p1.html" });
+    }
+    const BENDA_6 = ["1. Daun kering", "2. Kulit jeruk kering", "3. Botol plastik kecil", "4. Bungkus snack bersih", "5. Kertas bekas", "6. Kain perca"];
+    document.getElementById("tbody-ciri").innerHTML = BENDA_6.map((b, i) => `
+      <tr>
+        <td><strong>${b}</strong></td>
+        <td><input type="text" id="ciri-${i}" placeholder="Contoh: bahan tumbuhan, kering..."></td>
+        <td><select id="terurai-${i}"><option value="">--</option><option value="ya">Ya</option><option value="tidak">Tidak</option></select></td>
+      </tr>
+    `).join("");
+
+    function simpanLkpd6P1() {
+      const box = document.getElementById("hasil-lkpd6p1");
+      const prog = document.getElementById("lk-program").value.toUpperCase();
+      const lengkap = document.getElementById("lk-masalah").value.trim() &&
+                      document.getElementById("lk-tujuan").value.trim() &&
+                      document.getElementById("lk-in").value.trim() &&
+                      document.getElementById("lk-bug").value.trim();
+      const adaUlangi = prog.includes("ULANGI");
+      const adaJika = prog.includes("JIKA");
+
+      if (!lengkap) {
+        box.className = "hasil-panel peringatan";
+        box.innerHTML = "⚠️ Pastikan Kegiatan A, B, dan E (catatan bug & perbaikan) sudah diisi!";
+        return;
+      }
+      let skor = 70 + (adaUlangi ? 15 : 0) + (adaJika ? 15 : 0);
+      box.className = "hasil-panel lulus";
+      box.innerHTML = `🎉 <strong>LKPD 6A–6E Lengkap!</strong> Skor otomatis: <strong>${skor} / 100</strong>.<br><small>${adaUlangi && adaJika ? "✅ Program sudah memuat ULANGI dan JIKA." : "⚠️ Pastikan program memuat ULANGI dan JIKA."}</small>`;
+      if (typeof simpanNilai === "function") simpanNilai("Bab 6", "Pertemuan 1", "LKPD P1", skor);
+    }
+  </script>
+</body>
+</html>
