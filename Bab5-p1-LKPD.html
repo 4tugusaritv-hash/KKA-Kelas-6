@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD 5A: Uji Tiga Kriteria Mesin Cerdas - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS LKPD 5A PERTEMUAN 1 BAB 5 === */
+    .lkpd-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
+    }
+
+    .lkpd-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lkpd-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .lkpd-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .tugas-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      overflow-x: auto;
+    }
+
+    .tugas-card h3 {
+      font-size: 1.14rem;
+      color: #0f766e;
+      margin: 0 0 6px;
+    }
+
+    .tugas-desc {
+      font-size: 0.91rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    .tabel-lkpd {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    .tabel-lkpd th,
+    .tabel-lkpd td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .tabel-lkpd th {
+      background: #0f766e;
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .tabel-lkpd tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .tabel-lkpd select {
+      width: 100%;
+      padding: 7px 6px;
+      border-radius: 7px;
+      border: 1.5px solid #0d9488;
+      background: #fff;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .baris-benar td {
+      background: #f0fdf4 !important;
+    }
+
+    .baris-salah td {
+      background: #fef2f2 !important;
+    }
+
+    .hasil-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .hasil-panel.lulus {
+      display: block;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+    }
+
+    .hasil-panel.ulang {
+      display: block;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+    }
+
+    .hasil-panel.peringatan {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+    }
+
+    .skor-angka {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-row .btn {
+      flex: 1 1 220px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER LKPD 5A -->
+    <section class="lkpd-hero">
+      <span class="pill-top">BAB 5 • PERTEMUAN 1 • LANGKAH 2: LKPD 5 KEGIATAN A</span>
+      <h2>LKPD 5A: Detektif Mesin Cerdas — Uji Tiga Kriteria</h2>
+      <p>Untuk tiap benda, pilih <strong>YA</strong> atau <strong>TIDAK</strong> pada tiga kriteria: (1) Belajar dari pengalaman, (2) Menyesuaikan diri tanpa diprogram ulang, dan (3) Memutuskan berdasarkan data. Lalu tentukan kesimpulan &amp; alasannya!</p>
+    </section>
+
+    <section class="tugas-card">
+      <h3>🔍 Tabel Pengujian 8 Benda</h3>
+      <p class="tugas-desc">Diskusikan bersama kelompokmu lalu isi seluruh baris tabel di bawah ini (skor 100):</p>
+
+      <table class="tabel-lkpd">
+        <thead>
+          <tr>
+            <th style="width:20%;">Benda</th>
+            <th style="width:12%;">1. Belajar</th>
+            <th style="width:14%;">2. Menyesuaikan</th>
+            <th style="width:15%;">3. Putusan dari Data</th>
+            <th style="width:39%;">Kesimpulan &amp; Alasan</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-lkpd5a"></tbody>
+      </table>
+    </section>
+
+    <div class="action-row">
+      <button type="button" class="btn btn-primary" style="background:#0d9488;border-color:#0d9488;" onclick="periksaLkpd5A()">
+        ✅ Periksa LKPD 5A &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" onclick="resetLkpd5A()">
+        ↺ Reset Jawaban
+      </button>
+    </div>
+
+    <div id="hasil-lkpd5a" class="hasil-panel"></div>
+
+    <div class="nav-footer">
+      <a href="Bab5-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab5-p1-Latihan.html" class="btn btn-warning" style="text-decoration:none;">
+        Lanjut ke Latihan P1 (Langkah 3) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 5 • Pertemuan 1 • LKPD 5A: Uji Tiga Kriteria",
+        homeBab: "Bab5-p1.html"
+      });
+    }
+
+    const DATA_BENDA_5A = [
+      { id: 1, nama: "1. Kalkulator", k1: "tidak", k2: "tidak", k3: "tidak", simp: "non", alasan: "Hanya menghitung sesuai instruksi tetap" },
+      { id: 2, nama: "2. Remote TV", k1: "tidak", k2: "tidak", k3: "tidak", simp: "non", alasan: "Mengirim sinyal tetap sesuai tombol" },
+      { id: 3, nama: "3. Mesin cuci manual", k1: "tidak", k2: "tidak", k3: "tidak", simp: "non", alasan: "Bekerja mengikuti pengaturan/aturan tetap" },
+      { id: 4, nama: "4. Lampu sensor gerak", k1: "tidak", k2: "tidak", k3: "tidak", simp: "non", alasan: "Otomatis tetapi aturan tetap, tidak belajar" },
+      { id: 5, nama: "5. Aplikasi rekomendasi video", k1: "ya", k2: "ya", k3: "ya", simp: "cerdas", alasan: "Belajar dari data riwayat tontonan" },
+      { id: 6, nama: "6. Asisten suara", k1: "ya", k2: "ya", k3: "ya", simp: "cerdas", alasan: "Dilatih dari data suara & bahasa untuk memahami perintah" },
+      { id: 7, nama: "7. Aplikasi terjemahan", k1: "ya", k2: "ya", k3: "ya", simp: "cerdas", alasan: "Dilatih dari banyak contoh kalimat" },
+      { id: 8, nama: "8. Mobil tanpa pengemudi", k1: "ya", k2: "ya", k3: "ya", simp: "cerdas", alasan: "Memutuskan dari data sensor dan pengalaman" }
+    ];
+
+    function renderTabel5A() {
+      const tbody = document.getElementById("tbody-lkpd5a");
+      tbody.innerHTML = DATA_BENDA_5A.map(item => `
+        <tr id="row-benda-${item.id}">
+          <td><strong>${item.nama}</strong></td>
+          <td>
+            <select id="b${item.id}-k1">
+              <option value="">--</option>
+              <option value="ya">YA</option>
+              <option value="tidak">TIDAK</option>
+            </select>
+          </td>
+          <td>
+            <select id="b${item.id}-k2">
+              <option value="">--</option>
+              <option value="ya">YA</option>
+              <option value="tidak">TIDAK</option>
+            </select>
+          </td>
+          <td>
+            <select id="b${item.id}-k3">
+              <option value="">--</option>
+              <option value="ya">YA</option>
+              <option value="tidak">TIDAK</option>
+            </select>
+          </td>
+          <td>
+            <select id="b${item.id}-simp">
+              <option value="">-- Pilih Kesimpulan &amp; Alasan --</option>
+              <option value="non">Non-cerdas: hanya mengikuti instruksi / aturan tetap</option>
+              <option value="cerdas">Cerdas: belajar dari data &amp; menyesuaikan diri</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function periksaLkpd5A() {
+      const hasilBox = document.getElementById("hasil-lkpd5a");
+      let belum = false;
+
+      DATA_BENDA_5A.forEach(item => {
+        if (
+          !document.getElementById(`b${item.id}-k1`).value ||
+          !document.getElementById(`b${item.id}-k2`).value ||
+          !document.getElementById(`b${item.id}-k3`).value ||
+          !document.getElementById(`b${item.id}-simp`).value
+        ) {
+          belum = true;
+        }
+      });
+
+      if (belum) {
+        hasilBox.className = "hasil-panel peringatan";
+        hasilBox.innerHTML = "⚠️ Masih ada kolom YA/TIDAK atau Kesimpulan yang belum dipilih. Lengkapi semua 8 benda dulu ya!";
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      let benarBaris = 0;
+      DATA_BENDA_5A.forEach(item => {
+        const tr = document.getElementById(`row-benda-${item.id}`);
+        const ok =
+          document.getElementById(`b${item.id}-k1`).value === item.k1 &&
+          document.getElementById(`b${item.id}-k2`).value === item.k2 &&
+          document.getElementById(`b${item.id}-k3`).value === item.k3 &&
+          document.getElementById(`b${item.id}-simp`).value === item.simp;
+
+        tr.classList.remove("baris-benar", "baris-salah");
+        if (ok) {
+          benarBaris++;
+          tr.classList.add("baris-benar");
+        } else {
+          tr.classList.add("baris-salah");
+        }
+      });
+
+      const skor = Math.round((benarBaris / DATA_BENDA_5A.length) * 100);
+      if (skor >= 70) {
+        hasilBox.className = "hasil-panel lulus";
+        hasilBox.innerHTML = `
+          <div>🎉 <strong>Hebat! Uji 3 Kriteria pada LKPD 5A Tuntas.</strong></div>
+          <div class="skor-angka">Skor LKPD 5A: ${skor} / 100</div>
+          <div>${benarBaris} dari 8 benda tepat sepenuhnya. Nilai otomatis tersimpan!</div>
+        `;
+      } else {
+        hasilBox.className = "hasil-panel ulang";
+        hasilBox.innerHTML = `
+          <div>🔍 <strong>Skor belum mencapai KKTP (70). Periksa baris berwarna merah lalu perbaiki ya!</strong></div>
+          <div class="skor-angka">Skor LKPD 5A: ${skor} / 100</div>
+          <div>${benarBaris} dari 8 benda tepat sepenuhnya.</div>
+        `;
+      }
+
+      hasilBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 5", "Pertemuan 1", "LKPD P1", skor);
+      }
+    }
+
+    function resetLkpd5A() {
+      DATA_BENDA_5A.forEach(item => {
+        ["k1", "k2", "k3", "simp"].forEach(k => document.getElementById(`b${item.id}-${k}`).value = "");
+        document.getElementById(`row-benda-${item.id}`).classList.remove("baris-benar", "baris-salah");
+      });
+      const hasilBox = document.getElementById("hasil-lkpd5a");
+      hasilBox.className = "hasil-panel";
+      hasilBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderTabel5A();
+  </script>
+</body>
+</html>
