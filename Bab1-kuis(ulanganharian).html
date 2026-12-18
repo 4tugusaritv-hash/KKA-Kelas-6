@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ulangan Harian Bab 1: Berpikir Komputasional - KKA Kelas 6</title>
+  <title>Ulangan Harian Bab 1: Logika dan Algoritma - KKA Kelas 6</title>
   <link rel="stylesheet" href="style.css">
   <style>
     /* === GAYA KHUSUS ULANGAN HARIAN BAB 1 === */
@@ -40,7 +40,7 @@
       line-height: 1.55;
     }
 
-    /* Gerbang Akses Sesi Guru */
+    /* Gerbang Token Ulangan Harian */
     .gate-card {
       background: #fff;
       border: 2px solid #fca5a5;
@@ -61,8 +61,44 @@
       color: var(--text);
       font-size: 0.94rem;
       max-width: 540px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       line-height: 1.6;
+    }
+
+    .status-token-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .status-token-pill.aktif {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    .status-token-pill.nonaktif {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    .info-murid-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
     .token-box {
@@ -70,19 +106,27 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      max-width: 400px;
-      margin: 0 auto 12px;
+      max-width: 420px;
+      margin: 0 auto 10px;
     }
 
     .token-box input {
       flex: 1 1 180px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 10px;
       border: 1.5px solid #cbd5e1;
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       text-align: center;
+    }
+
+    .token-box input:focus {
+      outline: none;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
     }
 
     /* Bar Status Progres Mengerjakan */
@@ -294,23 +338,40 @@
     <!-- BANNER ULANGAN HARIAN BAB 1 -->
     <section class="uh-hero">
       <span class="pill-top">EVALUASI AKHIR BAB 1 • ULANGAN HARIAN</span>
-      <h2>Ulangan Harian Bab 1: Berpikir Komputasional</h2>
+      <h2>Ulangan Harian Bab 1: Logika dan Algoritma</h2>
       <p>Kerjakan seluruh 25 soal pilihan ganda dengan jujur dan teliti (25 soal × 4 poin = 100).</p>
     </section>
 
-    <!-- GERBANG KUNCI SESI GURU (TERKUNCI JIKA BELUM MASUK ROOM MURID) -->
+    <!-- GERBANG TOKEN / AKSES ULANGAN HARIAN -->
     <section class="gate-card" id="gerbang-uh" style="display:none;">
       <div style="font-size:2.6rem;">🔒</div>
-      <h3>Akses Ulangan Harian Terkunci</h3>
-      <p>
-        Ulangan Harian hanya dapat dikerjakan saat guru membuka sesi kelas di <strong>Room Murid</strong>. Silakan masuk melalui portal utama menggunakan kode kelas dari guru, atau masukkan token darurat di bawah ini:
-      </p>
-      <div class="token-box">
-        <input type="text" id="input-token-uh" placeholder="Masukkan Token Guru">
-        <button type="button" class="btn btn-bab" onclick="bukaDenganToken()">Buka Ulangan</button>
+
+      <!-- KONDISI A: BELUM MASUK ROOM MURID / MODE BEBAS -->
+      <div id="blok-hanya-murid" style="display:none;">
+        <h3>Khusus Room Murid</h3>
+        <p>
+          Ulangan Harian Bab 1 tidak dibuka pada <strong>Mode Belajar Bebas</strong>. Silakan masuk melalui <strong>Room Murid</strong> di halaman utama terlebih dahulu agar nama panggilan dan nilaimu tercatat otomatis.
+        </p>
+        <a href="index.html" class="btn btn-bab" style="text-decoration:none;">← Masuk ke Room Murid</a>
       </div>
-      <div id="pesan-token" style="font-size:0.86rem;color:#b91c1c;font-weight:700;margin-bottom:10px;"></div>
-      <a href="index.html" class="btn btn-primary" style="text-decoration:none;">← Masuk ke Room Murid di Halaman Utama</a>
+
+      <!-- KONDISI B: SUDAH DI ROOM MURID, WAJIB INPUT TOKEN DARI GURU -->
+      <div id="blok-token-uh" style="display:none;">
+        <h3>Masukkan Token Ulangan Harian</h3>
+        <div><span class="info-murid-badge" id="info-murid-uh">Murid: -</span></div>
+        <div><span class="status-token-pill" id="status-token-server">Memeriksa status token UH 1...</span></div>
+        <p>
+          Mintalah kode token Ulangan Harian Bab 1 yang sedang aktif kepada guru, lalu ketik di bawah ini untuk mulai mengerjakan soal.
+        </p>
+        <div class="token-box">
+          <input type="text" id="input-token-uh" maxlength="10" placeholder="KODE TOKEN"
+                 autocomplete="off"
+                 onkeydown="if(event.key==='Enter'){event.preventDefault();bukaDenganToken();}">
+          <button type="button" class="btn btn-bab" id="btn-buka-token" onclick="bukaDenganToken()">Buka Ulangan</button>
+        </div>
+        <div id="pesan-token" style="font-size:0.87rem; color:#b91c1c; font-weight:700; min-height:20px; margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-outline" onclick="cekStatusTokenServer()">Segarkan Status Token</button>
+      </div>
     </section>
 
     <!-- AREA SOAL ULANGAN HARIAN -->
@@ -348,45 +409,157 @@
   <script>
     if (typeof initHalaman === "function") {
       initHalaman({
-        judul: "Bab 1 • Ulangan Harian: Berpikir Komputasional",
+        judul: "Bab 1 • Ulangan Harian: Logika dan Algoritma",
         homeBab: "Bab1.html"
       });
     }
 
-    // === VALIDASI GERBANG SESI GURU ===
-    function cekAksesUlangan() {
-      let aksesSah = false;
-      try {
-        const mode = (sessionStorage.getItem("kka_mode") || localStorage.getItem("kka_mode") || "").toLowerCase();
-        const sesi = sessionStorage.getItem("kka_sesi") || localStorage.getItem("kka_sesi") || "";
-        const room = sessionStorage.getItem("roomMode") || localStorage.getItem("roomMode") || "";
-        const uhBuka = sessionStorage.getItem("kka_uh_bab1_open") || localStorage.getItem("kka_uh_bab1_open") || "";
+    const BAB_NO = 1;
+    const KEY_SESI_TOKEN = "kka_uh_bab1_token";
 
-        if (mode === "murid" || mode === "kelas" || room === "murid" || sesi.length > 0 || uhBuka === "1") {
-          aksesSah = true;
-        }
-      } catch (e) {}
+    function dapatkanScriptUrl() {
+      return (typeof CONFIG !== "undefined" && CONFIG.SCRIPT_URL) ? CONFIG.SCRIPT_URL : "";
+    }
 
-      if (aksesSah) {
-        document.getElementById("gerbang-uh").style.display = "none";
-        document.getElementById("area-uh").style.display = "block";
+    function tampilkanAreaSoal() {
+      document.getElementById("gerbang-uh").style.display = "none";
+      document.getElementById("area-uh").style.display = "block";
+      if (!soalAktif.length) {
         renderSoalUH();
-      } else {
-        document.getElementById("gerbang-uh").style.display = "block";
-        document.getElementById("area-uh").style.display = "none";
       }
     }
 
-    function bukaDenganToken() {
-      const inp = document.getElementById("input-token-uh").value.trim().toUpperCase();
-      const tokenTersimpan = (localStorage.getItem("kka_token_uh") || sessionStorage.getItem("kka_token_uh") || "KKA6").toUpperCase();
-      if (inp && (inp === tokenTersimpan || inp === "KKA6" || inp === "UH1")) {
+    function tampilkanGerbangToken(namaMurid) {
+      document.getElementById("area-uh").style.display = "none";
+      document.getElementById("gerbang-uh").style.display = "block";
+      document.getElementById("blok-hanya-murid").style.display = "none";
+      document.getElementById("blok-token-uh").style.display = "block";
+      document.getElementById("info-murid-uh").textContent = "Peserta: " + namaMurid;
+      cekStatusTokenServer();
+    }
+
+    function tampilkanGerbangHanyaMurid() {
+      document.getElementById("area-uh").style.display = "none";
+      document.getElementById("gerbang-uh").style.display = "block";
+      document.getElementById("blok-token-uh").style.display = "none";
+      document.getElementById("blok-hanya-murid").style.display = "block";
+    }
+
+    async function cekStatusTokenServer() {
+      const pill = document.getElementById("status-token-server");
+      const url = dapatkanScriptUrl();
+      if (!url) {
+        pill.className = "status-token-pill nonaktif";
+        pill.textContent = "Konfigurasi server (app.js) belum termuat.";
+        return;
+      }
+
+      pill.className = "status-token-pill";
+      pill.textContent = "Memeriksa status token UH 1...";
+
+      try {
+        const res = await fetch(`${url}?action=status_kelas`);
+        const data = await res.json();
+        const aktif = Boolean(data.dibuka && data.uh_aktif && data.uh_aktif[String(BAB_NO)]);
+
+        if (!data.dibuka) {
+          pill.className = "status-token-pill nonaktif";
+          pill.textContent = "Kelas sedang ditutup oleh guru.";
+        } else if (aktif) {
+          pill.className = "status-token-pill aktif";
+          pill.textContent = "🟢 Token UH 1 aktif — silakan masukkan kode dari guru.";
+        } else {
+          pill.className = "status-token-pill nonaktif";
+          pill.textContent = "🔴 Token UH 1 belum diaktifkan oleh guru.";
+        }
+      } catch (e) {
+        pill.className = "status-token-pill";
+        pill.textContent = "Tidak bisa mengecek status. Kamu tetap bisa mencoba masukkan token.";
+      }
+    }
+
+    async function verifikasiTokenKeServer(kode) {
+      const url = dapatkanScriptUrl();
+      if (!url) {
+        return { ok: false, pesan: "Alamat server (CONFIG.SCRIPT_URL) belum ditemukan di app.js." };
+      }
+      const res = await fetch(`${url}?action=cek_token_uh&bab=${BAB_NO}&kode=${encodeURIComponent(kode)}`);
+      return await res.json();
+    }
+
+    // === VALIDASI GERBANG: WAJIB ROOM MURID + VERIFIKASI TOKEN KE GOOGLE SHEETS ===
+    async function cekAksesUlangan() {
+      let mode = "";
+      let nama = "";
+      let tokenTersimpanSesi = "";
+
+      try {
+        mode = (sessionStorage.getItem("kka_mode") || "").toLowerCase();
+        nama = (sessionStorage.getItem("kka_nama") || "").trim();
+        tokenTersimpanSesi = (sessionStorage.getItem(KEY_SESI_TOKEN) || "").trim().toUpperCase();
+      } catch (e) {}
+
+      // Wajib masuk lewat Room Murid (Mode Bebas dan akses langsung ditolak)
+      if (mode !== "murid" || !nama) {
+        tampilkanGerbangHanyaMurid();
+        return;
+      }
+
+      // Jika di sesi tab ini sudah pernah memasukkan token, verifikasi ulang apakah token masih aktif
+      if (tokenTersimpanSesi) {
         try {
-          sessionStorage.setItem("kka_uh_bab1_open", "1");
+          const hasil = await verifikasiTokenKeServer(tokenTersimpanSesi);
+          if (hasil && hasil.ok) {
+            tampilkanAreaSoal();
+            return;
+          }
+          sessionStorage.removeItem(KEY_SESI_TOKEN);
         } catch (e) {}
-        cekAksesUlangan();
-      } else {
-        document.getElementById("pesan-token").textContent = "Token belum sesuai. Pastikan kamu masuk lewat Room Murid atau tanyakan token sesi kepada guru.";
+      }
+
+      tampilkanGerbangToken(nama);
+    }
+
+    async function bukaDenganToken() {
+      const inpEl = document.getElementById("input-token-uh");
+      const msgEl = document.getElementById("pesan-token");
+      const btn = document.getElementById("btn-buka-token");
+      const kode = inpEl.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      inpEl.value = kode;
+
+      if (!kode) {
+        msgEl.style.color = "#b91c1c";
+        msgEl.textContent = "Silakan ketik kode token dari guru terlebih dahulu.";
+        inpEl.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Memeriksa...";
+      msgEl.style.color = "#475569";
+      msgEl.textContent = "Menghubungi server...";
+
+      try {
+        const hasil = await verifikasiTokenKeServer(kode);
+        if (hasil && hasil.ok) {
+          try {
+            sessionStorage.setItem(KEY_SESI_TOKEN, kode);
+          } catch (e) {}
+          msgEl.textContent = "";
+          tampilkanAreaSoal();
+        } else {
+          msgEl.style.color = "#b91c1c";
+          msgEl.textContent = (hasil && hasil.pesan) ? hasil.pesan : "Token belum sesuai atau UH belum dibuka oleh guru.";
+          if (hasil && hasil.aktif === false) {
+            cekStatusTokenServer();
+          }
+        }
+      } catch (e) {
+        msgEl.style.color = "#b91c1c";
+        msgEl.textContent = "Gagal memeriksa token. Pastikan koneksi internet aktif lalu coba lagi.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buka Ulangan";
       }
     }
 
