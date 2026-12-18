@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan P3 Bab 5: Klasifikasi, Akurasi, &amp; Etika KA - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .latihan-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
+    }
+
+    .latihan-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .latihan-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .latihan-hero p { color: #ccfbf1; font-size: 0.94rem; margin: 0; line-height: 1.55; }
+
+    .soal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .soal-card.benar { border-color: #10b981; background: #f0fdf4; }
+    .soal-card.salah { border-color: #ef4444; background: #fef2f2; }
+
+    .soal-nomor {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #ccfbf1;
+      color: #115e59;
+      margin-bottom: 8px;
+    }
+
+    .soal-teks { font-size: 0.96rem; font-weight: 700; color: var(--text); margin-bottom: 12px; line-height: 1.55; }
+    .opsi-group { display: flex; flex-direction: column; gap: 8px; }
+    .opsi-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 14px; border-radius: 10px; border: 1.5px solid #e2e8f0;
+      background: #f8fafc; cursor: pointer; font-size: 0.91rem;
+    }
+    .opsi-item:hover { border-color: #0d9488; background: #f0fdfa; }
+    .opsi-item input[type="radio"] { margin-top: 3px; accent-color: #0d9488; transform: scale(1.15); }
+    .opsi-item.kunci-benar { border-color: #059669; background: #d1fae5; color: #065f46; font-weight: 700; }
+    .opsi-item.pilihan-salah { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+
+    .pembahasan-box {
+      display: none; margin-top: 12px; padding: 10px 14px;
+      border-radius: 9px; background: #fff; border: 1px solid #cbd5e1; font-size: 0.87rem;
+    }
+
+    .hasil-panel { display: none; margin-top: 18px; padding: 18px 20px; border-radius: 14px; text-align: center; }
+    .hasil-panel.lulus { display: block; background: #ecfdf5; border: 2px solid #34d399; color: #065f46; }
+    .hasil-panel.ulang { display: block; background: #fffbeb; border: 2px solid #fbbf24; color: #92400e; }
+    .hasil-panel.peringatan { display: block; background: #fef2f2; border: 2px solid #f87171; color: #991b1b; }
+    .skor-angka { font-size: 2rem; font-weight: 900; margin: 4px 0; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .action-row .btn { flex: 1 1 220px; }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="latihan-hero">
+      <span class="pill-top">BAB 5 • PERTEMUAN 3 • LANGKAH 3: LATIHAN MANDIRI</span>
+      <h2>Latihan Mandiri: Klasifikasi, Akurasi, &amp; Etika KA</h2>
+      <p>Jawablah 10 soal pilihan ganda berikut (masing-masing 10 poin, total 100) untuk menguji pemahamanmu tentang data latih, prediksi, akurasi, etika KA, dan halusinasi KA.</p>
+    </section>
+
+    <form id="form-latihan-b5p3">
+      <div id="wadah-soal-latihan"></div>
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" style="background:#0d9488;border-color:#0d9488;" onclick="periksaLatihanB5P3()">
+          ✅ Periksa Jawaban &amp; Simpan Nilai
+        </button>
+        <button type="button" class="btn btn-outline" onclick="ulangLatihanB5P3()">
+          ↺ Ulangi Latihan (Acak Ulang Pilihan)
+        </button>
+      </div>
+    </form>
+
+    <div id="hasil-latihan-b5p3" class="hasil-panel"></div>
+
+    <div class="nav-footer">
+      <a href="Bab5-p3.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Menu Pertemuan 3</a>
+      <a href="Bab5-p3-Pojokgame.html" class="btn btn-bab" style="text-decoration:none;">Lanjut ke Pojok Game P3 (Langkah 4) →</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 5 • Pertemuan 3 • Latihan Mandiri", homeBab: "Bab5-p3.html" });
+    }
+
+    const BANK_SOAL_B5P3 = [
+      {
+        nomor: 1,
+        tanya: "Kegiatan mengelompokkan benda berdasarkan ciri-cirinya (seperti warna, bentuk, atau ukuran) disebut…",
+        pilihan: [
+          { teks: "Klasifikasi", benar: true },
+          { teks: "Halusinasi", benar: false },
+          { teks: "Sensor gas", benar: false },
+          { teks: "Kabel data", benar: false }
+        ],
+        bahas: "Klasifikasi adalah pengelompokan benda berdasarkan ciri yang dimilikinya."
+      },
+      {
+        nomor: 2,
+        tanya: "Jika mesin pemilah buah hanya dilatih dengan contoh apel merah saja (Set 1), maka saat diberi gambar apel hijau mesin cenderung menebaknya sebagai…",
+        pilihan: [
+          { teks: "Bukan apel (salah prediksi)", benar: true },
+          { teks: "Apel merah", benar: false },
+          { teks: "Pisang kuning", benar: false },
+          { teks: "Pasti benar 100%", benar: false }
+        ],
+        bahas: "Data latih Set 1 yang terbatas membuat mesin mengira semua apel harus berwarna merah."
+      },
+      {
+        nomor: 3,
+        tanya: "Cara terbaik untuk memperbaiki akurasi mesin pemilah apel dari Set 1 ke Set 2 adalah…",
+        pilihan: [
+          { teks: "Menambahkan data latih yang beragam (apel merah dan apel hijau beserta ciri bentuknya)", benar: true },
+          { teks: "Mengganti warna layar komputer menjadi hijau", benar: false },
+          { teks: "Menghapus semua foto apel dari data latih", benar: false },
+          { teks: "Mematikan komputer setiap 5 menit", benar: false }
+        ],
+        bahas: "Data latih yang beragam membantu mesin mengenali pola yang lebih tepat."
+      },
+      {
+        nomor: 4,
+        tanya: "Sebuah mesin KA diuji dengan 4 kartu buah. Mesin menebak benar 3 kartu dan salah 1 kartu. Berapa akurasi mesin tersebut?",
+        pilihan: [
+          { teks: "75%", benar: true },
+          { teks: "25%", benar: false },
+          { teks: "50%", benar: false },
+          { teks: "100%", benar: false }
+        ],
+        bahas: "Akurasi = (3 ÷ 4) × 100% = 75%."
+      },
+      {
+        nomor: 5,
+        tanya: "Berikut ini yang BUKAN termasuk tiga pesan etika dasar KA adalah…",
+        pilihan: [
+          { teks: "KA selalu benar dan tidak perlu diperiksa ulang", benar: true },
+          { teks: "KA untuk membantu manusia", benar: false },
+          { teks: "KA bisa salah", benar: false },
+          { teks: "Manusia yang bertanggung jawab atas keputusan akhir", benar: false }
+        ],
+        bahas: "Tiga pesan etika KA: (1) KA untuk membantu, (2) KA bisa salah, (3) manusia yang bertanggung jawab."
+      },
+      {
+        nomor: 6,
+        tanya: "Ketika sebuah aplikasi KA memberikan jawaban yang terdengar sangat meyakinkan padahal salah atau mengarang fakta, hal tersebut disebut…",
+        pilihan: [
+          { teks: "Halusinasi KA", benar: true },
+          { teks: "Klasifikasi sempurna", benar: false },
+          { teks: "Sensor suhu", benar: false },
+          { teks: "Masukan data", benar: false }
+        ],
+        bahas: "Halusinasi KA terjadi saat KA mengarang informasi yang keliru namun terdengar meyakinkan."
+      },
+      {
+        nomor: 7,
+        tanya: "Manakah contoh penggunaan KA yang ETIS dan bertanggung jawab?",
+        pilihan: [
+          { teks: "Meminta bantuan KA menyusun jadwal belajar lalu memeriksa dan menyesuaikannya sendiri", benar: true },
+          { teks: "Membuat gambar mengejek wajah teman sekelas lalu menyebarkannya", benar: false },
+          { teks: "Membagikan alamat rumah dan kata sandi pribadi ke chatbot asing", benar: false },
+          { teks: "Menyalin seluruh jawaban KA tanpa mengecek kebenarannya", benar: false }
+        ],
+        bahas: "KA sebaiknya digunakan untuk membantu kebaikan, menjaga privasi, dan selalu dicek ulang."
+      },
+      {
+        nomor: 8,
+        tanya: "Sebelum menggunakan hasil dari KA, salah satu dari 3 pertanyaan etika yang wajib kita tanyakan adalah…",
+        pilihan: [
+          { teks: "Apakah ini merugikan atau mengejek seseorang?", benar: true },
+          { teks: "Apakah aplikasi ini memiliki warna ikon biru?", benar: false },
+          { teks: "Berapa harga komputer di toko?", benar: false },
+          { teks: "Apakah layarnya sudah paling terang?", benar: false }
+        ],
+        bahas: "Tiga pertanyaan etika: (1) merugikan/mengejek?, (2) data pribadi aman?, (3) sudah diperiksa kebenarannya?"
+      },
+      {
+        nomor: 9,
+        tanya: "Jika mesin KA membuat prediksi yang salah terhadap suatu gambar baru, siapa yang tetap memegang tanggung jawab atas keputusan akhir?",
+        pilihan: [
+          { teks: "Manusia yang menggunakan atau merancangnya", benar: true },
+          { teks: "Kabel listrik di dinding", benar: false },
+          { teks: "Layar monitor komputer", benar: false },
+          { teks: "Gambar buah itu sendiri", benar: false }
+        ],
+        bahas: "Pesan etika ke-3: manusia yang bertanggung jawab atas keputusan dan dampak penggunaan KA."
+      },
+      {
+        nomor: 10,
+        tanya: "Mengapa kita perlu memeriksa jawaban KA ke buku pelajaran atau sumber tepercaya lainnya?",
+        pilihan: [
+          { teks: "Karena KA bisa salah dan dapat mengalami halusinasi KA", benar: true },
+          { teks: "Karena buku pelajaran tidak memiliki huruf", benar: false },
+          { teks: "Karena KA tidak boleh menampilkan teks", benar: false },
+          { teks: "Karena semua aplikasi KA menggunakan sensor gas", benar: false }
+        ],
+        bahas: "Verifikasi ke sumber tepercaya mencegah kita tertipu oleh kesalahan atau halusinasi KA."
+      }
+    ];
+
+    let soalAktif = [];
+    function acakArray(arr) {
+      const s = [...arr];
+      for (let i = s.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [s[i], s[j]] = [s[j], s[i]];
+      }
+      return s;
+    }
+
+    function renderSoal() {
+      const huruf = ["A", "B", "C", "D"];
+      soalAktif = BANK_SOAL_B5P3.map(item => {
+        const ops = acakArray(item.pilihan);
+        const peta = {}; let kunci = "A";
+        ops.forEach((op, idx) => { peta[huruf[idx]] = op.teks; if (op.benar) kunci = huruf[idx]; });
+        return { ...item, opsi: peta, kunci };
+      });
+      document.getElementById("wadah-soal-latihan").innerHTML = soalAktif.map(item => `
+        <article class="soal-card" id="card-soal-${item.nomor}">
+          <span class="soal-nomor">Soal ${item.nomor} dari 10</span>
+          <div class="soal-teks">${item.nomor}. ${item.tanya}</div>
+          <div class="opsi-group">
+            ${Object.entries(item.opsi).map(([h, t]) => `
+              <label class="opsi-item" id="lbl-q${item.nomor}-${h}">
+                <input type="radio" name="q${item.nomor}" value="${h}">
+                <span><strong>${h}.</strong>${t}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="bahas-q${item.nomor}"><strong>💡 Pembahasan:</strong> ${item.bahas}</div>
+        </article>
+      `).join("");
+    }
+
+    function periksaLatihanB5P3() {
+      const box = document.getElementById("hasil-latihan-b5p3");
+      const belum = soalAktif.filter(it => !document.querySelector(`input[name="q${it.nomor}"]:checked`)).map(it => it.nomor);
+      if (belum.length) {
+        box.className = "hasil-panel peringatan";
+        box.innerHTML = `⚠️ Masih ada soal belum dijawab: <strong>Nomor ${belum.join(", ")}</strong>.`;
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      let benar = 0;
+      soalAktif.forEach(it => {
+        const pilih = document.querySelector(`input[name="q${it.nomor}"]:checked`).value;
+        document.getElementById(`lbl-q${it.nomor}-${it.kunci}`).classList.add("kunci-benar");
+        if (pilih === it.kunci) {
+          benar++; document.getElementById(`card-soal-${it.nomor}`).classList.add("benar");
+        } else {
+          document.getElementById(`card-soal-${it.nomor}`).classList.add("salah");
+          document.getElementById(`lbl-q${it.nomor}-${pilih}`).classList.add("pilihan-salah");
+        }
+        document.getElementById(`bahas-q${it.nomor}`).style.display = "block";
+      });
+      const skor = benar * 10;
+      box.className = skor >= 70 ? "hasil-panel lulus" : "hasil-panel ulang";
+      box.innerHTML = `<div>${skor >= 70 ? "🎉 <strong>Hebat!</strong>" : "🔍 <strong>Belum mencapai KKTP (70).</strong>"}</div><div class="skor-angka">Skor Latihan P3: ${skor} / 100</div><div>Benar ${benar} dari 10 soal.</div>`;
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (typeof simpanNilai === "function") simpanNilai("Bab 5", "Pertemuan 3", "Latihan P3", skor);
+    }
+
+    function ulangLatihanB5P3() {
+      renderSoal();
+      const box = document.getElementById("hasil-latihan-b5p3");
+      box.className = "hasil-panel"; box.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    renderSoal();
+  </script>
+</body>
+</html>
