@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Guru - Bab 4: Keamanan Informasi Pribadi - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS HALAMAN GURU BAB 4 (2 PERTEMUAN) === */
+    .bab-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(30, 64, 175, 0.24);
+    }
+    .bab-banner .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bab-banner h2 { color: #fff; font-size: 1.4rem; margin-bottom: 6px; }
+    .bab-banner p { color: #dbeafe; font-size: 0.92rem; margin: 0; }
+
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .mode-switch-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .sub-tab {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab:hover { background: #eff6ff; color: #1e40af; }
+    .sub-tab.active {
+      background: #1e40af;
+      color: #fff;
+      border-color: #1e40af;
+      box-shadow: 0 3px 8px rgba(30, 64, 175, 0.25);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    body.mode-tayang-kelas .guru-only { display: none !important; }
+
+    .box-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    .box-guru {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .box-rangkuman {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 5px solid #059669;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+    .box-title { font-weight: 800; margin-bottom: 6px; font-size: 0.96rem; }
+
+    .materi-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .materi-header h3 { font-size: 1.15rem; color: #1e3a8a; margin: 0; }
+    .pertemuan-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    /* Simulasi Penggabungan Data P1 */
+    .combo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .combo-card {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .combo-card.active-piece {
+      border-color: #d97706;
+      background: #fffbeb;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    /* Arena Interaktif & Tombol Tabel */
+    .interactive-arena {
+      background: #f8fafc;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .arena-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .select-table-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .select-table-btn:hover { background: #eff6ff; border-color: #1d4ed8; }
+    .select-table-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .select-table-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Anim Stage & Status */
+    .anim-stage { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px; margin: 14px 0; }
+    .anim-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .anim-canvas-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: center; }
+    .anim-status {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+    .anim-status.error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .anim-status.success { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .clean-list { margin: 8px 0 10px 20px; font-size: 0.92rem; }
+    .clean-list li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER UTAMA -->
+    <section class="bab-banner">
+      <span class="pill-top">KKA KELAS 6 • SEMESTER 1 • BAB 4 (2 PERTEMUAN / 4 JP)</span>
+      <h2>Bab 4: Keamanan Informasi Pribadi</h2>
+      <p>Memilah data pribadi (Tiga Zona), memahami jejak digital, menyusun kata sandi kuat, dan bertindak dengan langkah <strong>AMAN</strong>.</p>
+    </section>
+
+    <!-- KONTROL MODE GURU VS TAYANG KELAS -->
+    <div class="control-strip">
+      <div class="mode-switch-group">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--muted);">Tampilan Layar:</span>
+        <button type="button" id="btn-mode-guru" class="btn btn-warning" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(true)">
+          👩‍🏫 Mode Guru (Lengkap + Kunci)
+        </button>
+        <button type="button" id="btn-mode-kelas" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(false)">
+          🖥️ Mode Tayang Kelas / PID
+        </button>
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        Sumber: <strong>Buku Murid &amp; Modul Ajar Bab 4 KKA Kelas 6 (2026)</strong>
+      </div>
+    </div>
+
+    <!-- NAVIGASI 2 PERTEMUAN + PEDOMAN GURU -->
+    <div class="sub-nav">
+      <button type="button" class="sub-tab active" onclick="bukaTabBab('tab-p1', this)">1️⃣ Pertemuan 1: Data Pribadi &amp; Jejak Digital</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-p2', this)">2️⃣ Pertemuan 2: Kata Sandi &amp; Langkah AMAN</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-lkpd', this)">🔑 Kunci LKPD 4 &amp; UH 4</button>
+    </div>
+
+    <!-- =====================================================================
+         PERTEMUAN 1: DATA PRIBADI, TIGA ZONA & JEJAK DIGITAL
+         ===================================================================== -->
+    <section id="tab-p1" class="tab-panel active">
+      <div class="box-info">
+        <div class="box-title" style="color:#1e3a8a;">🎯 Tujuan Pembelajaran (TP 4.1 &amp; 4.2) — Pertemuan 1 (70 Menit)</div>
+        <ul class="clean-list" style="margin-bottom:0;">
+          <li>Memilah data pribadi ke zona <strong>Hijau</strong> (aman), <strong>Kuning</strong> (tanya dulu), dan <strong>Merah</strong> (jangan dibagikan) beserta alasannya.</li>
+          <li>Menjelaskan arti <strong>jejak digital</strong> dan 3 hal pokoknya (tersimpan lama, dilihat orang lain, salinan tersisa).</li>
+        </ul>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Tiga Zona Data &amp; Jejak Digital</h3>
+          <span class="pertemuan-tag">Pertemuan 1</span>
+        </div>
+        <p><strong>Data pribadi</strong> menunjukkan siapa kita atau di mana kita berada. Kita memilahnya menjadi <strong>Tiga Zona Data</strong>:</p>
+        <ul class="clean-list">
+          <li><strong>● Hijau (Aman):</strong> Hobi, warna favorit, makanan favorit.</li>
+          <li><strong>▲ Kuning (Tanya orang dewasa dulu):</strong> Nama lengkap, tanggal lahir lengkap, nama orang tua, nama panggilan.</li>
+          <li><strong>■ Merah (Jangan dibagikan):</strong> Alamat rumah, nomor HP, kata sandi, lokasi saat ini, foto berseragam + nama sekolah terlihat.</li>
+        </ul>
+        <p style="margin-bottom:0;"><strong>Jejak digital</strong> adalah rekaman aktivitas di dunia maya. Tiga hal pokoknya: <strong>(1) Tersimpan lama, (2) Dilihat orang lain, (3) Salinan tersisa</strong> meski unggahan asli sudah dihapus.</p>
+      </article>
+
+      <!-- SIMULASI P1: GABUNGAN DATA (REKAAN) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🧩 Simulasi Kelas: Data Tampak Aman → Berbahaya Jika Digabung</h3>
+          <span class="pertemuan-tag">Simulasi P1 (Rekaan)</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div class="anim-top-bar">
+            <div style="font-weight:800; font-size:0.9rem;">Klik ketiga kartu rekaan di bawah ini secara bergantian!</div>
+            <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="resetGabungData()">↺ Reset</button>
+          </div>
+          <div class="anim-canvas-box">
+            <div class="combo-grid">
+              <div id="c-data-0" class="combo-card" onclick="pilihGabungData(0)">😊 Nama panggilan: "Riko"</div>
+              <span style="font-weight:900; font-size:1.3rem;">+</span>
+              <div id="c-data-1" class="combo-card" onclick="pilihGabungData(1)">🏫 Nama sekolah: "SD Harapan"</div>
+              <span style="font-weight:900; font-size:1.3rem;">+</span>
+              <div id="c-data-2" class="combo-card" onclick="pilihGabungData(2)">📸 Foto berseragam</div>
+            </div>
+          </div>
+          <div id="status-gabung" class="anim-status">Satu data sendirian tampak aman. Coba aktifkan ketiganya!</div>
+        </div>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P1: PILIH TABEL ZONA (CONTOH BEDA DARI LKPD) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🙋 Media Interaktif Murid Maju: Pilah ke Tiga Zona Data</h3>
+          <span class="pertemuan-tag">Contoh Berbeda dari LKPD</span>
+        </div>
+        <div class="interactive-arena">
+          <div class="arena-title">
+            <span>Klik zona yang paling tepat (<strong>Hijau / Kuning / Merah</strong>) untuk contoh baru berikut!</span>
+            <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="resetTabelZona()">↺ Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:40%;">Contoh Informasi (Rekaan)</th>
+                  <th>Pilih Zona</th>
+                  <th style="width:18%;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-zona"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 1</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>Pilah data menjadi zona <strong>Hijau, Kuning, Merah</strong> sebelum dibagikan.</li>
+          <li>Jejak digital bisa tersimpan lama, dilihat orang lain, dan salinannya tetap tersisa meski aslinya dihapus.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PERTEMUAN 2: KATA SANDI KUAT & LANGKAH AMAN
+         ===================================================================== -->
+    <section id="tab-p2" class="tab-panel">
+      <div class="box-info">
+        <div class="box-title" style="color:#1e3a8a;">🎯 Tujuan Pembelajaran (TP 4.2 &amp; 4.3) — Pertemuan 2 (70 Menit)</div>
+        <ul class="clean-list" style="margin-bottom:0;">
+          <li>Menyusun satu contoh kata sandi kuat (rekaan, minimal 8 karakter) dengan rumus <strong>tiga kata acak + angka + simbol</strong>.</li>
+          <li>Memutuskan tindakan aman pada situasi pesan dari orang asing memakai empat langkah <strong>AMAN</strong>.</li>
+        </ul>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Kata Sandi Kuat &amp; Langkah AMAN</h3>
+          <span class="pertemuan-tag">Pertemuan 2</span>
+        </div>
+        <p><strong>5 Ciri Kata Sandi Kuat:</strong> Panjang (minimal 8 karakter), Campuran (huruf besar, kecil, angka, simbol), Tidak bisa ditebak, Unik, dan Rahasia (hanya diketahui orang tua/wali). Rumus mudah: <code>3 Kata Acak + Angka + Simbol</code> (contoh rekaan: <code>KucingBiruLompat7!</code>).</p>
+        <p style="margin-bottom:0;"><strong>Langkah AMAN saat ada pesan mencurigakan:</strong> <strong>A</strong>baikan (jangan balas/klik) • <strong>M</strong>inta bantuan (orang tua/guru) • <strong>A</strong>mankan bukti (jangan dihapus) • <strong>N</strong>onaktifkan/blokir dan laporkan.</p>
+      </article>
+
+      <!-- SIMULASI P2: TESTER KATA SANDI REKAAN -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🔑 Simulasi Kelas: Cek Kekuatan Contoh Kata Sandi (Rekaan)</h3>
+          <span class="pertemuan-tag">Simulasi P2 (Contoh Beda)</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div class="anim-top-bar">
+            <div style="font-weight:800; font-size:0.9rem;">Klik salah satu contoh rekaan untuk menguji kekuatannya:</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px;">
+            <button type="button" class="btn btn-outline" onclick="ujiSandi('budi1234', false, 'Terlalu mudah ditebak: memakai nama + urutan angka 1234.')">budi1234</button>
+            <button type="button" class="btn btn-outline" onclick="ujiSandi('qwerty88', false, 'Pola papan ketik umum, tanpa huruf besar atau simbol.')">qwerty88</button>
+            <button type="button" class="btn btn-outline" onclick="ujiSandi('PohonHijauTinggi9#', true, 'KUAT! Panjang, 3 kata acak + huruf besar/kecil + angka + simbol.')">PohonHijauTinggi9#</button>
+            <button type="button" class="btn btn-outline" onclick="ujiSandi('KopiPagi$5Manis', true, 'KUAT! Panjang, campuran karakter, sulit ditebak, mudah diingat.')">KopiPagi$5Manis</button>
+          </div>
+          <div id="status-sandi" class="anim-status">Jangan pernah mengetik kata sandi sungguhan di kelas!</div>
+        </div>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P2: PILIH LANGKAH AMAN (BEDA DARI LKPD) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🛡️ Media Interaktif Murid Maju: Tentukan Langkah AMAN</h3>
+          <span class="pertemuan-tag">Contoh Berbeda dari LKPD</span>
+        </div>
+        <div class="interactive-arena">
+          <div class="arena-title">
+            <span>Pilih huruf langkah <strong>AMAN</strong> yang paling tepat untuk setiap tindakan berikut!</span>
+            <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="resetTabelAman()">↺ Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:42%;">Tindakan Saat Ada Pesan Mencurigakan</th>
+                  <th>Langkah AMAN</th>
+                  <th style="width:16%;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-aman"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 2</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>Kata sandi kuat mudah diingat pemiliknya tetapi sulit ditebak orang lain.</li>
+          <li>Meminta bantuan orang dewasa adalah langkah yang benar, bukan tanda lemah.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: KUNCI LKPD 4 & UH 4 (GURU ONLY)
+         ===================================================================== -->
+    <section id="tab-lkpd" class="tab-panel">
+      <div class="card">
+        <h3>🔑 Pedoman Guru: Kunci LKPD 4 &amp; Ulangan Harian 4</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">Tab ini disembunyikan otomatis saat Anda mengaktifkan <strong>Mode Tayang Kelas / PID</strong>.</p>
+        <div class="box-guru guru-only">
+          <strong>Kunci LKPD 4 (Kelompok):</strong><br>
+          • <strong>Kegiatan A (12 Kartu Data):</strong><br>
+          &nbsp;&nbsp;– <strong>Hijau:</strong> Hobi, Warna favorit, Makanan favorit.<br>
+          &nbsp;&nbsp;– <strong>Kuning:</strong> Nama panggilan, Nama lengkap, Tanggal lahir lengkap, Nama orang tua.<br>
+          &nbsp;&nbsp;– <strong>Merah:</strong> Alamat rumah, Nomor HP, Kata sandi, Lokasi saat ini, Foto berseragam + nama sekolah terlihat.<br>
+          • <strong>Kegiatan C (Kata Sandi):</strong> Lemah = <code>ahmad2014</code>, <code>12345678</code>, <code>password</code>. Kuat = <code>KucingBiruLompat7!</code>, <code>Bola#Merah9Terbang</code>. Tiga aturan benar = <strong>(c), (d), (f)</strong>.
+        </div>
+        <div class="box-guru guru-only">
+          <strong>Kunci Ulangan Harian 4 (Pertemuan 2, 30 Menit — Tanpa Perangkat):</strong><br>
+          • <strong>Pilihan Ganda (1–6):</strong> 1. B | 2. C | 3. A | 4. D | 5. C | 6. A (masing-masing 5 poin)<br>
+          • <strong>Soal 7:</strong> 2 data boleh (hobi, warna, makanan favorit) &amp; 2 data tidak boleh (alamat, no HP, kata sandi, lokasi).<br>
+          • <strong>Soal 9:</strong> Empat langkah <strong>AMAN</strong> (Abaikan, Minta bantuan, Amankan bukti, Nonaktifkan/blokir dan laporkan).<br>
+          • <strong>Soal 10 (Kartu Aturan Penjaga Data):</strong> Rubrik 4 kriteria × 10 poin = 40 poin.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Panduan Guru - Bab 4: Keamanan Informasi Pribadi", homeBab: "Guru-Bab4.html" });
+    }
+
+    function bukaTabBab(idPanel, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(idPanel).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function setTampilanGuru(isGuru) {
+      const btnGuru = document.getElementById("btn-mode-guru");
+      const btnKelas = document.getElementById("btn-mode-kelas");
+      if (isGuru) {
+        document.body.classList.remove("mode-tayang-kelas");
+        btnGuru.className = "btn btn-warning";
+        btnKelas.className = "btn btn-outline";
+      } else {
+        document.body.classList.add("mode-tayang-kelas");
+        btnGuru.className = "btn btn-outline";
+        btnKelas.className = "btn btn-bab";
+      }
+    }
+
+    // === P1: SIMULASI PENGGABUNGAN DATA ===
+    let aktifData = [false, false, false];
+    function pilihGabungData(idx) {
+      aktifData[idx] = !aktifData[idx];
+      document.getElementById(`c-data-${idx}`).classList.toggle("active-piece", aktifData[idx]);
+      const total = aktifData.filter(Boolean).length;
+      const st = document.getElementById("status-gabung");
+      if (total === 3) {
+        st.className = "anim-status error";
+        st.textContent = "🚨 BERBAHAYA! Ketiga data yang digabung ini membuat identitas dan lokasi Riko mudah ditebak orang asing!";
+      } else if (total > 0) {
+        st.className = "anim-status";
+        st.textContent = `Baru ${total} dari 3 data aktif. Jika sendirian tampak aman—coba aktifkan ketiganya!`;
+      } else {
+        st.className = "anim-status";
+        st.textContent = "Satu data sendirian tampak aman. Coba aktifkan ketiganya!";
+      }
+    }
+    function resetGabungData() {
+      aktifData = [false, false, false];
+      [0, 1, 2].forEach(i => document.getElementById(`c-data-${i}`).classList.remove("active-piece"));
+      document.getElementById("status-gabung").className = "anim-status";
+      document.getElementById("status-gabung").textContent = "Satu data sendirian tampak aman. Coba aktifkan ketiganya!";
+    }
+
+    // === P1: TABEL TIGA ZONA (CONTOH BEDA DARI LKPD) ===
+    const DATA_ZONA = [
+      { teks: "Judul buku cerita favorit", kunci: "Hijau" },
+      { teks: "PIN ATM orang tua", kunci: "Merah" },
+      { teks: "Nama panggilan + nama kelas", kunci: "Kuning" },
+      { teks: "Olahraga kesukaan", kunci: "Hijau" }
+    ];
+    function resetTabelZona() {
+      document.getElementById("tbody-zona").innerHTML = DATA_ZONA.map((r, i) => `
+        <tr>
+          <td><strong>${r.teks}</strong></td>
+          <td>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              ${["Hijau", "Kuning", "Merah"].map(z => `<button type="button" class="select-table-btn" onclick="cekZona(${i}, '${z}', this)">${z}</button>`).join("")}
+            </div>
+          </td>
+          <td id="stat-z-${i}" style="font-weight:700; color:var(--muted);">Belum dipilih</td>
+        </tr>
+      `).join("");
+    }
+    function cekZona(i, pil, btn) {
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("correct", "wrong"));
+      const st = document.getElementById(`stat-z-${i}`);
+      if (pil === DATA_ZONA[i].kunci) { btn.classList.add("correct"); st.innerHTML = `<span style="color:#059669;">✅ Tepat!</span>`; }
+      else { btn.classList.add("wrong"); st.innerHTML = `<span style="color:#dc2626;">❌ Coba lagi</span>`; }
+    }
+    resetTabelZona();
+
+    // === P2: TESTER KATA SANDI REKAAN ===
+    function ujiSandi(sandi, kuat, ket) {
+      const st = document.getElementById("status-sandi");
+      st.className = kuat ? "anim-status success" : "anim-status error";
+      st.innerHTML = `<strong>${sandi}</strong> → ${ket}`;
+    }
+
+    // === P2: TABEL LANGKAH AMAN ===
+    const DATA_AMAN_TB = [
+      { teks: "Tidak membalas pesan & tidak mengeklik tautan asing", kunci: "Abaikan" },
+      { teks: "Menceritakan pesan mencurigakan kepada guru/orang tua", kunci: "Minta bantuan" },
+      { teks: "Tidak menghapus pesan agar bisa ditunjukkan ke orang dewasa", kunci: "Amankan bukti" },
+      { teks: "Memblokir pengirim lalu melaporkannya lewat orang dewasa", kunci: "Nonaktifkan/Blokir" }
+    ];
+    function resetTabelAman() {
+      const opsi = ["Abaikan", "Minta bantuan", "Amankan bukti", "Nonaktifkan/Blokir"];
+      document.getElementById("tbody-aman").innerHTML = DATA_AMAN_TB.map((r, i) => `
+        <tr>
+          <td><strong>${r.teks}</strong></td>
+          <td>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              ${opsi.map(o => `<button type="button" class="select-table-btn" onclick="cekAmanTb(${i}, '${o}', this)">${o}</button>`).join("")}
+            </div>
+          </td>
+          <td id="stat-a-${i}" style="font-weight:700; color:var(--muted);">Belum dipilih</td>
+        </tr>
+      `).join("");
+    }
+    function cekAmanTb(i, pil, btn) {
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("correct", "wrong"));
+      const st = document.getElementById(`stat-a-${i}`);
+      if (pil === DATA_AMAN_TB[i].kunci) { btn.classList.add("correct"); st.innerHTML = `<span style="color:#059669;">✅ Tepat!</span>`; }
+      else { btn.classList.add("wrong"); st.innerHTML = `<span style="color:#dc2626;">❌ Coba lagi</span>`; }
+    }
+    resetTabelAman();
+  </script>
+</body>
+</html>
