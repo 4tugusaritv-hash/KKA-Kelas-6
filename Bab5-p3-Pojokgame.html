@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pojok Game P3 Bab 5: Latih Mesin &amp; Uji Etika - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .game-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
+    }
+    .game-hero .pill-top {
+      display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .game-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .game-hero p { color: #ccfbf1; font-size: 0.94rem; margin: 0; }
+
+    .game-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 18px;
+    }
+    .game-card h3 { color: #0f766e; margin: 0 0 8px; font-size: 1.12rem; }
+
+    .pilih-set { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+    @media (max-width: 600px) { .pilih-set { grid-template-columns: 1fr; } }
+    .set-btn {
+      padding: 14px; border-radius: 12px; border: 2px solid #cbd5e1; background: #f8fafc;
+      cursor: pointer; text-align: left; font-weight: 700; color: #0f172a;
+    }
+    .set-btn.terpilih { border-color: #0d9488; background: #ccfbf1; color: #115e59; }
+
+    .uji-bar {
+      background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 12px;
+      padding: 14px; text-align: center; font-weight: 800; color: #0f766e; margin-top: 10px;
+    }
+
+    .etika-item {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .etika-item select { padding: 7px 10px; border-radius: 8px; border: 1.5px solid #0d9488; font-weight: 700; }
+
+    .skor-total-box {
+      background: #f0fdfa; border: 2px solid #5eead4; border-radius: 14px;
+      padding: 18px; text-align: center; margin-bottom: 18px;
+    }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="game-hero">
+      <span class="pill-top">BAB 5 • PERTEMUAN 3 • LANGKAH 4: POJOK GAME</span>
+      <h2>Pojok Game: Latih Mesin Pemilah &amp; Uji Etika</h2>
+      <p>Pilih paket data latih terbaik agar mesin mencapai akurasi 100%, lalu pilah mana tindakan yang <strong>Etis</strong> dan <strong>Tidak Etis</strong>!</p>
+    </section>
+
+    <section class="game-card">
+      <h3>🍎 Misi 1: Pilih Data Latih Terbaik (50 Poin)</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin:0;">Kita akan menguji mesin dengan: 🍏 Apel hijau, 🍎 Apel merah, 🍐 Pir hijau, dan 🍊 Jeruk.</p>
+      <div class="pilih-set">
+        <button type="button" class="set-btn" id="btn-set1" onclick="pilihSet(1)">
+          📦 <strong>Set 1 (Terbatas)</strong><br>
+          <span style="font-weight:500;font-size:0.85rem;">Hanya 4 foto apel merah</span>
+        </button>
+        <button type="button" class="set-btn" id="btn-set2" onclick="pilihSet(2)">
+          📦 <strong>Set 2 (Beragam)</strong><br>
+          <span style="font-weight:500;font-size:0.85rem;">Apel merah + apel hijau + ciri bentuk</span>
+        </button>
+      </div>
+      <div class="uji-bar" id="hasil-simulasi">Klik salah satu paket data latih di atas untuk menguji akurasi mesin!</div>
+    </section>
+
+    <section class="game-card">
+      <h3>⚖️ Misi 2: Pilah Tindakan Etis vs Tidak Etis (50 Poin)</h3>
+      <div class="etika-item">
+        <span>1. Memakai KA untuk membantu membuat latihan soal belajar lalu mengeceknya</span>
+        <select id="ge-1"><option value="">-- Pilih --</option><option value="etis">✅ Etis</option><option value="tidak">❌ Tidak Etis</option></select>
+      </div>
+      <div class="etika-item">
+        <span>2. Membuat gambar mengejek wajah teman dengan KA lalu menyebarkannya</span>
+        <select id="ge-2"><option value="">-- Pilih --</option><option value="etis">✅ Etis</option><option value="tidak">❌ Tidak Etis</option></select>
+      </div>
+    </section>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+      <button type="button" class="btn btn-primary" style="flex:1 1 220px;background:#0d9488;border-color:#0d9488;" onclick="cekGameP3()">
+        🎮 Simpan Skor Game P3
+      </button>
+      <button type="button" class="btn btn-outline" style="flex:1 1 220px;" onclick="resetGameP3()">
+        ↺ Reset Game
+      </button>
+    </div>
+
+    <div class="skor-total-box">
+      <div style="font-size:0.9rem;font-weight:700;color:#115e59;">SKOR POJOK GAME P3 BAB 5</div>
+      <div style="font-size:1.9rem;font-weight:900;color:#0f766e;" id="skor-game-p3">0 / 100</div>
+      <div style="font-size:0.85rem;color:#115e59;" id="ket-game-p3">Selesaikan Misi 1 dan Misi 2!</div>
+    </div>
+
+    <div class="nav-footer">
+      <a href="Bab5-p3.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Menu Pertemuan 3</a>
+      <a href="Bab5-kuis(ulanganharian).html" class="btn btn-danger" style="text-decoration:none;">Lanjut ke Ulangan Harian 5 →</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 5 • Pertemuan 3 • Pojok Game", homeBab: "Bab5-p3.html" });
+    }
+    let setPilihan = 0;
+    function pilihSet(no) {
+      setPilihan = no;
+      document.getElementById("btn-set1").classList.toggle("terpilih", no === 1);
+      document.getElementById("btn-set2").classList.toggle("terpilih", no === 2);
+      document.getElementById("hasil-simulasi").innerHTML = no === 1
+        ? "⚠️ Hasil Uji Set 1: Akurasi <strong>75%</strong> (Apel hijau salah ditebak bukan apel!)."
+        : "✅ Hasil Uji Set 2: Akurasi <strong>100%</strong> (4 dari 4 kartu uji tepat!).";
+    }
+    function cekGameP3() {
+      const g1 = document.getElementById("ge-1").value;
+      const g2 = document.getElementById("ge-2").value;
+      if (!setPilihan || !g1 || !g2) {
+        document.getElementById("ket-game-p3").textContent = "⚠️ Selesaikan Misi 1 dan Misi 2 dulu ya!";
+        return;
+      }
+      const skor = (setPilihan === 2 ? 50 : 20) + (g1 === "etis" ? 25 : 0) + (g2 === "tidak" ? 25 : 0);
+      document.getElementById("skor-game-p3").textContent = `${skor} / 100`;
+      document.getElementById("ket-game-p3").textContent = skor === 100
+        ? "🎉 Sempurna! Akurasi 100% dan penilaian etika tepat. Nilai tersimpan!"
+        : `Skor ${skor}/100. Pastikan memilih data latih beragam (Set 2) dan etika yang tepat!`;
+      if (typeof simpanNilai === "function") simpanNilai("Bab 5", "Pertemuan 3", "Game P3", skor);
+    }
+    function resetGameP3() {
+      setPilihan = 0;
+      document.getElementById("btn-set1").classList.remove("terpilih");
+      document.getElementById("btn-set2").classList.remove("terpilih");
+      document.getElementById("hasil-simulasi").textContent = "Klik salah satu paket data latih di atas untuk menguji akurasi mesin!";
+      document.getElementById("ge-1").value = "";
+      document.getElementById("ge-2").value = "";
+      document.getElementById("skor-game-p3").textContent = "0 / 100";
+      document.getElementById("ket-game-p3").textContent = "Selesaikan Misi 1 dan Misi 2!";
+    }
+  </script>
+</body>
+</html>
