@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P1 Bab 5: KA vs Non-KA - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MATERI PERTEMUAN 1 BAB 5 === */
+    .materi-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
+    }
+
+    .materi-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .materi-hero h2 {
+      color: #fff;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
+    }
+
+    .materi-hero p {
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .materi-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .materi-card h3 {
+      color: #0f766e;
+      font-size: 1.16rem;
+      margin: 0 0 10px;
+    }
+
+    .materi-card p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+
+    .contoh-box {
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      border-left: 5px solid #0d9488;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      color: #134e4a;
+      line-height: 1.55;
+    }
+
+    .kriteria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 720px) {
+      .kriteria-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kriteria-card {
+      border-radius: 14px;
+      padding: 16px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .kriteria-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #0d9488;
+      color: #fff;
+      font-weight: 900;
+      text-align: center;
+      line-height: 28px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .kriteria-card h4 {
+      margin: 0 0 6px;
+      color: #0f172a;
+      font-size: 0.98rem;
+    }
+
+    .kriteria-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .banding-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 640px) {
+      .banding-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .banding-card {
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px solid #cbd5e1;
+    }
+
+    .banding-card.non {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .banding-card.ai {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .tabel-materi {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .tabel-materi th,
+    .tabel-materi td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .tabel-materi th {
+      background: #0f766e;
+      color: #fff;
+    }
+
+    .tabel-materi tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER MATERI P1 -->
+    <section class="materi-hero">
+      <span class="pill-top">BAB 5 • PERTEMUAN 1 • LANGKAH 1: MEMAHAMI KONSEP</span>
+      <h2>Apa Itu Kecerdasan Artifisial (KA)? &amp; Mesin Cerdas vs Non-Cerdas</h2>
+      <p>Mari pahami cara mesin belajar dari contoh, uji benda nyata dengan tiga kriteria sederhana, dan ketahui mengapa otomatis tidak sama dengan cerdas.</p>
+    </section>
+
+    <!-- SUBBAB A: APA ITU KA -->
+    <section class="materi-card">
+      <h3>A. Apa Itu Kecerdasan Artifisial (KA / AI)?</h3>
+      <p>
+        <strong>Kecerdasan artifisial (KA, atau <em>artificial intelligence</em>/AI)</strong> adalah kemampuan komputer meniru sebagian kemampuan berpikir manusia—misalnya mengenali gambar, memahami bahasa, atau memberi rekomendasi—dengan <strong>belajar dari data</strong>.
+      </p>
+      <p>
+        Apa bedanya dengan program biasa? Pada <strong>program biasa</strong>, pembuatnya menuliskan semua aturan. Pada <strong>KA</strong>, sebagian aturan ditemukan sendiri oleh mesin dari banyak contoh.
+      </p>
+      <div class="contoh-box">
+        <strong>🐱 Contoh Sehari-hari:</strong> Bayangkan kamu mengajari adik mengenali kucing. Kamu tidak mendikte, “Kucing punya kumis, telinga segitiga, dan ekor panjang.” Kamu menunjukkan banyak gambar kucing dan bukan kucing, lalu adik menemukan cirinya sendiri. Begitulah mesin belajar!
+      </div>
+    </section>
+
+    <!-- SUBBAB B: TIGA KRITERIA MESIN CERDAS -->
+    <section class="materi-card">
+      <h3>B. Tiga Kriteria Mesin Cerdas</h3>
+      <p>Di kelas, sebuah mesin kita sebut <strong>cerdas</strong> jika memenuhi tiga kriteria pengujian berikut (agar kita menguji benda nyata, bukan menebak):</p>
+
+      <div class="kriteria-grid">
+        <div class="kriteria-card">
+          <div class="kriteria-num">1</div>
+          <h4>Belajar dari pengalaman</h4>
+          <p>Apakah mesin menjadi lebih baik setelah “melihat” lebih banyak contoh?</p>
+        </div>
+
+        <div class="kriteria-card">
+          <div class="kriteria-num" style="background:#0284c7;">2</div>
+          <h4>Menyesuaikan diri tanpa diprogram ulang</h4>
+          <p>Apakah mesin berubah perilaku ketika keadaan berubah, tanpa seseorang menulis ulang aturannya?</p>
+        </div>
+
+        <div class="kriteria-card">
+          <div class="kriteria-num" style="background:#7c3aed;">3</div>
+          <h4>Memutuskan berdasarkan data</h4>
+          <p>Apakah keputusan mesin berasal dari pengolahan data, bukan aturan tetap?</p>
+        </div>
+      </div>
+
+      <div class="banding-grid">
+        <div class="banding-card non">
+          <h4 style="margin:0 0 6px;color:#991b1b;">❌ Otomatis, tetapi NON-CERDAS</h4>
+          <p style="margin:0;font-size:0.89rem;color:#7f1d1d;">
+            <strong>Lampu sensor gerak</strong> menyala sendiri, tetapi selalu mengikuti aturan tetap yang sama (<em>JIKA ada gerak MAKA menyala</em>). Ia tidak belajar dan tidak berubah perilaku.
+          </p>
+        </div>
+        <div class="banding-card ai">
+          <h4 style="margin:0 0 6px;color:#166534;">✅ CERDAS (Belajar dari Data)</h4>
+          <p style="margin:0;font-size:0.89rem;color:#14532d;">
+            <strong>Aplikasi rekomendasi video</strong> belajar dari riwayat tontonanmu sehingga sarannya makin sesuai dari waktu ke waktu.
+          </p>
+        </div>
+      </div>
+
+      <h4 style="margin:14px 0 6px;color:#0f766e;">Contoh Hasil Uji Benda di Sekitar Kita:</h4>
+      <table class="tabel-materi">
+        <thead>
+          <tr>
+            <th>Benda</th>
+            <th style="width:16%;">Cerdas?</th>
+            <th>Alasan Singkat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kalkulator</strong></td>
+            <td>Tidak</td>
+            <td>Hanya menghitung sesuai instruksi</td>
+          </tr>
+          <tr>
+            <td><strong>Remote TV</strong></td>
+            <td>Tidak</td>
+            <td>Mengirim sinyal tetap sesuai tombol</td>
+          </tr>
+          <tr>
+            <td><strong>Lampu sensor gerak</strong></td>
+            <td>Tidak</td>
+            <td>Aturan tetap, tidak belajar</td>
+          </tr>
+          <tr>
+            <td><strong>Aplikasi rekomendasi video</strong></td>
+            <td><strong>Ya</strong></td>
+            <td>Belajar dari data tontonan</td>
+          </tr>
+          <tr>
+            <td><strong>Aplikasi terjemahan</strong></td>
+            <td><strong>Ya</strong></td>
+            <td>Dilatih dari banyak contoh kalimat</td>
+          </tr>
+          <tr>
+            <td><strong>Mobil tanpa pengemudi</strong></td>
+            <td><strong>Ya</strong></td>
+            <td>Memutuskan dari data sensor dan pengalaman</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab5-p1.html" class="btn btn-outline" style="text-decoration:none;">
+        ← Kembali ke Menu Pertemuan 1
+      </a>
+      <a href="Bab5-p1-LKPD.html" class="btn btn-primary" style="text-decoration:none;">
+        Lanjut ke LKPD 5A (Langkah 2) →
+      </a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({
+        judul: "Bab 5 • Pertemuan 1 • Materi: KA vs Non-KA",
+        homeBab: "Bab5-p1.html"
+      });
+    }
+  </script>
+</body>
+</html>
