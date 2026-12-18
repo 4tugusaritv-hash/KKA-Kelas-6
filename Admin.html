@@ -6,6 +6,245 @@
   <title>Ruang Guru - KKA Kelas 6</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    .sem-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .sem-switch button {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #475569;
+    }
+    .sem-switch button.active {
+      background: #fff;
+      color: var(--primary-dark, #1d4ed8);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+    .kontrol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .field-group select,
+    .field-group input[type="text"],
+    .field-group input[type="number"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+    .fitur-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .fitur-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #f8fafc;
+      user-select: none;
+    }
+    .fitur-pill input {
+      accent-color: #2563eb;
+      margin: 0;
+    }
+    .token-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .token-card.aktif {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    .token-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-align: center;
+      padding: 10px;
+      background: #fff;
+      border: 2px dashed #94a3b8;
+      border-radius: 9px;
+      color: #0f172a;
+    }
+    .token-card.aktif .token-display {
+      border-color: #059669;
+      color: #065f46;
+    }
+    .token-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .token-actions .btn {
+      flex: 1;
+      min-height: 34px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+    .btn-xs {
+      padding: 3px 7px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-xs:hover { background: #e2e8f0; }
+    .bonus-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .input-mini {
+      width: 58px;
+      padding: 5px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    .input-catatan {
+      min-width: 140px;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.84rem;
+    }
+    .bobot-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .bobot-box .field-group { min-width: 110px; flex: 0 1 auto; }
+    .aspek-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .aspek-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .aspek-chip button {
+      border: none;
+      background: transparent;
+      color: #dc2626;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .kelas-summary {
+      font-size: 0.84rem;
+      color: #334155;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      z-index: 9999;
+      display: none;
+    }
+    .pid-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      padding: 16px;
+    }
+    .pid-modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+    }
+    .pid-token-besar {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 3px dashed #059669;
+      border-radius: 16px;
+      padding: 18px 10px;
+      margin: 18px 0;
+    }
+    .note-warn {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      margin-bottom: 12px;
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -27,40 +266,119 @@
 
     <!-- PANEL 2: DASHBOARD GURU -->
     <section id="panel-dashboard" style="display:none;">
-      
-      <!-- KONTROL BUKA / TUTUP KELAS -->
-      <div class="status-bar">
+
+      <!-- HEADER STATUS & PILIHAN SEMESTER GLOBAL -->
+      <div class="status-bar" style="align-items:flex-start;">
         <div>
-          <div style="font-size:0.85rem; color:var(--muted);">Status Akses Room Murid Saat Ini:</div>
+          <div style="font-size:0.83rem; color:var(--muted);">Status Akses Room Murid Saat Ini:</div>
           <div style="margin-top:6px;">
             <span id="badge-status-kelas" class="pill-closed">KELAS DITUTUP</span>
           </div>
+          <div id="ringkasan-akses-kelas" class="kelas-summary">Hanya Room Bebas yang aktif.</div>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button id="btn-toggle-kelas" class="btn btn-success" onclick="ubahStatusKelas()">Buka Kelas Sekarang</button>
-          <button class="btn btn-home" onclick="muatDataGuru()">Muat Ulang Data</button>
-          <button class="btn btn-outline" onclick="logoutGuru()">Keluar</button>
+
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+          <div class="sem-switch" aria-label="Pilih Semester Aktif">
+            <button type="button" id="global-sem-1" class="active" onclick="pilihSemesterGuru(1)">Semester 1 (Bab 1–6)</button>
+            <button type="button" id="global-sem-2" onclick="pilihSemesterGuru(2)">Semester 2 (Bab 7–12)</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+            <button type="button" id="btn-toggle-kelas" class="btn btn-success" onclick="toggleCepatKelas()">Buka Kelas</button>
+            <button type="button" class="btn btn-home" onclick="muatDataGuru()">Muat Ulang</button>
+            <button type="button" class="btn btn-outline" onclick="logoutGuru()">Keluar</button>
+          </div>
         </div>
       </div>
+
+      <div id="peringatan-backend" class="note-warn" style="display:none;"></div>
 
       <!-- MENU NAVIGASI GURU -->
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="bukaTab('raport', this)">1. Nilai Raport & UTS/UAS</button>
-        <button class="admin-tab" onclick="bukaTab('rekap', this)">2. Rekap Nilai Harian</button>
-        <button class="admin-tab" onclick="bukaTab('panduan', this)">3. Penjelasan Bab & Pertemuan</button>
+        <button type="button" class="admin-tab active" onclick="bukaTab('kontrol', this)">1. Kontrol Kelas &amp; Token UH</button>
+        <button type="button" class="admin-tab" onclick="bukaTab('raport', this)">2. Nilai Raport &amp; UTS/UAS</button>
+        <button type="button" class="admin-tab" onclick="bukaTab('tambahan', this)">3. Nilai Tambahan &amp; Sikap</button>
+        <button type="button" class="admin-tab" onclick="bukaTab('rekap', this)">4. Rekap Nilai Harian</button>
+        <button type="button" class="admin-tab" onclick="bukaTab('panduan', this)">5. Panduan Bab &amp; Pertemuan</button>
       </div>
 
-      <!-- TAB 1: INPUT MANUAL UTS/UAS & NILAI RAPORT -->
-      <div id="tab-raport" class="card">
+      <!-- TAB 1: KONTROL BUKA KELAS BEROPSI & TOKEN ULANGAN HARIAN -->
+      <div id="tab-kontrol" class="card">
+        <h3>Pengaturan Buka Kelas (<span class="label-sem-aktif">Semester 1</span>)</h3>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
+          Atur bab, pertemuan, dan fitur apa saja yang boleh diakses murid di Room Murid sebelum membuka kelas.
+        </p>
+
+        <div class="kontrol-grid">
+          <div class="field-group">
+            <label for="opt-sem-kelas">Semester yang Dibuka</label>
+            <select id="opt-sem-kelas" onchange="renderOpsiBabKelas()">
+              <option value="1">Semester 1 (Bab 1–6)</option>
+              <option value="2">Semester 2 (Bab 7–12)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="opt-bab-kelas">Bab yang Dibuka</label>
+            <select id="opt-bab-kelas" onchange="updateOpsiPertemuanKelas()"></select>
+          </div>
+          <div class="field-group">
+            <label for="opt-pertemuan-kelas">Pertemuan yang Dibuka</label>
+            <select id="opt-pertemuan-kelas"></select>
+          </div>
+          <div class="field-group">
+            <label for="opt-mode-kerja">Mode Kerja Kelas</label>
+            <select id="opt-mode-kerja">
+              <option value="kelompok">Kelompok (Chromebook berbagi)</option>
+              <option value="individu">Individu (per murid)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:14px;">
+          <label>Fitur yang Diizinkan di Room Murid</label>
+          <div class="fitur-checks" id="opt-fitur-wrap">
+            <label class="fitur-pill"><input type="checkbox" value="Materi" checked> Materi</label>
+            <label class="fitur-pill"><input type="checkbox" value="LKPD" checked> LKPD</label>
+            <label class="fitur-pill"><input type="checkbox" value="Latihan" checked> Latihan</label>
+            <label class="fitur-pill"><input type="checkbox" value="Game" checked> Pojok Game</label>
+            <label class="fitur-pill"><input type="checkbox" value="Ulangan"> Ulangan Harian</label>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:14px;">
+          <label for="opt-catatan-kelas">Pesan / Arahan Singkat untuk Murid (opsional)</label>
+          <input type="text" id="opt-catatan-kelas" placeholder="Contoh: Hari ini fokus Bab 2 Pertemuan 1 & LKPD Kegiatan A.">
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="btn btn-success" id="btn-simpan-buka" onclick="simpanDanBukaKelas()">Simpan Pengaturan &amp; Buka Kelas</button>
+          <button type="button" class="btn btn-warning" onclick="tutupKelasSekarang()">Tutup Akses Room Murid</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid #e2e8f0; margin:24px 0;">
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <div>
+            <h3 style="margin-bottom:2px;">Token Ulangan Harian (<span class="label-sem-aktif">Semester 1</span>)</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0;">
+              Aktifkan token saat ulangan dimulai. Murid harus memasukkan token yang aktif untuk membuka Ulangan Harian.
+            </p>
+          </div>
+        </div>
+
+        <div id="wadah-token-uh" class="grid-3"></div>
+      </div>
+
+      <!-- TAB 2: INPUT MANUAL UTS/UAS & NILAI RAPORT -->
+      <div id="tab-raport" class="card" style="display:none;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
           <div>
-            <h3>Rekap Nilai Akhir & Input UTS / UAS</h3>
-            <p id="info-bobot" style="margin-bottom:0;">Bobot: Harian 50% + UTS 25% + UAS 25%</p>
+            <h3>Rekap Nilai Akhir &amp; Input UTS / UAS (<span class="label-sem-aktif">Semester 1</span>)</h3>
+            <p id="info-bobot" style="margin-bottom:0; font-size:0.88rem; color:var(--muted);">
+              Mode: Bonus Langsung — Harian 50% + UTS 25% + UAS 25% + Poin Bonus (±)
+            </p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-bab" id="btn-sem-1" onclick="pilihSemRaport(1)">Semester 1</button>
-            <button class="btn btn-outline" id="btn-sem-2" onclick="pilihSemRaport(2)">Semester 2</button>
-            <button class="btn btn-success" id="btn-simpan-raport" onclick="simpanSemuaRaport()">Simpan UTS & UAS</button>
+            <button type="button" class="btn btn-success" id="btn-simpan-raport" onclick="simpanSemuaRaport()">Simpan UTS &amp; UAS</button>
           </div>
         </div>
 
@@ -71,6 +389,7 @@
                 <th>No</th>
                 <th>Nama Panggilan</th>
                 <th>Rata Harian (Otomatis)</th>
+                <th>Aspek / Bonus</th>
                 <th>Input UTS</th>
                 <th>Input UAS</th>
                 <th>Nilai Akhir Raport</th>
@@ -81,10 +400,72 @@
         </div>
       </div>
 
-      <!-- TAB 2: REKAP LOG NILAI HARIAN (LKPD, LATIHAN, KUIS) -->
+      <!-- TAB 3: NILAI TAMBAHAN (KEAKTIFAN, KREATIVITAS, KOLABORASI, KUSTOM) -->
+      <div id="tab-tambahan" class="card" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3>Nilai Tambahan &amp; Sikap (<span class="label-sem-aktif">Semester 1</span>)</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0;">
+              Catat keaktifan, kreativitas, kolaborasi, atau tambah aspek penilaian sendiri per semester.
+            </p>
+          </div>
+          <button type="button" class="btn btn-success" id="btn-simpan-tambahan" onclick="simpanSemuaTambahan()">Simpan Nilai Tambahan</button>
+        </div>
+
+        <!-- PENGATURAN PENGARUH KE RAPORT & BOBOT -->
+        <div class="bobot-box">
+          <div class="field-group" style="min-width:210px;">
+            <label for="opt-mode-tambahan">Pengaruh ke Nilai Akhir</label>
+            <select id="opt-mode-tambahan" onchange="ubahModeTambahan()">
+              <option value="bonus">Poin Bonus (±) ke Nilai Akhir</option>
+              <option value="bobot">Rata Aspek Masuk Bobot (%)</option>
+              <option value="catatan">Catatan Saja (tidak mengubah raport)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="in-w-harian">Bobot Harian (%)</label>
+            <input type="number" id="in-w-harian" min="0" max="100" value="50">
+          </div>
+          <div class="field-group" id="wrap-w-tambahan" style="display:none;">
+            <label for="in-w-tambahan">Bobot Tambahan (%)</label>
+            <input type="number" id="in-w-tambahan" min="0" max="100" value="10">
+          </div>
+          <div class="field-group">
+            <label for="in-w-uts">Bobot UTS (%)</label>
+            <input type="number" id="in-w-uts" min="0" max="100" value="25">
+          </div>
+          <div class="field-group">
+            <label for="in-w-uas">Bobot UAS (%)</label>
+            <input type="number" id="in-w-uas" min="0" max="100" value="25">
+          </div>
+          <button type="button" class="btn btn-bab" onclick="simpanBobotDanMode()">Terapkan Rumus</button>
+        </div>
+
+        <!-- KELOLA KOLOM ASPEK KUSTOM -->
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <input type="text" id="input-aspek-baru" placeholder="Tambah aspek baru (mis. Presentasi, Kerapian)" style="padding:8px 11px; border:1px solid #cbd5e1; border-radius:8px; min-width:250px;">
+            <button type="button" class="btn btn-outline" onclick="tambahAspekKustom()">+ Tambah Aspek</button>
+          </div>
+          <div id="daftar-chip-aspek" class="aspek-chips"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="tabel-tambahan">
+            <thead id="thead-tambahan"></thead>
+            <tbody id="tbody-tambahan"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: REKAP LOG NILAI HARIAN (LKPD, LATIHAN, KUIS) -->
       <div id="tab-rekap" class="card" style="display:none;">
-        <h3>Log Nilai LKPD, Latihan PG, & Ulangan Harian</h3>
+        <h3>Log Nilai LKPD, Latihan PG, &amp; Ulangan Harian (<span class="label-sem-aktif">Semester 1</span>)</h3>
         <div class="filter-row">
+          <select id="filter-sem-log" onchange="isiDropdownFilter(); renderTabelLog();">
+            <option value="aktif">Sesuai Semester Aktif</option>
+            <option value="semua">Semua Semester (1 &amp; 2)</option>
+          </select>
           <select id="filter-murid" onchange="renderTabelLog()">
             <option value="">Semua Murid</option>
           </select>
@@ -96,6 +477,7 @@
             <option value="LKPD">LKPD</option>
             <option value="Latihan">Latihan PG</option>
             <option value="Ulangan">Ulangan Harian</option>
+            <option value="Proyek">Proyek</option>
           </select>
         </div>
         <div class="table-wrap">
@@ -116,15 +498,27 @@
         </div>
       </div>
 
-      <!-- TAB 3: PENJELASAN BAB & PERTEMUAN (12 BAB) -->
+      <!-- TAB 5: PENJELASAN BAB & PERTEMUAN -->
       <div id="tab-panduan" class="card" style="display:none;">
-        <h3>Panduan Mengajar Guru: Struktur 12 Bab (Semester 1 & 2)</h3>
-        <p>Klik tombol pada masing-masing bab untuk membuka uraian materi ajar guru, alur praktik kelas, dan kunci jawaban.</p>
+        <h3>Panduan Mengajar Guru — <span class="label-sem-aktif">Semester 1</span></h3>
+        <p style="font-size:0.88rem; color:var(--muted);">Daftar bab dan pertemuan menyesuaikan semester yang sedang dipilih di bagian atas.</p>
         <div id="wadah-panduan" class="grid-2" style="margin-top:16px;"></div>
       </div>
 
     </section>
   </div>
+
+  <!-- MODAL TAYANG TOKEN BESAR (UNTUK PID) -->
+  <div id="pid-modal-backdrop" class="pid-modal-backdrop" onclick="if(event.target===this) tutupModalPID()">
+    <div class="pid-modal">
+      <div style="font-size:0.9rem; font-weight:700; color:#475569;" id="pid-modal-judul">Token Ulangan Harian</div>
+      <div class="pid-token-besar" id="pid-modal-kode">------</div>
+      <p style="font-size:0.9rem; color:#475569; margin-bottom:18px;">Masukkan kode di atas pada menu Ulangan Harian.</p>
+      <button type="button" class="btn btn-bab" onclick="tutupModalPID()">Tutup Layar</button>
+    </div>
+  </div>
+
+  <div id="toast-msg" class="toast-msg"></div>
 
   <script src="app.js"></script>
   <script>
@@ -135,15 +529,164 @@
     let statusKelasDibuka = false;
     let dataLog = [];
     let dataRaport = [];
-    let semAktif = 1;
-    let bobot = { harian: 0.5, uts: 0.25, uas: 0.25 };
+    let semAktif = Number(sessionStorage.getItem("kka_guru_sem")) || 1;
+    let bobot = { harian: 0.5, tambahan: 0, uts: 0.25, uas: 0.25 };
+    let modeTambahan = "bonus"; // "bonus" | "bobot" | "catatan"
+
+    // Konfigurasi kelas & token UH
+    let kelasConfig = {
+      sem: 1,
+      bab: "all",
+      pertemuan: "all",
+      fitur: ["Materi", "LKPD", "Latihan", "Game"],
+      mode_kerja: "kelompok",
+      catatan: ""
+    };
+    let tokenUH = {}; // { "1": { kode: "KKA6B1", aktif: false, updated_at: "" }, ... }
+
+    // Struktur nilai tambahan & aspek dinamis
+    const DEFAULT_ASPEK = [
+      { key: "keaktifan", label: "Keaktifan" },
+      { key: "kreativitas", label: "Kreativitas" },
+      { key: "kolaborasi", label: "Kolaborasi" },
+      { key: "disiplin", label: "Disiplin & Etika" }
+    ];
+    let aspekList = JSON.parse(JSON.stringify(DEFAULT_ASPEK));
+    let dataTambahan = { 1: {}, 2: {} }; // { 1: { "Nama": { skor: {...}, bonus: 0, catatan: "" } } }
+
+    // Satu sumber data struktur Bab 1–6 (sesuai Modul Ajar) & Bab 7–12 (Semester 2)
+    const STRUKTUR_BAB = [
+      {
+        no: 1, sem: 1, jp: "3 Pertemuan (P1–P3, 6 JP)",
+        judul: "Logika dan Algoritma",
+        ringkas: "Berpikir komputasional, dekomposisi, pola, abstraksi, algoritma bersimbol, debugging, dan praktik Robot Instruksi.",
+        pertemuan: [
+          "Berpikir Komputasional & Dekomposisi",
+          "Pola, Abstraksi & Algoritma Bersimbol",
+          "Debugging, Praktik Robot Instruksi & UH 1"
+        ],
+        uh: { ada: true, label: "UH 1", ket: "Di Pertemuan 3 (30 menit, tanpa perangkat)" }
+      },
+      {
+        no: 2, sem: 1, jp: "3 Pertemuan (P4–P6, 6 JP)",
+        judul: "Percabangan dan Perulangan",
+        ringkas: "Kondisi YA/TIDAK, percabangan JIKA–MAKA–JIKA TIDAK, diagram alur belah ketupat, perulangan, dan Robot Penyiram.",
+        pertemuan: [
+          "Percabangan: JIKA–MAKA–JIKA TIDAK (P4)",
+          "Perulangan: ULANGI n KALI & ULANGI SAMPAI (P5)",
+          "Program Kertas Gabungan & UH 2 (P6)"
+        ],
+        uh: { ada: true, label: "UH 2", ket: "Di Pertemuan 3/P6 (30 menit, tanpa perangkat)" }
+      },
+      {
+        no: 3, sem: 1, jp: "2 Pertemuan (P7–P8, 4 JP)",
+        judul: "Produk Digital: Poster dan Komik",
+        ringkas: "Manfaat dan risiko produk digital, tujuan dan sasaran, membuat poster atau komik 4 panel, dan diseminasi bertanggung jawab.",
+        pertemuan: [
+          "Tujuan, Sasaran & Unsur Konten Digital (P7)",
+          "Praktik Membuat Produk, Diseminasi & UH 3 (P8)"
+        ],
+        uh: { ada: true, label: "UH 3", ket: "Di Pertemuan 2/P8 (25 menit; Bag. C produk)" }
+      },
+      {
+        no: 4, sem: 1, jp: "2 Pertemuan (P9–P10, 4 JP)",
+        judul: "Keamanan Informasi Pribadi",
+        ringkas: "Tiga zona data pribadi (Hijau, Kuning, Merah), jejak digital, kata sandi kuat rekaan, tanda penipuan, dan langkah AMAN.",
+        pertemuan: [
+          "Data Pribadi & Jejak Digital (P9)",
+          "Kata Sandi, Tindakan Aman & UH 4 (P10)"
+        ],
+        uh: { ada: true, label: "UH 4", ket: "Di Pertemuan 2/P10 (30 menit, tanpa perangkat)" }
+      },
+      {
+        no: 5, sem: 1, jp: "3 Pertemuan (P11–P13, 6 JP)",
+        judul: "AI vs Non-AI, Input–Proses–Output, dan Pola",
+        ringkas: "Mesin cerdas vs non-cerdas, alur Input–Proses–Output, sensor dan piksel, klasifikasi, prediksi, serta etika dasar KA.",
+        pertemuan: [
+          "Mesin Cerdas & Non-Cerdas (P11)",
+          "Input–Proses–Output & Penginderaan (P12)",
+          "Klasifikasi, Prediksi, Etika Dasar & UH 5 (P13)"
+        ],
+        uh: { ada: true, label: "UH 5", ket: "Di Pertemuan 3/P13 (30 menit, tanpa perangkat)" }
+      },
+      {
+        no: 6, sem: 1, jp: "2 Pertemuan (P14–P15, 4 JP)",
+        judul: "Proyek Akhir Semester: Robot Pemilah Sampah",
+        ringkas: "Merancang alur IPO, sensor ciri benda, program kertas dan bagan alur, uji/debugging, presentasi, dan refleksi.",
+        pertemuan: [
+          "Merancang, Membuat & Menguji Robot Pemilah Sampah (P14)",
+          "Presentasi, Umpan Balik & Refleksi (P15)"
+        ],
+        uh: { ada: false, label: "Tanpa UH Tertulis", ket: "Penilaian Rubrik Unjuk Kerja Proyek (SAS di P16)" }
+      },
+      // Semester 2 (draf awal)
+      {
+        no: 7, sem: 2, jp: "3 Pertemuan",
+        judul: "Cara Kerja Data & Pola pada AI",
+        ringkas: "Data sebagai bahan belajar AI dan pengenalan pola gambar/suara.",
+        pertemuan: ["Pertemuan 1", "Pertemuan 2", "Pertemuan 3"],
+        uh: { ada: true, label: "UH 7", ket: "Ulangan Harian Bab 7" }
+      },
+      {
+        no: 8, sem: 2, jp: "3 Pertemuan",
+        judul: "Melatih Model AI Sederhana",
+        ringkas: "Mengumpulkan sampel kelas data, melatih, dan menguji akurasi.",
+        pertemuan: ["Pertemuan 1", "Pertemuan 2", "Pertemuan 3"],
+        uh: { ada: true, label: "UH 8", ket: "Ulangan Harian Bab 8" }
+      },
+      {
+        no: 9, sem: 2, jp: "3 Pertemuan",
+        judul: "Etika & Tanggung Jawab AI",
+        ringkas: "Kejujuran belajar, hak cipta, dan memeriksa kebenaran jawaban AI.",
+        pertemuan: ["Pertemuan 1", "Pertemuan 2", "Pertemuan 3"],
+        uh: { ada: true, label: "UH 9", ket: "Ulangan Harian Bab 9" }
+      },
+      {
+        no: 10, sem: 2, jp: "3 Pertemuan",
+        judul: "Pemecahan Masalah dengan Simulasi",
+        ringkas: "Membuat model masalah nyata dan menguji variabel.",
+        pertemuan: ["Pertemuan 1", "Pertemuan 2", "Pertemuan 3"],
+        uh: { ada: true, label: "UH 10", ket: "Ulangan Harian Bab 10" }
+      },
+      {
+        no: 11, sem: 2, jp: "3 Pertemuan",
+        judul: "Kolaborasi Proyek Digital",
+        ringkas: "Pembagian peran tim, penyusunan prototipe solusi, dan perbaikan karya.",
+        pertemuan: ["Pertemuan 1", "Pertemuan 2", "Pertemuan 3"],
+        uh: { ada: true, label: "UH 11", ket: "Ulangan Harian Bab 11" }
+      },
+      {
+        no: 12, sem: 2, jp: "3 Pertemuan",
+        judul: "Pameran Karya & Proyek Akhir",
+        ringkas: "Finalisasi karya KKA Kelas 6 dan gelar karya kelas.",
+        pertemuan: ["Pertemuan 1", "Pertemuan 2", "Pertemuan 3"],
+        uh: { ada: false, label: "Proyek Akhir", ket: "Penilaian Gelar Karya" }
+      }
+    ];
+
+    function escHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function tampilToast(pesan) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = pesan;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
 
     function parseJwt(token) {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      return JSON.parse(decodeURIComponent(atob(base64).split('').map(c =>
-        '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
-      ).join('')));
+      const base64Url = token.split(".")[1];
+      const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(decodeURIComponent(atob(base64).split("").map(c =>
+        "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)
+      ).join("")));
     }
 
     function cekTokenMasihBerlaku(token) {
@@ -182,8 +725,30 @@
     function masukDashboard() {
       document.getElementById("panel-login").style.display = "none";
       document.getElementById("panel-dashboard").style.display = "block";
-      renderPanduanGuru();
+      sinkronTampilanSemester();
       muatDataGuru();
+    }
+
+    function pilihSemesterGuru(sem) {
+      semAktif = sem === 2 ? 2 : 1;
+      sessionStorage.setItem("kka_guru_sem", semAktif);
+      document.getElementById("opt-sem-kelas").value = String(semAktif);
+      sinkronTampilanSemester();
+      renderOpsiBabKelas();
+      renderPanelTokenUH();
+      renderTabelRaport();
+      renderTabelTambahan();
+      isiDropdownFilter();
+      renderTabelLog();
+      renderPanduanGuru();
+    }
+
+    function sinkronTampilanSemester() {
+      document.getElementById("global-sem-1").classList.toggle("active", semAktif === 1);
+      document.getElementById("global-sem-2").classList.toggle("active", semAktif === 2);
+      document.querySelectorAll(".label-sem-aktif").forEach(el => {
+        el.textContent = `Semester ${semAktif}`;
+      });
     }
 
     async function muatDataGuru() {
@@ -195,102 +760,660 @@
           logoutGuru();
           return;
         }
-        statusKelasDibuka = data.dibuka;
-        dataLog = data.log.slice(1);
-        dataRaport = data.raport.slice(1);
-        if (data.bobot) {
-          bobot = data.bobot;
-          document.getElementById("info-bobot").textContent =
-            `Bobot: Harian ${Math.round(bobot.harian * 100)}% + UTS ${Math.round(bobot.uts * 100)}% + UAS ${Math.round(bobot.uas * 100)}%`;
+
+        statusKelasDibuka = Boolean(data.dibuka);
+        dataLog = Array.isArray(data.log) ? data.log.slice(1) : [];
+        dataRaport = Array.isArray(data.raport) ? data.raport.slice(1) : [];
+
+        // Cek apakah backend sudah mendukung fitur baru
+        const warnBox = document.getElementById("peringatan-backend");
+        const punyaFiturBaru = ("kelas_config" in data) || ("tokens" in data) || ("tambahan" in data);
+        if (!punyaFiturBaru) {
+          warnBox.style.display = "block";
+          warnBox.textContent = "Catatan: Backend Code.gs di Google Sheets masih versi lama. Perbarui Code.gs & deploy versi baru agar opsi buka kelas, token UH, dan nilai tambahan tersimpan permanen di Sheets.";
+        } else {
+          warnBox.style.display = "none";
         }
+
+        if (data.bobot) {
+          bobot = {
+            harian: Number(data.bobot.harian ?? 0.5),
+            tambahan: Number(data.bobot.tambahan ?? 0),
+            uts: Number(data.bobot.uts ?? 0.25),
+            uas: Number(data.bobot.uas ?? 0.25)
+          };
+        }
+        if (data.mode_tambahan) modeTambahan = data.mode_tambahan;
+        if (data.kelas_config && typeof data.kelas_config === "object") {
+          kelasConfig = Object.assign({}, kelasConfig, data.kelas_config);
+        }
+        if (data.tokens && typeof data.tokens === "object") {
+          tokenUH = data.tokens;
+        }
+        if (Array.isArray(data.aspek_list) && data.aspek_list.length > 0) {
+          aspekList = data.aspek_list;
+        }
+        if (data.tambahan && typeof data.tambahan === "object") {
+          dataTambahan = {
+            1: data.tambahan["1"] || data.tambahan[1] || {},
+            2: data.tambahan["2"] || data.tambahan[2] || {}
+          };
+        }
+
+        pastikanStrukturTambahan();
+        isiFormKontrolKelas();
+        isiFormBobot();
         updateTampilanStatusKelas();
+        renderPanelTokenUH();
         isiDropdownFilter();
+        renderTabelTambahan();
         renderTabelRaport();
         renderTabelLog();
+        renderPanduanGuru();
       } catch (e) {
         alert("Gagal mengambil data dari Google Sheets. Pastikan koneksi internet aktif.");
       }
     }
 
+    function pastikanStrukturTambahan() {
+      [1, 2].forEach(sem => {
+        if (!dataTambahan[sem]) dataTambahan[sem] = {};
+        dataRaport.forEach(r => {
+          const nama = r[1];
+          if (!dataTambahan[sem][nama]) {
+            dataTambahan[sem][nama] = { skor: {}, bonus: 0, catatan: "" };
+          }
+          if (!dataTambahan[sem][nama].skor) dataTambahan[sem][nama].skor = {};
+        });
+      });
+    }
+
+    // ========= KONTROL BUKA KELAS BEROPSI =========
+    function isiFormKontrolKelas() {
+      document.getElementById("opt-sem-kelas").value = String(kelasConfig.sem || semAktif);
+      renderOpsiBabKelas(kelasConfig.bab || "all", kelasConfig.pertemuan || "all");
+      document.getElementById("opt-mode-kerja").value = kelasConfig.mode_kerja || "kelompok";
+      document.getElementById("opt-catatan-kelas").value = kelasConfig.catatan || "";
+
+      const fiturAktif = Array.isArray(kelasConfig.fitur) ? kelasConfig.fitur : ["Materi", "LKPD", "Latihan", "Game"];
+      document.querySelectorAll("#opt-fitur-wrap input[type='checkbox']").forEach(cb => {
+        cb.checked = fiturAktif.includes(cb.value);
+      });
+    }
+
+    function renderOpsiBabKelas(babTerpilih, pTerpilih) {
+      const sem = Number(document.getElementById("opt-sem-kelas").value);
+      const selBab = document.getElementById("opt-bab-kelas");
+      const listBab = STRUKTUR_BAB.filter(b => b.sem === sem);
+
+      selBab.innerHTML = `<option value="all">Semua Bab Semester ${sem}</option>` +
+        listBab.map(b => `<option value="${b.no}">Bab ${b.no} — ${escHtml(b.judul)}</option>`).join("");
+
+      if (babTerpilih && (babTerpilih === "all" || listBab.some(b => String(b.no) === String(babTerpilih)))) {
+        selBab.value = String(babTerpilih);
+      } else {
+        selBab.value = "all";
+      }
+      updateOpsiPertemuanKelas(pTerpilih);
+    }
+
+    function updateOpsiPertemuanKelas(pTerpilih) {
+      const babVal = document.getElementById("opt-bab-kelas").value;
+      const selP = document.getElementById("opt-pertemuan-kelas");
+      if (babVal === "all") {
+        selP.innerHTML = `<option value="all">Semua Pertemuan</option>`;
+        selP.disabled = true;
+        return;
+      }
+      selP.disabled = false;
+      const info = STRUKTUR_BAB.find(b => String(b.no) === String(babVal));
+      const jml = info ? info.pertemuan.length : 3;
+      selP.innerHTML = `<option value="all">Semua Pertemuan (P1–P${jml})</option>` +
+        info.pertemuan.map((judulP, idx) => `<option value="${idx + 1}">P${idx + 1}: ${escHtml(judulP)}</option>`).join("");
+
+      if (pTerpilih && (pTerpilih === "all" || Number(pTerpilih) <= jml)) {
+        selP.value = String(pTerpilih);
+      }
+    }
+
+    function ambilFormKelasConfig() {
+      const fitur = Array.from(document.querySelectorAll("#opt-fitur-wrap input[type='checkbox']:checked"))
+        .map(cb => cb.value);
+      return {
+        sem: Number(document.getElementById("opt-sem-kelas").value),
+        bab: document.getElementById("opt-bab-kelas").value,
+        pertemuan: document.getElementById("opt-pertemuan-kelas").value,
+        fitur,
+        mode_kerja: document.getElementById("opt-mode-kerja").value,
+        catatan: document.getElementById("opt-catatan-kelas").value.trim()
+      };
+    }
+
     function updateTampilanStatusKelas() {
       const badge = document.getElementById("badge-status-kelas");
       const btn = document.getElementById("btn-toggle-kelas");
+      const ringkasan = document.getElementById("ringkasan-akses-kelas");
+
       if (statusKelasDibuka) {
         badge.textContent = "KELAS DIBUKA (Murid Bisa Masuk)";
         badge.className = "pill-open";
         btn.textContent = "Tutup Kelas";
         btn.className = "btn btn-warning";
+
+        const labelBab = kelasConfig.bab === "all" ? `Semua Bab Sem ${kelasConfig.sem}` : `Bab ${kelasConfig.bab}`;
+        const labelP = kelasConfig.pertemuan === "all" ? "Semua Pertemuan" : `Pertemuan ${kelasConfig.pertemuan}`;
+        const labelFitur = (kelasConfig.fitur && kelasConfig.fitur.length) ? kelasConfig.fitur.join(", ") : "Tidak ada fitur dipilih";
+        ringkasan.innerHTML = `<strong>Akses aktif:</strong> ${escHtml(labelBab)} • ${escHtml(labelP)} • Fitur: ${escHtml(labelFitur)} • Mode: ${escHtml(kelasConfig.mode_kerja || "kelompok")}`;
       } else {
         badge.textContent = "KELAS DITUTUP (Hanya Room Bebas yang Aktif)";
         badge.className = "pill-closed";
         btn.textContent = "Buka Kelas Sekarang";
         btn.className = "btn btn-success";
+        ringkasan.textContent = "Hanya Room Bebas yang aktif. Atur opsi di Tab 1 sebelum membuka kelas.";
       }
     }
 
-    async function ubahStatusKelas() {
-      const btn = document.getElementById("btn-toggle-kelas");
-      const target = !statusKelasDibuka;
-      btn.disabled = true;
+    async function kirimStatusKelas(dibuka, cfg) {
       try {
         const res = await fetch(CONFIG.SCRIPT_URL, {
           method: "POST",
-          body: JSON.stringify({ action: "toggle_kelas", token: idTokenGuru, dibuka: target })
+          body: JSON.stringify({
+            action: "toggle_kelas",
+            token: idTokenGuru,
+            dibuka,
+            kelas_config: cfg
+          })
         });
         const data = await res.json();
         if (data.ok) {
-          statusKelasDibuka = data.dibuka;
+          statusKelasDibuka = Boolean(data.dibuka);
+          if (data.kelas_config) kelasConfig = data.kelas_config;
+          else kelasConfig = cfg;
           updateTampilanStatusKelas();
+          tampilToast(statusKelasDibuka ? "Kelas dibuka sesuai pengaturan." : "Akses Room Murid ditutup.");
         } else {
           alert(data.error || "Gagal mengubah status kelas.");
         }
       } catch (e) {
         alert("Koneksi bermasalah saat mengubah status kelas.");
-      } finally {
-        btn.disabled = false;
       }
     }
 
+    async function simpanDanBukaKelas() {
+      const cfg = ambilFormKelasConfig();
+      if (!cfg.fitur.length) {
+        alert("Pilih minimal 1 fitur yang diizinkan untuk murid.");
+        return;
+      }
+      const btn = document.getElementById("btn-simpan-buka");
+      btn.disabled = true;
+      await kirimStatusKelas(true, cfg);
+      btn.disabled = false;
+    }
+
+    async function tutupKelasSekarang() {
+      await kirimStatusKelas(false, kelasConfig);
+    }
+
+    async function toggleCepatKelas() {
+      const btn = document.getElementById("btn-toggle-kelas");
+      btn.disabled = true;
+      if (statusKelasDibuka) {
+        await kirimStatusKelas(false, kelasConfig);
+      } else {
+        const cfg = ambilFormKelasConfig();
+        await kirimStatusKelas(true, cfg.fitur.length ? cfg : kelasConfig);
+      }
+      btn.disabled = false;
+    }
+
+    // ========= TOKEN ULANGAN HARIAN =========
+    function buatKodeAcak(panjang = 6) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let hasil = "";
+      for (let i = 0; i < panjang; i++) {
+        hasil += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return hasil;
+    }
+
+    function renderPanelTokenUH() {
+      const wadah = document.getElementById("wadah-token-uh");
+      const listBab = STRUKTUR_BAB.filter(b => b.sem === semAktif);
+
+      wadah.innerHTML = listBab.map(b => {
+        if (!b.uh.ada) {
+          return `
+            <div class="token-card" style="opacity:0.82;">
+              <span class="badge-mode">Bab ${b.no} • ${escHtml(b.uh.label)}</span>
+              <h4 style="margin:2px 0;">${escHtml(b.judul)}</h4>
+              <p style="font-size:0.83rem; color:var(--muted); margin:0;">${escHtml(b.uh.ket)}</p>
+              <div style="margin-top:auto; font-size:0.8rem; color:#64748b; font-weight:600;">Token tidak diperlukan</div>
+            </div>
+          `;
+        }
+
+        const key = String(b.no);
+        const info = tokenUH[key] || { kode: "", aktif: false };
+        const aktif = Boolean(info.aktif);
+        return `
+          <div class="token-card ${aktif ? "aktif" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span class="badge-mode">Bab ${b.no} • ${escHtml(b.uh.label)}</span>
+              <span style="font-size:0.75rem; font-weight:800; color:${aktif ? "#059669" : "#64748b"};">
+                ${aktif ? "● AKTIF" : "○ NONAKTIF"}
+              </span>
+            </div>
+            <div style="font-weight:700; font-size:0.92rem; color:#0f172a;">${escHtml(b.judul)}</div>
+            <div style="font-size:0.78rem; color:var(--muted);">${escHtml(b.uh.ket)}</div>
+
+            <div class="token-display" id="disp-token-${b.no}">${escHtml(info.kode || "------")}</div>
+
+            <div class="field-group">
+              <input type="text" id="in-token-${b.no}" maxlength="10" value="${escHtml(info.kode || "")}"
+                     placeholder="Ketik / klik Acak"
+                     style="text-transform:uppercase; font-family:monospace; font-weight:700; text-align:center;">
+            </div>
+
+            <div class="token-actions">
+              <button type="button" class="btn btn-outline" onclick="generateKodeToken(${b.no})">Acak</button>
+              <button type="button" class="btn btn-success" onclick="simpanTokenUH(${b.no}, true)">${aktif ? "Perbarui" : "Aktifkan"}</button>
+              ${aktif ? `<button type="button" class="btn btn-warning" onclick="simpanTokenUH(${b.no}, false)">Tutup</button>` : ""}
+            </div>
+            ${info.kode ? `
+              <div class="token-actions">
+                <button type="button" class="btn btn-home" onclick="salinToken(${b.no})">Salin</button>
+                <button type="button" class="btn btn-bab" onclick="tayangPIDToken(${b.no}, '${escHtml(b.uh.label)}')">Tayang PID</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function generateKodeToken(babNo) {
+      const kode = buatKodeAcak(6);
+      document.getElementById(`in-token-${babNo}`).value = kode;
+      document.getElementById(`disp-token-${babNo}`).textContent = kode;
+    }
+
+    async function simpanTokenUH(babNo, aktif) {
+      const inputEl = document.getElementById(`in-token-${babNo}`);
+      let kode = (inputEl ? inputEl.value : "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (aktif && kode.length < 4) {
+        kode = buatKodeAcak(6);
+        if (inputEl) inputEl.value = kode;
+      }
+
+      try {
+        const res = await fetch(CONFIG.SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "set_token_uh",
+            token: idTokenGuru,
+            sem: semAktif,
+            bab: babNo,
+            kode,
+            aktif
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          tokenUH[String(babNo)] = { kode, aktif, updated_at: new Date().toISOString() };
+          renderPanelTokenUH();
+          tampilToast(aktif ? `Token Bab ${babNo} diaktifkan: ${kode}` : `Token Bab ${babNo} ditutup.`);
+        } else {
+          alert(data.error || "Gagal menyimpan token UH. Pastikan Code.gs sudah diperbarui.");
+        }
+      } catch (e) {
+        alert("Gagal terhubung ke server saat menyimpan token UH.");
+      }
+    }
+
+    async function salinToken(babNo) {
+      const kode = (tokenUH[String(babNo)] && tokenUH[String(babNo)].kode) || document.getElementById(`in-token-${babNo}`).value;
+      if (!kode) return;
+      try {
+        await navigator.clipboard.writeText(kode);
+        tampilToast(`Token ${kode} disalin.`);
+      } catch (e) {
+        prompt("Salin token ini:", kode);
+      }
+    }
+
+    function tayangPIDToken(babNo, labelUH) {
+      const info = tokenUH[String(babNo)];
+      if (!info || !info.kode) return;
+      document.getElementById("pid-modal-judul").textContent = `Token ${labelUH} — Bab ${babNo}`;
+      document.getElementById("pid-modal-kode").textContent = info.kode;
+      document.getElementById("pid-modal-backdrop").style.display = "flex";
+    }
+
+    function tutupModalPID() {
+      document.getElementById("pid-modal-backdrop").style.display = "none";
+    }
+
+    // ========= TAB NAVIGASI =========
     function bukaTab(nama, el) {
       document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
       el.classList.add("active");
-      document.getElementById("tab-raport").style.display = nama === "raport" ? "block" : "none";
-      document.getElementById("tab-rekap").style.display = nama === "rekap" ? "block" : "none";
-      document.getElementById("tab-panduan").style.display = nama === "panduan" ? "block" : "none";
+      ["kontrol", "raport", "tambahan", "rekap", "panduan"].forEach(id => {
+        const panel = document.getElementById(`tab-${id}`);
+        if (panel) panel.style.display = (nama === id) ? "block" : "none";
+      });
     }
 
-    function pilihSemRaport(sem) {
-      semAktif = sem;
-      document.getElementById("btn-sem-1").className = sem === 1 ? "btn btn-bab" : "btn btn-outline";
-      document.getElementById("btn-sem-2").className = sem === 2 ? "btn btn-bab" : "btn btn-outline";
+    // ========= NILAI TAMBAHAN & RUMUS RAPORT =========
+    function isiFormBobot() {
+      document.getElementById("opt-mode-tambahan").value = modeTambahan;
+      document.getElementById("in-w-harian").value = Math.round(bobot.harian * 100);
+      document.getElementById("in-w-tambahan").value = Math.round((bobot.tambahan || 0) * 100);
+      document.getElementById("in-w-uts").value = Math.round(bobot.uts * 100);
+      document.getElementById("in-w-uas").value = Math.round(bobot.uas * 100);
+      document.getElementById("wrap-w-tambahan").style.display = modeTambahan === "bobot" ? "block" : "none";
+      perbaruiInfoBobot();
+    }
+
+    function ubahModeTambahan() {
+      const m = document.getElementById("opt-mode-tambahan").value;
+      document.getElementById("wrap-w-tambahan").style.display = m === "bobot" ? "block" : "none";
+      if (m === "bobot" && Number(document.getElementById("in-w-tambahan").value) === 0) {
+        document.getElementById("in-w-harian").value = 40;
+        document.getElementById("in-w-tambahan").value = 10;
+        document.getElementById("in-w-uts").value = 25;
+        document.getElementById("in-w-uas").value = 25;
+      } else if (m !== "bobot") {
+        document.getElementById("in-w-tambahan").value = 0;
+        const tot = Number(document.getElementById("in-w-harian").value) + Number(document.getElementById("in-w-uts").value) + Number(document.getElementById("in-w-uas").value);
+        if (tot !== 100) {
+          document.getElementById("in-w-harian").value = 50;
+          document.getElementById("in-w-uts").value = 25;
+          document.getElementById("in-w-uas").value = 25;
+        }
+      }
+    }
+
+    function perbaruiInfoBobot() {
+      const pH = Math.round(bobot.harian * 100);
+      const pT = Math.round((bobot.tambahan || 0) * 100);
+      const pUts = Math.round(bobot.uts * 100);
+      const pUas = Math.round(bobot.uas * 100);
+      let teks = `Bobot: Harian ${pH}% + UTS ${pUts}% + UAS ${pUas}%`;
+      if (modeTambahan === "bobot") {
+        teks = `Mode Bobot: Harian ${pH}% + Tambahan ${pT}% + UTS ${pUts}% + UAS ${pUas}% (+ Poin Bonus)`;
+      } else if (modeTambahan === "bonus") {
+        teks = `Mode Bonus Langsung: Harian ${pH}% + UTS ${pUts}% + UAS ${pUas}% + Poin Bonus (±)`;
+      } else {
+        teks = `Mode Catatan: Harian ${pH}% + UTS ${pUts}% + UAS ${pUas}% (Tambahan hanya dokumentasi)`;
+      }
+      document.getElementById("info-bobot").textContent = teks;
+    }
+
+    async function simpanBobotDanMode() {
+      const m = document.getElementById("opt-mode-tambahan").value;
+      const pH = Number(document.getElementById("in-w-harian").value || 0);
+      const pT = m === "bobot" ? Number(document.getElementById("in-w-tambahan").value || 0) : 0;
+      const pUts = Number(document.getElementById("in-w-uts").value || 0);
+      const pUas = Number(document.getElementById("in-w-uas").value || 0);
+
+      if (pH + pT + pUts + pUas !== 100) {
+        alert(`Total bobot harus 100% (saat ini ${pH + pT + pUts + pUas}%).`);
+        return;
+      }
+
+      modeTambahan = m;
+      bobot = { harian: pH / 100, tambahan: pT / 100, uts: pUts / 100, uas: pUas / 100 };
+      perbaruiInfoBobot();
+      renderTabelRaport();
+
+      try {
+        const res = await fetch(CONFIG.SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "simpan_bobot_config",
+            token: idTokenGuru,
+            mode_tambahan: modeTambahan,
+            bobot,
+            aspek_list: aspekList
+          })
+        });
+        const data = await res.json();
+        if (data.ok) tampilToast("Rumus bobot & mode nilai tambahan disimpan.");
+        else tampilToast("Rumus diterapkan di layar (perbarui Code.gs untuk simpan permanen).");
+      } catch (e) {
+        tampilToast("Gagal menyimpan rumus ke server.");
+      }
+    }
+
+    function getRataAspek(nama, sem) {
+      const rec = (dataTambahan[sem] && dataTambahan[sem][nama]) || { skor: {} };
+      const nilaiIsi = aspekList
+        .map(a => rec.skor[a.key])
+        .filter(v => v !== "" && v !== null && v !== undefined && !isNaN(Number(v)))
+        .map(Number);
+      if (!nilaiIsi.length) return null;
+      return Math.round((nilaiIsi.reduce((a, b) => a + b, 0) / nilaiIsi.length) * 10) / 10;
+    }
+
+    function getBonusMurid(nama, sem) {
+      const rec = (dataTambahan[sem] && dataTambahan[sem][nama]) || { bonus: 0 };
+      return Number(rec.bonus || 0);
+    }
+
+    function hitungNilaiAkhirFormula(harian, uts, uas, nama, sem) {
+      const rataAspek = getRataAspek(nama, sem);
+      const bonus = getBonusMurid(nama, sem);
+      let akhir = harian * bobot.harian + uts * bobot.uts + uas * bobot.uas;
+
+      if (modeTambahan === "bobot") {
+        akhir += (rataAspek ?? 0) * (bobot.tambahan || 0) + bonus;
+      } else if (modeTambahan === "bonus") {
+        akhir += bonus;
+      }
+      akhir = Math.max(0, Math.min(100, akhir));
+      return Math.round(akhir * 10) / 10;
+    }
+
+    function renderChipAspek() {
+      document.getElementById("daftar-chip-aspek").innerHTML = aspekList.map((a, idx) => `
+        <span class="aspek-chip">
+          ${escHtml(a.label)}
+          ${aspekList.length > 1 ? `<button type="button" title="Hapus aspek" onclick="hapusAspekKustom(${idx})">×</button>` : ""}
+        </span>
+      `).join("");
+    }
+
+    function tambahAspekKustom() {
+      const input = document.getElementById("input-aspek-baru");
+      const label = input.value.trim();
+      if (!label) return;
+      const key = label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+      if (!key || aspekList.some(a => a.key === key)) {
+        alert("Nama aspek sudah ada atau tidak valid.");
+        return;
+      }
+      aspekList.push({ key, label });
+      input.value = "";
+      renderTabelTambahan();
+      renderTabelRaport();
+      tampilToast(`Aspek "${label}" ditambahkan. Klik Simpan Nilai Tambahan / Terapkan Rumus untuk menyimpan.`);
+    }
+
+    function hapusAspekKustom(idx) {
+      const item = aspekList[idx];
+      if (!confirm(`Hapus kolom aspek "${item.label}"?`)) return;
+      aspekList.splice(idx, 1);
+      renderTabelTambahan();
       renderTabelRaport();
     }
 
-    function renderTabelRaport() {
-      const tbody = document.getElementById("tbody-raport");
-      tbody.innerHTML = dataRaport.map((r, idx) => {
-        const harian = semAktif === 1 ? Number(r[2] || 0) : Number(r[6] || 0);
-        const uts = semAktif === 1 ? Number(r[3] || 0) : Number(r[7] || 0);
-        const uas = semAktif === 1 ? Number(r[4] || 0) : Number(r[8] || 0);
-        const raport = semAktif === 1 ? Number(r[5] || 0) : Number(r[9] || 0);
+    function renderTabelTambahan() {
+      pastikanStrukturTambahan();
+      renderChipAspek();
 
+      document.getElementById("thead-tambahan").innerHTML = `
+        <tr>
+          <th>No</th>
+          <th>Nama Panggilan</th>
+          ${aspekList.map(a => `<th>${escHtml(a.label)}<br><small style="font-weight:400; color:#64748b;">(0–100)</small></th>`).join("")}
+          <th>Rata Aspek</th>
+          <th>Poin Bonus (±)</th>
+          <th>Catatan Guru</th>
+        </tr>
+      `;
+
+      document.getElementById("tbody-tambahan").innerHTML = dataRaport.map((r, idx) => {
+        const nama = r[1];
+        const rec = dataTambahan[semAktif][nama];
+        const rata = getRataAspek(nama, semAktif);
         return `
           <tr>
             <td>${r[0]}</td>
-            <td><strong>${r[1]}</strong></td>
-            <td>${harian}</td>
-            <td><input type="number" min="0" max="100" class="input-nilai" id="uts-${idx}" value="${uts}" oninput="hitungBaris(${idx}, ${harian})"></td>
-            <td><input type="number" min="0" max="100" class="input-nilai" id="uas-${idx}" value="${uas}" oninput="hitungBaris(${idx}, ${harian})"></td>
-            <td><strong id="akhir-${idx}" style="color:var(--primary-dark); font-size:1rem;">${raport}</strong></td>
+            <td><strong>${escHtml(nama)}</strong></td>
+            ${aspekList.map(a => {
+              const v = rec.skor[a.key] ?? "";
+              return `<td><input type="number" min="0" max="100" class="input-mini" value="${escHtml(v)}" oninput="ubahSkorAspek(${idx}, '${escHtml(a.key)}', this.value)"></td>`;
+            }).join("")}
+            <td><strong id="rata-aspek-${idx}">${rata !== null ? rata : "-"}</strong></td>
+            <td>
+              <div class="bonus-wrap">
+                <button type="button" class="btn-xs" onclick="geserBonus(${idx}, -1)">-1</button>
+                <input type="number" min="-20" max="30" class="input-mini" id="bonus-${idx}" value="${Number(rec.bonus || 0)}" oninput="ubahBonus(${idx}, this.value)">
+                <button type="button" class="btn-xs" onclick="geserBonus(${idx}, 1)">+1</button>
+                <button type="button" class="btn-xs" onclick="geserBonus(${idx}, 2)">+2</button>
+              </div>
+            </td>
+            <td><input type="text" class="input-catatan" value="${escHtml(rec.catatan || "")}" placeholder="Catatan singkat..." oninput="ubahCatatan(${idx}, this.value)"></td>
           </tr>
         `;
       }).join("");
     }
 
+    function ubahSkorAspek(idx, key, val) {
+      const nama = dataRaport[idx][1];
+      dataTambahan[semAktif][nama].skor[key] = val === "" ? "" : Math.max(0, Math.min(100, Number(val)));
+      const rata = getRataAspek(nama, semAktif);
+      const cell = document.getElementById(`rata-aspek-${idx}`);
+      if (cell) cell.textContent = rata !== null ? rata : "-";
+      perbaruiBarisRaportDariIdx(idx);
+    }
+
+    function geserBonus(idx, delta) {
+      const nama = dataRaport[idx][1];
+      const baru = Math.max(-20, Math.min(30, Number(dataTambahan[semAktif][nama].bonus || 0) + delta));
+      dataTambahan[semAktif][nama].bonus = baru;
+      const el = document.getElementById(`bonus-${idx}`);
+      if (el) el.value = baru;
+      perbaruiBarisRaportDariIdx(idx);
+    }
+
+    function ubahBonus(idx, val) {
+      const nama = dataRaport[idx][1];
+      dataTambahan[semAktif][nama].bonus = Number(val || 0);
+      perbaruiBarisRaportDariIdx(idx);
+    }
+
+    function ubahCatatan(idx, val) {
+      const nama = dataRaport[idx][1];
+      dataTambahan[semAktif][nama].catatan = val;
+    }
+
+    async function simpanSemuaTambahan() {
+      const btn = document.getElementById("btn-simpan-tambahan");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      try {
+        const res = await fetch(CONFIG.SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "simpan_tambahan_batch",
+            token: idTokenGuru,
+            sem: semAktif,
+            aspek_list: aspekList,
+            mode_tambahan: modeTambahan,
+            bobot,
+            data_sem: dataTambahan[semAktif]
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          tampilToast(`Nilai tambahan Semester ${semAktif} berhasil disimpan.`);
+          renderTabelRaport();
+        } else {
+          alert(data.error || "Gagal menyimpan nilai tambahan. Pastikan Code.gs sudah diperbarui.");
+        }
+      } catch (e) {
+        alert("Gagal terhubung ke server saat menyimpan nilai tambahan.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Nilai Tambahan";
+      }
+    }
+
+    // ========= TAB RAPORT & UTS/UAS =========
+    function renderTabelRaport() {
+      const tbody = document.getElementById("tbody-raport");
+      tbody.innerHTML = dataRaport.map((r, idx) => {
+        const nama = r[1];
+        const harian = semAktif === 1 ? Number(r[2] || 0) : Number(r[6] || 0);
+        const uts = semAktif === 1 ? Number(r[3] || 0) : Number(r[7] || 0);
+        const uas = semAktif === 1 ? Number(r[4] || 0) : Number(r[8] || 0);
+        const akhir = hitungNilaiAkhirFormula(harian, uts, uas, nama, semAktif);
+
+        if (semAktif === 1) dataRaport[idx][5] = akhir;
+        else dataRaport[idx][9] = akhir;
+
+        const rataAspek = getRataAspek(nama, semAktif);
+        const bonus = getBonusMurid(nama, semAktif);
+        const teksBonus = bonus > 0 ? `+${bonus}` : String(bonus);
+
+        return `
+          <tr>
+            <td>${r[0]}</td>
+            <td><strong>${escHtml(nama)}</strong></td>
+            <td>${harian}</td>
+            <td style="font-size:0.84rem; color:#334155;">
+              <span id="info-tmb-${idx}">Aspek: ${rataAspek !== null ? rataAspek : "-"} | Bonus: ${teksBonus}</span>
+            </td>
+            <td><input type="number" min="0" max="100" class="input-nilai" id="uts-${idx}" value="${uts}" oninput="hitungBaris(${idx}, ${harian})"></td>
+            <td><input type="number" min="0" max="100" class="input-nilai" id="uas-${idx}" value="${uas}" oninput="hitungBaris(${idx}, ${harian})"></td>
+            <td><strong id="akhir-${idx}" style="color:var(--primary-dark); font-size:1rem;">${akhir}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function perbaruiBarisRaportDariIdx(idx) {
+      const r = dataRaport[idx];
+      if (!r) return;
+      const nama = r[1];
+      const harian = semAktif === 1 ? Number(r[2] || 0) : Number(r[6] || 0);
+      const utsEl = document.getElementById(`uts-${idx}`);
+      const uasEl = document.getElementById(`uas-${idx}`);
+      const uts = utsEl ? Number(utsEl.value || 0) : (semAktif === 1 ? Number(r[3] || 0) : Number(r[7] || 0));
+      const uas = uasEl ? Number(uasEl.value || 0) : (semAktif === 1 ? Number(r[4] || 0) : Number(r[8] || 0));
+      const akhir = hitungNilaiAkhirFormula(harian, uts, uas, nama, semAktif);
+
+      if (semAktif === 1) dataRaport[idx][5] = akhir;
+      else dataRaport[idx][9] = akhir;
+
+      const akhirEl = document.getElementById(`akhir-${idx}`);
+      if (akhirEl) akhirEl.textContent = akhir;
+
+      const infoEl = document.getElementById(`info-tmb-${idx}`);
+      if (infoEl) {
+        const rataAspek = getRataAspek(nama, semAktif);
+        const bonus = getBonusMurid(nama, semAktif);
+        infoEl.textContent = `Aspek: ${rataAspek !== null ? rataAspek : "-"} | Bonus: ${bonus > 0 ? "+" + bonus : bonus}`;
+      }
+    }
+
     function hitungBaris(idx, harian) {
+      const nama = dataRaport[idx][1];
       const uts = Number(document.getElementById(`uts-${idx}`).value || 0);
       const uas = Number(document.getElementById(`uas-${idx}`).value || 0);
-      const akhir = Math.round((harian * bobot.harian + uts * bobot.uts + uas * bobot.uas) * 10) / 10;
+      const akhir = hitungNilaiAkhirFormula(harian, uts, uas, nama, semAktif);
       document.getElementById(`akhir-${idx}`).textContent = akhir;
 
       if (semAktif === 1) {
@@ -309,22 +1432,35 @@
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
 
-      const payload = dataRaport.map(r => ({
-        nama: r[1],
-        uts_s1: Number(r[3] || 0),
-        uas_s1: Number(r[4] || 0),
-        uts_s2: Number(r[7] || 0),
-        uas_s2: Number(r[8] || 0)
-      }));
+      const payload = dataRaport.map(r => {
+        const nama = r[1];
+        const akhirS1 = hitungNilaiAkhirFormula(Number(r[2] || 0), Number(r[3] || 0), Number(r[4] || 0), nama, 1);
+        const akhirS2 = hitungNilaiAkhirFormula(Number(r[6] || 0), Number(r[7] || 0), Number(r[8] || 0), nama, 2);
+        return {
+          nama,
+          uts_s1: Number(r[3] || 0),
+          uas_s1: Number(r[4] || 0),
+          raport_s1: akhirS1,
+          uts_s2: Number(r[7] || 0),
+          uas_s2: Number(r[8] || 0),
+          raport_s2: akhirS2
+        };
+      });
 
       try {
         const res = await fetch(CONFIG.SCRIPT_URL, {
           method: "POST",
-          body: JSON.stringify({ action: "simpan_uts_uas_batch", token: idTokenGuru, daftar: payload })
+          body: JSON.stringify({
+            action: "simpan_uts_uas_batch",
+            token: idTokenGuru,
+            mode_tambahan: modeTambahan,
+            bobot,
+            daftar: payload
+          })
         });
         const data = await res.json();
         if (data.ok) {
-          alert("Seluruh nilai UTS, UAS, dan Nilai Akhir Raport berhasil disimpan ke Google Sheets!");
+          tampilToast("Nilai UTS, UAS, dan Raport berhasil disimpan!");
           muatDataGuru();
         } else {
           alert(data.error || "Gagal menyimpan nilai raport.");
@@ -337,21 +1473,32 @@
       }
     }
 
+    // ========= TAB REKAP LOG HARIAN =========
     function isiDropdownFilter() {
+      const modeSem = document.getElementById("filter-sem-log").value;
       const fMurid = document.getElementById("filter-murid");
       const fBab = document.getElementById("filter-bab");
+      const prevMurid = fMurid.value;
+      const prevBab = fBab.value;
+
       fMurid.innerHTML = `<option value="">Semua Murid</option>` +
-        dataRaport.map(r => `<option value="${r[1]}">${r[1]}</option>`).join("");
+        dataRaport.map(r => `<option value="${escHtml(r[1])}">${escHtml(r[1])}</option>`).join("");
+      fMurid.value = prevMurid;
+
+      const listBab = modeSem === "semua" ? STRUKTUR_BAB : STRUKTUR_BAB.filter(b => b.sem === semAktif);
       fBab.innerHTML = `<option value="">Semua Bab</option>` +
-        Array.from({ length: 12 }, (_, i) => `<option value="Bab ${i + 1}">Bab ${i + 1}</option>`).join("");
+        listBab.map(b => `<option value="Bab ${b.no}">Bab ${b.no} — ${escHtml(b.judul)}</option>`).join("");
+      if ([...fBab.options].some(o => o.value === prevBab)) fBab.value = prevBab;
     }
 
     function renderTabelLog() {
+      const modeSem = document.getElementById("filter-sem-log").value;
       const m = document.getElementById("filter-murid").value;
       const b = document.getElementById("filter-bab").value;
       const j = document.getElementById("filter-jenis").value;
 
       const hasil = dataLog.filter(row =>
+        (modeSem === "semua" || Number(row[2]) === semAktif) &&
         (!m || row[1] === m) &&
         (!b || row[3] === b) &&
         (!j || row[5] === j)
@@ -360,38 +1507,31 @@
       document.getElementById("tbody-log").innerHTML = hasil.length ? hasil.map(r => `
         <tr>
           <td>${new Date(r[0]).toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" })}</td>
-          <td><strong>${r[1]}</strong></td>
-          <td>S${r[2]}</td>
-          <td>${r[3]}</td>
-          <td>${r[4]}</td>
-          <td>${r[5]}</td>
-          <td><strong>${r[6]}</strong></td>
+          <td><strong>${escHtml(r[1])}</strong></td>
+          <td>S${escHtml(r[2])}</td>
+          <td>${escHtml(r[3])}</td>
+          <td>${escHtml(r[4])}</td>
+          <td>${escHtml(r[5])}</td>
+          <td><strong>${escHtml(r[6])}</strong></td>
         </tr>
       `).join("") : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Belum ada data nilai untuk filter ini.</td></tr>`;
     }
 
+    // ========= TAB PANDUAN MENGAJAR (PER SEMESTER AKTIF) =========
     function renderPanduanGuru() {
-      const PANDUAN = [
-        { no: 1, sem: "Sem 1", judul: "Berpikir Komputasional & Algoritma", ringkas: "Algoritma, dekomposisi, dan abstraksi dalam kegiatan sehari-hari." },
-        { no: 2, sem: "Sem 1", judul: "Produk Digital & Konten Kreatif", ringkas: "Mengenal jenis produk digital, tata letak infografis, dan presentasi." },
-        { no: 3, sem: "Sem 1", judul: "Logika Pemrograman Blok", ringkas: "Perintah berurutan, koordinat, perulangan (looping), dan percabangan." },
-        { no: 4, sem: "Sem 1", judul: "Keamanan Informasi & Jejak Digital", ringkas: "Kata sandi kuat, perlindungan data pribadi, dan jejak digital aman." },
-        { no: 5, sem: "Sem 1", judul: "Mengenal AI vs Non-AI", ringkas: "Perbedaan program biasa dan kecerdasan artifisial serta contohnya." },
-        { no: 6, sem: "Sem 1", judul: "Proyek Akhir Semester 1", ringkas: "Perencanaan, pembuatan karya digital sederhana, dan presentasi." },
-        { no: 7, sem: "Sem 2", judul: "Cara Kerja Data & Pola pada AI", ringkas: "Data sebagai bahan belajar AI dan pengenalan pola gambar/suara." },
-        { no: 8, sem: "Sem 2", judul: "Melatih Model AI Sederhana", ringkas: "Mengumpulkan sampel kelas data, melatih, dan menguji akurasi." },
-        { no: 9, sem: "Sem 2", judul: "Etika & Tanggung Jawab AI", ringkas: "Kejujuran belajar, hak cipta, dan memeriksa kebenaran jawaban AI." },
-        { no: 10, sem: "Sem 2", judul: "Pemecahan Masalah dengan Simulasi", ringkas: "Membuat model masalah nyata dan menguji variabel." },
-        { no: 11, sem: "Sem 2", judul: "Kolaborasi Proyek Digital", ringkas: "Pembagian peran tim, penyusunan prototipe solusi, dan perbaikan karya." },
-        { no: 12, sem: "Sem 2", judul: "Pameran Karya & Proyek Akhir", ringkas: "Finalisasi karya KKA Kelas 6 dan gelar karya kelas." }
-      ];
-
-      document.getElementById("wadah-panduan").innerHTML = PANDUAN.map(p => `
+      const list = STRUKTUR_BAB.filter(b => b.sem === semAktif);
+      document.getElementById("wadah-panduan").innerHTML = list.map(p => `
         <div class="card" style="padding:16px; display:flex; flex-direction:column; justify-content:space-between;">
           <div>
-            <span class="badge-mode">${p.sem} — Bab ${p.no}</span>
-            <h4 style="margin:8px 0 6px; color:var(--primary-dark);">${p.judul}</h4>
-            <p style="font-size:0.88rem; margin-bottom:14px;">${p.ringkas}</p>
+            <span class="badge-mode">Sem ${p.sem} — Bab ${p.no} • ${escHtml(p.jp)}</span>
+            <h4 style="margin:8px 0 6px; color:var(--primary-dark);">${escHtml(p.judul)}</h4>
+            <p style="font-size:0.86rem; margin-bottom:10px;">${escHtml(p.ringkas)}</p>
+            <ul style="font-size:0.82rem; color:#334155; padding-left:18px; margin:0 0 10px;">
+              ${p.pertemuan.map((item, i) => `<li><strong>P${i + 1}:</strong> ${escHtml(item)}</li>`).join("")}
+            </ul>
+            <div style="font-size:0.78rem; color:#0f766e; font-weight:600; margin-bottom:12px;">
+              ${escHtml(p.uh.label)}: ${escHtml(p.uh.ket)}
+            </div>
           </div>
           <a href="Guru-Bab${p.no}.html" class="btn btn-bab" style="text-align:center;">
             Buka Materi Ajar Bab ${p.no}
@@ -408,6 +1548,6 @@
     }
   </script>
   <script src="admin-game.js"></script>
-<script src="admin-analisis.js"></script>
+  <script src="admin-analisis.js"></script>
 </body>
 </html>
