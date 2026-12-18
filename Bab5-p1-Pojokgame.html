@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pojok Game P1 Bab 5: Cerdas atau Bukan? - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .game-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
+    }
+    .game-hero .pill-top {
+      display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .game-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .game-hero p { color: #ccfbf1; font-size: 0.94rem; margin: 0; }
+
+    .kartu-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
+    }
+    @media (max-width: 820px) { .kartu-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .kartu-grid { grid-template-columns: 1fr; } }
+
+    .benda-card {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px;
+      text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .benda-card.benar { border-color: #10b981; background: #f0fdf4; }
+    .benda-card.salah { border-color: #ef4444; background: #fef2f2; }
+    .benda-card .ikon { font-size: 2rem; }
+    .benda-card h4 { margin: 4px 0 0; font-size: 0.95rem; color: #0f172a; }
+    .benda-card select {
+      width: 100%; padding: 8px; border-radius: 8px; border: 1.5px solid #0d9488;
+      font-weight: 700; font-size: 0.84rem; background: #fff;
+    }
+
+    .skor-total-box {
+      background: #f0fdfa; border: 2px solid #5eead4; border-radius: 14px;
+      padding: 18px; text-align: center; margin-bottom: 18px;
+    }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="game-hero">
+      <span class="pill-top">BAB 5 • PERTEMUAN 1 • LANGKAH 4: POJOK GAME</span>
+      <h2>Pojok Game: Pilah 8 Kartu — Cerdas atau Bukan?</h2>
+      <p>Masukkan masing-masing dari 8 kartu benda ke kelompok yang tepat: <strong>Mesin Cerdas (KA)</strong> atau <strong>Mesin Non-Cerdas</strong>!</p>
+    </section>
+
+    <div class="kartu-grid" id="wadah-8-kartu"></div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+      <button type="button" class="btn btn-primary" style="flex:1 1 220px;background:#0d9488;border-color:#0d9488;" onclick="periksaGameP1()">
+        🎮 Periksa Pilihan &amp; Simpan Nilai
+      </button>
+      <button type="button" class="btn btn-outline" style="flex:1 1 220px;" onclick="resetGameP1()">
+        ↺ Reset Kartu
+      </button>
+    </div>
+
+    <div class="skor-total-box">
+      <div style="font-size:0.9rem;font-weight:700;color:#115e59;">SKOR POJOK GAME P1 BAB 5</div>
+      <div style="font-size:1.9rem;font-weight:900;color:#0f766e;" id="skor-game-p1">0 / 100</div>
+      <div style="font-size:0.85rem;color:#115e59;" id="ket-game-p1">Pilah seluruh 8 kartu benda di atas!</div>
+    </div>
+
+    <div class="nav-footer">
+      <a href="Bab5-p1.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Menu Pertemuan 1</a>
+      <a href="Bab5-p2.html" class="btn btn-success" style="text-decoration:none;">Lanjut ke Pertemuan 2 →</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 5 • Pertemuan 1 • Pojok Game: Cerdas atau Bukan?", homeBab: "Bab5-p1.html" });
+    }
+
+    const KARTU_8 = [
+      { id: 1, ikon: "🧮", nama: "Kalkulator", ans: "non" },
+      { id: 2, ikon: "📺", nama: "Remote TV", ans: "non" },
+      { id: 3, ikon: "🧺", nama: "Mesin cuci manual", ans: "non" },
+      { id: 4, ikon: "💡", nama: "Lampu sensor gerak", ans: "non" },
+      { id: 5, ikon: "📱", nama: "Aplikasi rekomendasi video", ans: "cerdas" },
+      { id: 6, ikon: "🔊", nama: "Asisten suara", ans: "cerdas" },
+      { id: 7, ikon: "🌐", nama: "Aplikasi terjemahan", ans: "cerdas" },
+      { id: 8, ikon: "🚗", nama: "Mobil tanpa pengemudi", ans: "cerdas" }
+    ];
+
+    document.getElementById("wadah-8-kartu").innerHTML = KARTU_8.map(k => `
+      <article class="benda-card" id="k-card-${k.id}">
+        <div>
+          <div class="ikon">${k.ikon}</div>
+          <h4>${k.id}. ${k.nama}</h4>
+        </div>
+        <select id="k-sel-${k.id}">
+          <option value="">-- Pilah --</option>
+          <option value="cerdas">🤖 Mesin Cerdas (KA)</option>
+          <option value="non">⚙️ Non-Cerdas</option>
+        </select>
+      </article>
+    `).join("");
+
+    function periksaGameP1() {
+      if (KARTU_8.some(k => !document.getElementById(`k-sel-${k.id}`).value)) {
+        document.getElementById("ket-game-p1").textContent = "⚠️ Pilah semua 8 kartu terlebih dahulu!";
+        return;
+      }
+      let benar = 0;
+      KARTU_8.forEach(k => {
+        const card = document.getElementById(`k-card-${k.id}`);
+        card.classList.remove("benar", "salah");
+        if (document.getElementById(`k-sel-${k.id}`).value === k.ans) {
+          benar++; card.classList.add("benar");
+        } else {
+          card.classList.add("salah");
+        }
+      });
+      const skor = Math.round((benar / 8) * 100);
+      document.getElementById("skor-game-p1").textContent = `${skor} / 100`;
+      document.getElementById("ket-game-p1").textContent = skor >= 75
+        ? `🎉 Hebat! ${benar} dari 8 kartu tepat. Nilai otomatis tersimpan!`
+        : `🔍 ${benar} dari 8 kartu tepat. Periksa kartu merah dan coba lagi!`;
+      if (typeof simpanNilai === "function") simpanNilai("Bab 5", "Pertemuan 1", "Game P1", skor);
+    }
+
+    function resetGameP1() {
+      KARTU_8.forEach(k => {
+        document.getElementById(`k-sel-${k.id}`).value = "";
+        document.getElementById(`k-card-${k.id}`).classList.remove("benar", "salah");
+      });
+      document.getElementById("skor-game-p1").textContent = "0 / 100";
+      document.getElementById("ket-game-p1").textContent = "Pilah seluruh 8 kartu benda di atas!";
+    }
+  </script>
+</body>
+</html>
