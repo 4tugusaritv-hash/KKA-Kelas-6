@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Guru - Bab 3: Produk Digital: Poster dan Komik - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS HALAMAN GURU BAB 3 (2 PERTEMUAN) === */
+    .bab-banner {
+      background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 55%, #db2777 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
+    }
+    .bab-banner .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bab-banner h2 { color: #fff; font-size: 1.4rem; margin-bottom: 6px; }
+    .bab-banner p { color: #f3e8ff; font-size: 0.92rem; margin: 0; }
+
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .mode-switch-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .sub-tab {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab:hover { background: #f5f3ff; color: #6d28d9; }
+    .sub-tab.active {
+      background: #6d28d9;
+      color: #fff;
+      border-color: #6d28d9;
+      box-shadow: 0 3px 8px rgba(109, 40, 217, 0.25);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    body.mode-tayang-kelas .guru-only { display: none !important; }
+
+    .box-info {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 5px solid #7c3aed;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    .box-guru {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .box-rangkuman {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 5px solid #059669;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+    .box-title { font-weight: 800; margin-bottom: 6px; font-size: 0.96rem; }
+
+    .materi-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .materi-header h3 { font-size: 1.15rem; color: #5b21b6; margin: 0; }
+    .pertemuan-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    /* Perbandingan Poster A vs B (Simulasi P1) */
+    .poster-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+    @media (max-width: 720px) { .poster-compare-grid { grid-template-columns: 1fr; } }
+    .poster-mockup {
+      border-radius: 14px;
+      padding: 18px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .poster-mockup:hover { transform: translateY(-2px); }
+    .poster-good {
+      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 3px solid #059669;
+      text-align: center;
+    }
+    .poster-bad {
+      background: #fff;
+      border: 3px solid #dc2626;
+      text-align: left;
+    }
+    .poster-blur { filter: blur(1.4px); opacity: 0.85; }
+
+    /* Arena Interaktif & Tombol Tabel */
+    .interactive-arena {
+      background: #f8fafc;
+      border: 2px solid #c4b5fd;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .arena-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #5b21b6;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .select-table-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .select-table-btn:hover { background: #f5f3ff; border-color: #7c3aed; }
+    .select-table-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .select-table-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Kartu Cek Diseminasi (P2) */
+    .card-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    @media (max-width: 640px) { .card-pick-grid { grid-template-columns: 1fr; } }
+    .pick-card {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pick-card:hover { border-color: #7c3aed; }
+    .pick-card.selected { border-color: #6d28d9; background: #f5f3ff; }
+    .pick-card.checked-ok { border-color: #16a34a; background: #ecfdf5; }
+    .pick-card.checked-miss { border-color: #dc2626; background: #fef2f2; }
+
+    .anim-stage { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px; margin: 14px 0; }
+    .anim-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .anim-canvas-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: center; }
+    .anim-status {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #f5f3ff;
+      color: #5b21b6;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #ddd6fe;
+      text-align: center;
+    }
+    .anim-status.error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .anim-status.success { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+
+    .clean-list { margin: 8px 0 10px 20px; font-size: 0.92rem; }
+    .clean-list li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER UTAMA -->
+    <section class="bab-banner">
+      <span class="pill-top">KKA KELAS 6 • SEMESTER 1 • BAB 3 (2 PERTEMUAN / 4 JP)</span>
+      <h2>Bab 3: Produk Digital: Poster dan Komik</h2>
+      <p>Memahami manfaat dan risiko produk digital, menentukan tujuan &amp; sasaran, merancang poster/komik, serta membagikan dengan bertanggung jawab.</p>
+    </section>
+
+    <!-- KONTROL MODE GURU VS TAYANG KELAS -->
+    <div class="control-strip">
+      <div class="mode-switch-group">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--muted);">Tampilan Layar:</span>
+        <button type="button" id="btn-mode-guru" class="btn btn-warning" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(true)">
+          👩‍🏫 Mode Guru (Lengkap + Kunci)
+        </button>
+        <button type="button" id="btn-mode-kelas" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(false)">
+          🖥️ Mode Tayang Kelas / PID
+        </button>
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        Sumber: <strong>Modul Ajar &amp; Buku Murid Bab 3 KKA Kelas 6 (2026)</strong>
+      </div>
+    </div>
+
+    <!-- NAVIGASI 2 PERTEMUAN + PEDOMAN GURU -->
+    <div class="sub-nav">
+      <button type="button" class="sub-tab active" onclick="bukaTabBab('tab-p1', this)">1️⃣ Pertemuan 1: Tujuan, Sasaran &amp; Unsur</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-p2', this)">2️⃣ Pertemuan 2: Praktik &amp; Diseminasi</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-lkpd', this)">🔑 Pedoman &amp; Rubrik LKPD 3</button>
+    </div>
+
+    <!-- =====================================================================
+         PERTEMUAN 1: TUJUAN, SASARAN & UNSUR POSTER/KOMIK
+         ===================================================================== -->
+    <section id="tab-p1" class="tab-panel active">
+      <div class="box-info">
+        <div class="box-title" style="color:#5b21b6;">🎯 Tujuan Pembelajaran (TP 3.1 &amp; 3.2) — Pertemuan 1 (70 Menit)</div>
+        <ul class="clean-list" style="margin-bottom:0;">
+          <li>Menjelaskan manfaat dan risiko produk digital serta menyebutkan contohnya.</li>
+          <li>Menentukan <strong>tujuan</strong> (menginformasikan, mengajak, menghibur) dan <strong>sasaran</strong> sebuah konten, serta minimal 4 dari 5 unsur poster efektif.</li>
+          <li>Merancang poster atau komik empat panel dengan pesan utama satu kalimat (maksimal 12 kata).</li>
+        </ul>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Produk Digital, Tujuan, Sasaran &amp; Unsur</h3>
+          <span class="pertemuan-tag">Pertemuan 1</span>
+        </div>
+        <p><strong>Konten digital</strong> adalah karya berupa teks, gambar, atau gabungan keduanya yang disimpan dan dibagikan sebagai berkas. Ingat: <strong>“digital” tidak sama dengan “internet”</strong>—poster kertas yang difoto lalu ditayangkan di layar kelas sudah menjadi berkas digital.</p>
+        <p><strong>Dua Pertanyaan Sebelum Membuat:</strong></p>
+        <ul class="clean-list">
+          <li><strong>Tujuan (Untuk apa?):</strong> <em>menginformasikan</em>, <em>mengajak</em>, atau <em>menghibur</em>.</li>
+          <li><strong>Sasaran (Untuk siapa?):</strong> harus spesifik (misalnya adik kelas 1 vs orang tua), bukan "untuk semua orang".</li>
+        </ul>
+        <p style="margin-bottom:0;"><strong>5 Unsur Poster Efektif:</strong> (1) Judul singkat &amp; besar, (2) Gambar utama relevan, (3) Teks singkat (maksimal 3 baris), (4) Ajakan jelas, dan (5) Nama pembuat &amp; sumber. Untuk <strong>Komik 4 Panel:</strong> alurnya adalah <em>Awal → Masalah → Solusi → Ajakan</em>.</p>
+      </article>
+
+      <!-- SIMULASI P1: TES TIGA METER (TEMA BERBEDA DARI LKPD) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>👀 Simulasi Kelas: "Tes Tiga Meter" Poster A vs Poster B</h3>
+          <span class="pertemuan-tag">Simulasi P1 (Contoh Beda)</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div class="anim-top-bar">
+            <div style="font-weight:800; font-size:0.92rem;">Bandingkan kedua poster berikut saat dilihat dari jarak 3 meter:</div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-bab" style="min-height:36px; font-size:0.82rem;" onclick="toggleTes3Meter()">👓 Aktifkan / Matikan Simulasi Jarak 3 Meter</button>
+            </div>
+          </div>
+          <div class="anim-canvas-box">
+            <div id="poster-compare" class="poster-compare-grid">
+              <div class="poster-mockup poster-good">
+                <div style="font-size:0.75rem; font-weight:800; color:#047857;">POSTER A</div>
+                <h4 style="font-size:1.35rem; color:#065f46; margin:8px 0;">CUCI TANGAN DULU!</h4>
+                <div style="font-size:3rem; margin:6px 0;">🧼👐</div>
+                <p style="font-size:0.95rem; font-weight:700; color:#064e3b; margin:6px 0;">Pakai sabun sebelum makan agar bebas kuman.</p>
+                <div style="background:#059669; color:#fff; padding:6px 10px; border-radius:8px; font-weight:800; font-size:0.9rem;">Ayo biasakan tiap hari!</div>
+                <div style="font-size:0.72rem; color:#047857; margin-top:8px;">Oleh: Tim Sehat | Gambar: Buatan sendiri</div>
+              </div>
+              <div class="poster-mockup poster-bad">
+                <div style="font-size:0.75rem; font-weight:800; color:#b91c1c; text-align:center;">POSTER B</div>
+                <div style="font-size:0.78rem; font-weight:700; color:#1f2937; margin:6px 0;">Informasi Tentang Pentingnya Mencuci Tangan Bagi Kesehatan Tubuh Kita Semua</div>
+                <p style="font-size:0.68rem; color:#4b5563; line-height:1.35; margin:4px 0;">Tangan kita sering menyentuh berbagai benda setiap hari seperti meja, gagang pintu, buku, dan uang. Kuman yang menempel tidak terlihat oleh mata telanjang. Oleh karena itu kita sebaiknya mencuci tangan memakai sabun dan air mengalir selama kurang lebih dua puluh detik supaya kuman hilang dan tubuh tetap sehat saat makan siang di sekolah maupun di rumah bersama keluarga setiap hari.</p>
+                <div style="font-size:0.68rem; color:#991b1b; margin-top:auto;">(Tidak ada ajakan singkat • Tidak ada nama pembuat)</div>
+              </div>
+            </div>
+          </div>
+          <div id="status-tes-3m" class="anim-status">Klik tombol di atas untuk menguji keterbacaan kedua poster dari jarak jauh!</div>
+        </div>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P1: PILIH TABEL TUJUAN KONTEN (BEDA DARI LKPD) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🙋 Media Interaktif Murid Maju: Tentukan Tujuan Konten</h3>
+          <span class="pertemuan-tag">Contoh Berbeda dari LKPD</span>
+        </div>
+        <div class="interactive-arena">
+          <div class="arena-title">
+            <span>Minta murid maju ke PID lalu pilih tujuan yang tepat untuk setiap produk berikut!</span>
+            <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="resetTabelTujuan()">↺ Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:42%;">Contoh Konten / Produk Digital</th>
+                  <th>Pilih Tujuan Utama</th>
+                  <th style="width:16%;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tujuan"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 1</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>“Digital” tidak sama dengan “internet”; poster yang difoto sudah menjadi konten digital.</li>
+          <li>Sebelum membuat, tentukan <strong>tujuan</strong> (menginformasikan, mengajak, menghibur) dan <strong>sasaran</strong> yang jelas.</li>
+          <li>Poster efektif lulus <strong>Tes Tiga Meter</strong> dan memuat 5 unsur lengkap.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PERTEMUAN 2: PRAKTIK MEMBUAT & DISEMINASI BERTANGGUNG JAWAB
+         ===================================================================== -->
+    <section id="tab-p2" class="tab-panel">
+      <div class="box-info">
+        <div class="box-title" style="color:#5b21b6;">🎯 Tujuan Pembelajaran (TP 3.2) — Pertemuan 2 (70 Menit)</div>
+        <ul class="clean-list" style="margin-bottom:0;">
+          <li>Membuat poster atau komik empat panel dari teks dan gambar yang terbaca dari 3 meter, memuat ajakan, serta nama pembuat &amp; sumber.</li>
+          <li>Membagikan karya secara bertanggung jawab dengan memeriksa <strong>data pribadi, sumber, dan kebenaran</strong>, lalu memberi umpan balik <em>“dua bintang, satu harapan”</em>.</li>
+        </ul>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Tiga Pemeriksaan Sebelum Membagikan</h3>
+          <span class="pertemuan-tag">Pertemuan 2</span>
+        </div>
+        <p><strong>Diseminasi</strong> adalah membagikan karya secara bertanggung jawab. Biasakan <strong>tiga pemeriksaan wajib</strong> sebelum dibagikan:</p>
+        <ul class="clean-list">
+          <li><strong>1. Data Pribadi:</strong> Tidak boleh ada nama lengkap, alamat rumah, nomor telepon, atau foto wajah tanpa izin.</li>
+          <li><strong>2. Sumber &amp; Hak Cipta:</strong> Lebih aman memakai gambar buatan sendiri. Jika memakai milik orang lain, <em>wajib cantumkan sumber</em>.</li>
+          <li><strong>3. Kebenaran:</strong> Pastikan jelas siapa pembuatnya, apa tujuannya, dan informasinya bisa diperiksa.</li>
+        </ul>
+      </article>
+
+      <!-- SIMULASI P2: CEKLIS 3 PEMERIKSAAN KARYA -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🛡️ Simulasi Kelas: Periksa Poster Sebelum Dibagikan</h3>
+          <span class="pertemuan-tag">Simulasi P2 (Contoh Beda)</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div class="anim-top-bar">
+            <div style="font-weight:800;">Contoh Poster: <u>"Lomba Sepeda Hias HUT RI"</u></div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.8rem;" onclick="cekDiseminasi('data')">1. Cek Data Pribadi</button>
+              <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.8rem;" onclick="cekDiseminasi('sumber')">2. Cek Sumber</button>
+              <button type="button" class="btn btn-outline" style="min-height:34px; font-size:0.8rem;" onclick="cekDiseminasi('benar')">3. Cek Kebenaran</button>
+            </div>
+          </div>
+          <div class="anim-canvas-box">
+            <div style="max-width:460px; width:100%; border:2px dashed #6d28d9; border-radius:12px; padding:16px; background:#faf5ff; text-align:center;">
+              <strong style="font-size:1.15rem; color:#5b21b6;">🚲 AYO IKUT LOMBA SEPEDA HIAS!</strong>
+              <p style="font-size:0.9rem; margin:6px 0;">Sabtu, 16 Agustus • Lapangan Desa</p>
+              <p style="font-size:0.84rem; color:#dc2626; font-weight:700; margin:6px 0;">Hubungi: Budi Santoso (Jl. Melati No. 5 / WA: 0812-3456-XXXX)</p>
+              <div style="font-size:0.78rem; color:#475569;"><em>Gambar: diambil dari internet tanpa nama pembuat</em></div>
+            </div>
+          </div>
+          <div id="status-diseminasi" class="anim-status">Klik 3 tombol pemeriksaan di atas untuk menilai apakah poster ini aman dibagikan!</div>
+        </div>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P2: CARI KARTU TIDAK AMAN (BEDA DARI LKPD) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🚨 Media Interaktif Murid Maju: Pilih Kartu yang TIDAK AMAN Dibagikan</h3>
+          <span class="pertemuan-tag">Contoh Berbeda dari LKPD</span>
+        </div>
+        <div class="interactive-arena">
+          <div class="arena-title">
+            <span>Klik 2 kartu karya yang <strong>BELUM AMAN</strong> dibagikan!</span>
+          </div>
+          <div id="grid-cek-aman" class="card-pick-grid"></div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button type="button" class="btn btn-success" style="min-height:36px; font-size:0.84rem;" onclick="periksaKartuAman()">✅ Periksa Pilihan</button>
+            <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.84rem;" onclick="resetKartuAman()">↺ Reset</button>
+          </div>
+          <div id="status-kartu-aman" class="anim-status">Pilih 2 kartu yang melanggar aturan diseminasi!</div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 2</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>Gunakan gambar buatan sendiri atau cantumkan sumber untuk menghargai <strong>hak cipta</strong>.</li>
+          <li>Lakukan 3 pemeriksaan wajib (<strong>data pribadi, sumber, kebenaran</strong>) sebelum membagikan karya.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: PEDOMAN GURU & RUBRIK LKPD 3 (GURU ONLY)
+         ===================================================================== -->
+    <section id="tab-lkpd" class="tab-panel">
+      <div class="card">
+        <h3>🔑 Pedoman Guru &amp; Rubrik Penilaian LKPD 3 / UH 3</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">Tab ini disembunyikan otomatis saat Anda mengaktifkan <strong>Mode Tayang Kelas / PID</strong>.</p>
+        <div class="box-guru guru-only">
+          <strong>Catatan LKPD 3 (Kelompok):</strong><br>
+          • <strong>Kegiatan A (Manfaat &amp; Risiko):</strong> Pastikan murid mengisi manfaat &amp; risiko untuk <em>video pendek, poster digital, pesan di grup kelas,</em> dan <em>komik online</em>.<br>
+          • <strong>Kegiatan B (Rancangan):</strong> Tema dipilih salah satu: <em>Jaga Kebersihan Sekolah, Hemat Listrik, atau Bijak Memakai Gawai</em>. Pesan utama satu kalimat maksimal 12 kata.<br>
+          • <strong>Kegiatan C &amp; D (Daftar Periksa &amp; Praktik):</strong> Beri umpan balik <em>“dua bintang, satu harapan”</em>. Simpan berkas dengan format <code>Kelompok_Judul</code>.
+        </div>
+        <div class="box-guru guru-only">
+          <strong>Rubrik Produk Poster / Komik (Bagian C UH 3 — Total 40 Poin):</strong><br>
+          • <strong>Kesesuaian tujuan &amp; sasaran</strong> (10 / 7 / 4 / 1)<br>
+          • <strong>Unsur teks &amp; gambar</strong> (10 / 7 / 4 / 1)<br>
+          • <strong>Keterbacaan &amp; tata letak / Tes 3 Meter</strong> (10 / 7 / 4 / 1)<br>
+          • <strong>Tanggung jawab (nama pembuat, sumber, tanpa data pribadi)</strong> (10 / 7 / 4 / 1)
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Panduan Guru - Bab 3: Produk Digital", homeBab: "Guru-Bab3.html" });
+    }
+
+    function bukaTabBab(idPanel, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(idPanel).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function setTampilanGuru(isGuru) {
+      const btnGuru = document.getElementById("btn-mode-guru");
+      const btnKelas = document.getElementById("btn-mode-kelas");
+      if (isGuru) {
+        document.body.classList.remove("mode-tayang-kelas");
+        btnGuru.className = "btn btn-warning";
+        btnKelas.className = "btn btn-outline";
+      } else {
+        document.body.classList.add("mode-tayang-kelas");
+        btnGuru.className = "btn btn-outline";
+        btnKelas.className = "btn btn-bab";
+      }
+    }
+
+    // === P1: SIMULASI TES 3 METER ===
+    let isBlurred = false;
+    function toggleTes3Meter() {
+      isBlurred = !isBlurred;
+      const box = document.getElementById("poster-compare");
+      const st = document.getElementById("status-tes-3m");
+      if (isBlurred) {
+        box.classList.add("poster-blur");
+        st.className = "anim-status error";
+        st.textContent = "👀 Dari jarak 3 meter: Judul & ajakan Poster A masih terbaca jelas! Teks kecil Poster B menyatu dan sulit dibaca.";
+      } else {
+        box.classList.remove("poster-blur");
+        st.className = "anim-status";
+        st.textContent = "Tampilan normal jarak dekat. Klik lagi untuk menguji dari jarak 3 meter!";
+      }
+    }
+
+    // === P1: TABEL TUJUAN KONTEN (BEDA DARI LKPD) ===
+    const DATA_TUJUAN = [
+      { teks: "Poster 'Jadwal Imunisasi Puskesmas'", kunci: "Menginformasikan" },
+      { teks: "Komik lucu 'Kucing yang Suka Jajan di Kantin'", kunci: "Menghibur" },
+      { teks: "Poster 'Ayo Baca Buku 15 Menit Setiap Pagi!'", kunci: "Mengajak" },
+      { teks: "Poster 'Cara Menyikat Gigi yang Benar'", kunci: "Menginformasikan" }
+    ];
+    const OPSI_TUJUAN = ["Menginformasikan", "Mengajak", "Menghibur"];
+    function resetTabelTujuan() {
+      document.getElementById("tbody-tujuan").innerHTML = DATA_TUJUAN.map((r, i) => `
+        <tr>
+          <td><strong>${r.teks}</strong></td>
+          <td>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              ${OPSI_TUJUAN.map(o => `<button type="button" class="select-table-btn" onclick="cekTujuan(${i}, '${o}', this)">${o}</button>`).join("")}
+            </div>
+          </td>
+          <td id="stat-t-${i}" style="font-weight:700; color:var(--muted);">Belum dipilih</td>
+        </tr>
+      `).join("");
+    }
+    function cekTujuan(i, pil, btn) {
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("correct", "wrong"));
+      const st = document.getElementById(`stat-t-${i}`);
+      if (pil === DATA_TUJUAN[i].kunci) { btn.classList.add("correct"); st.innerHTML = `<span style="color:#059669;">✅ Tepat!</span>`; }
+      else { btn.classList.add("wrong"); st.innerHTML = `<span style="color:#dc2626;">❌ Coba lagi</span>`; }
+    }
+    resetTabelTujuan();
+
+    // === P2: SIMULASI 3 PEMERIKSAAN ===
+    function cekDiseminasi(jenis) {
+      const st = document.getElementById("status-diseminasi");
+      if (jenis === "data") {
+        st.className = "anim-status error";
+        st.textContent = "⚠️ PERLU DIPERBAIKI (Data Pribadi): Poster memuat nama lengkap, alamat rumah, dan nomor WhatsApp pribadi!";
+      } else if (jenis === "sumber") {
+        st.className = "anim-status error";
+        st.textContent = "⚠️ PERLU DIPERBAIKI (Sumber): Gambar diambil dari internet tanpa mencantumkan sumber pemiliknya.";
+      } else {
+        st.className = "anim-status";
+        st.textContent = "ℹ️ Cek Kebenaran: Tanggal & lokasi ada, tetapi nama panitia resmi / sumber pengumuman perlu diperjelas.";
+      }
+    }
+
+    // === P2: CARI KARTU TIDAK AMAN ===
+    const DATA_AMAN = [
+      { id: 0, teks: "Poster 'Ayo Menanam Pohon' buatan Kelompok Matahari, gambar digambar sendiri.", tidakAman: false },
+      { id: 1, teks: "Komik lucu tanpa sumber, gambar diambil dari akun komikus lain lalu dihapus namanya.", tidakAman: true },
+      { id: 2, teks: "Poster jadwal piket kelas dengan huruf besar, tanpa alamat atau nomor telepon.", tidakAman: false },
+      { id: 3, teks: "Poster ajakan donasi yang mencantumkan alamat rumah lengkap & foto wajah teman tanpa izin.", tidakAman: true }
+    ];
+    let pilihAman = [];
+    function resetKartuAman() {
+      pilihAman = [];
+      document.getElementById("grid-cek-aman").innerHTML = DATA_AMAN.map(item => `
+        <div id="aman-card-${item.id}" class="pick-card" onclick="toggleAman(${item.id})">${item.teks}</div>
+      `).join("");
+      const st = document.getElementById("status-kartu-aman");
+      st.className = "anim-status";
+      st.textContent = "Pilih 2 kartu yang melanggar aturan diseminasi!";
+    }
+    function toggleAman(id) {
+      const card = document.getElementById(`aman-card-${id}`);
+      if (pilihAman.includes(id)) { pilihAman = pilihAman.filter(x => x !== id); card.classList.remove("selected"); }
+      else {
+        if (pilihAman.length >= 2) { alert("Maksimal 2 kartu!"); return; }
+        pilihAman.push(id); card.classList.add("selected");
+      }
+    }
+    function periksaKartuAman() {
+      if (pilihAman.length < 2) { alert("Pilih 2 kartu terlebih dahulu."); return; }
+      let benar = 0;
+      pilihAman.forEach(id => {
+        const card = document.getElementById(`aman-card-${id}`);
+        if (DATA_AMAN[id].tidakAman) { card.classList.add("checked-ok"); benar++; }
+        else { card.classList.add("checked-miss"); }
+      });
+      const st = document.getElementById("status-kartu-aman");
+      if (benar === 2) {
+        st.className = "anim-status success";
+        st.textContent = "🎉 Tepat! Kedua kartu tersebut melanggar aturan hak cipta/sumber dan privasi data pribadi.";
+      } else {
+        st.className = "anim-status error";
+        st.textContent = `Baru ${benar} dari 2 yang tepat. Periksa lagi kartu yang mengandung data pribadi atau menghapus sumber!`;
+      }
+    }
+    resetKartuAman();
+  </script>
+</body>
+</html>
