@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pojok Game P2 Bab 5: Studio Piksel &amp; Sensor - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .game-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
+    }
+    .game-hero .pill-top {
+      display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .game-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .game-hero p { color: #ccfbf1; font-size: 0.94rem; margin: 0; }
+
+    .game-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 18px;
+    }
+    .game-card h3 { color: #0f766e; margin: 0 0 8px; font-size: 1.12rem; }
+
+    .grid-wrap {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px;
+      background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 12px; padding: 16px; margin-top: 10px;
+    }
+    .piksel-grid { display: grid; grid-template-columns: repeat(5, 42px); gap: 4px; }
+    .p-cell {
+      width: 42px; height: 42px; border-radius: 6px; border: 2px solid #0f766e;
+      background: #fff; color: #64748b; font-weight: 900; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none;
+    }
+    .p-cell.aktif { background: #0f766e; color: #fff; }
+
+    .skor-total-box {
+      background: #f0fdfa; border: 2px solid #5eead4; border-radius: 14px;
+      padding: 18px; text-align: center; margin-bottom: 18px;
+    }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="game-hero">
+      <span class="pill-top">BAB 5 • PERTEMUAN 2 • LANGKAH 4: POJOK GAME</span>
+      <h2>Pojok Game: Studio Piksel 5 × 5</h2>
+      <p>Pecahkan kode biner (<strong>1</strong> = warnai, <strong>0</strong> = kosong) di bawah ini untuk menemukan huruf rahasia, lalu pilih jawabannya!</p>
+    </section>
+
+    <section class="game-card">
+      <h3>🧩 Tantangan: Tebak Huruf dari Kode Biner 5 × 5</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin:0;">Klik setiap kotak yang memiliki angka <strong>1</strong> agar huruf rahasia muncul dengan jelas:</p>
+
+      <div class="grid-wrap">
+        <div class="piksel-grid" id="game-grid"></div>
+        <div style="min-width:220px;">
+          <label style="font-weight:800;font-size:0.9rem;display:block;margin-bottom:6px;">Huruf apa yang muncul?</label>
+          <select id="tebak-huruf" style="width:100%;padding:9px;border-radius:8px;border:1.5px solid #0d9488;font-weight:700;">
+            <option value="">-- Pilih Huruf --</option>
+            <option value="L">Huruf L</option>
+            <option value="T">Huruf T</option>
+            <option value="H">Huruf H</option>
+            <option value="C">Huruf C</option>
+          </select>
+          <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;background:#0d9488;border-color:#0d9488;" onclick="cekGameP2()">
+            🎮 Cek Jawaban &amp; Simpan Skor
+          </button>
+          <button type="button" class="btn btn-outline" style="width:100%;margin-top:8px;" onclick="resetGameP2()">
+            ↺ Reset Grid
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="skor-total-box">
+      <div style="font-size:0.9rem;font-weight:700;color:#115e59;">SKOR POJOK GAME P2 BAB 5</div>
+      <div style="font-size:1.9rem;font-weight:900;color:#0f766e;" id="skor-game-p2">0 / 100</div>
+      <div style="font-size:0.85rem;color:#115e59;" id="ket-game-p2">Klik kotak berkode 1 lalu tebak hurufnya!</div>
+    </div>
+
+    <div class="nav-footer">
+      <a href="Bab5-p2.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Menu Pertemuan 2</a>
+      <a href="Bab5-p3.html" class="btn btn-success" style="text-decoration:none;">Lanjut ke Pertemuan 3 →</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 5 • Pertemuan 2 • Pojok Game: Studio Piksel", homeBab: "Bab5-p2.html" });
+    }
+
+    // Pola Huruf H
+    const POLA_H = [
+      1,0,0,0,1,
+      1,0,0,0,1,
+      1,1,1,1,1,
+      1,0,0,0,1,
+      1,0,0,0,1
+    ];
+    let gridState = new Array(25).fill(0);
+
+    function renderGameGrid() {
+      document.getElementById("game-grid").innerHTML = POLA_H.map((kode, i) => `
+        <div class="p-cell ${gridState[i] ? 'aktif' : ''}" onclick="klikSel(${i})">${kode}</div>
+      `).join("");
+    }
+    function klikSel(i) {
+      gridState[i] = gridState[i] ? 0 : 1;
+      renderGameGrid();
+    }
+    renderGameGrid();
+
+    function cekGameP2() {
+      const tebak = document.getElementById("tebak-huruf").value;
+      const gridOk = POLA_H.every((v, i) => v === gridState[i]);
+      if (!tebak) {
+        document.getElementById("ket-game-p2").textContent = "⚠️ Pilih huruf tebakanmu terlebih dahulu!";
+        return;
+      }
+      const skor = (gridOk ? 60 : 20) + (tebak === "H" ? 40 : 0);
+      document.getElementById("skor-game-p2").textContent = `${skor} / 100`;
+      document.getElementById("ket-game-p2").textContent = skor === 100
+        ? "🎉 Sempurna! Huruf H terbentuk dari kode biner 1 dan 0. Nilai tersimpan!"
+        : `🔍 Skor ${skor}/100. Pastikan semua kotak berkode 1 (bukan 0) diklik lalu tebak hurufnya.`;
+      if (typeof simpanNilai === "function") simpanNilai("Bab 5", "Pertemuan 2", "Game P2", skor);
+    }
+
+    function resetGameP2() {
+      gridState = new Array(25).fill(0);
+      document.getElementById("tebak-huruf").value = "";
+      renderGameGrid();
+      document.getElementById("skor-game-p2").textContent = "0 / 100";
+      document.getElementById("ket-game-p2").textContent = "Klik kotak berkode 1 lalu tebak hurufnya!";
+    }
+  </script>
+</body>
+</html>
