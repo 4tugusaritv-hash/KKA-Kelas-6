@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan P1 Bab 6: Robot Pemilah Sampah - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lat-hero {
+      background: linear-gradient(135deg, #047857 0%, #0d9488 60%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+    }
+    .lat-hero h2 { color: #fff; margin: 0 0 6px; font-size: 1.4rem; }
+    .lat-hero p { color: #ecfdf5; margin: 0; font-size: 0.93rem; }
+    .soal-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; margin-bottom: 14px;
+    }
+    .soal-card.benar { border-color: #10b981; background: #f0fdf4; }
+    .soal-card.salah { border-color: #ef4444; background: #fef2f2; }
+    .opsi-item {
+      display: flex; gap: 10px; padding: 10px 12px; border-radius: 9px;
+      border: 1.5px solid #e2e8f0; background: #f8fafc; margin-top: 7px; cursor: pointer;
+    }
+    .hasil-panel { display: none; margin-top: 16px; padding: 16px; border-radius: 12px; text-align: center; }
+    .hasil-panel.lulus { display: block; background: #ecfdf5; border: 2px solid #34d399; color: #065f46; }
+    .hasil-panel.ulang { display: block; background: #fffbeb; border: 2px solid #fbbf24; color: #92400e; }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="lat-hero">
+      <h2>Latihan Mandiri P1: Robot Pemilah Sampah</h2>
+      <p>Jawab 5 soal berikut (masing-masing 20 poin, total 100).</p>
+    </section>
+    <div id="wadah-lat6"></div>
+    <button type="button" class="btn btn-success" style="width:100%;" onclick="cekLat6P1()">✅ Periksa Jawaban &amp; Simpan Nilai</button>
+    <div id="hasil-lat6" class="hasil-panel"></div>
+    <div class="nav-footer">
+      <a href="Bab6-p1.html" class="btn btn-outline" style="text-decoration:none;">← Menu Pertemuan 1</a>
+      <a href="Bab6-p1-Pojokgame.html" class="btn btn-bab" style="text-decoration:none;">Lanjut ke Pojok Game P1 →</a>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") initHalaman({ judul: "Bab 6 • P1 • Latihan", homeBab: "Bab6-p1.html" });
+    const SOAL_6P1 = [
+      { n: 1, q: "Mengapa sensor hanya boleh melaporkan ciri benda, bukan nama bendanya?", o: ["Agar program tetap berlaku untuk benda baru yang memiliki ciri sama", "Karena robot tidak boleh memakai listrik", "Agar sampah tidak perlu dibuang"], a: 0 },
+      { n: 2, q: "Contoh ciri benda yang tepat untuk memilih tempat sampah HIJAU adalah…", o: ["Mudah terurai / berasal dari tumbuhan", "Berwarna biru terang", "Berbentuk kotak dan keras seperti plastik"], a: 0 },
+      { n: 3, q: "Perintah pada program kertas yang dipakai untuk mengulangi langkah pada 6 benda adalah…", o: ["ULANGI 6 KALI", "SELESAI", "MULAI"], a: 0 },
+      { n: 4, q: "Mengapa program Robot Pemilah Sampah perlu diuji pada banyak benda?", o: ["Untuk menemukan bug dan memastikan aturan bekerja dengan tepat", "Agar komputer cepat panas", "Supaya kertas cepat habis"], a: 0 },
+      { n: 5, q: "Kertas bekas dan kain perca termasuk 'kasus abu-abu' karena…", o: ["Berasal dari bahan alami tetapi sering didaur ulang, sehingga perlu alasan yang konsisten", "Tidak bisa dipegang sama sekali", "Merupakan benda tajam"], a: 0 }
+    ];
+    document.getElementById("wadah-lat6").innerHTML = SOAL_6P1.map(s => `
+      <div class="soal-card" id="sc-${s.n}">
+        <strong>${s.n}. ${s.q}</strong>
+        ${s.o.map((t, i) => `<label class="opsi-item"><input type="radio" name="q${s.n}" value="${i}"><span>${t}</span></label>`).join("")}
+      </div>
+    `).join("");
+    function cekLat6P1() {
+      let benar = 0;
+      for (const s of SOAL_6P1) {
+        const sel = document.querySelector(`input[name="q${s.n}"]:checked`);
+        const c = document.getElementById(`sc-${s.n}`);
+        c.classList.remove("benar","salah");
+        if (sel && Number(sel.value) === s.a) { benar++; c.classList.add("benar"); } else { c.classList.add("salah"); }
+      }
+      const skor = benar * 20;
+      const box = document.getElementById("hasil-lat6");
+      box.className = skor >= 70 ? "hasil-panel lulus" : "hasil-panel ulang";
+      box.innerHTML = `<strong>Skor Latihan P1: ${skor} / 100</strong> (${benar} dari 5 soal benar).`;
+      if (typeof simpanNilai === "function") simpanNilai("Bab 6", "Pertemuan 1", "Latihan P1", skor);
+    }
+  </script>
+</body>
+</html>
