@@ -16,7 +16,68 @@
       padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
     }
     .uh-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
-    .uh-hero p { color: #ccfbf1; font-size: 0.94rem; margin: 0; }
+    .uh-hero p { color: #ccfbf1; font-size: 0.94rem; margin: 0; line-height: 1.5; }
+
+    /* Gerbang Token Ulangan Harian */
+    .gate-card {
+      background: #fff; border: 2px solid #5eead4; border-radius: 16px;
+      padding: 28px 24px; text-align: center; margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.08);
+    }
+    .gate-card h3 { color: #115e59; font-size: 1.25rem; margin: 8px 0; }
+    .gate-card p {
+      color: var(--text); font-size: 0.94rem; max-width: 540px;
+      margin: 0 auto 14px; line-height: 1.6;
+    }
+    .info-murid-badge {
+      display: inline-block; background: #eff6ff; color: #1e3a8a;
+      border: 1px solid #bfdbfe; border-radius: 8px; padding: 6px 12px;
+      font-size: 0.86rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .status-token-pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
+      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    }
+    .status-token-pill.aktif {
+      background: #dcfce7; color: #166534; border-color: #86efac;
+    }
+    .status-token-pill.nonaktif {
+      background: #fee2e2; color: #991b1b; border-color: #fca5a5;
+    }
+    .token-box {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      max-width: 420px; margin: 0 auto 10px;
+    }
+    .token-box input {
+      flex: 1 1 180px; padding: 11px 14px; border-radius: 10px;
+      border: 1.5px solid #cbd5e1; font-size: 1.05rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; text-align: center;
+    }
+    .token-box input:focus {
+      outline: none; border-color: #0d9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    /* Bar Progres */
+    .progress-strip {
+      position: sticky; top: 10px; z-index: 20; background: #fff;
+      border: 1.5px solid #99f6e4; border-radius: 12px; padding: 12px 16px;
+      margin-bottom: 16px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .progress-text { font-size: 0.9rem; font-weight: 800; color: #115e59; }
+    .progress-bar-wrap {
+      flex: 1 1 200px; max-width: 300px; height: 10px;
+      background: #e2e8f0; border-radius: 999px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #0d9488, #10b981);
+      transition: width 0.25s ease;
+    }
 
     .soal-card {
       background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
@@ -32,8 +93,11 @@
     .opsi-group { display: flex; flex-direction: column; gap: 7px; }
     .opsi-item {
       display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
-      border-radius: 9px; border: 1.5px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-size: 0.9rem;
+      border-radius: 9px; border: 1.5px solid #e2e8f0; background: #f8fafc;
+      cursor: pointer; font-size: 0.9rem;
     }
+    .opsi-item:hover { border-color: #0d9488; background: #f0fdfa; }
+    .opsi-item input[type="radio"] { margin-top: 3px; accent-color: #0d9488; cursor: pointer; }
     .opsi-item.kunci-benar { border-color: #059669; background: #d1fae5; color: #065f46; font-weight: 700; }
     .opsi-item.pilihan-salah { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
 
@@ -42,6 +106,14 @@
     .hasil-panel.ulang { display: block; background: #fffbeb; border: 2px solid #fbbf24; color: #92400e; }
     .hasil-panel.peringatan { display: block; background: #fef2f2; border: 2px solid #f87171; color: #991b1b; }
     .skor-angka { font-size: 2rem; font-weight: 900; margin: 4px 0; }
+
+    .nav-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px; margin-top: 20px;
+    }
+    @media (max-width: 600px) {
+      .nav-footer .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -53,18 +125,66 @@
       <p>Kerjakan seluruh 25 soal berikut dengan teliti (masing-masing 4 poin, total 100). Nilai akan otomatis tersimpan ke rekap guru.</p>
     </section>
 
-    <div id="wadah-uh5"></div>
+    <!-- GERBANG TOKEN / AKSES ULANGAN HARIAN BAB 5 -->
+    <section class="gate-card" id="gerbang-uh" style="display:none;">
+      <div style="font-size:2.6rem;">🔒</div>
 
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-      <button type="button" class="btn btn-danger" style="flex:1 1 240px;" onclick="periksaUH5()">
-        🏆 Selesai &amp; Simpan Nilai Ulangan Harian 5
-      </button>
-      <a href="Bab5.html" class="btn btn-outline" style="flex:1 1 180px;text-decoration:none;text-align:center;">
+      <!-- KONDISI A: BELUM MASUK ROOM MURID / MODE BEBAS -->
+      <div id="blok-hanya-murid" style="display:none;">
+        <h3>Khusus Room Murid</h3>
+        <p>
+          Ulangan Harian Bab 5 tidak dibuka pada <strong>Mode Belajar Bebas</strong>. Silakan masuk melalui <strong>Room Murid</strong> di halaman utama terlebih dahulu agar nama panggilan dan nilaimu tercatat otomatis.
+        </p>
+        <a href="index.html" class="btn btn-bab" style="text-decoration:none;">← Masuk ke Room Murid</a>
+      </div>
+
+      <!-- KONDISI B: SUDAH DI ROOM MURID, WAJIB INPUT TOKEN DARI GURU -->
+      <div id="blok-token-uh" style="display:none;">
+        <h3>Masukkan Token Ulangan Harian</h3>
+        <div><span class="info-murid-badge" id="info-murid-uh">Peserta: -</span></div>
+        <div><span class="status-token-pill" id="status-token-server">Memeriksa status token UH 5...</span></div>
+        <p>
+          Mintalah kode token Ulangan Harian Bab 5 yang sedang aktif kepada guru, lalu ketik di bawah ini untuk mulai mengerjakan soal.
+        </p>
+        <div class="token-box">
+          <input type="text" id="input-token-uh" maxlength="10" placeholder="KODE TOKEN"
+                 autocomplete="off"
+                 onkeydown="if(event.key==='Enter'){event.preventDefault();bukaDenganToken();}">
+          <button type="button" class="btn btn-bab" id="btn-buka-token" onclick="bukaDenganToken()">Buka Ulangan</button>
+        </div>
+        <div id="pesan-token" style="font-size:0.87rem; color:#b91c1c; font-weight:700; min-height:20px; margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-outline" onclick="cekStatusTokenServer()">Segarkan Status Token</button>
+      </div>
+    </section>
+
+    <!-- AREA SOAL ULANGAN HARIAN -->
+    <div id="area-uh" style="display:none;">
+      <div class="progress-strip">
+        <div class="progress-text" id="teks-progres">Terjawab: 0 dari 25 soal</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="bar-progres"></div>
+        </div>
+      </div>
+
+      <form id="form-uh5" onchange="updateProgres()">
+        <div id="wadah-uh5"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <button type="button" class="btn btn-danger" id="btn-kirim-uh5" style="flex:1 1 240px;" onclick="periksaUH5()">
+            🏆 Selesai &amp; Simpan Nilai Ulangan Harian 5
+          </button>
+        </div>
+      </form>
+
+      <div id="hasil-uh5" class="hasil-panel"></div>
+    </div>
+
+    <!-- NAVIGASI BAWAH -->
+    <div class="nav-footer">
+      <a href="Bab5.html" class="btn btn-outline" style="text-decoration:none;text-align:center;">
         ← Kembali ke Menu Bab 5
       </a>
     </div>
-
-    <div id="hasil-uh5" class="hasil-panel"></div>
 
   </div>
 
@@ -72,6 +192,152 @@
   <script>
     if (typeof initHalaman === "function") {
       initHalaman({ judul: "Ulangan Harian Bab 5", homeBab: "Bab5.html" });
+    }
+
+    const BAB_NO = 5;
+    const KEY_SESI_TOKEN = "kka_uh_bab5_token";
+
+    function dapatkanScriptUrl() {
+      return (typeof CONFIG !== "undefined" && CONFIG.SCRIPT_URL) ? CONFIG.SCRIPT_URL : "";
+    }
+
+    function tampilkanAreaSoal() {
+      document.getElementById("gerbang-uh").style.display = "none";
+      document.getElementById("area-uh").style.display = "block";
+      if (!soalAcak.length) {
+        renderSoalUH5();
+      }
+    }
+
+    function tampilkanGerbangToken(namaMurid) {
+      document.getElementById("area-uh").style.display = "none";
+      document.getElementById("gerbang-uh").style.display = "block";
+      document.getElementById("blok-hanya-murid").style.display = "none";
+      document.getElementById("blok-token-uh").style.display = "block";
+      document.getElementById("info-murid-uh").textContent = "Peserta: " + namaMurid;
+      cekStatusTokenServer();
+    }
+
+    function tampilkanGerbangHanyaMurid() {
+      document.getElementById("area-uh").style.display = "none";
+      document.getElementById("gerbang-uh").style.display = "block";
+      document.getElementById("blok-token-uh").style.display = "none";
+      document.getElementById("blok-hanya-murid").style.display = "block";
+    }
+
+    async function cekStatusTokenServer() {
+      const pill = document.getElementById("status-token-server");
+      const url = dapatkanScriptUrl();
+      if (!url) {
+        pill.className = "status-token-pill nonaktif";
+        pill.textContent = "Konfigurasi server (app.js) belum termuat.";
+        return;
+      }
+
+      pill.className = "status-token-pill";
+      pill.textContent = "Memeriksa status token UH 5...";
+
+      try {
+        const res = await fetch(`${url}?action=status_kelas`);
+        const data = await res.json();
+        const aktif = Boolean(data.dibuka && data.uh_aktif && data.uh_aktif[String(BAB_NO)]);
+
+        if (!data.dibuka) {
+          pill.className = "status-token-pill nonaktif";
+          pill.textContent = "Kelas sedang ditutup oleh guru.";
+        } else if (aktif) {
+          pill.className = "status-token-pill aktif";
+          pill.textContent = "🟢 Token UH 5 aktif — silakan masukkan kode dari guru.";
+        } else {
+          pill.className = "status-token-pill nonaktif";
+          pill.textContent = "🔴 Token UH 5 belum diaktifkan oleh guru.";
+        }
+      } catch (e) {
+        pill.className = "status-token-pill";
+        pill.textContent = "Tidak bisa mengecek status. Kamu tetap bisa mencoba masukkan token.";
+      }
+    }
+
+    async function verifikasiTokenKeServer(kode) {
+      const url = dapatkanScriptUrl();
+      if (!url) {
+        return { ok: false, pesan: "Alamat server (CONFIG.SCRIPT_URL) belum ditemukan di app.js." };
+      }
+      const res = await fetch(`${url}?action=cek_token_uh&bab=${BAB_NO}&kode=${encodeURIComponent(kode)}`);
+      return await res.json();
+    }
+
+    async function cekAksesUlangan() {
+      let mode = "";
+      let nama = "";
+      let tokenTersimpanSesi = "";
+
+      try {
+        mode = (sessionStorage.getItem("kka_mode") || "").toLowerCase();
+        nama = (sessionStorage.getItem("kka_nama") || "").trim();
+        tokenTersimpanSesi = (sessionStorage.getItem(KEY_SESI_TOKEN) || "").trim().toUpperCase();
+      } catch (e) {}
+
+      if (mode !== "murid" || !nama) {
+        tampilkanGerbangHanyaMurid();
+        return;
+      }
+
+      if (tokenTersimpanSesi) {
+        try {
+          const hasil = await verifikasiTokenKeServer(tokenTersimpanSesi);
+          if (hasil && hasil.ok) {
+            tampilkanAreaSoal();
+            return;
+          }
+          sessionStorage.removeItem(KEY_SESI_TOKEN);
+        } catch (e) {}
+      }
+
+      tampilkanGerbangToken(nama);
+    }
+
+    async function bukaDenganToken() {
+      const inpEl = document.getElementById("input-token-uh");
+      const msgEl = document.getElementById("pesan-token");
+      const btn = document.getElementById("btn-buka-token");
+      const kode = inpEl.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      inpEl.value = kode;
+
+      if (!kode) {
+        msgEl.style.color = "#b91c1c";
+        msgEl.textContent = "Silakan ketik kode token dari guru terlebih dahulu.";
+        inpEl.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Memeriksa...";
+      msgEl.style.color = "#475569";
+      msgEl.textContent = "Menghubungi server...";
+
+      try {
+        const hasil = await verifikasiTokenKeServer(kode);
+        if (hasil && hasil.ok) {
+          try {
+            sessionStorage.setItem(KEY_SESI_TOKEN, kode);
+          } catch (e) {}
+          msgEl.textContent = "";
+          tampilkanAreaSoal();
+        } else {
+          msgEl.style.color = "#b91c1c";
+          msgEl.textContent = (hasil && hasil.pesan) ? hasil.pesan : "Token belum sesuai atau UH belum dibuka oleh guru.";
+          if (hasil && hasil.aktif === false) {
+            cekStatusTokenServer();
+          }
+        }
+      } catch (e) {
+        msgEl.style.color = "#b91c1c";
+        msgEl.textContent = "Gagal memeriksa token. Pastikan koneksi internet aktif lalu coba lagi.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buka Ulangan";
+      }
     }
 
     const BANK_UH5 = [
@@ -103,29 +369,55 @@
     ];
 
     const huruf = ["A", "B", "C", "D"];
-    const soalAcak = BANK_UH5.map(it => {
-      const idx = [0,1,2,3].sort(() => Math.random() - 0.5);
-      const ops = idx.map(i => it.o[i]);
-      const kunci = huruf[idx.indexOf(0)];
-      return { ...it, ops, kunci };
-    });
+    let soalAcak = [];
+    let sudahDikirim = false;
 
-    document.getElementById("wadah-uh5").innerHTML = soalAcak.map(it => `
-      <article class="soal-card" id="uh-card-${it.n}">
-        <span class="soal-nomor">Soal ${it.n} dari 25</span>
-        <div class="soal-teks">${it.n}. ${it.q}</div>
-        <div class="opsi-group">
-          ${it.ops.map((t, i) => `
-            <label class="opsi-item" id="uh-lbl-${it.n}-${huruf[i]}">
-              <input type="radio" name="uh${it.n}" value="${huruf[i]}">
-              <span><strong>${huruf[i]}.</strong> ${t}</span>
-            </label>
-          `).join("")}
-        </div>
-      </article>
-    `).join("");
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function renderSoalUH5() {
+      soalAcak = BANK_UH5.map(it => {
+        const idx = acakArray([0, 1, 2, 3]);
+        const ops = idx.map(i => it.o[i]);
+        const kunci = huruf[idx.indexOf(it.a)];
+        return { ...it, ops, kunci };
+      });
+
+      document.getElementById("wadah-uh5").innerHTML = soalAcak.map(it => `
+        <article class="soal-card" id="uh-card-${it.n}">
+          <span class="soal-nomor">Soal ${it.n} dari ${soalAcak.length}</span>
+          <div class="soal-teks">${it.n}. ${it.q}</div>
+          <div class="opsi-group">
+            ${it.ops.map((t, i) => `
+              <label class="opsi-item" id="uh-lbl-${it.n}-${huruf[i]}">
+                <input type="radio" name="uh${it.n}" value="${huruf[i]}">
+                <span><strong>${huruf[i]}.</strong> ${t}</span>
+              </label>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updateProgres() {
+      let terjawab = 0;
+      soalAcak.forEach(it => {
+        if (document.querySelector(`input[name="uh${it.n}"]:checked`)) {
+          terjawab++;
+        }
+      });
+      document.getElementById("teks-progres").textContent = `Terjawab: ${terjawab} dari ${soalAcak.length} soal`;
+      document.getElementById("bar-progres").style.width = `${(terjawab / soalAcak.length) * 100}%`;
+    }
 
     function periksaUH5() {
+      if (sudahDikirim) return;
       const box = document.getElementById("hasil-uh5");
       const belum = soalAcak.filter(it => !document.querySelector(`input[name="uh${it.n}"]:checked`)).map(it => it.n);
       if (belum.length) {
@@ -134,23 +426,35 @@
         box.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
+
+      sudahDikirim = true;
+      document.getElementById("btn-kirim-uh5").disabled = true;
+
       let benar = 0;
       soalAcak.forEach(it => {
         const pilih = document.querySelector(`input[name="uh${it.n}"]:checked`).value;
+        document.querySelectorAll(`input[name="uh${it.n}"]`).forEach(inp => inp.disabled = true);
         document.getElementById(`uh-lbl-${it.n}-${it.kunci}`).classList.add("kunci-benar");
         if (pilih === it.kunci) {
-          benar++; document.getElementById(`uh-card-${it.n}`).classList.add("benar");
+          benar++;
+          document.getElementById(`uh-card-${it.n}`).classList.add("benar");
         } else {
           document.getElementById(`uh-card-${it.n}`).classList.add("salah");
           document.getElementById(`uh-lbl-${it.n}-${pilih}`).classList.add("pilihan-salah");
         }
       });
+
       const skor = benar * 4;
       box.className = skor >= 70 ? "hasil-panel lulus" : "hasil-panel ulang";
-      box.innerHTML = `<div>${skor >= 70 ? "🎉 <strong>Selamat! Ulangan Harian Bab 5 Tuntas.</strong>" : "🔍 <strong>Skor belum mencapai KKTP (70).</strong>"}</div><div class="skor-angka">Skor UH 5: ${skor} / 100</div><div>Benar ${benar} dari 25 soal. Nilai otomatis tersimpan!</div>`;
+      box.innerHTML = `<div>${skor >= 70 ? "🎉 <strong>Selamat! Ulangan Harian Bab 5 Tuntas.</strong>" : "🔍 <strong>Skor belum mencapai KKTP (70).</strong>"}</div><div class="skor-angka">Skor UH 5: ${skor} / 100</div><div>Benar ${benar} dari ${soalAcak.length} soal. Nilai otomatis tersimpan!</div>`;
       box.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (typeof simpanNilai === "function") simpanNilai("Bab 5", "Ulangan Harian", "UH Bab 5", skor);
+
+      if (typeof simpanNilai === "function") {
+        simpanNilai("Bab 5", "Ulangan Harian", "Ulangan Harian Bab 5", skor);
+      }
     }
+
+    cekAksesUlangan();
   </script>
 </body>
 </html>
