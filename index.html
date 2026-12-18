@@ -31,7 +31,7 @@
             <p>Masuk saat jam pelajaran berlangsung setelah kelas dibuka oleh guru.</p>
             <ul class="room-features">
               <li>Pilih nama panggilan dari daftar kelas</li>
-              <li>Skor LKPD, Latihan & Kuis masuk rekap</li>
+              <li>Skor LKPD, Latihan &amp; Kuis masuk rekap</li>
             </ul>
             <div class="status-kelas-bar">
               <span id="status-kelas-box" style="font-weight:600; font-size:0.84rem; color:#b45309;">
@@ -63,9 +63,9 @@
             </div>
             <p>Terbuka 24 jam untuk belajar ulang di rumah atau latihan mandiri tanpa menunggu guru.</p>
             <ul class="room-features">
-              <li>Akses penuh 12 Bab (Semester 1 & 2)</li>
-              <li>Materi, LKPD, Latihan & Pojok Game</li>
-              <li>Tanpa login & tidak memengaruhi nilai</li>
+              <li>Akses penuh 12 Bab (Semester 1 &amp; 2)</li>
+              <li>Materi, LKPD, Latihan &amp; Pojok Game</li>
+              <li>Tanpa login &amp; tidak memengaruhi nilai</li>
             </ul>
           </div>
           <button type="button" class="btn btn-success" style="width:100%;" onclick="masukBebas()">Mulai Belajar Bebas</button>
@@ -78,14 +78,14 @@
               <div class="room-icon">👩‍🏫</div>
               <div>
                 <h2 style="margin-bottom:0;">3. Room Guru</h2>
-                <span style="font-size:0.8rem; color:var(--muted);">Panel Pengajar & Penilaian</span>
+                <span style="font-size:0.8rem; color:var(--muted);">Panel Pengajar &amp; Penilaian</span>
               </div>
             </div>
             <p>Khusus guru pengampu KKA Kelas 6 menggunakan akun Google terdaftar.</p>
             <ul class="room-features">
               <li>Buka / tutup akses Room Murid</li>
-              <li>Rekap nilai otomatis & input UTS/UAS</li>
-              <li>Panduan mengajar & kunci jawaban</li>
+              <li>Rekap nilai otomatis &amp; input UTS/UAS</li>
+              <li>Panduan mengajar &amp; kunci jawaban</li>
             </ul>
           </div>
           <a href="Admin.html" class="btn btn-warning" style="width:100%; text-align:center;">Login Ruang Guru</a>
@@ -119,18 +119,81 @@
     initHalaman({ isIndex: true, judul: "Portal Belajar KKA Kelas 6" });
 
     const DAFTAR_BAB = [
-      { bab: 1, sem: 1, judul: "Berpikir Komputasional & Algoritma", deskripsi: "Algoritma, dekomposisi, dan abstraksi dalam pemecahan masalah." },
-      { bab: 2, sem: 1, judul: "Produk Digital & Konten Kreatif", deskripsi: "Mengenal produk digital, tata letak infografis, dan presentasi." },
-      { bab: 3, sem: 1, judul: "Logika Pemrograman Blok", deskripsi: "Perintah berurutan, koordinat, perulangan, dan percabangan." },
-      { bab: 4, sem: 1, judul: "Keamanan Informasi & Jejak Digital", deskripsi: "Kata sandi kuat, perlindungan data pribadi, dan jejak digital." },
-      { bab: 5, sem: 1, judul: "Mengenal AI vs Non-AI", deskripsi: "Perbedaan program biasa dengan kecerdasan artifisial." },
-      { bab: 6, sem: 1, judul: "Proyek Akhir Semester 1", deskripsi: "Perencanaan, pembuatan karya digital, dan presentasi hasil." },
-      { bab: 7, sem: 2, judul: "Cara Kerja Data & Pola pada AI", deskripsi: "Data sebagai bahan belajar AI dan pengenalan pola." },
-      { bab: 8, sem: 2, judul: "Melatih Model AI Sederhana", deskripsi: "Mengumpulkan sampel data, melatih, dan menguji akurasi." },
-      { bab: 9, sem: 2, judul: "Etika & Tanggung Jawab Penggunaan AI", deskripsi: "Kejujuran belajar, hak cipta, dan memeriksa jawaban AI." },
-      { bab: 10, sem: 2, judul: "Pemecahan Masalah dengan Simulasi", deskripsi: "Membuat model masalah nyata dan menguji variabel." },
-      { bab: 11, sem: 2, judul: "Kolaborasi Proyek Digital", deskripsi: "Pembagian peran tim, prototipe solusi, dan perbaikan karya." },
-      { bab: 12, sem: 2, judul: "Pameran Karya & Proyek Akhir", deskripsi: "Finalisasi karya KKA Kelas 6 dan gelar karya kelas." }
+      // === SEMESTER 1 (SESUAI MODUL AJAR BAB 1–6) ===
+      {
+        bab: 1, sem: 1,
+        judul: "Logika dan Algoritma",
+        deskripsi: "Berpikir komputasional, dekomposisi, pola, abstraksi, algoritma bersimbol, debugging, dan praktik Robot Instruksi.",
+        meta: "📚 3 Pertemuan (P1–P3, 6 JP) • UH 1 di Pertemuan 3"
+      },
+      {
+        bab: 2, sem: 1,
+        judul: "Percabangan dan Perulangan",
+        deskripsi: "Kondisi YA/TIDAK, percabangan JIKA–MAKA–JIKA TIDAK, diagram alur belah ketupat, perulangan, dan program kertas Robot Penyiram.",
+        meta: "📚 3 Pertemuan (P4–P6, 6 JP) • UH 2 di Pertemuan 3"
+      },
+      {
+        bab: 3, sem: 1,
+        judul: "Produk Digital: Poster dan Komik",
+        deskripsi: "Manfaat dan risiko produk digital, tujuan dan sasaran, membuat poster atau komik 4 panel, dan berbagi secara bertanggung jawab.",
+        meta: "📚 2 Pertemuan (P7–P8, 4 JP) • UH 3 di Pertemuan 2"
+      },
+      {
+        bab: 4, sem: 1,
+        judul: "Keamanan Informasi Pribadi",
+        deskripsi: "Tiga zona data pribadi (Hijau, Kuning, Merah), jejak digital, kata sandi kuat rekaan, tanda penipuan, dan langkah AMAN.",
+        meta: "📚 2 Pertemuan (P9–P10, 4 JP) • UH 4 di Pertemuan 2"
+      },
+      {
+        bab: 5, sem: 1,
+        judul: "AI vs Non-AI, Input–Proses–Output, dan Pola",
+        deskripsi: "Mesin cerdas vs non-cerdas, alur Input–Proses–Output, sensor dan piksel, klasifikasi, prediksi, serta etika dasar KA.",
+        meta: "📚 3 Pertemuan (P11–P13, 6 JP) • UH 5 di Pertemuan 3"
+      },
+      {
+        bab: 6, sem: 1,
+        judul: "Proyek Akhir Semester: Robot Pemilah Sampah",
+        deskripsi: "Merancang alur Input–Proses–Output, sensor ciri benda, program kertas dan bagan alur, uji/debugging, presentasi, dan refleksi.",
+        meta: "🤖 2 Pertemuan (P14–P15, 4 JP) • Proyek & Presentasi (Tanpa UH)"
+      },
+
+      // === SEMESTER 2 (SESUAI DRAF AWAL) ===
+      {
+        bab: 7, sem: 2,
+        judul: "Cara Kerja Data & Pola pada AI",
+        deskripsi: "Data sebagai bahan belajar AI dan pengenalan pola.",
+        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+      },
+      {
+        bab: 8, sem: 2,
+        judul: "Melatih Model AI Sederhana",
+        deskripsi: "Mengumpulkan sampel data, melatih, dan menguji akurasi.",
+        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+      },
+      {
+        bab: 9, sem: 2,
+        judul: "Etika & Tanggung Jawab Penggunaan AI",
+        deskripsi: "Kejujuran belajar, hak cipta, dan memeriksa jawaban AI.",
+        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+      },
+      {
+        bab: 10, sem: 2,
+        judul: "Pemecahan Masalah dengan Simulasi",
+        deskripsi: "Membuat model masalah nyata dan menguji variabel.",
+        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+      },
+      {
+        bab: 11, sem: 2,
+        judul: "Kolaborasi Proyek Digital",
+        deskripsi: "Pembagian peran tim, prototipe solusi, dan perbaikan karya.",
+        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+      },
+      {
+        bab: 12, sem: 2,
+        judul: "Pameran Karya & Proyek Akhir",
+        deskripsi: "Finalisasi karya KKA Kelas 6 dan gelar karya kelas.",
+        meta: "📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan"
+      }
     ];
 
     async function cekStatusKelas() {
@@ -231,7 +294,7 @@
           </div>
           <div>
             <div class="bab-meta">
-              📚 3 Pertemuan (Materi, LKPD, Latihan, Game) + 1 Ulangan
+              ${b.meta}
             </div>
             <a href="Bab${b.bab}.html" class="btn btn-bab" style="width:100%; text-align:center;">
               Buka Bab ${b.bab} →
