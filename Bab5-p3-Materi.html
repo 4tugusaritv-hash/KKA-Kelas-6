@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P3 Bab 5: Klasifikasi, Akurasi, &amp; Etika KA - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .materi-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
+    }
+    .materi-hero .pill-top {
+      display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .materi-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .materi-hero p { color: #ccfbf1; font-size: 0.94rem; margin: 0; line-height: 1.55; }
+
+    .materi-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .materi-card h3 { color: #0f766e; font-size: 1.16rem; margin: 0 0 10px; }
+    .materi-card p { font-size: 0.94rem; line-height: 1.65; margin: 0 0 12px; }
+
+    .set-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+    @media (max-width: 640px) { .set-grid { grid-template-columns: 1fr; } }
+    .set-card { border-radius: 14px; padding: 16px; border: 2px solid #cbd5e1; }
+    .set-card.kurang { background: #fffbeb; border-color: #fcd34d; }
+    .set-card.baik { background: #f0fdf4; border-color: #86efac; }
+
+    .rumus-box {
+      background: #f0fdfa; border: 2px solid #5eead4; border-radius: 12px; padding: 14px;
+      text-align: center; font-weight: 800; color: #0f766e; margin: 12px 0;
+    }
+
+    .etika-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
+    @media (max-width: 720px) { .etika-grid { grid-template-columns: 1fr; } }
+    .etika-card {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .etika-card .ikon { font-size: 1.8rem; margin-bottom: 6px; }
+    .etika-card h4 { margin: 0 0 4px; color: #0f172a; font-size: 0.96rem; }
+    .etika-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    .peringatan-box {
+      background: #fef2f2; border: 1.5px solid #fca5a5; border-left: 5px solid #dc2626;
+      border-radius: 12px; padding: 14px 16px; font-size: 0.91rem; color: #7f1d1d; margin-top: 12px;
+    }
+
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="materi-hero">
+      <span class="pill-top">BAB 5 • PERTEMUAN 3 • LANGKAH 1: MEMAHAMI KONSEP</span>
+      <h2>Klasifikasi, Prediksi, Akurasi, dan Etika Dasar KA</h2>
+      <p>Pahami mengapa kualitas tebakan KA sangat bergantung pada data latihnya, cara menghitung akurasi, dan tiga pesan etika penggunaan KA.</p>
+    </section>
+
+    <section class="materi-card">
+      <h3>A. Klasifikasi, Pola, dan Pengaruh Data Latih</h3>
+      <p><strong>Klasifikasi</strong> adalah mengelompokkan benda berdasarkan cirinya (warna, bentuk, ukuran). Mesin menemukan <strong>pola</strong> dari <strong>data latih</strong> untuk membuat <strong>prediksi</strong> pada benda baru.</p>
+
+      <div class="set-grid">
+        <div class="set-card kurang">
+          <h4 style="margin:0 0 6px;color:#92400e;">⚠️ Set 1 (Data Latih Terbatas)</h4>
+          <p style="margin:0;font-size:0.89rem;color:#78350f;">Mesin hanya dilatih dengan contoh <strong>apel merah</strong>. Akibatnya, mesin mengira <em>“semua apel pasti berwarna merah”</em> sehingga <strong>apel hijau</strong> ditebak <strong>BUKAN apel</strong>!</p>
+        </div>
+        <div class="set-card baik">
+          <h4 style="margin:0 0 6px;color:#166534;">✅ Set 2 (Data Latih Beragam)</h4>
+          <p style="margin:0;font-size:0.89rem;color:#14532d;">Mesin dilatih dengan <strong>apel merah + apel hijau</strong> (serta bentuk bulat bertangkai). Tebakannya terhadap buah baru menjadi jauh lebih akurat!</p>
+        </div>
+      </div>
+
+      <div class="rumus-box">
+        Akurasi (%) = (Jumlah Tebakan Benar ÷ Jumlah Total Uji) × 100%
+        <div style="font-size:0.86rem;font-weight:600;color:#115e59;margin-top:4px;">Contoh: 3 tebakan benar dari 4 kartu uji → (3 ÷ 4) × 100% = <strong>75%</strong></div>
+      </div>
+    </section>
+
+    <section class="materi-card">
+      <h3>B. Tiga Pesan Etika Dasar KA &amp; Halusinasi KA</h3>
+      <p>Karena KA hanyalah alat buatan manusia yang belajar dari data, kita wajib memegang <strong>tiga pesan etika dasar KA</strong>:</p>
+
+      <div class="etika-grid">
+        <div class="etika-card">
+          <div class="ikon">🤝</div>
+          <h4>1. KA untuk membantu</h4>
+          <p>Gunakan KA untuk belajar dan mempermudah kebaikan, bukan merugikan orang lain.</p>
+        </div>
+        <div class="etika-card">
+          <div class="ikon">🔍</div>
+          <h4>2. KA bisa salah</h4>
+          <p>Selalu periksa ulang hasil KA; jangan percaya begitu saja tanpa bukti.</p>
+        </div>
+        <div class="etika-card">
+          <div class="ikon">🛡️</div>
+          <h4>3. Manusia yang bertanggung jawab</h4>
+          <p>Keputusan akhir dan dampak dari penggunaan KA ada di tangan manusia.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:10px;"><strong>3 Pertanyaan Etika Sebelum Menggunakan KA:</strong> (1) Apakah ini merugikan atau mengejek seseorang? (2) Apakah informasi pribadinya aman? (3) Apakah saya sudah memeriksa kebenaran hasilnya?</p>
+
+      <div class="peringatan-box">
+        <strong>🚨 Waspada Halusinasi KA!</strong> Terkadang KA menghasilkan jawaban yang terdengar sangat meyakinkan padahal <strong>keliru atau mengarang fakta</strong>. Itulah yang disebut <strong>halusinasi KA</strong>. Selalu cek ke sumber tepercaya!
+      </div>
+    </section>
+
+    <div class="nav-footer">
+      <a href="Bab5-p3.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Menu Pertemuan 3</a>
+      <a href="Bab5-p3-LKPD.html" class="btn btn-primary" style="text-decoration:none;">Lanjut ke LKPD 5D &amp; 5E (Langkah 2) →</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 5 • Pertemuan 3 • Materi: Klasifikasi & Etika", homeBab: "Bab5-p3.html" });
+    }
+  </script>
+</body>
+</html>
