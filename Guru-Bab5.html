@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Guru - Bab 5: KA vs Non-KA, IPO, dan Pola - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS HALAMAN GURU BAB 5 (3 PERTEMUAN) === */
+    .bab-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 52%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.24);
+    }
+    .bab-banner .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bab-banner h2 { color: #fff; font-size: 1.4rem; margin-bottom: 6px; }
+    .bab-banner p { color: #ccfbf1; font-size: 0.92rem; margin: 0; }
+
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .mode-switch-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .sub-tab {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab:hover { background: #f0fdfa; color: #0f766e; }
+    .sub-tab.active {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+      box-shadow: 0 3px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    body.mode-tayang-kelas .guru-only { display: none !important; }
+
+    .box-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    .box-guru {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .box-rangkuman {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 5px solid #059669;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+    .box-title { font-weight: 800; margin-bottom: 6px; font-size: 0.96rem; }
+
+    .materi-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .materi-header h3 { font-size: 1.15rem; color: #0f766e; margin: 0; }
+    .pertemuan-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    /* Grid Piksel 5x5 Interaktif */
+    .pixel-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+    }
+    .pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 42px);
+      grid-template-rows: repeat(5, 42px);
+      gap: 4px;
+    }
+    .px-cell {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      border: 2px solid #94a3b8;
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .px-cell.on {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+    .pixel-code-box {
+      background: #0f172a;
+      color: #5eead4;
+      font-family: monospace;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      letter-spacing: 3px;
+    }
+
+    /* Arena Interaktif & Tombol Tabel */
+    .interactive-arena {
+      background: #f8fafc;
+      border: 2px solid #99f6e4;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .arena-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #0f766e;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .select-table-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .select-table-btn:hover { background: #f0fdfa; border-color: #0f766e; }
+    .select-table-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .select-table-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    .anim-stage { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px; margin: 14px 0; }
+    .anim-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .anim-canvas-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: center; }
+    .anim-status {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+    .anim-status.error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .anim-status.success { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .clean-list { margin: 8px 0 10px 20px; font-size: 0.92rem; }
+    .clean-list li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER UTAMA -->
+    <section class="bab-banner">
+      <span class="pill-top">KKA KELAS 6 • SEMESTER 1 • BAB 5 (3 PERTEMUAN / 6 JP)</span>
+      <h2>Bab 5: AI vs Non-AI, Input–Proses–Output, dan Pola</h2>
+      <p>Membedakan mesin cerdas dan non-cerdas, memahami IPO, sensor &amp; piksel, klasifikasi &amp; akurasi, serta etika dasar dan halusinasi KA.</p>
+    </section>
+
+    <!-- KONTROL MODE GURU VS TAYANG KELAS -->
+    <div class="control-strip">
+      <div class="mode-switch-group">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--muted);">Tampilan Layar:</span>
+        <button type="button" id="btn-mode-guru" class="btn btn-warning" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(true)">
+          👩‍🏫 Mode Guru (Lengkap + Kunci)
+        </button>
+        <button type="button" id="btn-mode-kelas" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(false)">
+          🖥️ Mode Tayang Kelas / PID
+        </button>
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        Sumber: <strong>Buku Murid &amp; Modul Ajar Bab 5 KKA Kelas 6 (2026)</strong>
+      </div>
+    </div>
+
+    <!-- NAVIGASI 3 PERTEMUAN + PEDOMAN GURU -->
+    <div class="sub-nav">
+      <button type="button" class="sub-tab active" onclick="bukaTabBab('tab-p1', this)">1️⃣ Pertemuan 1: Cerdas vs Non-Cerdas</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-p2', this)">2️⃣ Pertemuan 2: IPO, Sensor &amp; Piksel</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-p3', this)">3️⃣ Pertemuan 3: Pola, Etika &amp; Halusinasi</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-lkpd', this)">🔑 Kunci LKPD 5 &amp; Asesmen</button>
+    </div>
+
+    <!-- =====================================================================
+         PERTEMUAN 1 (P11): MESIN CERDAS VS NON-CERDAS
+         ===================================================================== -->
+    <section id="tab-p1" class="tab-panel active">
+      <div class="box-info">
+        <div class="box-title" style="color:#1e3a8a;">🎯 Tujuan Pembelajaran (TP 5.1) — Pertemuan 1 (70 Menit)</div>
+        <p style="margin:0;">Membedakan mesin cerdas dan non-cerdas dengan <strong>3 kriteria</strong> (belajar dari pengalaman, menyesuaikan diri tanpa diprogram ulang, memutuskan berdasarkan data) disertai alasan.</p>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Pengertian KA &amp; 3 Kriteria Mesin Cerdas</h3>
+          <span class="pertemuan-tag">Pertemuan 1 (P11)</span>
+        </div>
+        <p><strong>Kecerdasan Artifisial (KA/AI)</strong> adalah kemampuan komputer meniru sebagian kemampuan berpikir manusia dengan <strong>belajar dari data</strong>. Berbeda dengan program biasa yang seluruh aturannya ditulis tetap, pada KA sebagian aturan ditemukan sendiri oleh mesin dari banyak contoh.</p>
+        <ul class="clean-list">
+          <li><strong>Kriteria 1 — Belajar dari pengalaman:</strong> Makin banyak contoh, makin baik hasilnya.</li>
+          <li><strong>Kriteria 2 — Menyesuaikan diri tanpa diprogram ulang:</strong> Perilaku berubah sendiri saat keadaan berubah.</li>
+          <li><strong>Kriteria 3 — Memutuskan berdasarkan data:</strong> Keputusan berasal dari olahan data, bukan aturan tetap.</li>
+        </ul>
+        <p style="margin-bottom:0;"><strong>Ingat:</strong> <em>Otomatis tidak sama dengan cerdas.</em> Lampu sensor gerak menyala sendiri tetapi hanya memakai aturan tetap (JIKA ada gerak MAKA menyala).</p>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P1: UJI 4 BENDA BARU -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🙋 Media Interaktif Murid Maju: Cerdas atau Non-Cerdas?</h3>
+          <span class="pertemuan-tag">Contoh Berbeda dari LKPD 5</span>
+        </div>
+        <div class="interactive-arena">
+          <div class="arena-title">
+            <span>Pilih klasifikasi yang tepat untuk 4 contoh alat <strong>baru</strong> (bukan dari 8 kartu LKPD 5):</span>
+            <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="resetTabelCerdas()">↺ Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:45%;">Nama Alat / Aplikasi</th>
+                  <th>Pilih Jawaban</th>
+                  <th style="width:18%;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-cerdas"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 1</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>Gunakan <strong>3 kriteria</strong> untuk menguji sebuah mesin, jangan sekadar menebak.</li>
+          <li>Alat yang bekerja otomatis dengan aturan tetap tetap termasuk <strong>non-cerdas</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PERTEMUAN 2 (P12): IPO, SENSOR & PIKSEL
+         ===================================================================== -->
+    <section id="tab-p2" class="tab-panel">
+      <div class="box-info">
+        <div class="box-title" style="color:#1e3a8a;">🎯 Tujuan Pembelajaran (TP 5.2) — Pertemuan 2 (70 Menit)</div>
+        <p style="margin:0;">Menjelaskan alur <strong>Input–Proses–Output (IPO)</strong>, perbedaan penginderaan manusia dengan sensor komputer, serta menunjukkan bahwa komputer menerima gambar sebagai deretan angka (<strong>piksel</strong>).</p>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Alur IPO, Sensor &amp; Piksel</h3>
+          <span class="pertemuan-tag">Pertemuan 2 (P12)</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Alur Sistem (IPO):</strong> <em>Masukan (Input) → Proses → Luaran (Output)</em>. Pada KA: <strong>Data → Pelatihan Model → Prediksi</strong>.</li>
+          <li><strong>Indera vs Sensor:</strong> Mata ↔ <strong>Kamera</strong> • Telinga ↔ <strong>Mikrofon</strong> • Kulit ↔ <strong>Sensor suhu/sentuh</strong> • Hidung ↔ <strong>Sensor gas</strong>.</li>
+          <li><strong>Komputer hanya membaca angka:</strong> Gambar di layar tersusun dari titik kecil bernama <strong>piksel</strong> yang diubah sensor menjadi kode angka (contoh: <code>1</code> = berwarna, <code>0</code> = kosong).</li>
+        </ul>
+      </article>
+
+      <!-- SIMULASI P2: GRID PIKSEL 5x5 INTERAKTIF (HURUF H, BEDA DARI T DI LKPD) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🧩 Simulasi Kelas: Grid Piksel 5×5 (Contoh Huruf H)</h3>
+          <span class="pertemuan-tag">Simulasi P2 (Beda dari LKPD)</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div class="anim-top-bar">
+            <div style="font-weight:800; font-size:0.9rem;">Klik kotak pada grid untuk mengubah <code>0</code> ↔ <code>1</code>!</div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="muatHurufH()">Muat Huruf H</button>
+              <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="bersihkanGrid()">↺ Kosongkan</button>
+            </div>
+          </div>
+          <div class="anim-canvas-box">
+            <div class="pixel-wrap">
+              <div id="pixel-grid" class="pixel-grid"></div>
+              <div>
+                <div style="font-size:0.8rem; font-weight:700; color:var(--muted); margin-bottom:4px;">Yang diterima komputer:</div>
+                <div id="pixel-code" class="pixel-code-box"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 2</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>Alur sistem selalu melalui <strong>Masukan → Proses → Luaran</strong>; pada KA: <strong>Data → Pelatihan → Prediksi</strong>.</li>
+          <li>Komputer menerima dunia lewat <strong>sensor</strong> sebagai deretan angka, bukan perasaan atau gambar utuh.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PERTEMUAN 3 (P13): KLASIFIKASI, AKURASI, ETIKA & HALUSINASI
+         ===================================================================== -->
+    <section id="tab-p3" class="tab-panel">
+      <div class="box-info">
+        <div class="box-title" style="color:#1e3a8a;">🎯 Tujuan Pembelajaran (TP 5.3) — Pertemuan 3 (70 Menit)</div>
+        <p style="margin:0;">Menyimulasikan klasifikasi berdasarkan ciri, menghitung <strong>akurasi</strong> prediksi, menjelaskan bahwa prediksi bergantung pada data latih, serta menyebut prinsip etika dasar KA.</p>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Akurasi, Etika Dasar &amp; Halusinasi</h3>
+          <span class="pertemuan-tag">Pertemuan 3 (P13)</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Akurasi:</strong> Jumlah prediksi benar dibagi seluruh uji (contoh: 3 benar dari 4 uji = <strong>75%</strong>). Jika data pelatihan kurang beragam, mesin mudah salah menebak data baru.</li>
+          <li><strong>3 Pesan Etika KA:</strong> (1) <strong>KA untuk membantu</strong> (tidak menyakiti), (2) <strong>KA bisa salah</strong> (periksa dulu), (3) <strong>Manusia yang bertanggung jawab</strong>.</li>
+          <li><strong>Halusinasi:</strong> Jawaban KA yang terdengar meyakinkan padahal keliru atau dikarang.</li>
+        </ul>
+      </article>
+
+      <!-- SIMULASI P3: PERBANDINGAN DATA LATIH (TEMA BARU: KUCING VS ANJING) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>⚖️ Simulasi Kelas: Pengaruh Data Latih (Contoh: Kucing)</h3>
+          <span class="pertemuan-tag">Simulasi P3 (Beda dari LKPD)</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px;">
+            <button type="button" class="btn btn-outline" onclick="ujiDataLatih(1)">Uji Set A (Hanya Kucing Berbulu Oranye)</button>
+            <button type="button" class="btn btn-outline" onclick="ujiDataLatih(2)">Uji Set B (Kucing Oranye, Hitam, Putih)</button>
+          </div>
+          <div id="status-latih" class="anim-status">Pilih salah satu set data latih untuk melihat hasil prediksi pada <strong>Kucing Hitam</strong>!</div>
+        </div>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P3: PERIKSA DULU (DETEKTOR HALUSINASI) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🔍 Media Interaktif Murid Maju: "Periksa Dulu!" (Halusinasi KA)</h3>
+          <span class="pertemuan-tag">Joyful Learning</span>
+        </div>
+        <div class="interactive-arena">
+          <div class="arena-title">
+            <span>Dua pernyataan benar, <strong>satu sengaja keliru</strong>. Tunjuk yang termasuk halusinasi!</span>
+            <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="resetHalusinasi()">↺ Reset</button>
+          </div>
+          <div id="halu-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div id="status-halu" class="anim-status">Klik salah satu pernyataan "jawaban mesin" di atas!</div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 3</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>Prediksi mesin bergantung pada keberagaman <strong>data pelatihan</strong>.</li>
+          <li><strong>Periksa dulu</strong> jawaban KA sebelum dipercaya, dan ingat bahwa <strong>manusia yang bertanggung jawab</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: KUNCI LKPD 5 & ASESMEN (GURU ONLY)
+         ===================================================================== -->
+    <section id="tab-lkpd" class="tab-panel">
+      <div class="card">
+        <h3>🔑 Pedoman Guru: Kunci LKPD 5 &amp; Asesmen Sumatif</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">Tab ini disembunyikan otomatis saat Anda mengaktifkan <strong>Mode Tayang Kelas / PID</strong>.</p>
+        <div class="box-guru guru-only">
+          <strong>Kunci LKPD 5 (Detektif Mesin Cerdas):</strong><br>
+          • <strong>Kegiatan A (Uji 3 Kriteria):</strong><br>
+          &nbsp;&nbsp;– <strong>Non-Cerdas (aturan tetap):</strong> Kalkulator, Remote TV, Mesin cuci manual, Lampu sensor gerak.<br>
+          &nbsp;&nbsp;– <strong>Cerdas (belajar dari data):</strong> Aplikasi rekomendasi video, Asisten suara, Aplikasi terjemahan, Mobil tanpa pengemudi.<br>
+          • <strong>Kegiatan B (IPO):</strong> Kalkulator (angka &amp; tombol → menghitung → hasil) | Mesin pemilah buah (foto buah → mencocokkan warna &amp; bentuk → nama buah) | Rekomendasi video (riwayat tontonan → mencari pola kesukaan → daftar video).<br>
+          • <strong>Kegiatan C (Sensor &amp; Piksel):</strong> Mata–Kamera, Telinga–Mikrofon, Kulit–Sensor suhu/sentuh, Hidung–Sensor gas. Grid 5×5 membentuk huruf <strong>T</strong> (komputer membaca deretan angka 0 dan 1).<br>
+          • <strong>Kegiatan D (Latih Mesin Pemilah):</strong> Set 1 (apel merah saja) cenderung membuat aturan <em>"merah = apel"</em> sehingga salah pada apel hijau; Set 2 lebih akurat.<br>
+          • <strong>Kegiatan E (Etika):</strong> Kasus 1 (teman tersakiti → hentikan &amp; laporkan ke guru; manusia yang bertanggung jawab). Kasus 2 (KA membantu menyusun rute, hasil tetap diperiksa manusia).
+        </div>
+        <div class="box-guru guru-only">
+          <strong>Ulangan Harian 5 (Pertemuan 3, 30 Menit — Tanpa Perangkat, Skor Maks 100):</strong><br>
+          • Pilihan ganda: 6 soal × 5 skor (30) | Isian/uraian: 3 soal × 10 skor (30) | Tugas kinerja: 40 skor.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Panduan Guru - Bab 5: KA vs Non-KA, IPO, dan Pola", homeBab: "Guru-Bab5.html" });
+    }
+
+    function bukaTabBab(idPanel, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(idPanel).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function setTampilanGuru(isGuru) {
+      const btnGuru = document.getElementById("btn-mode-guru");
+      const btnKelas = document.getElementById("btn-mode-kelas");
+      if (isGuru) {
+        document.body.classList.remove("mode-tayang-kelas");
+        btnGuru.className = "btn btn-warning";
+        btnKelas.className = "btn btn-outline";
+      } else {
+        document.body.classList.add("mode-tayang-kelas");
+        btnGuru.className = "btn btn-outline";
+        btnKelas.className = "btn btn-bab";
+      }
+    }
+
+    // === P1: TABEL CERDAS VS NON-CERDAS (CONTOH BARU) ===
+    const DATA_CERDAS = [
+      { nama: "Kipas angin dengan 3 tombol kecepatan", kunci: "Non-Cerdas" },
+      { nama: "Setrika listrik otomatis (mati saat panas)", kunci: "Non-Cerdas" },
+      { nama: "Filter spam email (belajar dari pesan masuk)", kunci: "Cerdas" },
+      { nama: "Pemindai wajah untuk membuka kunci HP", kunci: "Cerdas" }
+    ];
+    function resetTabelCerdas() {
+      document.getElementById("tbody-cerdas").innerHTML = DATA_CERDAS.map((r, i) => `
+        <tr>
+          <td><strong>${r.nama}</strong></td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${["Cerdas", "Non-Cerdas"].map(o => `<button type="button" class="select-table-btn" onclick="cekCerdas(${i}, '${o}', this)">${o}</button>`).join("")}
+            </div>
+          </td>
+          <td id="stat-c-${i}" style="font-weight:700; color:var(--muted);">Belum dipilih</td>
+        </tr>
+      `).join("");
+    }
+    function cekCerdas(i, pil, btn) {
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("correct", "wrong"));
+      const st = document.getElementById(`stat-c-${i}`);
+      if (pil === DATA_CERDAS[i].kunci) { btn.classList.add("correct"); st.innerHTML = `<span style="color:#059669;">✅ Tepat!</span>`; }
+      else { btn.classList.add("wrong"); st.innerHTML = `<span style="color:#dc2626;">❌ Coba lagi</span>`; }
+    }
+    resetTabelCerdas();
+
+    // === P2: GRID PIKSEL 5x5 (HURUF H) ===
+    let gridState = Array(25).fill(0);
+    function renderGrid() {
+      const wrap = document.getElementById("pixel-grid");
+      wrap.innerHTML = gridState.map((v, i) => `<div class="px-cell ${v ? 'on' : ''}" onclick="togglePx(${i})">${v}</div>`).join("");
+      let lines = [];
+      for (let r = 0; r < 5; r++) lines.push(gridState.slice(r * 5, r * 5 + 5).join(" "));
+      document.getElementById("pixel-code").innerHTML = lines.join("<br>");
+    }
+    function togglePx(i) { gridState[i] = gridState[i] ? 0 : 1; renderGrid(); }
+    function muatHurufH() {
+      gridState = [
+        1,0,0,0,1,
+        1,0,0,0,1,
+        1,1,1,1,1,
+        1,0,0,0,1,
+        1,0,0,0,1
+      ];
+      renderGrid();
+    }
+    function bersihkanGrid() { gridState = Array(25).fill(0); renderGrid(); }
+    muatHurufH();
+
+    // === P3: SIMULASI DATA LATIH (KUCING) ===
+    function ujiDataLatih(set) {
+      const st = document.getElementById("status-latih");
+      if (set === 1) {
+        st.className = "anim-status error";
+        st.innerHTML = "Set A hanya berisi <strong>kucing oranye</strong> → mesin membuat aturan <em>'oranye = kucing'</em>. Saat diuji <strong>kucing hitam</strong>, hasilnya <strong>SALAH</strong>!";
+      } else {
+        st.className = "anim-status success";
+        st.innerHTML = "Set B berisi <strong>kucing beragam warna</strong> → mesin belajar dari bentuk telinga, kumis, dan ekor. Saat diuji <strong>kucing hitam</strong>, hasilnya <strong>BENAR</strong>!";
+      }
+    }
+
+    // === P3: DETEKTOR HALUSINASI ===
+    const HALU_ITEMS = [
+      { teks: "“Matahari terbit dari arah timur.”", halu: false },
+      { teks: "“Ibu kota Provinsi Lampung adalah Medan.”", halu: true },
+      { teks: "“Air mendidih pada suhu 100°C pada tekanan normal.”", halu: false }
+    ];
+    function resetHalusinasi() {
+      document.getElementById("halu-list").innerHTML = HALU_ITEMS.map((h, i) => `
+        <button type="button" class="select-table-btn" style="text-align:left; padding:10px 14px; font-size:0.9rem;" onclick="cekHalu(${i}, this)">${h.teks}</button>
+      `).join("");
+      const st = document.getElementById("status-halu");
+      st.className = "anim-status";
+      st.textContent = "Klik salah satu pernyataan 'jawaban mesin' di atas!";
+    }
+    function cekHalu(i, btn) {
+      document.querySelectorAll("#halu-list button").forEach(b => b.classList.remove("correct", "wrong"));
+      const st = document.getElementById("status-halu");
+      if (HALU_ITEMS[i].halu) {
+        btn.classList.add("correct");
+        st.className = "anim-status success";
+        st.textContent = "✅ Tepat! Itu contoh halusinasi: terdengar meyakinkan, padahal ibu kota Lampung adalah Bandar Lampung.";
+      } else {
+        btn.classList.add("wrong");
+        st.className = "anim-status error";
+        st.textContent = "❌ Pernyataan itu benar. Cari pernyataan lain yang keliru!";
+      }
+    }
+    resetHalusinasi();
+  </script>
+</body>
+</html>
