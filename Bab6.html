@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bab 6: Proyek Akhir Semester - Robot Pemilah Sampah - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS MENU UTAMA BAB 6 (TEMA HIJAU-BIRU PROYEK) === */
+    .bab6-hero {
+      background: linear-gradient(135deg, #047857 0%, #0d9488 50%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(4, 120, 87, 0.24);
+    }
+
+    .bab6-hero .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bab6-hero h2 { color: #fff; font-size: 1.5rem; margin: 0 0 8px; }
+    .bab6-hero p { color: #ecfdf5; font-size: 0.95rem; margin: 0; line-height: 1.6; }
+
+    .info-box {
+      background: #fff;
+      border: 1.5px solid #a7f3d0;
+      border-left: 5px solid #059669;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 0.91rem;
+      line-height: 1.6;
+    }
+
+    .info-box strong { color: #065f46; }
+
+    .alur-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    @media (max-width: 780px) {
+      .alur-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .alur-step {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .alur-step .no {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #059669; color: #fff; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .alur-step .no.p2 { background: #1d4ed8; }
+    .alur-step h4 { margin: 0 0 4px; font-size: 0.88rem; color: #0f172a; }
+    .alur-step p { margin: 0; color: var(--muted); font-size: 0.78rem; }
+
+    .pertemuan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .pertemuan-grid { grid-template-columns: 1fr; }
+    }
+
+    .p-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .p-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .p-badge.hijau { background: #d1fae5; color: #065f46; }
+    .p-badge.biru { background: #dbeafe; color: #1e40af; }
+
+    .p-card h3 { margin: 0 0 6px; font-size: 1.16rem; color: #0f172a; }
+    .p-card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+    .benda-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 720px) {
+      .benda-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+    .benda-pill {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .benda-pill.h { border-color: #34d399; background: #ecfdf5; color: #065f46; }
+    .benda-pill.b { border-color: #60a5fa; background: #eff6ff; color: #1e40af; }
+    .benda-pill.a { border-color: #fbbf24; background: #fffbeb; color: #92400e; }
+
+    .nav-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="bab6-hero">
+      <span class="pill-top">BAB 6 • PROYEK AKHIR SEMESTER • 2 PERTEMUAN (4 JP)</span>
+      <h2>🤖 Proyek Akhir Semester: Robot Pemilah Sampah</h2>
+      <p>Gabungkan semua ilmu satu semester (algoritma, percabangan, perulangan, produk digital, keamanan informasi, dan KA) untuk merancang, menguji, dan mempresentasikan <strong>Robot Pemilah Sampah</strong> berbasis sensor tersimulasi!</p>
+    </section>
+
+    <section class="info-box">
+      <strong>⚠️ Catatan Asesmen &amp; Privasi:</strong> Bab 6 tidak memiliki Ulangan Harian tertulis — penilaian sumatif menggunakan <strong>Rubrik Unjuk Kerja Proyek</strong> (bobot 20%). Gunakan <strong>nama panggilan</strong>, jangan unggah foto wajah, dan pastikan benda bekas <strong>bersih, kering, tanpa benda tajam</strong>.
+      <div class="benda-strip">
+        <div class="benda-pill h">🍂 Daun kering<br><small>HIJAU</small></div>
+        <div class="benda-pill h">🍊 Kulit jeruk<br><small>HIJAU</small></div>
+        <div class="benda-pill b">🧴 Botol plastik<br><small>BIRU</small></div>
+        <div class="benda-pill b">🍬 Bungkus snack<br><small>BIRU</small></div>
+        <div class="benda-pill a">📄 Kertas bekas<br><small>Abu-abu</small></div>
+        <div class="benda-pill a">🧵 Kain perca<br><small>Abu-abu</small></div>
+      </div>
+    </section>
+
+    <section class="alur-grid">
+      <div class="alur-step"><div class="no">1</div><h4>Pahami</h4><p>Masalah &amp; 4 peran</p></div>
+      <div class="alur-step"><div class="no">2</div><h4>Rancang</h4><p>IPO &amp; ciri sensor</p></div>
+      <div class="alur-step"><div class="no">3</div><h4>Buat &amp; Uji</h4><p>Program, bagan, bug</p></div>
+      <div class="alur-step"><div class="no p2">4</div><h4>Presentasi</h4><p>Peragaan ±5 menit</p></div>
+      <div class="alur-step"><div class="no p2">5</div><h4>Refleksi</h4><p>Etika &amp; nilai diri</p></div>
+    </section>
+
+    <section class="pertemuan-grid">
+      <article class="p-card">
+        <div>
+          <span class="p-badge hijau">PERTEMUAN 1 (P14) • TP 6.1 • 70 MENIT</span>
+          <h3>Merancang, Membuat, &amp; Menguji Robot</h3>
+          <p>Menulis masalah &amp; tujuan, merancang Masukan–Proses–Luaran, permainan <em>Sensor Rahasia</em>, menyusun program kertas (<code>ULANGI</code> &amp; <code>JIKA–MAKA–JIKA TIDAK</code>), bagan alur, serta uji &amp; <em>debugging</em>.</p>
+        </div>
+        <a href="Bab6-p1.html" class="btn btn-success" style="text-decoration:none;text-align:center;">
+          Buka Pertemuan 1 →
+        </a>
+      </article>
+
+      <article class="p-card">
+        <div>
+          <span class="p-badge biru">PERTEMUAN 2 (P15) • TP 6.2 • 70 MENIT</span>
+          <h3>Presentasi, Umpan Balik, &amp; Refleksi</h3>
+          <p>Presentasi 5 unsur (±5 menit), umpan balik <em>“dua bintang, satu harapan”</em>, kalimat etika mesin pemilah, refleksi individu, serta penilaian diri dan teman.</p>
+        </div>
+        <a href="Bab6-p2.html" class="btn btn-primary" style="text-decoration:none;text-align:center;background:#1d4ed8;border-color:#1d4ed8;">
+          Buka Pertemuan 2 →
+        </a>
+      </article>
+    </section>
+
+    <div class="nav-footer">
+      <a href="index.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Beranda</a>
+      <a href="Bab5.html" class="btn btn-outline" style="text-decoration:none;">← Lihat Bab 5</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 6: Proyek Robot Pemilah Sampah", homeBab: "index.html" });
+    }
+  </script>
+</body>
+</html>
