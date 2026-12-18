@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi P2 Bab 5: IPO, Sensor, &amp; Piksel - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .materi-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
+    }
+    .materi-hero .pill-top {
+      display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .materi-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .materi-hero p { color: #ccfbf1; font-size: 0.94rem; margin: 0; line-height: 1.55; }
+
+    .materi-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .materi-card h3 { color: #0f766e; font-size: 1.16rem; margin: 0 0 10px; }
+    .materi-card p { font-size: 0.94rem; line-height: 1.65; margin: 0 0 12px; }
+
+    .ipo-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 12px; padding: 14px; margin: 12px 0;
+    }
+    .ipo-box {
+      background: #fff; border: 2px solid #0d9488; border-radius: 10px; padding: 10px 16px;
+      text-align: center; min-width: 140px;
+    }
+    .ipo-box span { display: block; font-size: 0.74rem; font-weight: 800; color: #0f766e; text-transform: uppercase; }
+    .ipo-box strong { font-size: 0.98rem; color: #0f172a; }
+
+    .tabel-materi { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+    .tabel-materi th, .tabel-materi td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    .tabel-materi th { background: #0f766e; color: #fff; }
+    .tabel-materi tr:nth-child(even) td { background: #f8fafc; }
+
+    .piksel-demo {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px;
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-top: 12px;
+    }
+    .mini-grid { display: grid; grid-template-columns: repeat(5, 32px); gap: 3px; }
+    .mini-cell {
+      width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem; border-radius: 4px; border: 1px solid #94a3b8;
+    }
+    .mini-cell.on { background: #0f766e; color: #fff; }
+    .mini-cell.off { background: #fff; color: #64748b; }
+
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    @media (max-width: 600px) { .nav-footer .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="materi-hero">
+      <span class="pill-top">BAB 5 • PERTEMUAN 2 • LANGKAH 1: MEMAHAMI KONSEP</span>
+      <h2>Masukan–Proses–Luaran (IPO), Sensor, dan Piksel</h2>
+      <p>Pahami bagaimana sistem komputer mengolah data, bagaimana sensor mengubah dunia nyata menjadi angka, dan apa yang tetap hanya bisa dirasakan manusia.</p>
+    </section>
+
+    <section class="materi-card">
+      <h3>A. Alur Masukan, Proses, dan Luaran (IPO)</h3>
+      <p>Hampir semua sistem komputer bekerja dengan alur <strong>masukan → proses → luaran</strong>. Contoh pada mesin pembuat minuman: <em>bubuk &amp; air → diaduk → segelas minuman</em>.</p>
+
+      <div class="ipo-row">
+        <div class="ipo-box"><span>Alur KA: Masukan</span><strong>Data (banyak contoh)</strong></div>
+        <div style="font-size:1.3rem;font-weight:900;color:#0d9488;">→</div>
+        <div class="ipo-box"><span>Alur KA: Proses</span><strong>Pelatihan Model</strong></div>
+        <div style="font-size:1.3rem;font-weight:900;color:#0d9488;">→</div>
+        <div class="ipo-box"><span>Alur KA: Luaran</span><strong>Prediksi (tebakan baru)</strong></div>
+      </div>
+
+      <table class="tabel-materi">
+        <thead>
+          <tr><th>Sistem</th><th>Masukan</th><th>Proses</th><th>Luaran</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Kalkulator</strong></td><td>Angka dan tombol</td><td>Menghitung</td><td>Hasil perhitungan</td></tr>
+          <tr><td><strong>Mesin pemilah buah</strong></td><td>Foto buah</td><td>Mencocokkan warna &amp; bentuk dengan yang sudah dipelajari</td><td>Nama buah</td></tr>
+          <tr><td><strong>Aplikasi rekomendasi video</strong></td><td>Riwayat tontonan</td><td>Mencari pola kesukaan</td><td>Daftar video yang disarankan</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="materi-card">
+      <h3>B. Penginderaan Manusia vs Sensor Komputer</h3>
+      <p>Komputer tidak “melihat” atau “mendengar” seperti manusia. <strong>Sensor</strong> mengubah dunia nyata menjadi <strong>angka</strong>, dan komputer hanya mengolah angka itu.</p>
+
+      <table class="tabel-materi">
+        <thead><tr><th style="width:50%;">Indera Manusia</th><th>Sensor Komputer yang Setara</th></tr></thead>
+        <tbody>
+          <tr><td>👁️ <strong>Mata</strong></td><td>📷 <strong>Kamera</strong></td></tr>
+          <tr><td>👂 <strong>Telinga</strong></td><td>🎤 <strong>Mikrofon</strong></td></tr>
+          <tr><td>✋ <strong>Kulit</strong></td><td>🌡️ <strong>Sensor suhu / sentuh</strong></td></tr>
+          <tr><td>👃 <strong>Hidung</strong></td><td>💨 <strong>Sensor gas</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h4 style="margin:14px 0 6px;color:#0f766e;">Gambar sebagai Piksel (Angka 0 dan 1):</h4>
+      <p>Gambar di layar tersusun dari titik-titik kecil bernama <strong>piksel</strong>. Pada grid 5 × 5 (kode <strong>1</strong> = berwarna, <strong>0</strong> = kosong), huruf <strong>T</strong> dilihat komputer sebagai deretan angka 0 dan 1:</p>
+
+      <div class="piksel-demo">
+        <div>
+          <div style="text-align:center;font-weight:800;font-size:0.84rem;margin-bottom:6px;">Yang Kamu Lihat (Huruf T)</div>
+          <div class="mini-grid" id="demo-visual"></div>
+        </div>
+        <div style="font-size:1.5rem;font-weight:900;color:#0d9488;">→</div>
+        <div>
+          <div style="text-align:center;font-weight:800;font-size:0.84rem;margin-bottom:6px;">Yang Diterima Komputer (Angka)</div>
+          <div class="mini-grid" id="demo-angka"></div>
+        </div>
+      </div>
+
+      <table class="tabel-materi" style="margin-top:16px;">
+        <thead><tr><th style="width:50%;">Yang Bisa Dilakukan Manusia</th><th>Yang Sulit bagi Komputer</th></tr></thead>
+        <tbody>
+          <tr><td>Merasakan senang, sedih, atau sakit</td><td>Merasakan perasaan sungguhan</td></tr>
+          <tr><td>Memahami lelucon dan sindiran</td><td>Menangkap maksud tersirat</td></tr>
+          <tr><td>Menyadari bahwa sesuatu “terasa aneh”</td><td>Menilai berdasarkan akal sehat di luar datanya</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="nav-footer">
+      <a href="Bab5-p2.html" class="btn btn-outline" style="text-decoration:none;">← Kembali ke Menu Pertemuan 2</a>
+      <a href="Bab5-p2-LKPD.html" class="btn btn-primary" style="text-decoration:none;">Lanjut ke LKPD 5B &amp; 5C (Langkah 2) →</a>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Bab 5 • Pertemuan 2 • Materi: IPO, Sensor, & Piksel", homeBab: "Bab5-p2.html" });
+    }
+    const POLA_T = [
+      1,1,1,1,1,
+      0,0,1,0,0,
+      0,0,1,0,0,
+      0,0,1,0,0,
+      0,0,1,0,0
+    ];
+    document.getElementById("demo-visual").innerHTML = POLA_T.map(v => `<div class="mini-cell ${v ? 'on' : 'off'}"></div>`).join("");
+    document.getElementById("demo-angka").innerHTML = POLA_T.map(v => `<div class="mini-cell off" style="color:${v ? '#0f766e' : '#94a3b8'};">${v}</div>`).join("");
+  </script>
+</body>
+</html>
