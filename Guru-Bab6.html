@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Guru - Bab 6: Proyek Akhir Semester Robot Pemilah Sampah - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS HALAMAN GURU BAB 6 (2 PERTEMUAN) === */
+    .bab-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.25);
+    }
+    .bab-banner .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bab-banner h2 { color: #fff; font-size: 1.4rem; margin-bottom: 6px; }
+    .bab-banner p { color: #d1fae5; font-size: 0.92rem; margin: 0; }
+
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .mode-switch-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .sub-tab {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab:hover { background: #ecfdf5; color: #047857; }
+    .sub-tab.active {
+      background: #047857;
+      color: #fff;
+      border-color: #047857;
+      box-shadow: 0 3px 8px rgba(4, 120, 87, 0.25);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    body.mode-tayang-kelas .guru-only { display: none !important; }
+
+    .box-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    .box-guru {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .box-rangkuman {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 5px solid #059669;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+    .box-title { font-weight: 800; margin-bottom: 6px; font-size: 0.96rem; }
+
+    .materi-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .materi-header h3 { font-size: 1.15rem; color: #047857; margin: 0; }
+    .pertemuan-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .clean-list { margin: 8px 0 10px 20px; font-size: 0.92rem; }
+    .clean-list li { margin-bottom: 4px; }
+
+    .interactive-arena {
+      background: #f8fafc;
+      border: 2px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .arena-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #047857;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .select-table-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .select-table-btn:hover { background: #ecfdf5; border-color: #047857; }
+    .select-table-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .select-table-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    .anim-stage { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px; margin: 14px 0; }
+    .anim-status {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+    .anim-status.error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .anim-status.success { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+
+    /* Pewaktu Presentasi PID */
+    .timer-display {
+      font-family: monospace;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #0f172a;
+      text-align: center;
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin: 12px auto;
+      max-width: 240px;
+    }
+    .timer-display.warn { color: #b45309; background: #fffbeb; border-color: #f59e0b; }
+    .timer-display.done { color: #991b1b; background: #fef2f2; border-color: #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER UTAMA -->
+    <section class="bab-banner">
+      <span class="pill-top">KKA KELAS 6 • SEMESTER 1 • BAB 6 (2 PERTEMUAN / 4 JP)</span>
+      <h2>Bab 6: Proyek Akhir Semester — Robot Pemilah Sampah</h2>
+      <p>Merancang, menguji, mempresentasikan, dan merefleksikan program kertas berbasis sensor tersimulasi, percabangan, dan perulangan.</p>
+    </section>
+
+    <!-- KONTROL MODE GURU VS TAYANG KELAS -->
+    <div class="control-strip">
+      <div class="mode-switch-group">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--muted);">Tampilan Layar:</span>
+        <button type="button" id="btn-mode-guru" class="btn btn-warning" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(true)">
+          👩‍🏫 Mode Guru (Lengkap + Rubrik)
+        </button>
+        <button type="button" id="btn-mode-kelas" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(false)">
+          🖥️ Mode Tayang Kelas / PID
+        </button>
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        Sumber: <strong>Buku Murid &amp; Modul Ajar Bab 6 KKA Kelas 6 (2026)</strong>
+      </div>
+    </div>
+
+    <!-- NAVIGASI 2 PERTEMUAN + PEDOMAN GURU -->
+    <div class="sub-nav">
+      <button type="button" class="sub-tab active" onclick="bukaTabBab('tab-p1', this)">1️⃣ Pertemuan 1: Rancang, Buat &amp; Uji</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-p2', this)">2️⃣ Pertemuan 2: Presentasi &amp; Refleksi</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-rubrik', this)">🔑 Rubrik &amp; Pedoman Guru</button>
+    </div>
+
+    <!-- =====================================================================
+         PERTEMUAN 1 (P14): RANCANG, BUAT & UJI ROBOT PEMILAH SAMPAH
+         ===================================================================== -->
+    <section id="tab-p1" class="tab-panel active">
+      <div class="box-info">
+        <div class="box-title" style="color:#1e3a8a;">🎯 Tujuan Pembelajaran (TP 6.1) — Pertemuan 1 (70 Menit)</div>
+        <p style="margin:0;">Merancang dan membuat proyek <strong>Robot Pemilah Sampah</strong> yang memuat urutan, percabangan (<code>JIKA–MAKA–JIKA TIDAK</code>), perulangan (<code>ULANGI</code>), dan sensor tersimulasi, lalu mengujinya pada 6 benda dan memperbaiki bug.</p>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: 4 Peran &amp; Aturan Sensor Tersimulasi</h3>
+          <span class="pertemuan-tag">Pertemuan 1 (P14)</span>
+        </div>
+        <p>Sekolah punya dua tempat sampah: <strong>HIJAU</strong> (organik / mudah terurai) dan <strong>BIRU</strong> (anorganik / sulit terurai). Setiap kelompok terdiri dari 4 peran yang <strong>bergilir setiap kali uji</strong>:</p>
+        <ul class="clean-list">
+          <li><strong>Pemrogram:</strong> menulis program kertas dan bagan alur.</li>
+          <li><strong>Sensor:</strong> melaporkan <strong>ciri benda</strong> (bahan, ukuran, mudah terurai/tidak) — <strong>dilarang menyebut nama benda</strong>.</li>
+          <li><strong>Robot:</strong> menjalankan program secara harfiah (tidak boleh menebak maksud pemrogram).</li>
+          <li><strong>Pencatat &amp; Juru Bicara:</strong> mencatat bug dan perbaikan, lalu menjadi penyaji.</li>
+        </ul>
+        <p style="margin-bottom:0;"><strong>Kasus Abu-abu:</strong> Kertas dan kain boleh diberi cabang ketiga atau diputuskan dengan ciri yang jelas dan alasan yang konsisten.</p>
+      </article>
+
+      <!-- SIMULASI P1: PERBANDINGAN PROGRAM SALAH VS BENAR -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>⚖️ Simulasi Kelas: Program Memakai Nama Benda vs Ciri Sensor</h3>
+          <span class="pertemuan-tag">Contoh Baru (Beda dari LKPD)</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px;">
+            <button type="button" class="btn btn-outline" onclick="ujiProgram(1)">❌ Uji Program: "JIKA benda = kulit pisang"</button>
+            <button type="button" class="btn btn-outline" onclick="ujiProgram(2)">✅ Uji Program: "JIKA mudah terurai"</button>
+          </div>
+          <div id="status-prog" class="anim-status">Klik salah satu aturan untuk mengujinya pada benda baru: <strong>Sisa sayur bayam</strong>!</div>
+        </div>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P1: SENSOR RAHASIA -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🙋 Media Interaktif Murid Maju: "Sensor Rahasia"</h3>
+          <span class="pertemuan-tag">Contoh Berbeda dari 6 Benda LKPD 6</span>
+        </div>
+        <div class="interactive-arena">
+          <div class="arena-title">
+            <span>Tebak tempat sampah hanya dari <strong>ciri yang dilaporkan sensor</strong>!</span>
+            <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="resetSensor()">↺ Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:48%;">Laporan Sensor (Tanpa Nama Benda)</th>
+                  <th>Pilih Tempat Sampah</th>
+                  <th style="width:18%;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-sensor"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 1</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li><strong>Sensor hanya melaporkan ciri</strong>, bukan nama benda, agar program bisa bekerja pada benda baru.</li>
+          <li>Bagan alur memakai <strong>oval</strong> (mulai/selesai), <strong>kotak</strong> (langkah), <strong>belah ketupat</strong> (pertanyaan), dan <strong>panah</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PERTEMUAN 2 (P15): PRESENTASI, UMPAN BALIK & REFLEKSI
+         ===================================================================== -->
+    <section id="tab-p2" class="tab-panel">
+      <div class="box-info">
+        <div class="box-title" style="color:#1e3a8a;">🎯 Tujuan Pembelajaran (TP 6.2) — Pertemuan 2 (70 Menit)</div>
+        <p style="margin:0;">Mempresentasikan proyek dalam <strong>± 5 menit</strong> (3 menit peragaan, 2 menit tanya jawab), memberi umpan balik <strong>"dua bintang, satu harapan"</strong>, dan merefleksikan peran serta pembelajaran tentang AI dan pola.</p>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🎤 5 Unsur Presentasi &amp; Etika Mesin Pemilah</h3>
+          <span class="pertemuan-tag">Pertemuan 2 (P15)</span>
+        </div>
+        <ul class="clean-list">
+          <li><strong>1. Masalah &amp; tujuan robot</strong> • <strong>2. Program &amp; bagan alur</strong> • <strong>3. Peragaan pada benda</strong> • <strong>4. Satu bug &amp; perbaikannya</strong> • <strong>5. Kalimat etika</strong>.</li>
+          <li><strong>Aturan penonton:</strong> dengarkan dengan tertib, catat <em>Dua Bintang</em> (hal baik) dan <em>Satu Harapan</em> (saran santun), lalu bertanya dengan sopan.</li>
+          <li><strong>Pesan Etika:</strong> Mesin pemilah bisa salah; manusia tetap memeriksa hasilnya dan bertanggung jawab.</li>
+        </ul>
+      </article>
+
+      <!-- ALAT BANTU PID: PEWAKTU PRESENTASI -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>⏱️ Pewaktu Presentasi Kelompok (Untuk Layar PID)</h3>
+          <span class="pertemuan-tag">Mode Tayang Kelas</span>
+        </div>
+        <div style="text-align:center;">
+          <div id="timer-label" style="font-weight:700; color:var(--muted); font-size:0.9rem;">Siap — pilih sesi di bawah</div>
+          <div id="timer-display" class="timer-display">03:00</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+            <button type="button" class="btn btn-bab" onclick="mulaiTimer(180, 'Peragaan Robot (3 Menit)')">▶ Mulai 3 Menit (Peragaan)</button>
+            <button type="button" class="btn btn-outline" onclick="mulaiTimer(120, 'Tanya Jawab (2 Menit)')">▶ Mulai 2 Menit (Tanya Jawab)</button>
+            <button type="button" class="btn btn-outline" onclick="hentikanTimer()">⏸ Berhenti / Reset</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Bab 6</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>Proyek ini menggabungkan <strong>urutan, percabangan, perulangan, produk digital, keamanan data, dan KA</strong>.</li>
+          <li><strong>Tidak ada nama lengkap atau foto wajah</strong> pada produk; sumber dicantumkan.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: RUBRIK & PEDOMAN GURU (GURU ONLY)
+         ===================================================================== -->
+    <section id="tab-rubrik" class="tab-panel">
+      <div class="card">
+        <h3>🔑 Pedoman Guru: Rubrik Unjuk Kerja Proyek Bab 6</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">Tab ini disembunyikan otomatis saat Anda mengaktifkan <strong>Mode Tayang Kelas / PID</strong>. Nilai proyek = jumlah (skor ÷ 4 × bobot), maks <strong>100</strong>.</p>
+        <div class="box-guru guru-only">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kriteria</th>
+                  <th>Bobot</th>
+                  <th>Skor 4 (Sangat Baik)</th>
+                  <th>Skor 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Program (urutan, JIKA, ULANGI)</strong></td><td>25</td><td>Ketiganya ada, benar, dan logis</td><td>Dua ada dan benar</td></tr>
+                <tr><td><strong>Sensor, IPO &amp; klasifikasi</strong></td><td>20</td><td>Sensor memakai ciri, IPO jelas, aturan tepat</td><td>IPO jelas, ciri kurang tepat</td></tr>
+                <tr><td><strong>Uji &amp; debugging</strong></td><td>20</td><td>Seluruh benda diuji, bug dicatat &amp; diperbaiki</td><td>Diuji, bug dicatat</td></tr>
+                <tr><td><strong>Presentasi</strong></td><td>15</td><td>Jelas, runtut, menjawab pertanyaan</td><td>Jelas, kurang runtut</td></tr>
+                <tr><td><strong>Kolaborasi</strong></td><td>10</td><td>Semua anggota berperan</td><td>Satu anggota kurang berperan</td></tr>
+                <tr><td><strong>Etika &amp; tanggung jawab</strong></td><td>10</td><td>Kalimat etika jelas, tanpa data pribadi, sumber ada</td><td>Sebagian terpenuhi</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:10px 0 0 0;"><strong>KKTP:</strong> 0–59 Perlu bimbingan • 60–69 Hampir tercapai • 70–84 Tercapai • 85–100 Tercapai sangat baik.<br>
+          <strong>Tindak lanjut:</strong> Bab 6 tidak memiliki ulangan harian tertulis; bobot proyek 20% pada nilai akhir semester. Setelah P15, lanjut ke <strong>Sumatif Akhir Semester (P16)</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Panduan Guru - Bab 6: Robot Pemilah Sampah", homeBab: "Guru-Bab6.html" });
+    }
+
+    function bukaTabBab(idPanel, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(idPanel).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function setTampilanGuru(isGuru) {
+      const btnGuru = document.getElementById("btn-mode-guru");
+      const btnKelas = document.getElementById("btn-mode-kelas");
+      if (isGuru) {
+        document.body.classList.remove("mode-tayang-kelas");
+        btnGuru.className = "btn btn-warning";
+        btnKelas.className = "btn btn-outline";
+      } else {
+        document.body.classList.add("mode-tayang-kelas");
+        btnGuru.className = "btn btn-outline";
+        btnKelas.className = "btn btn-bab";
+      }
+    }
+
+    // === P1: SIMULASI PROGRAM NAMA VS CIRI ===
+    function ujiProgram(mode) {
+      const st = document.getElementById("status-prog");
+      if (mode === 1) {
+        st.className = "anim-status error";
+        st.innerHTML = "❌ Program hanya mengenal <em>'kulit pisang'</em>. Saat diuji <strong>sisa sayur bayam</strong>, program <strong>GAGAL / BINGUNG</strong> karena nama bendanya berbeda!";
+      } else {
+        st.className = "anim-status success";
+        st.innerHTML = "✅ Program membaca ciri <strong>mudah terurai</strong>. Saat diuji <strong>sisa sayur bayam</strong>, robot langsung meletakkannya di tempat <strong>HIJAU</strong>!";
+      }
+    }
+
+    // === P1: MEDIA INTERAKTIF SENSOR RAHASIA (CONTOH BARU) ===
+    const DATA_SENSOR = [
+      { ciri: "“Berasal dari tumbuhan, kering, patah saat ditekuk, mudah terurai.”", kunci: "HIJAU" },
+      { ciri: "“Ringan, berbentuk tabung panjang, bahan plastik, sulit terurai.”", kunci: "BIRU" },
+      { ciri: "“Lembap, berwarna hijau, berasal dari tumbuhan, mudah terurai.”", kunci: "HIJAU" }
+    ];
+    function resetSensor() {
+      document.getElementById("tbody-sensor").innerHTML = DATA_SENSOR.map((r, i) => `
+        <tr>
+          <td><strong>${r.ciri}</strong></td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${["HIJAU", "BIRU"].map(o => `<button type="button" class="select-table-btn" onclick="cekSensor(${i}, '${o}', this)">${o}</button>`).join("")}
+            </div>
+          </td>
+          <td id="stat-s-${i}" style="font-weight:700; color:var(--muted);">Belum dipilih</td>
+        </tr>
+      `).join("");
+    }
+    function cekSensor(i, pil, btn) {
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("correct", "wrong"));
+      const st = document.getElementById(`stat-s-${i}`);
+      if (pil === DATA_SENSOR[i].kunci) { btn.classList.add("correct"); st.innerHTML = `<span style="color:#059669;">✅ Tepat!</span>`; }
+      else { btn.classList.add("wrong"); st.innerHTML = `<span style="color:#dc2626;">❌ Coba lagi</span>`; }
+    }
+    resetSensor();
+
+    // === P2: PEWAKTU PRESENTASI PID ===
+    let timerInterval = null;
+    function formatWaktu(detik) {
+      const m = String(Math.floor(detik / 60)).padStart(2, "0");
+      const s = String(detik % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+    function mulaiTimer(detikAwal, label) {
+      hentikanTimer();
+      let sisa = detikAwal;
+      const disp = document.getElementById("timer-display");
+      document.getElementById("timer-label").textContent = label;
+      disp.className = "timer-display";
+      disp.textContent = formatWaktu(sisa);
+      timerInterval = setInterval(() => {
+        sisa--;
+        disp.textContent = formatWaktu(Math.max(0, sisa));
+        if (sisa <= 30 && sisa > 0) disp.className = "timer-display warn";
+        if (sisa <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          disp.className = "timer-display done";
+          document.getElementById("timer-label").textContent = "Waktu selesai!";
+        }
+      }, 1000);
+    }
+    function hentikanTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      const disp = document.getElementById("timer-display");
+      disp.className = "timer-display";
+      disp.textContent = "03:00";
+      document.getElementById("timer-label").textContent = "Siap — pilih sesi di bawah";
+    }
+  </script>
+</body>
+</html>
