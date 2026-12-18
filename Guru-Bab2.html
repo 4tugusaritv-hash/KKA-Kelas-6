@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Guru - Bab 2: Percabangan dan Perulangan - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === GAYA KHUSUS HALAMAN GURU BAB 2 (3 PERTEMUAN) === */
+    .bab-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+    }
+    .bab-banner .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bab-banner h2 { color: #fff; font-size: 1.4rem; margin-bottom: 6px; }
+    .bab-banner p { color: #ccfbf1; font-size: 0.92rem; margin: 0; }
+
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .mode-switch-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .sub-tab {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab:hover { background: #f0fdfa; color: #0f766e; }
+    .sub-tab.active {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+      box-shadow: 0 3px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    body.mode-tayang-kelas .guru-only { display: none !important; }
+
+    .box-info {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid #0d9488;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    .box-guru {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .box-rangkuman {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 5px solid #059669;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+    .box-title { font-weight: 800; margin-bottom: 6px; font-size: 0.96rem; }
+
+    .materi-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .materi-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .materi-header h3 { font-size: 1.15rem; color: #115e59; margin: 0; }
+    .pertemuan-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    /* Arena Interaktif & Tombol Tabel */
+    .interactive-arena {
+      background: #f8fafc;
+      border: 2px solid #5eead4;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .arena-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #115e59;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .select-table-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .select-table-btn:hover { background: #f0fdfa; border-color: #0d9488; }
+    .select-table-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .select-table-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Kartu Pilihan (P2) */
+    .card-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    @media (max-width: 640px) { .card-pick-grid { grid-template-columns: 1fr; } }
+    .pick-card {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      transition: all 0.2s;
+    }
+    .pick-card:hover { border-color: #0d9488; }
+    .pick-card.checked-ok { border-color: #16a34a; background: #ecfdf5; }
+    .pick-card.checked-miss { border-color: #dc2626; background: #fef2f2; }
+
+    /* Animasi & Status Box */
+    .anim-stage { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px; margin: 14px 0; }
+    .anim-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .anim-canvas-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: center; }
+    .anim-status {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #f0fdfa;
+      color: #115e59;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #99f6e4;
+      text-align: center;
+    }
+    .anim-status.error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .anim-status.success { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+
+    /* Gelas Perulangan P2 */
+    .gelas-wrapper {
+      width: 110px;
+      height: 150px;
+      border: 4px solid #475569;
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      position: relative;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    .air-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 0%;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      transition: height 0.45s ease;
+    }
+
+    /* 3 Pot Penyiram P3 */
+    .pots-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 12px 0;
+    }
+    .pot-card {
+      width: 130px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pot-card.kering { border-color: #d97706; background: #fffbeb; }
+    .pot-card.basah { border-color: #0284c7; background: #f0f9ff; }
+    .pot-card.robot-here { box-shadow: 0 0 0 4px #0d9488; transform: translateY(-4px); }
+    .pot-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .pot-badge.kering { background: #fde68a; color: #78350f; }
+    .pot-badge.basah { background: #bae6fd; color: #075985; }
+    .clean-list { margin: 8px 0 10px 20px; font-size: 0.92rem; }
+    .clean-list li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNER UTAMA -->
+    <section class="bab-banner">
+      <span class="pill-top">KKA KELAS 6 • SEMESTER 1 • BAB 2 (3 PERTEMUAN / 6 JP)</span>
+      <h2>Bab 2: Percabangan dan Perulangan</h2>
+      <p>Robot belajar memilih (<code>JIKA–MAKA–JIKA TIDAK</code>), mengulang (<code>ULANGI</code>), dan menggabungkannya dalam program kertas.</p>
+    </section>
+
+    <!-- KONTROL MODE GURU VS TAYANG KELAS -->
+    <div class="control-strip">
+      <div class="mode-switch-group">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--muted);">Tampilan Layar:</span>
+        <button type="button" id="btn-mode-guru" class="btn btn-warning" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(true)">
+          👩‍🏫 Mode Guru (Lengkap + Kunci)
+        </button>
+        <button type="button" id="btn-mode-kelas" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="setTampilanGuru(false)">
+          🖥️ Mode Tayang Kelas / PID
+        </button>
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        Sumber: <strong>Buku Murid &amp; Modul Ajar Bab 2 KKA Kelas 6 (2026)</strong>
+      </div>
+    </div>
+
+    <!-- NAVIGASI PER PERTEMUAN -->
+    <div class="sub-nav">
+      <button type="button" class="sub-tab active" onclick="bukaTabBab('tab-p1', this)">1️⃣ Pertemuan 1: Kondisi &amp; Percabangan</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-p2', this)">2️⃣ Pertemuan 2: Perulangan</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-p3', this)">3️⃣ Pertemuan 3: Program Kertas Gabungan</button>
+      <button type="button" class="sub-tab" onclick="bukaTabBab('tab-lkpd', this)">🔑 Kunci LKPD 2 &amp; UH 2</button>
+    </div>
+
+    <!-- =====================================================================
+         PERTEMUAN 1: KONDISI & PERCABANGAN
+         ===================================================================== -->
+    <section id="tab-p1" class="tab-panel active">
+      <div class="box-info">
+        <div class="box-title" style="color:#115e59;">🎯 Tujuan Pembelajaran (TP 2.1) — Pertemuan 1 (70 Menit)</div>
+        <p style="margin:0;">Menulis instruksi percabangan <strong>“jika–maka–jika tidak”</strong> untuk masalah sehari-hari menggunakan kondisi yang jawabannya pasti <strong>YA</strong> atau <strong>TIDAK</strong>, serta menggambarnya dengan diagram alur belah ketupat.</p>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Kondisi &amp; Percabangan</h3>
+          <span class="pertemuan-tag">Pertemuan 1</span>
+        </div>
+        <p><strong>Kondisi</strong> adalah pernyataan atau pertanyaan yang jawabannya <strong>hanya YA atau TIDAK</strong>. Komputer tidak bisa menafsirkan kata yang kabur seperti <em>"cuaca bagus"</em> atau <em>"makanan enak"</em>—harus dibuat pasti, misalnya <em>"Apakah suhu lebih dari 30 °C?"</em>.</p>
+        <p><strong>Percabangan</strong> membuat program memilih <strong>hanya SATU</strong> dari dua jalan berdasarkan kondisi:</p>
+        <div style="background:#f1f5f9; padding:12px 16px; border-radius:10px; font-family:monospace; font-size:0.92rem;">
+          <strong>JIKA</strong> (kondisi) <strong>MAKA</strong> (langkah A)<br>
+          <strong>JIKA TIDAK</strong> (langkah B)
+        </div>
+        <p style="margin-top:10px; margin-bottom:0;">Pada bagan alur, kondisi digambar dengan bentuk <strong>belah ketupat</strong> yang memiliki dua panah keluar berlabel <strong>YA</strong> dan <strong>TIDAK</strong>.</p>
+      </article>
+
+      <!-- SIMULASI P1: ROBOT LAMPU LALU LINTAS -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🚦 Simulasi Kelas: Robot Lampu Lalu Lintas</h3>
+          <span class="pertemuan-tag">Simulasi P1</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div class="anim-top-bar">
+            <div style="font-weight:800; font-size:0.95rem;">Aturan: <code>JIKA merah MAKA berhenti, JIKA TIDAK maju</code></div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-warning" style="min-height:36px; font-size:0.82rem; background:#dc2626; color:#fff;" onclick="simulasiLampu('merah')">🔴 Lampu MERAH</button>
+              <button type="button" class="btn btn-success" style="min-height:36px; font-size:0.82rem;" onclick="simulasiLampu('hijau')">🟢 Lampu HIJAU</button>
+            </div>
+          </div>
+          <div class="anim-canvas-box">
+            <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:center;">
+              <div id="box-branch-ya" style="padding:14px 20px; border:2px solid #cbd5e1; border-radius:12px; background:#fff; text-align:center;">
+                <div style="font-size:0.78rem; font-weight:800; color:#64748b;">Cabang YA (Merah?)</div>
+                <strong style="font-size:1.1rem;">🛑 BERHENTI</strong>
+              </div>
+              <div id="box-branch-tidak" style="padding:14px 20px; border:2px solid #cbd5e1; border-radius:12px; background:#fff; text-align:center;">
+                <div style="font-size:0.78rem; font-weight:800; color:#64748b;">Cabang TIDAK</div>
+                <strong style="font-size:1.1rem;">🚶 MAJU 1</strong>
+              </div>
+            </div>
+          </div>
+          <div id="status-lampu" class="anim-status">Klik kartu lampu di atas untuk melihat bahwa hanya SATU cabang yang dijalankan!</div>
+        </div>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P1 (BEDA DARI LKPD) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🙋 Media Interaktif Murid Maju: Cek Kondisi (Bisa vs Kabur)</h3>
+          <span class="pertemuan-tag">Contoh Berbeda dari LKPD</span>
+        </div>
+        <div class="interactive-arena">
+          <div class="arena-title">
+            <span>Klik tombol <strong>Bisa</strong> jika jawabannya pasti YA/TIDAK, atau <strong>Kabur</strong> jika tidak pasti!</span>
+            <button type="button" class="btn btn-outline" style="min-height:32px; font-size:0.78rem;" onclick="resetTabelKondisi()">↺ Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:48%;">Kalimat Pernyataan</th>
+                  <th>Pilihan</th>
+                  <th style="width:20%;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-kondisi"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 1</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li><strong>Kondisi</strong> harus pasti (YA atau TIDAK), bukan kata kabur.</li>
+          <li><strong>Percabangan</strong> memakai kata baku <code>JIKA–MAKA–JIKA TIDAK</code> dan hanya <strong>satu cabang</strong> yang berjalan dalam satu waktu.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PERTEMUAN 2: PERULANGAN
+         ===================================================================== -->
+    <section id="tab-p2" class="tab-panel">
+      <div class="box-info">
+        <div class="box-title" style="color:#115e59;">🎯 Tujuan Pembelajaran (TP 2.2) — Pertemuan 2 (70 Menit)</div>
+        <p style="margin:0;">Menulis instruksi perulangan (<code>ULANGI n KALI</code> atau <code>ULANGI SAMPAI</code>) untuk menyingkat langkah yang berpola serta menentukan <strong>kondisi berhenti</strong>.</p>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Dua Bentuk Perulangan</h3>
+          <span class="pertemuan-tag">Pertemuan 2</span>
+        </div>
+        <p>Jika langkah yang sama diulang berkali-kali, kita cukup menuliskannya <strong>sekali</strong> di dalam blok perulangan:</p>
+        <ul class="clean-list">
+          <li><strong>Jumlah tetap:</strong> <code>ULANGI n KALI: [langkah] SELESAI ULANG</code></li>
+          <li><strong>Syarat berhenti:</strong> <code>ULANGI SAMPAI kondisi: [langkah] SELESAI ULANG</code></li>
+        </ul>
+        <p style="margin-bottom:0;"><strong>Ingat:</strong> Setiap perulangan <strong>wajib punya kondisi berhenti</strong>. <code>ULANGI SELAMANYA</code> membuat robot terjebak dan tidak pernah selesai.</p>
+      </article>
+
+      <!-- SIMULASI P2: ULANGI SAMPAI GELAS PENUH -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🥤 Simulasi Kelas: <code>ULANGI SAMPAI gelas penuh</code></h3>
+          <span class="pertemuan-tag">Simulasi P2</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div class="anim-top-bar">
+            <div style="font-weight:800;">Periksa kondisi dulu → jika belum penuh, tuang lagi!</div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-bab" style="min-height:36px; font-size:0.82rem;" onclick="tuangAirSimulasi()">💧 TUANG Air (+25%)</button>
+              <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="resetGelasSimulasi()">↺ Kosongkan</button>
+            </div>
+          </div>
+          <div class="anim-canvas-box">
+            <div class="gelas-wrapper"><div id="air-fill-el" class="air-fill"></div></div>
+            <div id="persen-gelas" style="font-weight:800; margin-top:8px;">Isi gelas: 0%</div>
+          </div>
+          <div id="status-gelas" class="anim-status">Gelas masih kosong (0%). Apakah gelas penuh? <strong>TIDAK</strong> → lakukan <code>TUANG air</code>.</div>
+        </div>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P2: PILIH KARTU SINGKATAN (BEDA DARI LKPD) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>✂️ Media Interaktif Murid Maju: Pilih Singkatan <code>ULANGI</code> yang Benar</h3>
+          <span class="pertemuan-tag">Contoh Berbeda dari LKPD</span>
+        </div>
+        <div class="interactive-arena">
+          <div class="arena-title">
+            <span>Instruksi panjang: <code>LOMPAT, TEPK, LOMPAT, TEPUK, LOMPAT, TEPUK</code></span>
+          </div>
+          <p style="font-size:0.88rem; margin-bottom:8px;">Klik kartu yang menyingkat 6 baris di atas dengan paling tepat!</p>
+          <div id="grid-kartu-ulangi" class="card-pick-grid">
+            <div class="pick-card" onclick="cekKartuUlangi(false, this)">ULANGI 6 KALI:<br>&nbsp;&nbsp;LOMPAT<br>SELESAI ULANG</div>
+            <div class="pick-card" onclick="cekKartuUlangi(true, this)">ULANGI 3 KALI:<br>&nbsp;&nbsp;LOMPAT, TEPUK<br>SELESAI ULANG</div>
+            <div class="pick-card" onclick="cekKartuUlangi(false, this)">ULANGI 2 KALI:<br>&nbsp;&nbsp;LOMPAT, TEPUK<br>SELESAI ULANG</div>
+            <div class="pick-card" onclick="cekKartuUlangi(false, this)">ULANGI SELAMANYA:<br>&nbsp;&nbsp;LOMPAT, TEPUK<br>SELESAI ULANG</div>
+          </div>
+          <div id="status-kartu-ulangi" class="anim-status">Pilih salah satu kartu di atas!</div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 2</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>Perulangan menyingkat langkah yang sama agar tidak ditulis berulang-ulang.</li>
+          <li>Gunakan <code>ULANGI n KALI</code> untuk jumlah pasti dan <code>ULANGI SAMPAI</code> untuk syarat berhenti.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PERTEMUAN 3: PROGRAM KERTAS GABUNGAN & PENGUJIAN
+         ===================================================================== -->
+    <section id="tab-p3" class="tab-panel">
+      <div class="box-info">
+        <div class="box-title" style="color:#115e59;">🎯 Tujuan Pembelajaran (TP 2.3) — Pertemuan 3 (70 Menit)</div>
+        <p style="margin:0;">Menggabungkan <strong>urutan, percabangan, dan perulangan</strong> menjadi satu program kertas, lalu mengujinya pada lebih dari satu susunan data.</p>
+      </div>
+
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>📚 Materi Lengkap: Tiga Struktur Dasar &amp; Pengujian</h3>
+          <span class="pertemuan-tag">Pertemuan 3</span>
+        </div>
+        <p>Program kertas menggabungkan tiga struktur dasar: <strong>urutan</strong> (langkah demi langkah), <strong>percabangan</strong> (memilih), dan <strong>perulangan</strong> (mengulang). Contoh:</p>
+        <div style="background:#f1f5f9; padding:12px 16px; border-radius:10px; font-family:monospace; font-size:0.9rem;">
+          <strong>ULANGI 3 KALI:</strong><br>
+          &nbsp;&nbsp;<strong>JIKA</strong> tanah KERING <strong>MAKA</strong> SIRAM<br>
+          &nbsp;&nbsp;<strong>JIKA TIDAK</strong> LEWATI<br>
+          &nbsp;&nbsp;MAJU 1<br>
+          <strong>SELESAI ULANG</strong>
+        </div>
+        <p style="margin-top:10px; margin-bottom:0;"><strong>Pengujian (Testing):</strong> Uji program pada <strong>lebih dari satu susunan</strong> (termasuk semua kering atau semua basah) untuk memastikan aturan benar secara umum, bukan hanya kebetulan benar untuk satu kasus.</p>
+      </article>
+
+      <!-- SIMULASI P3: ROBOT PENYIRAM 3 POT -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🌱 Simulasi Kelas: Uji Robot Penyiram (Ubah Susunan Pot!)</h3>
+          <span class="pertemuan-tag">Simulasi P3</span>
+        </div>
+        <div class="anim-stage" style="margin:0;">
+          <div class="anim-top-bar">
+            <div style="font-weight:800; font-size:0.9rem;">Klik pot untuk mengganti <strong>KERING / BASAH</strong>, lalu jalankan!</div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-success" style="min-height:36px; font-size:0.82rem;" onclick="jalankanPenyiram()">▶️ Jalankan Program</button>
+              <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.82rem;" onclick="resetPenyiram()">↺ Reset</button>
+            </div>
+          </div>
+          <div class="anim-canvas-box">
+            <div id="pots-container" class="pots-row"></div>
+          </div>
+          <div id="status-penyiram" class="anim-status">Atur kondisi tiap pot lalu klik <strong>Jalankan Program</strong> untuk melihat jejak langkahnya.</div>
+        </div>
+      </article>
+
+      <!-- MEDIA INTERAKTIF P3: DETEKTIF PROGRAM (BEDA DARI LKPD) -->
+      <article class="materi-section">
+        <div class="materi-header">
+          <h3>🕵️ Media Interaktif Murid Maju: Telusuri Robot Pengambil Sampah</h3>
+          <span class="pertemuan-tag">Contoh Berbeda dari LKPD</span>
+        </div>
+        <div class="interactive-arena">
+          <p style="font-size:0.9rem; margin-top:0;">Aturan Robot: <code>ULANGI 3 KALI: [JIKA ada sampah MAKA AMBIL, JIKA TIDAK LEWATI]; MAJU 1</code><br>Susunan lorong: <strong>Lorong 1 = Bersih, Lorong 2 = Ada Sampah, Lorong 3 = Ada Sampah</strong>.</p>
+          <p style="font-size:0.88rem; font-weight:700;">Klik tindakan yang benar untuk setiap lorong:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Lorong</th><th>Kondisi</th><th>Pilih Tindakan</th><th>Status</th></tr>
+              </thead>
+              <tbody id="tbody-sampah"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <div class="box-rangkuman">
+        <div class="box-title" style="color:#065f46;">📌 Rangkuman Pertemuan 3</div>
+        <ul class="clean-list" style="margin-bottom:0; color:#064e3b;">
+          <li>Program kertas menggabungkan <strong>urutan, percabangan, dan perulangan</strong>.</li>
+          <li>Uji program pada <strong>beberapa susunan berbeda</strong> (termasuk kasus ekstrem) untuk memastikan program benar secara umum.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: KUNCI LKPD 2 & UH 2 (GURU ONLY)
+         ===================================================================== -->
+    <section id="tab-lkpd" class="tab-panel">
+      <div class="card">
+        <h3>🔑 Pedoman Guru: Kunci LKPD 2 &amp; Ulangan Harian 2</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">Tab ini disembunyikan otomatis saat Anda mengaktifkan <strong>Mode Tayang Kelas / PID</strong>.</p>
+        <div class="box-guru guru-only">
+          <strong>Kunci LKPD 2:</strong><br>
+          • <strong>Kegiatan A (Percabangan):</strong> JIKA hujan MAKA bawa payung; JIKA TIDAK pakai topi/bawa topi. Kondisi harus dijawab YA/TIDAK.<br>
+          • <strong>Kegiatan B (Perulangan):</strong> (1) <code>ULANGI 4 KALI: MAJU 2, BELOK KANAN, SELESAI ULANG</code>. (2) <code>TUANG air</code>. (3) Ganti dengan <code>ULANGI 5 KALI: TEPUK</code> atau <code>ULANGI SAMPAI guru mengangkat tangan: TEPUK</code>.<br>
+          • <strong>Kegiatan C (Rencana Program):</strong> Kondisi: tanah kering? Cabang YA: SIRAM. Cabang TIDAK: LEWATI. Perulangan: ULANGI 3 KALI.
+        </div>
+        <div class="box-guru guru-only">
+          <strong>Kunci Ulangan Harian 2 (Pertemuan 3, 30 Menit):</strong><br>
+          • <strong>Pilihan Ganda (1–6):</strong> 1. B | 2. C | 3. D | 4. B | 5. C | 6. A (masing-masing 5 poin)<br>
+          • <strong>Isian (7):</strong> Kondisi YA–TIDAK (mis. <em>hujan</em>); cabang lain (mis. <em>pakai topi</em>).<br>
+          • <strong>Isian (8):</strong> <code>ULANGI 4 KALI: MAJU 1, BELOK KANAN (SELESAI ULANG)</code>.<br>
+          • <strong>Uraian (9):</strong> Percabangan memilih langkah berdasarkan kondisi; perulangan mengulang langkah.<br>
+          • <strong>Tugas Kinerja (10):</strong> Program 4 pot (KERING, BASAH, BASAH, KERING) → Pot yang disiram: <strong>1 dan 4</strong>.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Panduan Guru - Bab 2: Percabangan dan Perulangan", homeBab: "Guru-Bab2.html" });
+    }
+
+    function bukaTabBab(idPanel, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(idPanel).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function setTampilanGuru(isGuru) {
+      const btnGuru = document.getElementById("btn-mode-guru");
+      const btnKelas = document.getElementById("btn-mode-kelas");
+      if (isGuru) {
+        document.body.classList.remove("mode-tayang-kelas");
+        btnGuru.className = "btn btn-warning";
+        btnKelas.className = "btn btn-outline";
+      } else {
+        document.body.classList.add("mode-tayang-kelas");
+        btnGuru.className = "btn btn-outline";
+        btnKelas.className = "btn btn-bab";
+      }
+    }
+
+    // === P1: SIMULASI LAMPU LALU LINTAS ===
+    function simulasiLampu(warna) {
+      const ya = document.getElementById("box-branch-ya");
+      const tidak = document.getElementById("box-branch-tidak");
+      const st = document.getElementById("status-lampu");
+      ya.style.borderColor = "#cbd5e1"; ya.style.background = "#fff";
+      tidak.style.borderColor = "#cbd5e1"; tidak.style.background = "#fff";
+      if (warna === "merah") {
+        ya.style.borderColor = "#dc2626"; ya.style.background = "#fee2e2";
+        st.className = "anim-status error";
+        st.textContent = "Apakah merah? YA → Robot menjalankan cabang YA (BERHENTI). Cabang TIDAK dilewati!";
+      } else {
+        tidak.style.borderColor = "#16a34a"; tidak.style.background = "#dcfce7";
+        st.className = "anim-status success";
+        st.textContent = "Apakah merah? TIDAK → Robot menjalankan cabang TIDAK (MAJU 1). Cabang YA dilewati!";
+      }
+    }
+
+    // === P1: TABEL KONDISI (BEDA DARI LKPD) ===
+    const DATA_KONDISI = [
+      { teks: "Apakah bel istirahat berbunyi?", kunci: "Bisa" },
+      { teks: "Apakah rasa bakso itu sedap?", kunci: "Kabur" },
+      { teks: "Apakah suhu udara di atas 30 °C?", kunci: "Bisa" },
+      { teks: "Apakah lukisan itu bagus?", kunci: "Kabur" }
+    ];
+    function resetTabelKondisi() {
+      document.getElementById("tbody-kondisi").innerHTML = DATA_KONDISI.map((r, i) => `
+        <tr>
+          <td><strong>${r.teks}</strong></td>
+          <td>
+            <button type="button" class="select-table-btn" onclick="cekKondisi(${i}, 'Bisa', this)">Bisa</button>
+            <button type="button" class="select-table-btn" onclick="cekKondisi(${i}, 'Kabur', this)">Kabur</button>
+          </td>
+          <td id="stat-k-${i}" style="font-weight:700; color:var(--muted);">Belum dipilih</td>
+        </tr>
+      `).join("");
+    }
+    function cekKondisi(i, pil, btn) {
+      const benar = DATA_KONDISI[i].kunci;
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("correct", "wrong"));
+      const st = document.getElementById(`stat-k-${i}`);
+      if (pil === benar) { btn.classList.add("correct"); st.innerHTML = `<span style="color:#059669;">✅ Tepat!</span>`; }
+      else { btn.classList.add("wrong"); st.innerHTML = `<span style="color:#dc2626;">❌ Coba lagi</span>`; }
+    }
+    resetTabelKondisi();
+
+    // === P2: SIMULASI GELAS ULANGI SAMPAI ===
+    let isiGelas = 0;
+    function tuangAirSimulasi() {
+      const st = document.getElementById("status-gelas");
+      if (isiGelas >= 100) {
+        st.className = "anim-status success";
+        st.textContent = "✅ Kondisi berhenti terpenuhi (gelas sudah penuh 100%) → SELESAI ULANG!";
+        return;
+      }
+      isiGelas += 25;
+      document.getElementById("air-fill-el").style.height = `${isiGelas}%`;
+      document.getElementById("persen-gelas").textContent = `Isi gelas: ${isiGelas}%`;
+      if (isiGelas >= 100) {
+        st.className = "anim-status success";
+        st.textContent = "✅ Gelas penuh (100%)! Apakah gelas penuh? YA → Perulangan BERHENTI.";
+      } else {
+        st.className = "anim-status";
+        st.textContent = `Isi gelas ${isiGelas}%. Apakah gelas penuh? TIDAK → Lanjut TUANG air.`;
+      }
+    }
+    function resetGelasSimulasi() {
+      isiGelas = 0;
+      document.getElementById("air-fill-el").style.height = "0%";
+      document.getElementById("persen-gelas").textContent = "Isi gelas: 0%";
+      const st = document.getElementById("status-gelas");
+      st.className = "anim-status";
+      st.innerHTML = `Gelas masih kosong (0%). Apakah gelas penuh? <strong>TIDAK</strong> → lakukan <code>TUANG air</code>.`;
+    }
+
+    // === P2: KARTU SINGKATAN ULANGI ===
+    function cekKartuUlangi(benar, el) {
+      document.querySelectorAll("#grid-kartu-ulangi .pick-card").forEach(c => c.classList.remove("checked-ok", "checked-miss"));
+      const st = document.getElementById("status-kartu-ulangi");
+      if (benar) {
+        el.classList.add("checked-ok");
+        st.className = "anim-status success";
+        st.textContent = "🎉 Tepat! Pola 'LOMPAT, TEPUK' diulang 3 kali.";
+      } else {
+        el.classList.add("checked-miss");
+        st.className = "anim-status error";
+        st.textContent = "❌ Belum tepat. Cek lagi pasangan langkah yang berulang dan jumlah ulangannya!";
+      }
+    }
+
+    // === P3: SIMULASI ROBOT PENYIRAM 3 POT ===
+    let potState = ["KERING", "BASAH", "KERING"];
+    function renderPots(activeIdx = -1) {
+      document.getElementById("pots-container").innerHTML = potState.map((s, i) => `
+        <div class="pot-card ${s === "KERING" ? "kering" : "basah"} ${i === activeIdx ? "robot-here" : ""}" onclick="togglePot(${i})">
+          <div style="font-size:2rem;">${s === "KERING" ? "🪴" : "💧"}</div>
+          <strong>Pot ${i + 1}</strong><br>
+          <span class="pot-badge ${s === "KERING" ? "kering" : "basah"}">${s}</span>
+        </div>
+      `).join("");
+    }
+    function togglePot(i) {
+      potState[i] = potState[i] === "KERING" ? "BASAH" : "KERING";
+      renderPots();
+    }
+    function resetPenyiram() { potState = ["KERING", "BASAH", "KERING"]; renderPots(); document.getElementById("status-penyiram").className = "anim-status"; document.getElementById("status-penyiram").textContent = "Atur kondisi tiap pot lalu klik Jalankan Program."; }
+    function jalankanPenyiram() {
+      const st = document.getElementById("status-penyiram");
+      let i = 0; let disiram = [];
+      const iv = setInterval(() => {
+        if (i >= 3) {
+          clearInterval(iv); renderPots(-1);
+          st.className = "anim-status success";
+          st.textContent = disiram.length > 0
+            ? `✅ Selesai! Pot yang disiram: Pot ${disiram.join(", Pot ")}.`
+            : "✅ Selesai! Semua pot basah, sehingga tidak ada yang disiram (semua dilewati).";
+          return;
+        }
+        renderPots(i);
+        if (potState[i] === "KERING") { disiram.push(i + 1); st.className = "anim-status"; st.textContent = `Pot ${i + 1} KERING → SIRAM, lalu MAJU 1.`; }
+        else { st.className = "anim-status"; st.textContent = `Pot ${i + 1} BASAH → LEWATI, lalu MAJU 1.`; }
+        i++;
+      }, 950);
+    }
+    renderPots();
+
+    // === P3: DETEKTIF ROBOT SAMPAH ===
+    const DATA_SAMPAH = [
+      { lorong: "Lorong 1", kondisi: "Bersih", kunci: "LEWATI" },
+      { lorong: "Lorong 2", kondisi: "Ada Sampah", kunci: "AMBIL" },
+      { lorong: "Lorong 3", kondisi: "Ada Sampah", kunci: "AMBIL" }
+    ];
+    document.getElementById("tbody-sampah").innerHTML = DATA_SAMPAH.map((r, i) => `
+      <tr>
+        <td><strong>${r.lorong}</strong></td>
+        <td>${r.kondisi}</td>
+        <td>
+          <button type="button" class="select-table-btn" onclick="cekSampah(${i}, 'AMBIL', this)">AMBIL</button>
+          <button type="button" class="select-table-btn" onclick="cekSampah(${i}, 'LEWATI', this)">LEWATI</button>
+        </td>
+        <td id="stat-s-${i}" style="font-weight:700; color:var(--muted);">Belum dipilih</td>
+      </tr>
+    `).join("");
+    function cekSampah(i, pil, btn) {
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("correct", "wrong"));
+      const st = document.getElementById(`stat-s-${i}`);
+      if (pil === DATA_SAMPAH[i].kunci) { btn.classList.add("correct"); st.innerHTML = `<span style="color:#059669;">✅ Tepat!</span>`; }
+      else { btn.classList.add("wrong"); st.innerHTML = `<span style="color:#dc2626;">❌ Coba lagi</span>`; }
+    }
+  </script>
+</body>
+</html>
