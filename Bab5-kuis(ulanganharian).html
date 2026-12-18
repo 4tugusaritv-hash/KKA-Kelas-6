@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulangan Harian Bab 5: KA (AI) &amp; Non-KA, IPO, dan Pola - KKA Kelas 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .uh-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
+    }
+    .uh-hero .pill-top {
+      display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .uh-hero h2 { color: #fff; font-size: 1.42rem; margin-bottom: 6px; }
+    .uh-hero p { color: #ccfbf1; font-size: 0.94rem; margin: 0; }
+
+    .soal-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px;
+    }
+    .soal-card.benar { border-color: #10b981; background: #f0fdf4; }
+    .soal-card.salah { border-color: #ef4444; background: #fef2f2; }
+    .soal-nomor {
+      display: inline-block; font-size: 0.76rem; font-weight: 800; padding: 3px 10px;
+      border-radius: 6px; background: #ccfbf1; color: #115e59; margin-bottom: 8px;
+    }
+    .soal-teks { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
+    .opsi-group { display: flex; flex-direction: column; gap: 7px; }
+    .opsi-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: 9px; border: 1.5px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-size: 0.9rem;
+    }
+    .opsi-item.kunci-benar { border-color: #059669; background: #d1fae5; color: #065f46; font-weight: 700; }
+    .opsi-item.pilihan-salah { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+
+    .hasil-panel { display: none; margin-top: 18px; padding: 18px 20px; border-radius: 14px; text-align: center; }
+    .hasil-panel.lulus { display: block; background: #ecfdf5; border: 2px solid #34d399; color: #065f46; }
+    .hasil-panel.ulang { display: block; background: #fffbeb; border: 2px solid #fbbf24; color: #92400e; }
+    .hasil-panel.peringatan { display: block; background: #fef2f2; border: 2px solid #f87171; color: #991b1b; }
+    .skor-angka { font-size: 2rem; font-weight: 900; margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="uh-hero">
+      <span class="pill-top">ASESMEN SUMATIF • BAB 5 • 25 SOAL PILIHAN GANDA</span>
+      <h2>Ulangan Harian Bab 5: KA (AI) &amp; Non-KA, IPO, dan Pola</h2>
+      <p>Kerjakan seluruh 25 soal berikut dengan teliti (masing-masing 4 poin, total 100). Nilai akan otomatis tersimpan ke rekap guru.</p>
+    </section>
+
+    <div id="wadah-uh5"></div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+      <button type="button" class="btn btn-danger" style="flex:1 1 240px;" onclick="periksaUH5()">
+        🏆 Selesai &amp; Simpan Nilai Ulangan Harian 5
+      </button>
+      <a href="Bab5.html" class="btn btn-outline" style="flex:1 1 180px;text-decoration:none;text-align:center;">
+        ← Kembali ke Menu Bab 5
+      </a>
+    </div>
+
+    <div id="hasil-uh5" class="hasil-panel"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if (typeof initHalaman === "function") {
+      initHalaman({ judul: "Ulangan Harian Bab 5", homeBab: "Bab5.html" });
+    }
+
+    const BANK_UH5 = [
+      { n: 1, q: "Kecerdasan artifisial (KA/AI) meniru sebagian kemampuan berpikir manusia dengan cara…", o: ["Belajar dari data", "Memakai baterai lebih besar", "Menjalankan tombol mekanis", "Mematikan layar"], a: 0 },
+      { n: 2, q: "Pada program biasa, semua aturan ditulis oleh…", o: ["Pembuat program", "Kamera otomatis", "Pengguna tanpa listrik", "Sensor gas"], a: 0 },
+      { n: 3, q: "Salah satu kriteria mesin cerdas adalah…", o: ["Belajar dari pengalaman", "Berwarna hitam", "Berukuran sangat besar", "Selalu memakai kabel"], a: 0 },
+      { n: 4, q: "Manakah benda yang tergolong mesin NON-CERDAS?", o: ["Kalkulator", "Aplikasi rekomendasi video", "Aplikasi terjemahan", "Mobil tanpa pengemudi"], a: 0 },
+      { n: 5, q: "Lampu sensor gerak disebut otomatis tetapi NON-CERDAS karena…", o: ["Hanya menjalankan aturan tetap dan tidak belajar", "Tidak memakai listrik", "Bisa mengenali wajah", "Selalu berubah perilaku"], a: 0 },
+      { n: 6, q: "Remote TV bekerja dengan cara…", o: ["Mengirim sinyal tetap sesuai tombol", "Belajar dari acara kesukaan", "Menerjemahkan bahasa asing", "Memutuskan berdasarkan data"], a: 0 },
+      { n: 7, q: "Contoh mesin cerdas yang dilatih dari banyak contoh kalimat adalah…", o: ["Aplikasi terjemahan", "Mesin cuci manual", "Setrika biasa", "Kipas angin"], a: 0 },
+      { n: 8, q: "Asisten suara termasuk mesin cerdas karena…", o: ["Dilatih dari data suara & bahasa", "Tidak punya mikrofon", "Hanya menyala saat gelap", "Berfungsi seperti remote TV"], a: 0 },
+      { n: 9, q: "Urutan alur IPO yang benar adalah…", o: ["Masukan → Proses → Luaran", "Luaran → Proses → Masukan", "Proses → Masukan → Luaran", "Masukan → Luaran → Proses"], a: 0 },
+      { n: 10, q: "Pada alur KA, tahap yang sejajar dengan IPO adalah…", o: ["Data → Pelatihan model → Prediksi", "Prediksi → Data → Model", "Layar → Tombol → Kabel", "Gambar → Warna → Suara"], a: 0 },
+      { n: 11, q: "Pada kalkulator, angka dan tombol termasuk bagian…", o: ["Masukan", "Proses", "Luaran", "Sensor"], a: 0 },
+      { n: 12, q: "Pada mesin pemilah buah, mencocokkan warna dan bentuk adalah tahap…", o: ["Proses", "Masukan", "Luaran", "Prediksi akhir"], a: 0 },
+      { n: 13, q: "Pada aplikasi rekomendasi video, daftar video yang disarankan adalah…", o: ["Luaran", "Masukan", "Proses", "Data latih"], a: 0 },
+      { n: 14, q: "Indera MATA manusia setara dengan sensor komputer berupa…", o: ["Kamera", "Mikrofon", "Sensor gas", "Sensor suhu"], a: 0 },
+      { n: 15, q: "Indera TELINGA manusia setara dengan sensor komputer berupa…", o: ["Mikrofon", "Kamera", "Sensor sentuh", "Sensor gas"], a: 0 },
+      { n: 16, q: "Sensor suhu/sentuh setara dengan indera manusia yaitu…", o: ["Kulit", "Mata", "Hidung", "Telinga"], a: 0 },
+      { n: 17, q: "Sensor gas pada komputer setara dengan indera…", o: ["Hidung", "Mata", "Kulit", "Telinga"], a: 0 },
+      { n: 18, q: "Titik-titik kecil penyusun gambar di layar komputer disebut…", o: ["Piksel", "Kabel", "Aturan", "Emosi"], a: 0 },
+      { n: 19, q: "Pada grid piksel hitam-putih 5 × 5, komputer menerima gambar sebagai…", o: ["Deretan angka 0 dan 1", "Bau tinta", "Perasaan senang", "Sindiran"], a: 0 },
+      { n: 20, q: "Hal berikut yang masih SULIT bagi komputer adalah…", o: ["Merasakan perasaan sungguhan & memahami lelucon", "Menghitung angka besar", "Menyimpan banyak foto", "Membaca angka biner"], a: 0 },
+      { n: 21, q: "Mengelompokkan benda berdasarkan ciri seperti warna dan bentuk disebut…", o: ["Klasifikasi", "Halusinasi", "Instalasi", "Kompilasi"], a: 0 },
+      { n: 22, q: "Jika data latih hanya berisi apel merah (Set 1), maka apel hijau cenderung ditebak…", o: ["Bukan apel", "Apel merah", "Jeruk", "Pasti benar"], a: 0 },
+      { n: 23, q: "Jika 3 dari 4 kartu uji ditebak benar, akurasi mesin adalah…", o: ["75%", "25%", "50%", "100%"], a: 0 },
+      { n: 24, q: "Jawaban KA yang terdengar meyakinkan padahal salah atau mengarang disebut…", o: ["Halusinasi KA", "Klasifikasi KA", "Prediksi benar", "Data latih"], a: 0 },
+      { n: 25, q: "Tiga pesan etika dasar KA adalah: KA untuk membantu, KA bisa salah, dan…", o: ["Manusia yang bertanggung jawab", "KA selalu sempurna", "Tidak perlu dicek ulang", "Boleh mengejek teman"], a: 0 }
+    ];
+
+    const huruf = ["A", "B", "C", "D"];
+    const soalAcak = BANK_UH5.map(it => {
+      const idx = [0,1,2,3].sort(() => Math.random() - 0.5);
+      const ops = idx.map(i => it.o[i]);
+      const kunci = huruf[idx.indexOf(0)];
+      return { ...it, ops, kunci };
+    });
+
+    document.getElementById("wadah-uh5").innerHTML = soalAcak.map(it => `
+      <article class="soal-card" id="uh-card-${it.n}">
+        <span class="soal-nomor">Soal ${it.n} dari 25</span>
+        <div class="soal-teks">${it.n}. ${it.q}</div>
+        <div class="opsi-group">
+          ${it.ops.map((t, i) => `
+            <label class="opsi-item" id="uh-lbl-${it.n}-${huruf[i]}">
+              <input type="radio" name="uh${it.n}" value="${huruf[i]}">
+              <span><strong>${huruf[i]}.</strong> ${t}</span>
+            </label>
+          `).join("")}
+        </div>
+      </article>
+    `).join("");
+
+    function periksaUH5() {
+      const box = document.getElementById("hasil-uh5");
+      const belum = soalAcak.filter(it => !document.querySelector(`input[name="uh${it.n}"]:checked`)).map(it => it.n);
+      if (belum.length) {
+        box.className = "hasil-panel peringatan";
+        box.innerHTML = `⚠️ Masih ada ${belum.length} soal yang belum dijawab (Nomor: ${belum.join(", ")}).`;
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      let benar = 0;
+      soalAcak.forEach(it => {
+        const pilih = document.querySelector(`input[name="uh${it.n}"]:checked`).value;
+        document.getElementById(`uh-lbl-${it.n}-${it.kunci}`).classList.add("kunci-benar");
+        if (pilih === it.kunci) {
+          benar++; document.getElementById(`uh-card-${it.n}`).classList.add("benar");
+        } else {
+          document.getElementById(`uh-card-${it.n}`).classList.add("salah");
+          document.getElementById(`uh-lbl-${it.n}-${pilih}`).classList.add("pilihan-salah");
+        }
+      });
+      const skor = benar * 4;
+      box.className = skor >= 70 ? "hasil-panel lulus" : "hasil-panel ulang";
+      box.innerHTML = `<div>${skor >= 70 ? "🎉 <strong>Selamat! Ulangan Harian Bab 5 Tuntas.</strong>" : "🔍 <strong>Skor belum mencapai KKTP (70).</strong>"}</div><div class="skor-angka">Skor UH 5: ${skor} / 100</div><div>Benar ${benar} dari 25 soal. Nilai otomatis tersimpan!</div>`;
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (typeof simpanNilai === "function") simpanNilai("Bab 5", "Ulangan Harian", "UH Bab 5", skor);
+    }
+  </script>
+</body>
+</html>
